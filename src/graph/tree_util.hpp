@@ -113,12 +113,29 @@ Path<Cost> tree_diameter_restore(const Tree<Cost>& tree, bool weighted = true) {
  */
 template <typename Cost>
 std::vector<long long> tree_center(const Tree<Cost>& tree) {
-    auto path = tree_diameter_restore(tree, false).vertices;
-    long long d = path.size() - 1;
-    long long c = path[d / 2];
-    if (d % 2 == 0) return {c};
-    long long c2 = path[d / 2 + 1];
-    return {std::min(c, c2), std::max(c, c2)};
+    const long long n = tree.size();
+    assert(n > 0 && tree.edge_count() == n - 1);
+    if (n == 1) return {0};
+    std::vector<long long> degree(n), leaves;
+    leaves.reserve(n);
+    for (long long v = 0; v < n; v++) {
+        degree[v] = tree[v].size();
+        if (degree[v] == 1) leaves.push_back(v);
+    }
+    // 葉を層ごとに取り除くと、最後に中心だけが残る
+    long long head = 0;
+    while (n - head > 2) {
+        const long long end = leaves.size();
+        assert(head < end);
+        for (; head < end; head++) {
+            for (const auto& e : tree[leaves[head]]) {
+                if (--degree[e.dst] == 1) leaves.push_back(e.dst);
+            }
+        }
+    }
+    std::vector<long long> center(leaves.begin() + head, leaves.end());
+    std::sort(center.begin(), center.end());
+    return center;
 }
 
 /**
@@ -190,4 +207,127 @@ std::vector<long long> rooted_tree_isomorphism(const Tree<Cost>& tree, long long
         if (parent[u] != -1) children[parent[u]].push_back(res[u]);
     }
     return res;
+}
+
+/**
+ * @brief ラベル付き木の Prüfer 列を求める O(n)
+ *
+ * 番号が最小の葉を取り除き、その隣接頂点を記録する操作を、残り 2 頂点になるまで繰り返す
+ * @param tree 木 (頂点数 n は 2 以上、辺の重みは使わない)
+ * @return std::vector<long long> 長さ n - 2 の Prüfer 列
+ */
+template <typename Cost>
+std::vector<long long> prufer_code(const Tree<Cost>& tree) {
+    const long long n = tree.size();
+    assert(n >= 2 && tree.edge_count() == n - 1);
+    std::vector<long long> degree(n);
+    for (long long v = 0; v < n; v++) degree[v] = tree[v].size();
+
+    long long scan = 0;
+    while (scan < n && degree[scan] != 1) ++scan;
+    assert(scan < n);
+    long long leaf = scan;
+    std::vector<long long> code;
+    code.reserve(n - 2);
+    for (long long i = 0; i < n - 2; i++) {
+        const auto& adjacent = tree[leaf];
+        auto it = std::find_if(adjacent.begin(), adjacent.end(), [&](const auto& e) { return degree[e.dst] > 0; });
+        assert(it != adjacent.end());
+        long long v = it->dst;
+        code.push_back(v);
+        degree[leaf] = 0;
+        // scan より手前で次に葉になれるのは、いま次数が減った頂点だけ
+        if (--degree[v] == 1 && v < scan) {
+            leaf = v;
+        } else {
+            do {
+                ++scan;
+            } while (scan < n && degree[scan] != 1);
+            assert(scan < n);
+            leaf = scan;
+        }
+    }
+    assert(leaf < n - 1 && degree[n - 1] == 1);
+    return code;
+}
+
+/**
+ * @brief Prüfer 列からラベル付き木を復元する O(n)
+ *
+ * @param code 長さ n - 2 の Prüfer 列 (各要素は [0, n) の頂点番号)
+ * @return Tree<> 頂点数 n の木 (すべての辺の重みは 1)
+ */
+inline Tree<> prufer_code_decode(const std::vector<long long>& code) {
+    const long long n = static_cast<long long>(code.size()) + 2;
+    Tree<> tree(n);
+    std::vector<long long> degree(n, 1);
+    for (long long v : code) {
+        assert(0 <= v && v < n);
+        ++degree[v];
+    }
+
+    long long scan = 0;
+    while (degree[scan] != 1) ++scan;
+    long long leaf = scan;
+    for (long long v : code) {
+        tree.add_edge(leaf, v);
+        if (--degree[v] == 1 && v < scan) {
+            leaf = v;
+        } else {
+            do {
+                ++scan;
+            } while (degree[scan] != 1);
+            leaf = scan;
+        }
+    }
+    // 番号が最大の頂点は、最後の 2 頂点に必ず残る
+    tree.add_edge(leaf, n - 1);
+    return tree;
+}
+
+/**
+ * @brief 頂点番号が一致する無向辺の集合を持つ木か判定する O(n)
+ *
+ * 空の木と頂点数 1 の木にも対応する。辺の重みと追加順は使わない
+ */
+template <typename CostA, typename CostB>
+bool tree_equal(const Tree<CostA>& a, const Tree<CostB>& b) {
+    if (a.size() != b.size()) return false;
+    if (a.size() < 2) {
+        assert(a.edge_count() == 0 && b.edge_count() == 0);
+        return true;
+    }
+    return prufer_code(a) == prufer_code(b);
+}
+
+/**
+ * @brief 頂点番号を付け替えて無向辺の集合を一致させられるか判定する O(n log n)
+ *
+ * 空の木と頂点数 1 の木にも対応する。辺の重みと追加順は使わない
+ */
+template <typename CostA, typename CostB>
+bool tree_isomorphic(const Tree<CostA>& a, const Tree<CostB>& b) {
+    const long long n = a.size();
+    if (n != b.size()) return false;
+    if (n <= 2) return tree_equal(a, b);
+
+    const long long root_a = 2 * n, root_b = root_a + 1, root = root_b + 1;
+    Tree<> combined(root + 1);
+    auto append = [&](const auto& tree, long long offset, long long subtree_root) {
+        auto center = tree_center(tree);
+        long long left = center.front(), right = center.back();
+        for (long long u = 0; u < n; u++) {
+            for (const auto& e : tree[u]) {
+                // 中心が 2 つなら、その間の辺を仮の根で分割する
+                if (u < e.dst && (u != left || e.dst != right)) combined.add_edge(offset + u, offset + e.dst);
+            }
+        }
+        combined.add_edge(subtree_root, offset + left);
+        if (left != right) combined.add_edge(subtree_root, offset + right);
+        combined.add_edge(root, subtree_root);
+    };
+    append(a, 0, root_a);
+    append(b, n, root_b);
+    auto id = rooted_tree_isomorphism(combined, root);
+    return id[root_a] == id[root_b];
 }

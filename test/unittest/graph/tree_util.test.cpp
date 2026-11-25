@@ -6,12 +6,15 @@
 // tree_center: 最も遠い頂点までの距離が最小の頂点の集合と比べる
 // tree_diameter_endpoint_groups: 「異なるグループにある」と「距離が直径に等しい」が全点対で一致するかを確かめる
 // rooted_tree_isomorphism: 部分木の括弧列による正規形と比べる
+// prufer_code / prufer_code_decode: 既知の Prüfer 列と比べ、小さい木の符号を全探索して往復変換する
+// tree_equal / tree_isomorphic: 辺集合の一致と頂点番号の全順列による判定と比べる
 // 問題の入力は使わず、すべて一致したら Hello World を出力する
 
 #include "../../../src/graph/tree_util.hpp"
 
 #include <algorithm>
 #include <iostream>
+#include <numeric>
 #include <random>
 #include <string>
 #include <vector>
@@ -135,6 +138,75 @@ int main() {
         std::sort(sorted.begin(), sorted.end());
         sorted.erase(std::unique(sorted.begin(), sorted.end()), sorted.end());
         if (sorted.back() != static_cast<long long>(sorted.size()) - 1) ok = false;
+    }
+    Tree<int> tree(5);
+    tree.add_edge(0, 3, 7);
+    tree.add_edge(1, 3, 4);
+    tree.add_edge(2, 0, 2);
+    tree.add_edge(3, 4, 9);
+    if (prufer_code(tree) != std::vector<long long>{3, 0, 3}) ok = false;
+
+    for (long long n = 2; n <= 6 && ok; n++) {
+        std::vector<long long> code(n - 2);
+        long long count = 1;
+        for (long long i = 0; i < n - 2; i++) count *= n;
+        for (long long i = 0; i < count && ok; i++) {
+            long long digits = i;
+            for (auto& v : code) {
+                v = digits % n;
+                digits /= n;
+            }
+            auto decoded = prufer_code_decode(code);
+            if (decoded.size() != n || decoded.edge_count() != n - 1 || prufer_code(decoded) != code) ok = false;
+            for (const auto& e : decoded.edges()) {
+                if (e.cost != 1) ok = false;
+            }
+        }
+    }
+
+    if (!tree_equal(Tree<>(0), Tree<>(0)) || !tree_equal(Tree<>(1), Tree<>(1)) || tree_equal(Tree<>(1), Tree<>(2))) ok = false;
+    if (!tree_isomorphic(Tree<>(0), Tree<>(0)) || !tree_isomorphic(Tree<>(1), Tree<>(1)) || tree_isomorphic(Tree<>(1), Tree<>(2))) ok = false;
+    auto star = prufer_code_decode({0, 0});
+    auto renamed_star = prufer_code_decode({1, 1});
+    auto path = prufer_code_decode({0, 1});
+    if (tree_equal(star, renamed_star) || !tree_isomorphic(star, renamed_star) || tree_isomorphic(star, path)) ok = false;
+
+    Tree<signed char> long_path(260);
+    Tree<> reversed_path(260);
+    for (long long v = 1; v < 260; v++) {
+        long_path.add_edge(v - 1, v, -1);
+        reversed_path.add_edge(260 - v, 259 - v, 10);
+    }
+    if (tree_center(long_path) != std::vector<long long>{129, 130}) ok = false;
+    if (!tree_equal(long_path, reversed_path) || !tree_isomorphic(long_path, reversed_path)) ok = false;
+
+    for (long long rep = 0; rep < 300 && ok; rep++) {
+        long long n = rng() % 5 + 2;
+        std::vector<long long> code(n - 2);
+        for (auto& v : code) v = rng() % n;
+        auto a = prufer_code_decode(code);
+        std::vector<long long> perm(n);
+        std::iota(perm.begin(), perm.end(), 0LL);
+        std::shuffle(perm.begin(), perm.end(), rng);
+        Tree<int> renamed(n);
+        for (const auto& e : a.edges()) renamed.add_edge(perm[e.src], perm[e.dst], -3);
+        if (!tree_isomorphic(a, renamed)) ok = false;
+
+        for (auto& v : code) v = rng() % n;
+        auto b = prufer_code_decode(code);
+        std::vector<std::vector<bool>> adjacent(n, std::vector<bool>(n));
+        for (const auto& e : b.edges()) adjacent[e.src][e.dst] = adjacent[e.dst][e.src] = true;
+        auto edges = a.edges();
+        auto same_edges = [&] {
+            return std::all_of(edges.begin(), edges.end(), [&](const auto& e) { return adjacent[perm[e.src]][perm[e.dst]]; });
+        };
+        std::iota(perm.begin(), perm.end(), 0LL);
+        if (tree_equal(a, b) != same_edges()) ok = false;
+        bool isomorphic;
+        do {
+            isomorphic = same_edges();
+        } while (!isomorphic && std::next_permutation(perm.begin(), perm.end()));
+        if (tree_isomorphic(a, b) != isomorphic) ok = false;
     }
     if (ok) std::cout << "Hello World" << '\n';
 }

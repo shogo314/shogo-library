@@ -414,22 +414,30 @@ data:
     \u6570 1 \u4EE5\u4E0A)\n * @return std::vector<long long> \u4E2D\u5FC3 (1 \u3064\
     \u304B 2 \u3064\u30022 \u3064\u306A\u3089\u96A3\u63A5\u3057\u3066\u3044\u3066\u3001\
     \u5C0F\u3055\u3044\u9806)\n */\ntemplate <typename Cost>\nstd::vector<long long>\
-    \ tree_center(const Tree<Cost>& tree) {\n    auto path = tree_diameter_restore(tree,\
-    \ false).vertices;\n    long long d = path.size() - 1;\n    long long c = path[d\
-    \ / 2];\n    if (d % 2 == 0) return {c};\n    long long c2 = path[d / 2 + 1];\n\
-    \    return {std::min(c, c2), std::max(c, c2)};\n}\n\n/**\n * @brief \u76F4\u5F84\
-    \ (\u91CD\u307F\u306A\u3057) \u306E\u7AEF\u70B9\u3092\u30012 \u70B9\u304C\u3061\
-    \u3087\u3046\u3069\u76F4\u5F84\u306E\u4E21\u7AEF\u306B\u306A\u308B\u306E\u306F\
-    \u7570\u306A\u308B\u30B0\u30EB\u30FC\u30D7\u306B\u3042\u308B\u3068\u304D\u3001\
-    \u304B\u3064\u305D\u306E\u3068\u304D\u306B\u9650\u308B\u3088\u3046\u306B\u5206\
-    \u3051\u308B\n *\n * \u76F4\u5F84\u306E\u9577\u3055\u304C\u5076\u6570\u306A\u3089\
-    \u4E2D\u5FC3\u306E\u96A3\u63A5\u9802\u70B9\u3054\u3068\u3001\u5947\u6570\u306A\
-    \u3089\u4E2D\u5FC3\u306E\u8FBA\u306E\u3069\u3061\u3089\u306E\u5074\u304B\u3067\
-    \u5206\u3051\u308B\n * @param tree \u6728 (\u9802\u70B9\u6570 1 \u4EE5\u4E0A)\n\
-    \ * @return std::vector<std::vector<long long>> \u5404\u30B0\u30EB\u30FC\u30D7\
-    \u306E\u9802\u70B9 (\u3069\u308C\u3082\u7A7A\u3067\u306A\u304F\u30012 \u3064\u4EE5\
-    \u4E0A\u3002\u9802\u70B9\u6570 1 \u306A\u3089 {{0}})\n */\ntemplate <typename\
-    \ Cost>\nstd::vector<std::vector<long long>> tree_diameter_endpoint_groups(const\
+    \ tree_center(const Tree<Cost>& tree) {\n    const long long n = tree.size();\n\
+    \    assert(n > 0 && tree.edge_count() == n - 1);\n    if (n == 1) return {0};\n\
+    \    std::vector<long long> degree(n), leaves;\n    leaves.reserve(n);\n    for\
+    \ (long long v = 0; v < n; v++) {\n        degree[v] = tree[v].size();\n     \
+    \   if (degree[v] == 1) leaves.push_back(v);\n    }\n    // \u8449\u3092\u5C64\
+    \u3054\u3068\u306B\u53D6\u308A\u9664\u304F\u3068\u3001\u6700\u5F8C\u306B\u4E2D\
+    \u5FC3\u3060\u3051\u304C\u6B8B\u308B\n    long long head = 0;\n    while (n -\
+    \ head > 2) {\n        const long long end = leaves.size();\n        assert(head\
+    \ < end);\n        for (; head < end; head++) {\n            for (const auto&\
+    \ e : tree[leaves[head]]) {\n                if (--degree[e.dst] == 1) leaves.push_back(e.dst);\n\
+    \            }\n        }\n    }\n    std::vector<long long> center(leaves.begin()\
+    \ + head, leaves.end());\n    std::sort(center.begin(), center.end());\n    return\
+    \ center;\n}\n\n/**\n * @brief \u76F4\u5F84 (\u91CD\u307F\u306A\u3057) \u306E\u7AEF\
+    \u70B9\u3092\u30012 \u70B9\u304C\u3061\u3087\u3046\u3069\u76F4\u5F84\u306E\u4E21\
+    \u7AEF\u306B\u306A\u308B\u306E\u306F\u7570\u306A\u308B\u30B0\u30EB\u30FC\u30D7\
+    \u306B\u3042\u308B\u3068\u304D\u3001\u304B\u3064\u305D\u306E\u3068\u304D\u306B\
+    \u9650\u308B\u3088\u3046\u306B\u5206\u3051\u308B\n *\n * \u76F4\u5F84\u306E\u9577\
+    \u3055\u304C\u5076\u6570\u306A\u3089\u4E2D\u5FC3\u306E\u96A3\u63A5\u9802\u70B9\
+    \u3054\u3068\u3001\u5947\u6570\u306A\u3089\u4E2D\u5FC3\u306E\u8FBA\u306E\u3069\
+    \u3061\u3089\u306E\u5074\u304B\u3067\u5206\u3051\u308B\n * @param tree \u6728\
+    \ (\u9802\u70B9\u6570 1 \u4EE5\u4E0A)\n * @return std::vector<std::vector<long\
+    \ long>> \u5404\u30B0\u30EB\u30FC\u30D7\u306E\u9802\u70B9 (\u3069\u308C\u3082\u7A7A\
+    \u3067\u306A\u304F\u30012 \u3064\u4EE5\u4E0A\u3002\u9802\u70B9\u6570 1 \u306A\u3089\
+    \ {{0}})\n */\ntemplate <typename Cost>\nstd::vector<std::vector<long long>> tree_diameter_endpoint_groups(const\
     \ Tree<Cost>& tree) {\n    long long n = tree.size();\n    if (n == 1) return\
     \ {{0}};\n    auto center = tree_center(tree);\n    long long c = center[0];\n\
     \    auto [dist, branch] = internal_tree_util::branch_depths(tree, c);\n    long\
@@ -467,7 +475,74 @@ data:
     \ std::sort(c.begin(), c.end());\n        auto [it, inserted] = ids.emplace(std::move(c),\
     \ static_cast<long long>(ids.size()));\n        res[u] = it->second;\n       \
     \ if (parent[u] != -1) children[parent[u]].push_back(res[u]);\n    }\n    return\
-    \ res;\n}\n#line 7 \"test/yosupo/tree/rooted-tree-isomorphism-classification.test.cpp\"\
+    \ res;\n}\n\n/**\n * @brief \u30E9\u30D9\u30EB\u4ED8\u304D\u6728\u306E Pr\xFC\
+    fer \u5217\u3092\u6C42\u3081\u308B O(n)\n *\n * \u756A\u53F7\u304C\u6700\u5C0F\
+    \u306E\u8449\u3092\u53D6\u308A\u9664\u304D\u3001\u305D\u306E\u96A3\u63A5\u9802\
+    \u70B9\u3092\u8A18\u9332\u3059\u308B\u64CD\u4F5C\u3092\u3001\u6B8B\u308A 2 \u9802\
+    \u70B9\u306B\u306A\u308B\u307E\u3067\u7E70\u308A\u8FD4\u3059\n * @param tree \u6728\
+    \ (\u9802\u70B9\u6570 n \u306F 2 \u4EE5\u4E0A\u3001\u8FBA\u306E\u91CD\u307F\u306F\
+    \u4F7F\u308F\u306A\u3044)\n * @return std::vector<long long> \u9577\u3055 n -\
+    \ 2 \u306E Pr\xFCfer \u5217\n */\ntemplate <typename Cost>\nstd::vector<long long>\
+    \ prufer_code(const Tree<Cost>& tree) {\n    const long long n = tree.size();\n\
+    \    assert(n >= 2 && tree.edge_count() == n - 1);\n    std::vector<long long>\
+    \ degree(n);\n    for (long long v = 0; v < n; v++) degree[v] = tree[v].size();\n\
+    \n    long long scan = 0;\n    while (scan < n && degree[scan] != 1) ++scan;\n\
+    \    assert(scan < n);\n    long long leaf = scan;\n    std::vector<long long>\
+    \ code;\n    code.reserve(n - 2);\n    for (long long i = 0; i < n - 2; i++) {\n\
+    \        const auto& adjacent = tree[leaf];\n        auto it = std::find_if(adjacent.begin(),\
+    \ adjacent.end(), [&](const auto& e) { return degree[e.dst] > 0; });\n       \
+    \ assert(it != adjacent.end());\n        long long v = it->dst;\n        code.push_back(v);\n\
+    \        degree[leaf] = 0;\n        // scan \u3088\u308A\u624B\u524D\u3067\u6B21\
+    \u306B\u8449\u306B\u306A\u308C\u308B\u306E\u306F\u3001\u3044\u307E\u6B21\u6570\
+    \u304C\u6E1B\u3063\u305F\u9802\u70B9\u3060\u3051\n        if (--degree[v] == 1\
+    \ && v < scan) {\n            leaf = v;\n        } else {\n            do {\n\
+    \                ++scan;\n            } while (scan < n && degree[scan] != 1);\n\
+    \            assert(scan < n);\n            leaf = scan;\n        }\n    }\n \
+    \   assert(leaf < n - 1 && degree[n - 1] == 1);\n    return code;\n}\n\n/**\n\
+    \ * @brief Pr\xFCfer \u5217\u304B\u3089\u30E9\u30D9\u30EB\u4ED8\u304D\u6728\u3092\
+    \u5FA9\u5143\u3059\u308B O(n)\n *\n * @param code \u9577\u3055 n - 2 \u306E Pr\xFC\
+    fer \u5217 (\u5404\u8981\u7D20\u306F [0, n) \u306E\u9802\u70B9\u756A\u53F7)\n\
+    \ * @return Tree<> \u9802\u70B9\u6570 n \u306E\u6728 (\u3059\u3079\u3066\u306E\
+    \u8FBA\u306E\u91CD\u307F\u306F 1)\n */\ninline Tree<> prufer_code_decode(const\
+    \ std::vector<long long>& code) {\n    const long long n = static_cast<long long>(code.size())\
+    \ + 2;\n    Tree<> tree(n);\n    std::vector<long long> degree(n, 1);\n    for\
+    \ (long long v : code) {\n        assert(0 <= v && v < n);\n        ++degree[v];\n\
+    \    }\n\n    long long scan = 0;\n    while (degree[scan] != 1) ++scan;\n   \
+    \ long long leaf = scan;\n    for (long long v : code) {\n        tree.add_edge(leaf,\
+    \ v);\n        if (--degree[v] == 1 && v < scan) {\n            leaf = v;\n  \
+    \      } else {\n            do {\n                ++scan;\n            } while\
+    \ (degree[scan] != 1);\n            leaf = scan;\n        }\n    }\n    // \u756A\
+    \u53F7\u304C\u6700\u5927\u306E\u9802\u70B9\u306F\u3001\u6700\u5F8C\u306E 2 \u9802\
+    \u70B9\u306B\u5FC5\u305A\u6B8B\u308B\n    tree.add_edge(leaf, n - 1);\n    return\
+    \ tree;\n}\n\n/**\n * @brief \u9802\u70B9\u756A\u53F7\u304C\u4E00\u81F4\u3059\u308B\
+    \u7121\u5411\u8FBA\u306E\u96C6\u5408\u3092\u6301\u3064\u6728\u304B\u5224\u5B9A\
+    \u3059\u308B O(n)\n *\n * \u7A7A\u306E\u6728\u3068\u9802\u70B9\u6570 1 \u306E\u6728\
+    \u306B\u3082\u5BFE\u5FDC\u3059\u308B\u3002\u8FBA\u306E\u91CD\u307F\u3068\u8FFD\
+    \u52A0\u9806\u306F\u4F7F\u308F\u306A\u3044\n */\ntemplate <typename CostA, typename\
+    \ CostB>\nbool tree_equal(const Tree<CostA>& a, const Tree<CostB>& b) {\n    if\
+    \ (a.size() != b.size()) return false;\n    if (a.size() < 2) {\n        assert(a.edge_count()\
+    \ == 0 && b.edge_count() == 0);\n        return true;\n    }\n    return prufer_code(a)\
+    \ == prufer_code(b);\n}\n\n/**\n * @brief \u9802\u70B9\u756A\u53F7\u3092\u4ED8\
+    \u3051\u66FF\u3048\u3066\u7121\u5411\u8FBA\u306E\u96C6\u5408\u3092\u4E00\u81F4\
+    \u3055\u305B\u3089\u308C\u308B\u304B\u5224\u5B9A\u3059\u308B O(n log n)\n *\n\
+    \ * \u7A7A\u306E\u6728\u3068\u9802\u70B9\u6570 1 \u306E\u6728\u306B\u3082\u5BFE\
+    \u5FDC\u3059\u308B\u3002\u8FBA\u306E\u91CD\u307F\u3068\u8FFD\u52A0\u9806\u306F\
+    \u4F7F\u308F\u306A\u3044\n */\ntemplate <typename CostA, typename CostB>\nbool\
+    \ tree_isomorphic(const Tree<CostA>& a, const Tree<CostB>& b) {\n    const long\
+    \ long n = a.size();\n    if (n != b.size()) return false;\n    if (n <= 2) return\
+    \ tree_equal(a, b);\n\n    const long long root_a = 2 * n, root_b = root_a + 1,\
+    \ root = root_b + 1;\n    Tree<> combined(root + 1);\n    auto append = [&](const\
+    \ auto& tree, long long offset, long long subtree_root) {\n        auto center\
+    \ = tree_center(tree);\n        long long left = center.front(), right = center.back();\n\
+    \        for (long long u = 0; u < n; u++) {\n            for (const auto& e :\
+    \ tree[u]) {\n                // \u4E2D\u5FC3\u304C 2 \u3064\u306A\u3089\u3001\
+    \u305D\u306E\u9593\u306E\u8FBA\u3092\u4EEE\u306E\u6839\u3067\u5206\u5272\u3059\
+    \u308B\n                if (u < e.dst && (u != left || e.dst != right)) combined.add_edge(offset\
+    \ + u, offset + e.dst);\n            }\n        }\n        combined.add_edge(subtree_root,\
+    \ offset + left);\n        if (left != right) combined.add_edge(subtree_root,\
+    \ offset + right);\n        combined.add_edge(root, subtree_root);\n    };\n \
+    \   append(a, 0, root_a);\n    append(b, n, root_b);\n    auto id = rooted_tree_isomorphism(combined,\
+    \ root);\n    return id[root_a] == id[root_b];\n}\n#line 7 \"test/yosupo/tree/rooted-tree-isomorphism-classification.test.cpp\"\
     \n\nint main() {\n    std::ios::sync_with_stdio(false);\n    std::cin.tie(nullptr);\n\
     \    int n;\n    std::cin >> n;\n    Tree<int> t(n);\n    for (int i = 1; i <\
     \ n; i++) {\n        int p;\n        std::cin >> p;\n        t.add_edge(p, i);\n\
@@ -489,7 +564,7 @@ data:
   isVerificationFile: true
   path: test/yosupo/tree/rooted-tree-isomorphism-classification.test.cpp
   requiredBy: []
-  timestamp: '2026-11-09 05:14:57+09:00'
+  timestamp: '2026-11-25 17:55:17+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/yosupo/tree/rooted-tree-isomorphism-classification.test.cpp

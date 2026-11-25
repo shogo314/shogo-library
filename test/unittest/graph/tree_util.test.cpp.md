@@ -37,15 +37,20 @@ data:
     \u300C\u8DDD\u96E2\u304C\u76F4\u5F84\u306B\u7B49\u3057\u3044\u300D\u304C\u5168\
     \u70B9\u5BFE\u3067\u4E00\u81F4\u3059\u308B\u304B\u3092\u78BA\u304B\u3081\u308B\
     \n// rooted_tree_isomorphism: \u90E8\u5206\u6728\u306E\u62EC\u5F27\u5217\u306B\
-    \u3088\u308B\u6B63\u898F\u5F62\u3068\u6BD4\u3079\u308B\n// \u554F\u984C\u306E\u5165\
-    \u529B\u306F\u4F7F\u308F\u305A\u3001\u3059\u3079\u3066\u4E00\u81F4\u3057\u305F\
-    \u3089 Hello World \u3092\u51FA\u529B\u3059\u308B\n\n#line 2 \"src/graph/tree_util.hpp\"\
-    \n\n/**\n * @file tree_util.hpp\n * @brief \u6728\u306B\u95A2\u3059\u308B\u95A2\
-    \u6570\n */\n\n#include <algorithm>\n#include <cassert>\n#include <map>\n#include\
-    \ <tuple>\n#include <utility>\n#include <vector>\n\n#line 2 \"src/graph/tree.hpp\"\
-    \n\n/**\n * @file tree.hpp\n * @brief \u6728\u306E\u6C4E\u7528\u30C6\u30F3\u30D7\
-    \u30EC\u30FC\u30C8\n */\n\n#line 10 \"src/graph/tree.hpp\"\n#include <stack>\n\
-    #include <type_traits>\n#line 14 \"src/graph/tree.hpp\"\n\n#line 2 \"src/graph/graph.hpp\"\
+    \u3088\u308B\u6B63\u898F\u5F62\u3068\u6BD4\u3079\u308B\n// prufer_code / prufer_code_decode:\
+    \ \u65E2\u77E5\u306E Pr\xFCfer \u5217\u3068\u6BD4\u3079\u3001\u5C0F\u3055\u3044\
+    \u6728\u306E\u7B26\u53F7\u3092\u5168\u63A2\u7D22\u3057\u3066\u5F80\u5FA9\u5909\
+    \u63DB\u3059\u308B\n// tree_equal / tree_isomorphic: \u8FBA\u96C6\u5408\u306E\u4E00\
+    \u81F4\u3068\u9802\u70B9\u756A\u53F7\u306E\u5168\u9806\u5217\u306B\u3088\u308B\
+    \u5224\u5B9A\u3068\u6BD4\u3079\u308B\n// \u554F\u984C\u306E\u5165\u529B\u306F\u4F7F\
+    \u308F\u305A\u3001\u3059\u3079\u3066\u4E00\u81F4\u3057\u305F\u3089 Hello World\
+    \ \u3092\u51FA\u529B\u3059\u308B\n\n#line 2 \"src/graph/tree_util.hpp\"\n\n/**\n\
+    \ * @file tree_util.hpp\n * @brief \u6728\u306B\u95A2\u3059\u308B\u95A2\u6570\n\
+    \ */\n\n#include <algorithm>\n#include <cassert>\n#include <map>\n#include <tuple>\n\
+    #include <utility>\n#include <vector>\n\n#line 2 \"src/graph/tree.hpp\"\n\n/**\n\
+    \ * @file tree.hpp\n * @brief \u6728\u306E\u6C4E\u7528\u30C6\u30F3\u30D7\u30EC\
+    \u30FC\u30C8\n */\n\n#line 10 \"src/graph/tree.hpp\"\n#include <stack>\n#include\
+    \ <type_traits>\n#line 14 \"src/graph/tree.hpp\"\n\n#line 2 \"src/graph/graph.hpp\"\
     \n\n/**\n * @file graph.hpp\n * @brief \u30B0\u30E9\u30D5\n */\n\n#line 9 \"src/graph/graph.hpp\"\
     \n#include <iostream>\n#line 12 \"src/graph/graph.hpp\"\n\n/**\n * @brief \u30B0\
     \u30E9\u30D5\u306E\u6C4E\u7528\u30AF\u30E9\u30B9\n *\n * @tparam Cost \u8FBA\u306E\
@@ -431,22 +436,30 @@ data:
     \u6570 1 \u4EE5\u4E0A)\n * @return std::vector<long long> \u4E2D\u5FC3 (1 \u3064\
     \u304B 2 \u3064\u30022 \u3064\u306A\u3089\u96A3\u63A5\u3057\u3066\u3044\u3066\u3001\
     \u5C0F\u3055\u3044\u9806)\n */\ntemplate <typename Cost>\nstd::vector<long long>\
-    \ tree_center(const Tree<Cost>& tree) {\n    auto path = tree_diameter_restore(tree,\
-    \ false).vertices;\n    long long d = path.size() - 1;\n    long long c = path[d\
-    \ / 2];\n    if (d % 2 == 0) return {c};\n    long long c2 = path[d / 2 + 1];\n\
-    \    return {std::min(c, c2), std::max(c, c2)};\n}\n\n/**\n * @brief \u76F4\u5F84\
-    \ (\u91CD\u307F\u306A\u3057) \u306E\u7AEF\u70B9\u3092\u30012 \u70B9\u304C\u3061\
-    \u3087\u3046\u3069\u76F4\u5F84\u306E\u4E21\u7AEF\u306B\u306A\u308B\u306E\u306F\
-    \u7570\u306A\u308B\u30B0\u30EB\u30FC\u30D7\u306B\u3042\u308B\u3068\u304D\u3001\
-    \u304B\u3064\u305D\u306E\u3068\u304D\u306B\u9650\u308B\u3088\u3046\u306B\u5206\
-    \u3051\u308B\n *\n * \u76F4\u5F84\u306E\u9577\u3055\u304C\u5076\u6570\u306A\u3089\
-    \u4E2D\u5FC3\u306E\u96A3\u63A5\u9802\u70B9\u3054\u3068\u3001\u5947\u6570\u306A\
-    \u3089\u4E2D\u5FC3\u306E\u8FBA\u306E\u3069\u3061\u3089\u306E\u5074\u304B\u3067\
-    \u5206\u3051\u308B\n * @param tree \u6728 (\u9802\u70B9\u6570 1 \u4EE5\u4E0A)\n\
-    \ * @return std::vector<std::vector<long long>> \u5404\u30B0\u30EB\u30FC\u30D7\
-    \u306E\u9802\u70B9 (\u3069\u308C\u3082\u7A7A\u3067\u306A\u304F\u30012 \u3064\u4EE5\
-    \u4E0A\u3002\u9802\u70B9\u6570 1 \u306A\u3089 {{0}})\n */\ntemplate <typename\
-    \ Cost>\nstd::vector<std::vector<long long>> tree_diameter_endpoint_groups(const\
+    \ tree_center(const Tree<Cost>& tree) {\n    const long long n = tree.size();\n\
+    \    assert(n > 0 && tree.edge_count() == n - 1);\n    if (n == 1) return {0};\n\
+    \    std::vector<long long> degree(n), leaves;\n    leaves.reserve(n);\n    for\
+    \ (long long v = 0; v < n; v++) {\n        degree[v] = tree[v].size();\n     \
+    \   if (degree[v] == 1) leaves.push_back(v);\n    }\n    // \u8449\u3092\u5C64\
+    \u3054\u3068\u306B\u53D6\u308A\u9664\u304F\u3068\u3001\u6700\u5F8C\u306B\u4E2D\
+    \u5FC3\u3060\u3051\u304C\u6B8B\u308B\n    long long head = 0;\n    while (n -\
+    \ head > 2) {\n        const long long end = leaves.size();\n        assert(head\
+    \ < end);\n        for (; head < end; head++) {\n            for (const auto&\
+    \ e : tree[leaves[head]]) {\n                if (--degree[e.dst] == 1) leaves.push_back(e.dst);\n\
+    \            }\n        }\n    }\n    std::vector<long long> center(leaves.begin()\
+    \ + head, leaves.end());\n    std::sort(center.begin(), center.end());\n    return\
+    \ center;\n}\n\n/**\n * @brief \u76F4\u5F84 (\u91CD\u307F\u306A\u3057) \u306E\u7AEF\
+    \u70B9\u3092\u30012 \u70B9\u304C\u3061\u3087\u3046\u3069\u76F4\u5F84\u306E\u4E21\
+    \u7AEF\u306B\u306A\u308B\u306E\u306F\u7570\u306A\u308B\u30B0\u30EB\u30FC\u30D7\
+    \u306B\u3042\u308B\u3068\u304D\u3001\u304B\u3064\u305D\u306E\u3068\u304D\u306B\
+    \u9650\u308B\u3088\u3046\u306B\u5206\u3051\u308B\n *\n * \u76F4\u5F84\u306E\u9577\
+    \u3055\u304C\u5076\u6570\u306A\u3089\u4E2D\u5FC3\u306E\u96A3\u63A5\u9802\u70B9\
+    \u3054\u3068\u3001\u5947\u6570\u306A\u3089\u4E2D\u5FC3\u306E\u8FBA\u306E\u3069\
+    \u3061\u3089\u306E\u5074\u304B\u3067\u5206\u3051\u308B\n * @param tree \u6728\
+    \ (\u9802\u70B9\u6570 1 \u4EE5\u4E0A)\n * @return std::vector<std::vector<long\
+    \ long>> \u5404\u30B0\u30EB\u30FC\u30D7\u306E\u9802\u70B9 (\u3069\u308C\u3082\u7A7A\
+    \u3067\u306A\u304F\u30012 \u3064\u4EE5\u4E0A\u3002\u9802\u70B9\u6570 1 \u306A\u3089\
+    \ {{0}})\n */\ntemplate <typename Cost>\nstd::vector<std::vector<long long>> tree_diameter_endpoint_groups(const\
     \ Tree<Cost>& tree) {\n    long long n = tree.size();\n    if (n == 1) return\
     \ {{0}};\n    auto center = tree_center(tree);\n    long long c = center[0];\n\
     \    auto [dist, branch] = internal_tree_util::branch_depths(tree, c);\n    long\
@@ -484,34 +497,102 @@ data:
     \ std::sort(c.begin(), c.end());\n        auto [it, inserted] = ids.emplace(std::move(c),\
     \ static_cast<long long>(ids.size()));\n        res[u] = it->second;\n       \
     \ if (parent[u] != -1) children[parent[u]].push_back(res[u]);\n    }\n    return\
-    \ res;\n}\n#line 12 \"test/unittest/graph/tree_util.test.cpp\"\n\n#line 15 \"\
-    test/unittest/graph/tree_util.test.cpp\"\n#include <random>\n#include <string>\n\
-    #line 18 \"test/unittest/graph/tree_util.test.cpp\"\n\nint main() {\n    std::mt19937_64\
-    \ rng(314);\n    bool ok = true;\n    for (int rep = 0; rep < 2000 && ok; rep++)\
-    \ {\n        int n = rng() % 12 + 1;\n        Tree<long long> tree(n);\n     \
-    \   std::vector<std::vector<long long>> dw(n, std::vector<long long>(n, 1LL <<\
-    \ 60)), du = dw;\n        for (int i = 0; i < n; i++) dw[i][i] = du[i][i] = 0;\n\
-    \        for (int i = 1; i < n; i++) {\n            int p = rng() % i;\n     \
-    \       long long w = rng() % 10;\n            tree.add_edge(i, p, w);\n     \
-    \       dw[i][p] = dw[p][i] = w;\n            du[i][p] = du[p][i] = 1;\n     \
-    \   }\n        for (int k = 0; k < n; k++) {\n            for (int i = 0; i <\
-    \ n; i++) {\n                for (int j = 0; j < n; j++) {\n                 \
-    \   dw[i][j] = std::min(dw[i][j], dw[i][k] + dw[k][j]);\n                    du[i][j]\
-    \ = std::min(du[i][j], du[i][k] + du[k][j]);\n                }\n            }\n\
-    \        }\n        for (bool weighted : {true, false}) {\n            const auto&\
-    \ d = weighted ? dw : du;\n            long long expected = 0;\n            for\
-    \ (int i = 0; i < n; i++) {\n                for (int j = 0; j < n; j++) expected\
-    \ = std::max(expected, d[i][j]);\n            }\n            if (tree_diameter(tree,\
-    \ weighted) != expected) ok = false;\n            auto [length, path, edges] =\
-    \ tree_diameter_restore(tree, weighted);\n            if (length != expected)\
-    \ ok = false;\n            if (path.empty() || edges.size() + 1 != path.size())\
-    \ {\n                ok = false;\n                continue;\n            }\n \
-    \           long long len = 0;\n            for (int i = 0; i < static_cast<int>(edges.size());\
-    \ i++) {\n                if (edges[i].src != path[i] || edges[i].dst != path[i\
-    \ + 1]) ok = false;\n                if (du[path[i]][path[i + 1]] != 1) ok = false;\n\
-    \                if (dw[edges[i].src][edges[i].dst] != edges[i].cost) ok = false;\n\
-    \                len += weighted ? edges[i].cost : 1;\n            }\n       \
-    \     if (len != expected) ok = false;\n            if (d[path.front()][path.back()]\
+    \ res;\n}\n\n/**\n * @brief \u30E9\u30D9\u30EB\u4ED8\u304D\u6728\u306E Pr\xFC\
+    fer \u5217\u3092\u6C42\u3081\u308B O(n)\n *\n * \u756A\u53F7\u304C\u6700\u5C0F\
+    \u306E\u8449\u3092\u53D6\u308A\u9664\u304D\u3001\u305D\u306E\u96A3\u63A5\u9802\
+    \u70B9\u3092\u8A18\u9332\u3059\u308B\u64CD\u4F5C\u3092\u3001\u6B8B\u308A 2 \u9802\
+    \u70B9\u306B\u306A\u308B\u307E\u3067\u7E70\u308A\u8FD4\u3059\n * @param tree \u6728\
+    \ (\u9802\u70B9\u6570 n \u306F 2 \u4EE5\u4E0A\u3001\u8FBA\u306E\u91CD\u307F\u306F\
+    \u4F7F\u308F\u306A\u3044)\n * @return std::vector<long long> \u9577\u3055 n -\
+    \ 2 \u306E Pr\xFCfer \u5217\n */\ntemplate <typename Cost>\nstd::vector<long long>\
+    \ prufer_code(const Tree<Cost>& tree) {\n    const long long n = tree.size();\n\
+    \    assert(n >= 2 && tree.edge_count() == n - 1);\n    std::vector<long long>\
+    \ degree(n);\n    for (long long v = 0; v < n; v++) degree[v] = tree[v].size();\n\
+    \n    long long scan = 0;\n    while (scan < n && degree[scan] != 1) ++scan;\n\
+    \    assert(scan < n);\n    long long leaf = scan;\n    std::vector<long long>\
+    \ code;\n    code.reserve(n - 2);\n    for (long long i = 0; i < n - 2; i++) {\n\
+    \        const auto& adjacent = tree[leaf];\n        auto it = std::find_if(adjacent.begin(),\
+    \ adjacent.end(), [&](const auto& e) { return degree[e.dst] > 0; });\n       \
+    \ assert(it != adjacent.end());\n        long long v = it->dst;\n        code.push_back(v);\n\
+    \        degree[leaf] = 0;\n        // scan \u3088\u308A\u624B\u524D\u3067\u6B21\
+    \u306B\u8449\u306B\u306A\u308C\u308B\u306E\u306F\u3001\u3044\u307E\u6B21\u6570\
+    \u304C\u6E1B\u3063\u305F\u9802\u70B9\u3060\u3051\n        if (--degree[v] == 1\
+    \ && v < scan) {\n            leaf = v;\n        } else {\n            do {\n\
+    \                ++scan;\n            } while (scan < n && degree[scan] != 1);\n\
+    \            assert(scan < n);\n            leaf = scan;\n        }\n    }\n \
+    \   assert(leaf < n - 1 && degree[n - 1] == 1);\n    return code;\n}\n\n/**\n\
+    \ * @brief Pr\xFCfer \u5217\u304B\u3089\u30E9\u30D9\u30EB\u4ED8\u304D\u6728\u3092\
+    \u5FA9\u5143\u3059\u308B O(n)\n *\n * @param code \u9577\u3055 n - 2 \u306E Pr\xFC\
+    fer \u5217 (\u5404\u8981\u7D20\u306F [0, n) \u306E\u9802\u70B9\u756A\u53F7)\n\
+    \ * @return Tree<> \u9802\u70B9\u6570 n \u306E\u6728 (\u3059\u3079\u3066\u306E\
+    \u8FBA\u306E\u91CD\u307F\u306F 1)\n */\ninline Tree<> prufer_code_decode(const\
+    \ std::vector<long long>& code) {\n    const long long n = static_cast<long long>(code.size())\
+    \ + 2;\n    Tree<> tree(n);\n    std::vector<long long> degree(n, 1);\n    for\
+    \ (long long v : code) {\n        assert(0 <= v && v < n);\n        ++degree[v];\n\
+    \    }\n\n    long long scan = 0;\n    while (degree[scan] != 1) ++scan;\n   \
+    \ long long leaf = scan;\n    for (long long v : code) {\n        tree.add_edge(leaf,\
+    \ v);\n        if (--degree[v] == 1 && v < scan) {\n            leaf = v;\n  \
+    \      } else {\n            do {\n                ++scan;\n            } while\
+    \ (degree[scan] != 1);\n            leaf = scan;\n        }\n    }\n    // \u756A\
+    \u53F7\u304C\u6700\u5927\u306E\u9802\u70B9\u306F\u3001\u6700\u5F8C\u306E 2 \u9802\
+    \u70B9\u306B\u5FC5\u305A\u6B8B\u308B\n    tree.add_edge(leaf, n - 1);\n    return\
+    \ tree;\n}\n\n/**\n * @brief \u9802\u70B9\u756A\u53F7\u304C\u4E00\u81F4\u3059\u308B\
+    \u7121\u5411\u8FBA\u306E\u96C6\u5408\u3092\u6301\u3064\u6728\u304B\u5224\u5B9A\
+    \u3059\u308B O(n)\n *\n * \u7A7A\u306E\u6728\u3068\u9802\u70B9\u6570 1 \u306E\u6728\
+    \u306B\u3082\u5BFE\u5FDC\u3059\u308B\u3002\u8FBA\u306E\u91CD\u307F\u3068\u8FFD\
+    \u52A0\u9806\u306F\u4F7F\u308F\u306A\u3044\n */\ntemplate <typename CostA, typename\
+    \ CostB>\nbool tree_equal(const Tree<CostA>& a, const Tree<CostB>& b) {\n    if\
+    \ (a.size() != b.size()) return false;\n    if (a.size() < 2) {\n        assert(a.edge_count()\
+    \ == 0 && b.edge_count() == 0);\n        return true;\n    }\n    return prufer_code(a)\
+    \ == prufer_code(b);\n}\n\n/**\n * @brief \u9802\u70B9\u756A\u53F7\u3092\u4ED8\
+    \u3051\u66FF\u3048\u3066\u7121\u5411\u8FBA\u306E\u96C6\u5408\u3092\u4E00\u81F4\
+    \u3055\u305B\u3089\u308C\u308B\u304B\u5224\u5B9A\u3059\u308B O(n log n)\n *\n\
+    \ * \u7A7A\u306E\u6728\u3068\u9802\u70B9\u6570 1 \u306E\u6728\u306B\u3082\u5BFE\
+    \u5FDC\u3059\u308B\u3002\u8FBA\u306E\u91CD\u307F\u3068\u8FFD\u52A0\u9806\u306F\
+    \u4F7F\u308F\u306A\u3044\n */\ntemplate <typename CostA, typename CostB>\nbool\
+    \ tree_isomorphic(const Tree<CostA>& a, const Tree<CostB>& b) {\n    const long\
+    \ long n = a.size();\n    if (n != b.size()) return false;\n    if (n <= 2) return\
+    \ tree_equal(a, b);\n\n    const long long root_a = 2 * n, root_b = root_a + 1,\
+    \ root = root_b + 1;\n    Tree<> combined(root + 1);\n    auto append = [&](const\
+    \ auto& tree, long long offset, long long subtree_root) {\n        auto center\
+    \ = tree_center(tree);\n        long long left = center.front(), right = center.back();\n\
+    \        for (long long u = 0; u < n; u++) {\n            for (const auto& e :\
+    \ tree[u]) {\n                // \u4E2D\u5FC3\u304C 2 \u3064\u306A\u3089\u3001\
+    \u305D\u306E\u9593\u306E\u8FBA\u3092\u4EEE\u306E\u6839\u3067\u5206\u5272\u3059\
+    \u308B\n                if (u < e.dst && (u != left || e.dst != right)) combined.add_edge(offset\
+    \ + u, offset + e.dst);\n            }\n        }\n        combined.add_edge(subtree_root,\
+    \ offset + left);\n        if (left != right) combined.add_edge(subtree_root,\
+    \ offset + right);\n        combined.add_edge(root, subtree_root);\n    };\n \
+    \   append(a, 0, root_a);\n    append(b, n, root_b);\n    auto id = rooted_tree_isomorphism(combined,\
+    \ root);\n    return id[root_a] == id[root_b];\n}\n#line 14 \"test/unittest/graph/tree_util.test.cpp\"\
+    \n\n#line 17 \"test/unittest/graph/tree_util.test.cpp\"\n#include <numeric>\n\
+    #include <random>\n#include <string>\n#line 21 \"test/unittest/graph/tree_util.test.cpp\"\
+    \n\nint main() {\n    std::mt19937_64 rng(314);\n    bool ok = true;\n    for\
+    \ (int rep = 0; rep < 2000 && ok; rep++) {\n        int n = rng() % 12 + 1;\n\
+    \        Tree<long long> tree(n);\n        std::vector<std::vector<long long>>\
+    \ dw(n, std::vector<long long>(n, 1LL << 60)), du = dw;\n        for (int i =\
+    \ 0; i < n; i++) dw[i][i] = du[i][i] = 0;\n        for (int i = 1; i < n; i++)\
+    \ {\n            int p = rng() % i;\n            long long w = rng() % 10;\n \
+    \           tree.add_edge(i, p, w);\n            dw[i][p] = dw[p][i] = w;\n  \
+    \          du[i][p] = du[p][i] = 1;\n        }\n        for (int k = 0; k < n;\
+    \ k++) {\n            for (int i = 0; i < n; i++) {\n                for (int\
+    \ j = 0; j < n; j++) {\n                    dw[i][j] = std::min(dw[i][j], dw[i][k]\
+    \ + dw[k][j]);\n                    du[i][j] = std::min(du[i][j], du[i][k] + du[k][j]);\n\
+    \                }\n            }\n        }\n        for (bool weighted : {true,\
+    \ false}) {\n            const auto& d = weighted ? dw : du;\n            long\
+    \ long expected = 0;\n            for (int i = 0; i < n; i++) {\n            \
+    \    for (int j = 0; j < n; j++) expected = std::max(expected, d[i][j]);\n   \
+    \         }\n            if (tree_diameter(tree, weighted) != expected) ok = false;\n\
+    \            auto [length, path, edges] = tree_diameter_restore(tree, weighted);\n\
+    \            if (length != expected) ok = false;\n            if (path.empty()\
+    \ || edges.size() + 1 != path.size()) {\n                ok = false;\n       \
+    \         continue;\n            }\n            long long len = 0;\n         \
+    \   for (int i = 0; i < static_cast<int>(edges.size()); i++) {\n             \
+    \   if (edges[i].src != path[i] || edges[i].dst != path[i + 1]) ok = false;\n\
+    \                if (du[path[i]][path[i + 1]] != 1) ok = false;\n            \
+    \    if (dw[edges[i].src][edges[i].dst] != edges[i].cost) ok = false;\n      \
+    \          len += weighted ? edges[i].cost : 1;\n            }\n            if\
+    \ (len != expected) ok = false;\n            if (d[path.front()][path.back()]\
     \ != expected) ok = false;\n            if (n == 1 && path != std::vector<long\
     \ long>{0}) ok = false;\n        }\n\n        // tree_center \u3068 tree_diameter_endpoint_groups\
     \ (\u91CD\u307F\u306A\u3057)\n        long long diam = 0, rad = 1LL << 60;\n \
@@ -554,8 +635,47 @@ data:
     \u3089\u9699\u9593\u306A\u304F\u632F\u308B\n        std::vector<long long> sorted\
     \ = id;\n        std::sort(sorted.begin(), sorted.end());\n        sorted.erase(std::unique(sorted.begin(),\
     \ sorted.end()), sorted.end());\n        if (sorted.back() != static_cast<long\
-    \ long>(sorted.size()) - 1) ok = false;\n    }\n    if (ok) std::cout << \"Hello\
-    \ World\" << '\\n';\n}\n"
+    \ long>(sorted.size()) - 1) ok = false;\n    }\n    Tree<int> tree(5);\n    tree.add_edge(0,\
+    \ 3, 7);\n    tree.add_edge(1, 3, 4);\n    tree.add_edge(2, 0, 2);\n    tree.add_edge(3,\
+    \ 4, 9);\n    if (prufer_code(tree) != std::vector<long long>{3, 0, 3}) ok = false;\n\
+    \n    for (long long n = 2; n <= 6 && ok; n++) {\n        std::vector<long long>\
+    \ code(n - 2);\n        long long count = 1;\n        for (long long i = 0; i\
+    \ < n - 2; i++) count *= n;\n        for (long long i = 0; i < count && ok; i++)\
+    \ {\n            long long digits = i;\n            for (auto& v : code) {\n \
+    \               v = digits % n;\n                digits /= n;\n            }\n\
+    \            auto decoded = prufer_code_decode(code);\n            if (decoded.size()\
+    \ != n || decoded.edge_count() != n - 1 || prufer_code(decoded) != code) ok =\
+    \ false;\n            for (const auto& e : decoded.edges()) {\n              \
+    \  if (e.cost != 1) ok = false;\n            }\n        }\n    }\n\n    if (!tree_equal(Tree<>(0),\
+    \ Tree<>(0)) || !tree_equal(Tree<>(1), Tree<>(1)) || tree_equal(Tree<>(1), Tree<>(2)))\
+    \ ok = false;\n    if (!tree_isomorphic(Tree<>(0), Tree<>(0)) || !tree_isomorphic(Tree<>(1),\
+    \ Tree<>(1)) || tree_isomorphic(Tree<>(1), Tree<>(2))) ok = false;\n    auto star\
+    \ = prufer_code_decode({0, 0});\n    auto renamed_star = prufer_code_decode({1,\
+    \ 1});\n    auto path = prufer_code_decode({0, 1});\n    if (tree_equal(star,\
+    \ renamed_star) || !tree_isomorphic(star, renamed_star) || tree_isomorphic(star,\
+    \ path)) ok = false;\n\n    Tree<signed char> long_path(260);\n    Tree<> reversed_path(260);\n\
+    \    for (long long v = 1; v < 260; v++) {\n        long_path.add_edge(v - 1,\
+    \ v, -1);\n        reversed_path.add_edge(260 - v, 259 - v, 10);\n    }\n    if\
+    \ (tree_center(long_path) != std::vector<long long>{129, 130}) ok = false;\n \
+    \   if (!tree_equal(long_path, reversed_path) || !tree_isomorphic(long_path, reversed_path))\
+    \ ok = false;\n\n    for (long long rep = 0; rep < 300 && ok; rep++) {\n     \
+    \   long long n = rng() % 5 + 2;\n        std::vector<long long> code(n - 2);\n\
+    \        for (auto& v : code) v = rng() % n;\n        auto a = prufer_code_decode(code);\n\
+    \        std::vector<long long> perm(n);\n        std::iota(perm.begin(), perm.end(),\
+    \ 0LL);\n        std::shuffle(perm.begin(), perm.end(), rng);\n        Tree<int>\
+    \ renamed(n);\n        for (const auto& e : a.edges()) renamed.add_edge(perm[e.src],\
+    \ perm[e.dst], -3);\n        if (!tree_isomorphic(a, renamed)) ok = false;\n\n\
+    \        for (auto& v : code) v = rng() % n;\n        auto b = prufer_code_decode(code);\n\
+    \        std::vector<std::vector<bool>> adjacent(n, std::vector<bool>(n));\n \
+    \       for (const auto& e : b.edges()) adjacent[e.src][e.dst] = adjacent[e.dst][e.src]\
+    \ = true;\n        auto edges = a.edges();\n        auto same_edges = [&] {\n\
+    \            return std::all_of(edges.begin(), edges.end(), [&](const auto& e)\
+    \ { return adjacent[perm[e.src]][perm[e.dst]]; });\n        };\n        std::iota(perm.begin(),\
+    \ perm.end(), 0LL);\n        if (tree_equal(a, b) != same_edges()) ok = false;\n\
+    \        bool isomorphic;\n        do {\n            isomorphic = same_edges();\n\
+    \        } while (!isomorphic && std::next_permutation(perm.begin(), perm.end()));\n\
+    \        if (tree_isomorphic(a, b) != isomorphic) ok = false;\n    }\n    if (ok)\
+    \ std::cout << \"Hello World\" << '\\n';\n}\n"
   code: "#define PROBLEM \"https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A\"\
     \n\n// tree_util.hpp \u306E\u95A2\u6570\u3092\u611A\u76F4\u306A\u5B9F\u88C5\u3068\
     \u30E9\u30F3\u30C0\u30E0\u306B\u6BD4\u8F03\u3059\u308B\n// tree_diameter: \u5168\
@@ -572,13 +692,18 @@ data:
     \u300C\u8DDD\u96E2\u304C\u76F4\u5F84\u306B\u7B49\u3057\u3044\u300D\u304C\u5168\
     \u70B9\u5BFE\u3067\u4E00\u81F4\u3059\u308B\u304B\u3092\u78BA\u304B\u3081\u308B\
     \n// rooted_tree_isomorphism: \u90E8\u5206\u6728\u306E\u62EC\u5F27\u5217\u306B\
-    \u3088\u308B\u6B63\u898F\u5F62\u3068\u6BD4\u3079\u308B\n// \u554F\u984C\u306E\u5165\
-    \u529B\u306F\u4F7F\u308F\u305A\u3001\u3059\u3079\u3066\u4E00\u81F4\u3057\u305F\
-    \u3089 Hello World \u3092\u51FA\u529B\u3059\u308B\n\n#include \"../../../src/graph/tree_util.hpp\"\
-    \n\n#include <algorithm>\n#include <iostream>\n#include <random>\n#include <string>\n\
-    #include <vector>\n\nint main() {\n    std::mt19937_64 rng(314);\n    bool ok\
-    \ = true;\n    for (int rep = 0; rep < 2000 && ok; rep++) {\n        int n = rng()\
-    \ % 12 + 1;\n        Tree<long long> tree(n);\n        std::vector<std::vector<long\
+    \u3088\u308B\u6B63\u898F\u5F62\u3068\u6BD4\u3079\u308B\n// prufer_code / prufer_code_decode:\
+    \ \u65E2\u77E5\u306E Pr\xFCfer \u5217\u3068\u6BD4\u3079\u3001\u5C0F\u3055\u3044\
+    \u6728\u306E\u7B26\u53F7\u3092\u5168\u63A2\u7D22\u3057\u3066\u5F80\u5FA9\u5909\
+    \u63DB\u3059\u308B\n// tree_equal / tree_isomorphic: \u8FBA\u96C6\u5408\u306E\u4E00\
+    \u81F4\u3068\u9802\u70B9\u756A\u53F7\u306E\u5168\u9806\u5217\u306B\u3088\u308B\
+    \u5224\u5B9A\u3068\u6BD4\u3079\u308B\n// \u554F\u984C\u306E\u5165\u529B\u306F\u4F7F\
+    \u308F\u305A\u3001\u3059\u3079\u3066\u4E00\u81F4\u3057\u305F\u3089 Hello World\
+    \ \u3092\u51FA\u529B\u3059\u308B\n\n#include \"../../../src/graph/tree_util.hpp\"\
+    \n\n#include <algorithm>\n#include <iostream>\n#include <numeric>\n#include <random>\n\
+    #include <string>\n#include <vector>\n\nint main() {\n    std::mt19937_64 rng(314);\n\
+    \    bool ok = true;\n    for (int rep = 0; rep < 2000 && ok; rep++) {\n     \
+    \   int n = rng() % 12 + 1;\n        Tree<long long> tree(n);\n        std::vector<std::vector<long\
     \ long>> dw(n, std::vector<long long>(n, 1LL << 60)), du = dw;\n        for (int\
     \ i = 0; i < n; i++) dw[i][i] = du[i][i] = 0;\n        for (int i = 1; i < n;\
     \ i++) {\n            int p = rng() % i;\n            long long w = rng() % 10;\n\
@@ -644,8 +769,47 @@ data:
     \u3089\u9699\u9593\u306A\u304F\u632F\u308B\n        std::vector<long long> sorted\
     \ = id;\n        std::sort(sorted.begin(), sorted.end());\n        sorted.erase(std::unique(sorted.begin(),\
     \ sorted.end()), sorted.end());\n        if (sorted.back() != static_cast<long\
-    \ long>(sorted.size()) - 1) ok = false;\n    }\n    if (ok) std::cout << \"Hello\
-    \ World\" << '\\n';\n}\n"
+    \ long>(sorted.size()) - 1) ok = false;\n    }\n    Tree<int> tree(5);\n    tree.add_edge(0,\
+    \ 3, 7);\n    tree.add_edge(1, 3, 4);\n    tree.add_edge(2, 0, 2);\n    tree.add_edge(3,\
+    \ 4, 9);\n    if (prufer_code(tree) != std::vector<long long>{3, 0, 3}) ok = false;\n\
+    \n    for (long long n = 2; n <= 6 && ok; n++) {\n        std::vector<long long>\
+    \ code(n - 2);\n        long long count = 1;\n        for (long long i = 0; i\
+    \ < n - 2; i++) count *= n;\n        for (long long i = 0; i < count && ok; i++)\
+    \ {\n            long long digits = i;\n            for (auto& v : code) {\n \
+    \               v = digits % n;\n                digits /= n;\n            }\n\
+    \            auto decoded = prufer_code_decode(code);\n            if (decoded.size()\
+    \ != n || decoded.edge_count() != n - 1 || prufer_code(decoded) != code) ok =\
+    \ false;\n            for (const auto& e : decoded.edges()) {\n              \
+    \  if (e.cost != 1) ok = false;\n            }\n        }\n    }\n\n    if (!tree_equal(Tree<>(0),\
+    \ Tree<>(0)) || !tree_equal(Tree<>(1), Tree<>(1)) || tree_equal(Tree<>(1), Tree<>(2)))\
+    \ ok = false;\n    if (!tree_isomorphic(Tree<>(0), Tree<>(0)) || !tree_isomorphic(Tree<>(1),\
+    \ Tree<>(1)) || tree_isomorphic(Tree<>(1), Tree<>(2))) ok = false;\n    auto star\
+    \ = prufer_code_decode({0, 0});\n    auto renamed_star = prufer_code_decode({1,\
+    \ 1});\n    auto path = prufer_code_decode({0, 1});\n    if (tree_equal(star,\
+    \ renamed_star) || !tree_isomorphic(star, renamed_star) || tree_isomorphic(star,\
+    \ path)) ok = false;\n\n    Tree<signed char> long_path(260);\n    Tree<> reversed_path(260);\n\
+    \    for (long long v = 1; v < 260; v++) {\n        long_path.add_edge(v - 1,\
+    \ v, -1);\n        reversed_path.add_edge(260 - v, 259 - v, 10);\n    }\n    if\
+    \ (tree_center(long_path) != std::vector<long long>{129, 130}) ok = false;\n \
+    \   if (!tree_equal(long_path, reversed_path) || !tree_isomorphic(long_path, reversed_path))\
+    \ ok = false;\n\n    for (long long rep = 0; rep < 300 && ok; rep++) {\n     \
+    \   long long n = rng() % 5 + 2;\n        std::vector<long long> code(n - 2);\n\
+    \        for (auto& v : code) v = rng() % n;\n        auto a = prufer_code_decode(code);\n\
+    \        std::vector<long long> perm(n);\n        std::iota(perm.begin(), perm.end(),\
+    \ 0LL);\n        std::shuffle(perm.begin(), perm.end(), rng);\n        Tree<int>\
+    \ renamed(n);\n        for (const auto& e : a.edges()) renamed.add_edge(perm[e.src],\
+    \ perm[e.dst], -3);\n        if (!tree_isomorphic(a, renamed)) ok = false;\n\n\
+    \        for (auto& v : code) v = rng() % n;\n        auto b = prufer_code_decode(code);\n\
+    \        std::vector<std::vector<bool>> adjacent(n, std::vector<bool>(n));\n \
+    \       for (const auto& e : b.edges()) adjacent[e.src][e.dst] = adjacent[e.dst][e.src]\
+    \ = true;\n        auto edges = a.edges();\n        auto same_edges = [&] {\n\
+    \            return std::all_of(edges.begin(), edges.end(), [&](const auto& e)\
+    \ { return adjacent[perm[e.src]][perm[e.dst]]; });\n        };\n        std::iota(perm.begin(),\
+    \ perm.end(), 0LL);\n        if (tree_equal(a, b) != same_edges()) ok = false;\n\
+    \        bool isomorphic;\n        do {\n            isomorphic = same_edges();\n\
+    \        } while (!isomorphic && std::next_permutation(perm.begin(), perm.end()));\n\
+    \        if (tree_isomorphic(a, b) != isomorphic) ok = false;\n    }\n    if (ok)\
+    \ std::cout << \"Hello World\" << '\\n';\n}\n"
   dependsOn:
   - src/graph/tree_util.hpp
   - src/graph/tree.hpp
@@ -653,7 +817,7 @@ data:
   isVerificationFile: true
   path: test/unittest/graph/tree_util.test.cpp
   requiredBy: []
-  timestamp: '2026-11-09 05:14:57+09:00'
+  timestamp: '2026-11-25 17:55:17+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/unittest/graph/tree_util.test.cpp

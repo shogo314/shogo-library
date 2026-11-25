@@ -1453,15 +1453,15 @@ data:
   timestamp: '2026-11-17 00:43:04+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/data_structures/segtree-beats.test.cpp
   - test/unittest/data_structures/dual-segtree.test.cpp
-  - test/unittest/algebra/beats-acted-monoid-extended.test.cpp
+  - test/unittest/data_structures/segtree-beats.test.cpp
   - test/unittest/algebra/beats-acted-monoid.test.cpp
   - test/unittest/algebra/monoid.test.cpp
-  - test/yosupo/data_structure/range-chmin-chmax-add-range-sum.4.test.cpp
-  - test/yosupo/data_structure/range-chmin-chmax-add-range-sum.2.test.cpp
+  - test/unittest/algebra/beats-acted-monoid-extended.test.cpp
   - test/yosupo/data_structure/range-chmin-chmax-add-range-sum.1.test.cpp
+  - test/yosupo/data_structure/range-chmin-chmax-add-range-sum.2.test.cpp
   - test/yosupo/data_structure/range-chmin-chmax-add-range-sum.3.test.cpp
+  - test/yosupo/data_structure/range-chmin-chmax-add-range-sum.4.test.cpp
 documentation_of: src/data_structures/segtree-beats.hpp
 layout: document
 title: Segment Tree Beats

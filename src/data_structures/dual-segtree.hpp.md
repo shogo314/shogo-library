@@ -1047,11 +1047,11 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/unittest/data_structures/dual-segtree.test.cpp
-  - test/unittest/algebra/acted-monoid-linear-add-sum.test.cpp
   - test/unittest/algebra/monoid.test.cpp
-  - test/yosupo/data_structure/range-affine-point-get.2.test.cpp
-  - test/aoj/dsl/dsl-2-e.test.cpp
+  - test/unittest/algebra/acted-monoid-linear-add-sum.test.cpp
   - test/aoj/dsl/dsl-2-d.test.cpp
+  - test/aoj/dsl/dsl-2-e.test.cpp
+  - test/yosupo/data_structure/range-affine-point-get.2.test.cpp
 documentation_of: src/data_structures/dual-segtree.hpp
 layout: document
 title: "\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728 (\u533A\u9593\u4F5C\u7528\

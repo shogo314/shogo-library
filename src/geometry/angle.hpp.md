@@ -223,9 +223,9 @@ data:
   timestamp: '2026-10-27 20:28:53+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/geometry/angle.test.cpp
   - test/yosupo/geo/sort-points-by-argument.2.test.cpp
   - test/yosupo/geo/sort-points-by-argument.1.test.cpp
+  - test/unittest/geometry/angle.test.cpp
 documentation_of: src/geometry/angle.hpp
 layout: document
 title: "\u504F\u89D2"

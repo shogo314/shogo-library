@@ -98,8 +98,8 @@ data:
   timestamp: '2026-10-27 20:28:53+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/data_structures/erasable-priority-queue.test.cpp
   - test/yosupo/data_structure/double-ended-priority-queue.test.cpp
+  - test/unittest/data_structures/erasable-priority-queue.test.cpp
 documentation_of: src/data_structures/erasable-priority-queue.hpp
 layout: document
 title: "\u524A\u9664\u53EF\u80FD\u306A\u512A\u5148\u5EA6\u4ED8\u304D\u30AD\u30E5\u30FC"

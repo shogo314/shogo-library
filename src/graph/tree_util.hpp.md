@@ -29,35 +29,36 @@ data:
     links: []
   bundledCode: "#line 2 \"src/graph/tree_util.hpp\"\n\n/**\n * @file tree_util.hpp\n\
     \ * @brief \u6728\u306B\u95A2\u3059\u308B\u95A2\u6570\n */\n\n#include <algorithm>\n\
-    #include <cassert>\n#include <map>\n#include <tuple>\n#include <utility>\n#include\
-    \ <vector>\n\n#line 2 \"src/graph/tree.hpp\"\n\n/**\n * @file tree.hpp\n * @brief\
-    \ \u6728\u306E\u6C4E\u7528\u30C6\u30F3\u30D7\u30EC\u30FC\u30C8\n */\n\n#line 10\
-    \ \"src/graph/tree.hpp\"\n#include <stack>\n#include <type_traits>\n#line 14 \"\
-    src/graph/tree.hpp\"\n\n#line 2 \"src/graph/graph.hpp\"\n\n/**\n * @file graph.hpp\n\
-    \ * @brief \u30B0\u30E9\u30D5\n */\n\n#line 9 \"src/graph/graph.hpp\"\n#include\
-    \ <iostream>\n#line 12 \"src/graph/graph.hpp\"\n\n/**\n * @brief \u30B0\u30E9\u30D5\
-    \u306E\u6C4E\u7528\u30AF\u30E9\u30B9\n *\n * @tparam Cost \u8FBA\u306E\u30B3\u30B9\
-    \u30C8\u306E\u578B \u7701\u7565\u3057\u305F\u3089 long long (\u91CD\u307F\u306E\
-    \u548C\u3084\u672A\u5230\u9054\u3092\u8868\u3059 max / 4 \u304C\u3042\u3075\u308C\
-    \u306B\u304F\u3044\u3088\u3046\u306B)\n */\ntemplate <typename Cost = long long>\n\
-    class Graph {\n   public:\n    /**\n     * @brief \u6709\u5411\u8FBA\u306E\u69CB\
-    \u9020\u4F53\n     *\n     * operator long long()\u3092\u5B9A\u7FA9\u3057\u3066\
-    \u3044\u308B\u306E\u3067\u3001\u6574\u6570\u578B\u306B\u30AD\u30E3\u30B9\u30C8\
-    \u3059\u308B\u3068\u52DD\u624B\u306Bdst\u306B\u306A\u308B\n     * \u4F8B\u3048\
-    \u3070\u3001\n     * for (auto& e : g[v]) \u3092\u3059\u308B\u3068\u3001v\u304B\
-    \u3089\u51FA\u308B\u8FBA\u304C\u5217\u6319\u3055\u308C\u308B\u304C\u3001\n   \
-    \  * for (long long dst : g[v]) \u3068\u3059\u308B\u3068\u3001v\u304B\u3089\u51FA\
-    \u308B\u8FBA\u306E\u884C\u304D\u5148\u304C\u5217\u6319\u3055\u308C\u308B\n   \
-    \  */\n    struct Edge {\n        long long src = -1;  //!< \u59CB\u70B9\n   \
-    \     long long dst = -1;  //!< \u7D42\u70B9\n        Cost cost = {};      //!<\
-    \ \u30B3\u30B9\u30C8\n        long long id = -1;   //!< \u8FBA\u306E\u756A\u53F7\
-    (\u8FFD\u52A0\u3055\u308C\u305F\u9806\u3001\u7121\u5411\u8FBA\u306E\u5834\u5408\
-    \u306Fid\u304C\u540C\u3058\u3067\u65B9\u5411\u304C\u9006\u306E\u3082\u306E\u304C\
-    2\u3064\u5B58\u5728\u3059\u308B)\n        Edge() = default;\n        Edge(long\
-    \ long src, long long dst, Cost cost = 1, long long id = -1) : src(src), dst(dst),\
-    \ cost(cost), id(id) {}\n        operator long long() const { return dst; }\n\
-    \    };\n\n   private:\n    long long n;                       //!< \u9802\u70B9\
-    \u6570\n    long long m;                       //!< \u8FBA\u6570\n    std::vector<std::vector<Edge>>\
+    #include <cassert>\n#include <map>\n#include <optional>\n#include <string>\n#include\
+    \ <tuple>\n#include <utility>\n#include <vector>\n#if __cplusplus >= 202002L\n\
+    #include <compare>\n#endif\n\n#line 2 \"src/graph/tree.hpp\"\n\n/**\n * @file\
+    \ tree.hpp\n * @brief \u6728\u306E\u6C4E\u7528\u30C6\u30F3\u30D7\u30EC\u30FC\u30C8\
+    \n */\n\n#line 10 \"src/graph/tree.hpp\"\n#include <stack>\n#include <type_traits>\n\
+    #line 14 \"src/graph/tree.hpp\"\n\n#line 2 \"src/graph/graph.hpp\"\n\n/**\n *\
+    \ @file graph.hpp\n * @brief \u30B0\u30E9\u30D5\n */\n\n#line 9 \"src/graph/graph.hpp\"\
+    \n#include <iostream>\n#line 12 \"src/graph/graph.hpp\"\n\n/**\n * @brief \u30B0\
+    \u30E9\u30D5\u306E\u6C4E\u7528\u30AF\u30E9\u30B9\n *\n * @tparam Cost \u8FBA\u306E\
+    \u30B3\u30B9\u30C8\u306E\u578B \u7701\u7565\u3057\u305F\u3089 long long (\u91CD\
+    \u307F\u306E\u548C\u3084\u672A\u5230\u9054\u3092\u8868\u3059 max / 4 \u304C\u3042\
+    \u3075\u308C\u306B\u304F\u3044\u3088\u3046\u306B)\n */\ntemplate <typename Cost\
+    \ = long long>\nclass Graph {\n   public:\n    /**\n     * @brief \u6709\u5411\
+    \u8FBA\u306E\u69CB\u9020\u4F53\n     *\n     * operator long long()\u3092\u5B9A\
+    \u7FA9\u3057\u3066\u3044\u308B\u306E\u3067\u3001\u6574\u6570\u578B\u306B\u30AD\
+    \u30E3\u30B9\u30C8\u3059\u308B\u3068\u52DD\u624B\u306Bdst\u306B\u306A\u308B\n\
+    \     * \u4F8B\u3048\u3070\u3001\n     * for (auto& e : g[v]) \u3092\u3059\u308B\
+    \u3068\u3001v\u304B\u3089\u51FA\u308B\u8FBA\u304C\u5217\u6319\u3055\u308C\u308B\
+    \u304C\u3001\n     * for (long long dst : g[v]) \u3068\u3059\u308B\u3068\u3001\
+    v\u304B\u3089\u51FA\u308B\u8FBA\u306E\u884C\u304D\u5148\u304C\u5217\u6319\u3055\
+    \u308C\u308B\n     */\n    struct Edge {\n        long long src = -1;  //!< \u59CB\
+    \u70B9\n        long long dst = -1;  //!< \u7D42\u70B9\n        Cost cost = {};\
+    \      //!< \u30B3\u30B9\u30C8\n        long long id = -1;   //!< \u8FBA\u306E\
+    \u756A\u53F7(\u8FFD\u52A0\u3055\u308C\u305F\u9806\u3001\u7121\u5411\u8FBA\u306E\
+    \u5834\u5408\u306Fid\u304C\u540C\u3058\u3067\u65B9\u5411\u304C\u9006\u306E\u3082\
+    \u306E\u304C2\u3064\u5B58\u5728\u3059\u308B)\n        Edge() = default;\n    \
+    \    Edge(long long src, long long dst, Cost cost = 1, long long id = -1) : src(src),\
+    \ dst(dst), cost(cost), id(id) {}\n        operator long long() const { return\
+    \ dst; }\n    };\n\n   private:\n    long long n;                       //!< \u9802\
+    \u70B9\u6570\n    long long m;                       //!< \u8FBA\u6570\n    std::vector<std::vector<Edge>>\
     \ g;  //!< \u30B0\u30E9\u30D5\u306E\u96A3\u63A5\u30EA\u30B9\u30C8\u8868\u73FE\n\
     \n   public:\n    /**\n     * @brief \u30C7\u30D5\u30A9\u30EB\u30C8\u30B3\u30F3\
     \u30B9\u30C8\u30E9\u30AF\u30BF\n     */\n    Graph() : n(0), m(0), g(0) {}\n \
@@ -357,7 +358,7 @@ data:
     \        for (long long i = 0; i < h - 1; i++) {\n            for (long long j\
     \ = 0; j < n; j++) {\n                if (doubling_par[i][j] != -1) {\n      \
     \              doubling_par[i + 1][j] = doubling_par[i][doubling_par[i][j]];\n\
-    \                }\n            }\n        }\n    }\n};\n#line 16 \"src/graph/tree_util.hpp\"\
+    \                }\n            }\n        }\n    }\n};\n#line 21 \"src/graph/tree_util.hpp\"\
     \n\nnamespace internal_tree_util {\n\n// s \u304B\u3089\u5404\u9802\u70B9\u3078\
     \u306E\u8DDD\u96E2\u3068\u3001\u5404\u9802\u70B9\u3078\u5411\u304B\u3046\u8FBA\
     \ (s \u3067\u306F Edge()) \u3092 DFS \u3067\u6C42\u3081\u308B\ntemplate <typename\
@@ -527,68 +528,135 @@ data:
     \ CostB>\nbool tree_equal(const Tree<CostA>& a, const Tree<CostB>& b) {\n    if\
     \ (a.size() != b.size()) return false;\n    if (a.size() < 2) {\n        assert(a.edge_count()\
     \ == 0 && b.edge_count() == 0);\n        return true;\n    }\n    return prufer_code(a)\
-    \ == prufer_code(b);\n}\n\n/**\n * @brief \u9802\u70B9\u756A\u53F7\u3092\u4ED8\
-    \u3051\u66FF\u3048\u3066\u7121\u5411\u8FBA\u306E\u96C6\u5408\u3092\u4E00\u81F4\
-    \u3055\u305B\u3089\u308C\u308B\u304B\u5224\u5B9A\u3059\u308B O(n log n)\n *\n\
-    \ * \u7A7A\u306E\u6728\u3068\u9802\u70B9\u6570 1 \u306E\u6728\u306B\u3082\u5BFE\
-    \u5FDC\u3059\u308B\u3002\u8FBA\u306E\u91CD\u307F\u3068\u8FFD\u52A0\u9806\u306F\
-    \u4F7F\u308F\u306A\u3044\n */\ntemplate <typename CostA, typename CostB>\nbool\
-    \ tree_isomorphic(const Tree<CostA>& a, const Tree<CostB>& b) {\n    const long\
-    \ long n = a.size();\n    if (n != b.size()) return false;\n    if (n <= 2) return\
-    \ tree_equal(a, b);\n\n    const long long root_a = 2 * n, root_b = root_a + 1,\
-    \ root = root_b + 1;\n    Tree<> combined(root + 1);\n    auto append = [&](const\
-    \ auto& tree, long long offset, long long subtree_root) {\n        auto center\
-    \ = tree_center(tree);\n        long long left = center.front(), right = center.back();\n\
-    \        for (long long u = 0; u < n; u++) {\n            for (const auto& e :\
-    \ tree[u]) {\n                // \u4E2D\u5FC3\u304C 2 \u3064\u306A\u3089\u3001\
-    \u305D\u306E\u9593\u306E\u8FBA\u3092\u4EEE\u306E\u6839\u3067\u5206\u5272\u3059\
-    \u308B\n                if (u < e.dst && (u != left || e.dst != right)) combined.add_edge(offset\
-    \ + u, offset + e.dst);\n            }\n        }\n        combined.add_edge(subtree_root,\
-    \ offset + left);\n        if (left != right) combined.add_edge(subtree_root,\
-    \ offset + right);\n        combined.add_edge(root, subtree_root);\n    };\n \
-    \   append(a, 0, root_a);\n    append(b, n, root_b);\n    auto id = rooted_tree_isomorphism(combined,\
-    \ root);\n    return id[root_a] == id[root_b];\n}\n"
+    \ == prufer_code(b);\n}\n\n/** @brief \u30E9\u30D9\u30EB\u3092\u7121\u8996\u3057\
+    \u305F\u6728\u306E\u6B63\u898F\u5F62 */\nstruct TreeCanonicalForm {\n    long\
+    \ long center_count;   //!< \u4E2D\u5FC3\u306E\u500B\u6570 (\u7A7A\u306E\u6728\
+    \u3067\u306F 0)\n    std::string parentheses;  //!< \u6B63\u898F\u5316\u3057\u305F\
+    \u62EC\u5F27\u5217 (\u7A7A\u306E\u6728\u3067\u306F\u7A7A\u6587\u5B57\u5217)\n\n\
+    #if __cplusplus >= 202002L\n    auto operator<=>(const TreeCanonicalForm&) const\
+    \ = default;\n#else\n    bool operator==(const TreeCanonicalForm& other) const\
+    \ { return std::tie(center_count, parentheses) == std::tie(other.center_count,\
+    \ other.parentheses); }\n    bool operator!=(const TreeCanonicalForm& other) const\
+    \ { return !(*this == other); }\n    bool operator<(const TreeCanonicalForm& other)\
+    \ const { return std::tie(center_count, parentheses) < std::tie(other.center_count,\
+    \ other.parentheses); }\n#endif\n};\n\nnamespace internal_tree_util {\n\ntemplate\
+    \ <typename Cost>\nTreeCanonicalForm canonical_form(const Tree<Cost>& tree, std::vector<long\
+    \ long>* preorder = nullptr) {\n    const long long n = tree.size();\n    if (n\
+    \ == 0) return {0, {}};\n    const auto center = tree_center(tree);\n    const\
+    \ bool split = center.size() == 2;\n    const long long root = split ? n : center.front(),\
+    \ nodes = n + split;\n    std::vector<std::vector<long long>> children(nodes);\n\
+    \    std::vector<long long> parent(nodes, -1), order = {root}, layer = {0};\n\
+    \    order.reserve(nodes);\n    if (split) {\n        children[root] = center;\n\
+    \        // \u4E2D\u5FC3\u9593\u306E\u8FBA\u3092\u5143\u306E\u6728\u3067\u305F\
+    \u3069\u3089\u306A\u3044\u3088\u3046\u306B\u3059\u308B\n        parent[center[0]]\
+    \ = center[1];\n        parent[center[1]] = center[0];\n        order.insert(order.end(),\
+    \ center.begin(), center.end());\n        layer.push_back(1);\n    }\n    for\
+    \ (long long i = layer.back(); i < nodes;) {\n        const long long end = order.size();\n\
+    \        assert(i < end);\n        for (; i < end; i++) {\n            long long\
+    \ u = order[i];\n            for (const auto& e : tree[u]) {\n               \
+    \ if (e.dst == parent[u]) continue;\n                parent[e.dst] = u;\n    \
+    \            children[u].push_back(e.dst);\n                order.push_back(e.dst);\n\
+    \            }\n        }\n        layer.push_back(end);\n    }\n\n    // \u540C\
+    \u3058\u6DF1\u3055\u306E\u90E8\u5206\u6728\u306B\u3001\u62EC\u5F27\u5217\u306E\
+    \u8F9E\u66F8\u9806\u3067\u9806\u4F4D\u3092\u4ED8\u3051\u308B\n    std::vector<long\
+    \ long> rank(nodes);\n    for (long long d = static_cast<long long>(layer.size())\
+    \ - 2; d >= 0; d--) {\n        const long long begin = layer[d], end = layer[d\
+    \ + 1];\n        std::map<std::vector<long long>, std::vector<long long>> groups;\n\
+    \        for (long long i = begin; i < end; i++) {\n            long long u =\
+    \ order[i];\n            auto& c = children[u];\n            std::sort(c.begin(),\
+    \ c.end(), [&](long long a, long long b) { return std::tie(rank[a], a) < std::tie(rank[b],\
+    \ b); });\n            if (begin + 1 == end) continue;\n            std::vector<long\
+    \ long> key;\n            key.reserve(c.size() + 1);\n            for (long long\
+    \ v : c) key.push_back(rank[v]);\n            // \u5B50\u304C\u7D9A\u304F '('\
+    \ \u306F\u89AA\u3092\u9589\u3058\u308B ')' \u3088\u308A\u5C0F\u3055\u3044\u306E\
+    \u3067\u3001\u7D42\u7AEF\u306B\u306F\u6700\u5927\u306E\u5024\u3092\u4F7F\u3046\
+    \n            key.push_back(nodes);\n            groups[std::move(key)].push_back(u);\n\
+    \        }\n        long long r = 0;\n        for (const auto& group : groups)\
+    \ {\n            for (long long u : group.second) rank[u] = r;\n            ++r;\n\
+    \        }\n    }\n\n    std::string parentheses;\n    parentheses.reserve(2 *\
+    \ nodes);\n    if (preorder) preorder->reserve(n);\n    std::vector<long long>\
+    \ stack = {root};\n    while (!stack.empty()) {\n        long long u = stack.back();\n\
+    \        stack.pop_back();\n        if (u == -1) {\n            parentheses.push_back(')');\n\
+    \            continue;\n        }\n        parentheses.push_back('(');\n     \
+    \   if (preorder && u < n) preorder->push_back(u);\n        stack.push_back(-1);\n\
+    \        stack.insert(stack.end(), children[u].rbegin(), children[u].rend());\n\
+    \    }\n    return {static_cast<long long>(center.size()), std::move(parentheses)};\n\
+    }\n\n}  // namespace internal_tree_util\n\n/**\n * @brief \u6839\u306A\u3057\u6728\
+    \u306E\u6B63\u898F\u5F62\u3092\u6C42\u3081\u308B O(n log n)\n *\n * \u4E2D\u5FC3\
+    \u304C 1 \u3064\u306A\u3089\u305D\u3053\u3092\u6839\u306B\u3057\u30012 \u3064\u306A\
+    \u3089\u4E2D\u5FC3\u9593\u306E\u8FBA\u306B\u4EEE\u306E\u6839\u3092\u633F\u5165\
+    \u3059\u308B\u3002\n * \u5B50\u306E\u62EC\u5F27\u5217\u3092\u8F9E\u66F8\u9806\u306B\
+    \u4E26\u3079\u305F\u6839\u306E\u62EC\u5F27\u5217\u3068\u3001\u4E2D\u5FC3\u306E\
+    \u500B\u6570\u3092\u8FD4\u3059\u3002\u540C\u578B\u306A\u6728\u306E\u6B63\u898F\
+    \u5F62\u306F\u4E00\u81F4\u3059\u308B\n */\ntemplate <typename Cost>\nTreeCanonicalForm\
+    \ tree_canonical_form(const Tree<Cost>& tree) {\n    return internal_tree_util::canonical_form(tree);\n\
+    }\n\n/**\n * @brief \u9802\u70B9\u756A\u53F7\u3092\u4ED8\u3051\u66FF\u3048\u3066\
+    \u7121\u5411\u8FBA\u306E\u96C6\u5408\u3092\u4E00\u81F4\u3055\u305B\u3089\u308C\
+    \u308B\u304B\u5224\u5B9A\u3059\u308B O(n log n)\n *\n * \u7A7A\u306E\u6728\u3068\
+    \u9802\u70B9\u6570 1 \u306E\u6728\u306B\u3082\u5BFE\u5FDC\u3059\u308B\u3002\u8FBA\
+    \u306E\u91CD\u307F\u3068\u8FFD\u52A0\u9806\u306F\u4F7F\u308F\u306A\u3044\n */\n\
+    template <typename CostA, typename CostB>\nbool tree_isomorphic(const Tree<CostA>&\
+    \ a, const Tree<CostB>& b) {\n    const long long n = a.size();\n    if (n !=\
+    \ b.size()) return false;\n    if (n <= 2) return tree_equal(a, b);\n    return\
+    \ tree_canonical_form(a) == tree_canonical_form(b);\n}\n\n/** @brief 2 \u672C\u306E\
+    \u6728\u306E\u540C\u578B\u5199\u50CF */\nstruct TreeIsomorphism {\n    std::vector<long\
+    \ long> mapping;  //!< a \u306E\u9802\u70B9 v \u306B\u5BFE\u5FDC\u3059\u308B b\
+    \ \u306E\u9802\u70B9\u306F mapping[v]\n};\n\n/**\n * @brief 2 \u672C\u306E\u6728\
+    \u306E\u540C\u578B\u5199\u50CF\u3092 1 \u3064\u6C42\u3081\u308B O(n log n)\n *\n\
+    \ * \u540C\u578B\u3067\u306A\u3051\u308C\u3070 std::nullopt\u3002\u7A7A\u306E\u6728\
+    \u3069\u3046\u3057\u306A\u3089\u7A7A\u306E\u5199\u50CF\u3002\u8FBA\u306E\u91CD\
+    \u307F\u3068\u8FFD\u52A0\u9806\u306F\u4F7F\u308F\u306A\u3044\n */\ntemplate <typename\
+    \ CostA, typename CostB>\nstd::optional<TreeIsomorphism> tree_isomorphic_restore(const\
+    \ Tree<CostA>& a, const Tree<CostB>& b) {\n    const long long n = a.size();\n\
+    \    if (n != b.size()) return std::nullopt;\n    std::vector<long long> order_a,\
+    \ order_b;\n    auto form_a = internal_tree_util::canonical_form(a, &order_a);\n\
+    \    auto form_b = internal_tree_util::canonical_form(b, &order_b);\n    if (form_a\
+    \ != form_b) return std::nullopt;\n    std::vector<long long> mapping(n);\n  \
+    \  for (long long i = 0; i < n; i++) mapping[order_a[i]] = order_b[i];\n    return\
+    \ TreeIsomorphism{std::move(mapping)};\n}\n"
   code: "#pragma once\n\n/**\n * @file tree_util.hpp\n * @brief \u6728\u306B\u95A2\
     \u3059\u308B\u95A2\u6570\n */\n\n#include <algorithm>\n#include <cassert>\n#include\
-    \ <map>\n#include <tuple>\n#include <utility>\n#include <vector>\n\n#include \"\
-    tree.hpp\"\n\nnamespace internal_tree_util {\n\n// s \u304B\u3089\u5404\u9802\u70B9\
-    \u3078\u306E\u8DDD\u96E2\u3068\u3001\u5404\u9802\u70B9\u3078\u5411\u304B\u3046\
-    \u8FBA (s \u3067\u306F Edge()) \u3092 DFS \u3067\u6C42\u3081\u308B\ntemplate <typename\
-    \ Cost>\nstd::pair<std::vector<Cost>, std::vector<typename Tree<Cost>::Edge>>\
-    \ tree_distances(const Tree<Cost>& tree, long long s, bool weighted) {\n    using\
-    \ Edge = typename Tree<Cost>::Edge;\n    long long n = tree.size();\n    std::vector<Cost>\
-    \ dist(n);\n    std::vector<Edge> prev(n);\n    std::vector<long long> stk = {s};\n\
-    \    while (!stk.empty()) {\n        long long u = stk.back();\n        stk.pop_back();\n\
-    \        for (const auto& e : tree[u]) {\n            if (e.id == prev[u].id)\
-    \ continue;\n            prev[e.dst] = e;\n            dist[e.dst] = dist[u] +\
-    \ (weighted ? e.cost : Cost{1});\n            stk.push_back(e.dst);\n        }\n\
-    \    }\n    return {dist, prev};\n}\n\n// \u91CD\u307F\u306A\u3057\u3067 c \u304B\
-    \u3089\u5404\u9802\u70B9\u3078\u306E\u8DDD\u96E2\u3068\u3001c \u306E\u3069\u306E\
-    \u96A3\u63A5\u9802\u70B9\u306E\u5074\u306B\u3042\u308B\u304B (c \u3067\u306F -1)\
-    \ \u3092\u6C42\u3081\u308B\ntemplate <typename Cost>\nstd::pair<std::vector<long\
-    \ long>, std::vector<long long>> branch_depths(const Tree<Cost>& tree, long long\
-    \ c) {\n    long long n = tree.size();\n    std::vector<long long> dist(n, -1),\
-    \ branch(n, -1);\n    std::vector<long long> stk = {c};\n    dist[c] = 0;\n  \
-    \  while (!stk.empty()) {\n        long long u = stk.back();\n        stk.pop_back();\n\
-    \        for (const auto& e : tree[u]) {\n            if (dist[e.dst] != -1) continue;\n\
-    \            dist[e.dst] = dist[u] + 1;\n            branch[e.dst] = u == c ?\
-    \ e.dst : branch[u];\n            stk.push_back(e.dst);\n        }\n    }\n  \
-    \  return {dist, branch};\n}\n\n// \u76F4\u5F84\u306E\u4E21\u7AEF u, v \u3068\u3001\
-    u \u304B\u3089\u5404\u9802\u70B9\u3078\u306E\u8DDD\u96E2\u3068\u8FBA (tree_distances\
-    \ \u306E\u7D50\u679C) \u3092\u6C42\u3081\u308B\ntemplate <typename Cost>\nstd::tuple<long\
-    \ long, long long, std::vector<Cost>, std::vector<typename Tree<Cost>::Edge>>\
-    \ diameter_endpoints(const Tree<Cost>& tree, bool weighted) {\n    assert(tree.size()\
-    \ > 0);\n    auto dist0 = tree_distances(tree, 0, weighted).first;\n    long long\
-    \ u = std::max_element(dist0.begin(), dist0.end()) - dist0.begin();\n    auto\
-    \ [dist, prev] = tree_distances(tree, u, weighted);\n    long long v = std::max_element(dist.begin(),\
-    \ dist.end()) - dist.begin();\n    return {u, v, std::move(dist), std::move(prev)};\n\
-    }\n\n}  // namespace internal_tree_util\n\n/**\n * @brief \u6728\u306E\u76F4\u5F84\
-    \u306E\u9577\u3055\n *\n * @param tree \u6728 (\u9802\u70B9\u6570 1 \u4EE5\u4E0A\
-    \u3001\u8FBA\u306E\u91CD\u307F\u306F\u975E\u8CA0)\n * @param weighted = true \u91CD\
-    \u307F\u4ED8\u304D\u304B\u3002false \u306A\u3089\u8FBA\u306E\u672C\u6570\u3067\
-    \u6E2C\u308B\n * @return Cost \u76F4\u5F84\u306E\u9577\u3055 (\u9802\u70B9\u6570\
-    \ 1 \u306A\u3089 0)\n */\ntemplate <typename Cost>\nCost tree_diameter(const Tree<Cost>&\
-    \ tree, bool weighted = true) {\n    auto [u, v, dist, prev] = internal_tree_util::diameter_endpoints(tree,\
+    \ <map>\n#include <optional>\n#include <string>\n#include <tuple>\n#include <utility>\n\
+    #include <vector>\n#if __cplusplus >= 202002L\n#include <compare>\n#endif\n\n\
+    #include \"tree.hpp\"\n\nnamespace internal_tree_util {\n\n// s \u304B\u3089\u5404\
+    \u9802\u70B9\u3078\u306E\u8DDD\u96E2\u3068\u3001\u5404\u9802\u70B9\u3078\u5411\
+    \u304B\u3046\u8FBA (s \u3067\u306F Edge()) \u3092 DFS \u3067\u6C42\u3081\u308B\
+    \ntemplate <typename Cost>\nstd::pair<std::vector<Cost>, std::vector<typename\
+    \ Tree<Cost>::Edge>> tree_distances(const Tree<Cost>& tree, long long s, bool\
+    \ weighted) {\n    using Edge = typename Tree<Cost>::Edge;\n    long long n =\
+    \ tree.size();\n    std::vector<Cost> dist(n);\n    std::vector<Edge> prev(n);\n\
+    \    std::vector<long long> stk = {s};\n    while (!stk.empty()) {\n        long\
+    \ long u = stk.back();\n        stk.pop_back();\n        for (const auto& e :\
+    \ tree[u]) {\n            if (e.id == prev[u].id) continue;\n            prev[e.dst]\
+    \ = e;\n            dist[e.dst] = dist[u] + (weighted ? e.cost : Cost{1});\n \
+    \           stk.push_back(e.dst);\n        }\n    }\n    return {dist, prev};\n\
+    }\n\n// \u91CD\u307F\u306A\u3057\u3067 c \u304B\u3089\u5404\u9802\u70B9\u3078\u306E\
+    \u8DDD\u96E2\u3068\u3001c \u306E\u3069\u306E\u96A3\u63A5\u9802\u70B9\u306E\u5074\
+    \u306B\u3042\u308B\u304B (c \u3067\u306F -1) \u3092\u6C42\u3081\u308B\ntemplate\
+    \ <typename Cost>\nstd::pair<std::vector<long long>, std::vector<long long>> branch_depths(const\
+    \ Tree<Cost>& tree, long long c) {\n    long long n = tree.size();\n    std::vector<long\
+    \ long> dist(n, -1), branch(n, -1);\n    std::vector<long long> stk = {c};\n \
+    \   dist[c] = 0;\n    while (!stk.empty()) {\n        long long u = stk.back();\n\
+    \        stk.pop_back();\n        for (const auto& e : tree[u]) {\n          \
+    \  if (dist[e.dst] != -1) continue;\n            dist[e.dst] = dist[u] + 1;\n\
+    \            branch[e.dst] = u == c ? e.dst : branch[u];\n            stk.push_back(e.dst);\n\
+    \        }\n    }\n    return {dist, branch};\n}\n\n// \u76F4\u5F84\u306E\u4E21\
+    \u7AEF u, v \u3068\u3001u \u304B\u3089\u5404\u9802\u70B9\u3078\u306E\u8DDD\u96E2\
+    \u3068\u8FBA (tree_distances \u306E\u7D50\u679C) \u3092\u6C42\u3081\u308B\ntemplate\
+    \ <typename Cost>\nstd::tuple<long long, long long, std::vector<Cost>, std::vector<typename\
+    \ Tree<Cost>::Edge>> diameter_endpoints(const Tree<Cost>& tree, bool weighted)\
+    \ {\n    assert(tree.size() > 0);\n    auto dist0 = tree_distances(tree, 0, weighted).first;\n\
+    \    long long u = std::max_element(dist0.begin(), dist0.end()) - dist0.begin();\n\
+    \    auto [dist, prev] = tree_distances(tree, u, weighted);\n    long long v =\
+    \ std::max_element(dist.begin(), dist.end()) - dist.begin();\n    return {u, v,\
+    \ std::move(dist), std::move(prev)};\n}\n\n}  // namespace internal_tree_util\n\
+    \n/**\n * @brief \u6728\u306E\u76F4\u5F84\u306E\u9577\u3055\n *\n * @param tree\
+    \ \u6728 (\u9802\u70B9\u6570 1 \u4EE5\u4E0A\u3001\u8FBA\u306E\u91CD\u307F\u306F\
+    \u975E\u8CA0)\n * @param weighted = true \u91CD\u307F\u4ED8\u304D\u304B\u3002\
+    false \u306A\u3089\u8FBA\u306E\u672C\u6570\u3067\u6E2C\u308B\n * @return Cost\
+    \ \u76F4\u5F84\u306E\u9577\u3055 (\u9802\u70B9\u6570 1 \u306A\u3089 0)\n */\n\
+    template <typename Cost>\nCost tree_diameter(const Tree<Cost>& tree, bool weighted\
+    \ = true) {\n    auto [u, v, dist, prev] = internal_tree_util::diameter_endpoints(tree,\
     \ weighted);\n    return dist[v];\n}\n\n/**\n * @brief \u6728\u306E\u76F4\u5F84\
     \u3092\u3001\u9577\u3055\u30FB\u9802\u70B9\u306E\u5217\u30FB\u8FBA\u306E\u5217\
     \u3067\u6C42\u3081\u308B\n *\n * \u4E00\u65B9\u306E\u7AEF\u70B9\u304B\u3089\u4ED6\
@@ -720,40 +788,105 @@ data:
     \ CostB>\nbool tree_equal(const Tree<CostA>& a, const Tree<CostB>& b) {\n    if\
     \ (a.size() != b.size()) return false;\n    if (a.size() < 2) {\n        assert(a.edge_count()\
     \ == 0 && b.edge_count() == 0);\n        return true;\n    }\n    return prufer_code(a)\
-    \ == prufer_code(b);\n}\n\n/**\n * @brief \u9802\u70B9\u756A\u53F7\u3092\u4ED8\
-    \u3051\u66FF\u3048\u3066\u7121\u5411\u8FBA\u306E\u96C6\u5408\u3092\u4E00\u81F4\
-    \u3055\u305B\u3089\u308C\u308B\u304B\u5224\u5B9A\u3059\u308B O(n log n)\n *\n\
-    \ * \u7A7A\u306E\u6728\u3068\u9802\u70B9\u6570 1 \u306E\u6728\u306B\u3082\u5BFE\
-    \u5FDC\u3059\u308B\u3002\u8FBA\u306E\u91CD\u307F\u3068\u8FFD\u52A0\u9806\u306F\
-    \u4F7F\u308F\u306A\u3044\n */\ntemplate <typename CostA, typename CostB>\nbool\
-    \ tree_isomorphic(const Tree<CostA>& a, const Tree<CostB>& b) {\n    const long\
-    \ long n = a.size();\n    if (n != b.size()) return false;\n    if (n <= 2) return\
-    \ tree_equal(a, b);\n\n    const long long root_a = 2 * n, root_b = root_a + 1,\
-    \ root = root_b + 1;\n    Tree<> combined(root + 1);\n    auto append = [&](const\
-    \ auto& tree, long long offset, long long subtree_root) {\n        auto center\
-    \ = tree_center(tree);\n        long long left = center.front(), right = center.back();\n\
-    \        for (long long u = 0; u < n; u++) {\n            for (const auto& e :\
-    \ tree[u]) {\n                // \u4E2D\u5FC3\u304C 2 \u3064\u306A\u3089\u3001\
-    \u305D\u306E\u9593\u306E\u8FBA\u3092\u4EEE\u306E\u6839\u3067\u5206\u5272\u3059\
-    \u308B\n                if (u < e.dst && (u != left || e.dst != right)) combined.add_edge(offset\
-    \ + u, offset + e.dst);\n            }\n        }\n        combined.add_edge(subtree_root,\
-    \ offset + left);\n        if (left != right) combined.add_edge(subtree_root,\
-    \ offset + right);\n        combined.add_edge(root, subtree_root);\n    };\n \
-    \   append(a, 0, root_a);\n    append(b, n, root_b);\n    auto id = rooted_tree_isomorphism(combined,\
-    \ root);\n    return id[root_a] == id[root_b];\n}\n"
+    \ == prufer_code(b);\n}\n\n/** @brief \u30E9\u30D9\u30EB\u3092\u7121\u8996\u3057\
+    \u305F\u6728\u306E\u6B63\u898F\u5F62 */\nstruct TreeCanonicalForm {\n    long\
+    \ long center_count;   //!< \u4E2D\u5FC3\u306E\u500B\u6570 (\u7A7A\u306E\u6728\
+    \u3067\u306F 0)\n    std::string parentheses;  //!< \u6B63\u898F\u5316\u3057\u305F\
+    \u62EC\u5F27\u5217 (\u7A7A\u306E\u6728\u3067\u306F\u7A7A\u6587\u5B57\u5217)\n\n\
+    #if __cplusplus >= 202002L\n    auto operator<=>(const TreeCanonicalForm&) const\
+    \ = default;\n#else\n    bool operator==(const TreeCanonicalForm& other) const\
+    \ { return std::tie(center_count, parentheses) == std::tie(other.center_count,\
+    \ other.parentheses); }\n    bool operator!=(const TreeCanonicalForm& other) const\
+    \ { return !(*this == other); }\n    bool operator<(const TreeCanonicalForm& other)\
+    \ const { return std::tie(center_count, parentheses) < std::tie(other.center_count,\
+    \ other.parentheses); }\n#endif\n};\n\nnamespace internal_tree_util {\n\ntemplate\
+    \ <typename Cost>\nTreeCanonicalForm canonical_form(const Tree<Cost>& tree, std::vector<long\
+    \ long>* preorder = nullptr) {\n    const long long n = tree.size();\n    if (n\
+    \ == 0) return {0, {}};\n    const auto center = tree_center(tree);\n    const\
+    \ bool split = center.size() == 2;\n    const long long root = split ? n : center.front(),\
+    \ nodes = n + split;\n    std::vector<std::vector<long long>> children(nodes);\n\
+    \    std::vector<long long> parent(nodes, -1), order = {root}, layer = {0};\n\
+    \    order.reserve(nodes);\n    if (split) {\n        children[root] = center;\n\
+    \        // \u4E2D\u5FC3\u9593\u306E\u8FBA\u3092\u5143\u306E\u6728\u3067\u305F\
+    \u3069\u3089\u306A\u3044\u3088\u3046\u306B\u3059\u308B\n        parent[center[0]]\
+    \ = center[1];\n        parent[center[1]] = center[0];\n        order.insert(order.end(),\
+    \ center.begin(), center.end());\n        layer.push_back(1);\n    }\n    for\
+    \ (long long i = layer.back(); i < nodes;) {\n        const long long end = order.size();\n\
+    \        assert(i < end);\n        for (; i < end; i++) {\n            long long\
+    \ u = order[i];\n            for (const auto& e : tree[u]) {\n               \
+    \ if (e.dst == parent[u]) continue;\n                parent[e.dst] = u;\n    \
+    \            children[u].push_back(e.dst);\n                order.push_back(e.dst);\n\
+    \            }\n        }\n        layer.push_back(end);\n    }\n\n    // \u540C\
+    \u3058\u6DF1\u3055\u306E\u90E8\u5206\u6728\u306B\u3001\u62EC\u5F27\u5217\u306E\
+    \u8F9E\u66F8\u9806\u3067\u9806\u4F4D\u3092\u4ED8\u3051\u308B\n    std::vector<long\
+    \ long> rank(nodes);\n    for (long long d = static_cast<long long>(layer.size())\
+    \ - 2; d >= 0; d--) {\n        const long long begin = layer[d], end = layer[d\
+    \ + 1];\n        std::map<std::vector<long long>, std::vector<long long>> groups;\n\
+    \        for (long long i = begin; i < end; i++) {\n            long long u =\
+    \ order[i];\n            auto& c = children[u];\n            std::sort(c.begin(),\
+    \ c.end(), [&](long long a, long long b) { return std::tie(rank[a], a) < std::tie(rank[b],\
+    \ b); });\n            if (begin + 1 == end) continue;\n            std::vector<long\
+    \ long> key;\n            key.reserve(c.size() + 1);\n            for (long long\
+    \ v : c) key.push_back(rank[v]);\n            // \u5B50\u304C\u7D9A\u304F '('\
+    \ \u306F\u89AA\u3092\u9589\u3058\u308B ')' \u3088\u308A\u5C0F\u3055\u3044\u306E\
+    \u3067\u3001\u7D42\u7AEF\u306B\u306F\u6700\u5927\u306E\u5024\u3092\u4F7F\u3046\
+    \n            key.push_back(nodes);\n            groups[std::move(key)].push_back(u);\n\
+    \        }\n        long long r = 0;\n        for (const auto& group : groups)\
+    \ {\n            for (long long u : group.second) rank[u] = r;\n            ++r;\n\
+    \        }\n    }\n\n    std::string parentheses;\n    parentheses.reserve(2 *\
+    \ nodes);\n    if (preorder) preorder->reserve(n);\n    std::vector<long long>\
+    \ stack = {root};\n    while (!stack.empty()) {\n        long long u = stack.back();\n\
+    \        stack.pop_back();\n        if (u == -1) {\n            parentheses.push_back(')');\n\
+    \            continue;\n        }\n        parentheses.push_back('(');\n     \
+    \   if (preorder && u < n) preorder->push_back(u);\n        stack.push_back(-1);\n\
+    \        stack.insert(stack.end(), children[u].rbegin(), children[u].rend());\n\
+    \    }\n    return {static_cast<long long>(center.size()), std::move(parentheses)};\n\
+    }\n\n}  // namespace internal_tree_util\n\n/**\n * @brief \u6839\u306A\u3057\u6728\
+    \u306E\u6B63\u898F\u5F62\u3092\u6C42\u3081\u308B O(n log n)\n *\n * \u4E2D\u5FC3\
+    \u304C 1 \u3064\u306A\u3089\u305D\u3053\u3092\u6839\u306B\u3057\u30012 \u3064\u306A\
+    \u3089\u4E2D\u5FC3\u9593\u306E\u8FBA\u306B\u4EEE\u306E\u6839\u3092\u633F\u5165\
+    \u3059\u308B\u3002\n * \u5B50\u306E\u62EC\u5F27\u5217\u3092\u8F9E\u66F8\u9806\u306B\
+    \u4E26\u3079\u305F\u6839\u306E\u62EC\u5F27\u5217\u3068\u3001\u4E2D\u5FC3\u306E\
+    \u500B\u6570\u3092\u8FD4\u3059\u3002\u540C\u578B\u306A\u6728\u306E\u6B63\u898F\
+    \u5F62\u306F\u4E00\u81F4\u3059\u308B\n */\ntemplate <typename Cost>\nTreeCanonicalForm\
+    \ tree_canonical_form(const Tree<Cost>& tree) {\n    return internal_tree_util::canonical_form(tree);\n\
+    }\n\n/**\n * @brief \u9802\u70B9\u756A\u53F7\u3092\u4ED8\u3051\u66FF\u3048\u3066\
+    \u7121\u5411\u8FBA\u306E\u96C6\u5408\u3092\u4E00\u81F4\u3055\u305B\u3089\u308C\
+    \u308B\u304B\u5224\u5B9A\u3059\u308B O(n log n)\n *\n * \u7A7A\u306E\u6728\u3068\
+    \u9802\u70B9\u6570 1 \u306E\u6728\u306B\u3082\u5BFE\u5FDC\u3059\u308B\u3002\u8FBA\
+    \u306E\u91CD\u307F\u3068\u8FFD\u52A0\u9806\u306F\u4F7F\u308F\u306A\u3044\n */\n\
+    template <typename CostA, typename CostB>\nbool tree_isomorphic(const Tree<CostA>&\
+    \ a, const Tree<CostB>& b) {\n    const long long n = a.size();\n    if (n !=\
+    \ b.size()) return false;\n    if (n <= 2) return tree_equal(a, b);\n    return\
+    \ tree_canonical_form(a) == tree_canonical_form(b);\n}\n\n/** @brief 2 \u672C\u306E\
+    \u6728\u306E\u540C\u578B\u5199\u50CF */\nstruct TreeIsomorphism {\n    std::vector<long\
+    \ long> mapping;  //!< a \u306E\u9802\u70B9 v \u306B\u5BFE\u5FDC\u3059\u308B b\
+    \ \u306E\u9802\u70B9\u306F mapping[v]\n};\n\n/**\n * @brief 2 \u672C\u306E\u6728\
+    \u306E\u540C\u578B\u5199\u50CF\u3092 1 \u3064\u6C42\u3081\u308B O(n log n)\n *\n\
+    \ * \u540C\u578B\u3067\u306A\u3051\u308C\u3070 std::nullopt\u3002\u7A7A\u306E\u6728\
+    \u3069\u3046\u3057\u306A\u3089\u7A7A\u306E\u5199\u50CF\u3002\u8FBA\u306E\u91CD\
+    \u307F\u3068\u8FFD\u52A0\u9806\u306F\u4F7F\u308F\u306A\u3044\n */\ntemplate <typename\
+    \ CostA, typename CostB>\nstd::optional<TreeIsomorphism> tree_isomorphic_restore(const\
+    \ Tree<CostA>& a, const Tree<CostB>& b) {\n    const long long n = a.size();\n\
+    \    if (n != b.size()) return std::nullopt;\n    std::vector<long long> order_a,\
+    \ order_b;\n    auto form_a = internal_tree_util::canonical_form(a, &order_a);\n\
+    \    auto form_b = internal_tree_util::canonical_form(b, &order_b);\n    if (form_a\
+    \ != form_b) return std::nullopt;\n    std::vector<long long> mapping(n);\n  \
+    \  for (long long i = 0; i < n; i++) mapping[order_a[i]] = order_b[i];\n    return\
+    \ TreeIsomorphism{std::move(mapping)};\n}\n"
   dependsOn:
   - src/graph/tree.hpp
   - src/graph/graph.hpp
   isVerificationFile: false
   path: src/graph/tree_util.hpp
   requiredBy: []
-  timestamp: '2026-11-25 17:55:17+09:00'
+  timestamp: '2026-11-27 15:29:07+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/graph/tree_util.test.cpp
-  - test/aoj/grl/grl-5-a.test.cpp
   - test/yosupo/tree/tree-diameter.test.cpp
   - test/yosupo/tree/rooted-tree-isomorphism-classification.test.cpp
+  - test/unittest/graph/tree_util.test.cpp
+  - test/aoj/grl/grl-5-a.test.cpp
 documentation_of: src/graph/tree_util.hpp
 layout: document
 title: "\u6728\u306B\u95A2\u3059\u308B\u95A2\u6570"
@@ -777,6 +910,11 @@ auto a = prufer_code_decode({0, 0});     // 中心が 0 の星型
 auto b = prufer_code_decode({1, 1});     // 中心が 1 の星型
 bool equal = tree_equal(a, b);          // false
 bool isomorphic = tree_isomorphic(a, b); // true
+auto [center_count, parentheses] = tree_canonical_form(a); // 1, "(()()())"
+auto iso = tree_isomorphic_restore(a, b);
+if (iso) {
+    long long v = iso->mapping[0]; // 1
+}
 ```
 
 Prüfer 列は、番号が最小の葉を取り除いてその隣接頂点の番号を記録する操作を、残り 2 頂点になるまで繰り返して作ります。頂点数が 2 の木は空の列に対応します。
@@ -794,6 +932,8 @@ Prüfer 列は、番号が最小の葉を取り除いてその隣接頂点の番
 | `prufer_code_decode(code)` | 長さ $n - 2$ で、各要素が $[0, n)$ に入る Prüfer 列から、頂点数 $n$ の `Tree<>` を復元する。各辺の重みは 1 | $O(n)$ |
 | `tree_equal(a, b)` | 頂点数が同じで、同じ番号の頂点間に同じ無向辺があるか | $O(n)$ |
 | `tree_isomorphic(a, b)` | 頂点番号を付け替えて `a` と `b` の無向辺を一致させられるか | $O(n \log n)$ |
+| `tree_canonical_form(tree)` | 根なし木の正規形 `TreeCanonicalForm` (`center_count` と `parentheses`)。同型な木の正規形は等しい。比較や `std::map` のキーに使える | $O(n \log n)$ |
+| `tree_isomorphic_restore(a, b)` | `a` の各頂点を `b` の対応する頂点に写す `TreeIsomorphism` (`mapping`) を 1 つ返す。同型でなければ `std::nullopt` | $O(n \log n)$ |
 
 `tree_diameter`・`tree_diameter_restore` は辺の重みが非負であることを仮定します。
 
@@ -802,6 +942,8 @@ Prüfer 列は、番号が最小の葉を取り除いてその隣接頂点の番
 `rooted_tree_isomorphism` の分類番号は呼び出しごとに振り直します。2 つの根付き木を比べるときは、新しい頂点を 1 つ足して両方の根をその子にした 1 つの木で呼び、2 つの根の番号を比べます。
 
 `tree_equal` と `tree_isomorphic` は辺の重みと追加順を無視し、空の木どうしや 1 頂点の木どうしには `true` を返します。
+
+正規形では中心が 1 つならその頂点を根にし、中心が 2 つならその間の辺に仮の根を挿入します。葉を `()` とし、各頂点で子の括弧列を辞書順に連結して括弧で囲みます。中心の個数も含めて比較します。辺の重みと追加順は使いません。空の木の正規形は中心数 0 と空文字列で、空の木どうしの頂点対応は空の列です。
 
 ## 関連
 

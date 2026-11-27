@@ -543,9 +543,9 @@ data:
   timestamp: '2026-11-16 21:26:45+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/yosupo/data_structure/staticrmq.test.cpp
   - test/unittest/data_structures/sparse-table.test.cpp
   - test/unittest/algebra/monoid.test.cpp
-  - test/yosupo/data_structure/staticrmq.test.cpp
 documentation_of: src/data_structures/sparse-table.hpp
 layout: document
 title: Sparse Table

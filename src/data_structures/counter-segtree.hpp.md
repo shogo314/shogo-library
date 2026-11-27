@@ -130,8 +130,8 @@ data:
   timestamp: '2026-10-15 07:35:57+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/data_structures/counter-segtree.test.cpp
   - test/yosupo/data_structure/point-set-range-frequency.test.cpp
+  - test/unittest/data_structures/counter-segtree.test.cpp
 documentation_of: src/data_structures/counter-segtree.hpp
 layout: document
 title: "\u533A\u9593\u5185\u306E\u5024\u306E\u500B\u6570\u3092\u6570\u3048\u308B\u30BB\

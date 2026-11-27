@@ -77,8 +77,8 @@ data:
   timestamp: '2026-10-19 05:13:57+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/math/floor-sum.test.cpp
   - test/yosupo/number_theory/sum-of-floor-of-linear.test.cpp
+  - test/unittest/math/floor-sum.test.cpp
 documentation_of: src/math/floor-sum.hpp
 layout: document
 title: "floor sum (\u4E00\u6B21\u95A2\u6570\u306E\u5E8A\u95A2\u6570\u306E\u548C)"

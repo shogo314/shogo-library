@@ -282,8 +282,8 @@ data:
   timestamp: '2026-10-22 04:31:47+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/data_structures/range-count-distinct.test.cpp
   - test/yosupo/data_structure/static-range-count-distinct.test.cpp
+  - test/unittest/data_structures/range-count-distinct.test.cpp
 documentation_of: src/data_structures/range-count-distinct.hpp
 layout: document
 title: "\u533A\u9593\u5185\u306E\u7570\u306A\u308B\u5024\u306E\u500B\u6570"

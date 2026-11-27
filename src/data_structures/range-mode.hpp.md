@@ -152,8 +152,8 @@ data:
   timestamp: '2026-11-03 08:22:07+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/data_structures/range-mode.test.cpp
   - test/yosupo/data_structure/static-range-mode-query.test.cpp
+  - test/unittest/data_structures/range-mode.test.cpp
 documentation_of: src/data_structures/range-mode.hpp
 layout: document
 title: "\u533A\u9593\u306E\u6700\u983B\u5024"

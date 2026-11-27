@@ -451,8 +451,8 @@ data:
   timestamp: '2026-10-23 19:45:14+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/data_structures/range-lis.test.cpp
   - test/yosupo/data_structure/static-range-lis-query.test.cpp
+  - test/unittest/data_structures/range-lis.test.cpp
 documentation_of: src/data_structures/range-lis.hpp
 layout: document
 title: "\u533A\u9593\u306E\u6700\u9577\u5897\u52A0\u90E8\u5206\u5217"

@@ -238,8 +238,8 @@ data:
   timestamp: '2026-10-20 00:25:42+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/string/palindromic-tree.test.cpp
   - test/yosupo/string/eertree.test.cpp
+  - test/unittest/string/palindromic-tree.test.cpp
 documentation_of: src/string/palindromic-tree.hpp
 layout: document
 title: "\u56DE\u6587\u6728 (Eertree)"

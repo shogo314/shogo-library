@@ -359,8 +359,8 @@ data:
   timestamp: '2026-11-09 05:14:57+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/graph/minimum-arborescence.test.cpp
   - test/yosupo/graph/directedmst.test.cpp
+  - test/unittest/graph/minimum-arborescence.test.cpp
 documentation_of: src/graph/minimum-arborescence.hpp
 layout: document
 title: "\u6700\u5C0F\u5168\u57DF\u6709\u5411\u6728"

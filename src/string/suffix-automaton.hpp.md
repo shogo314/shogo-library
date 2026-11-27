@@ -282,8 +282,8 @@ data:
   timestamp: '2026-10-20 16:28:53+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/string/suffix-automaton.test.cpp
   - test/yosupo/string/number-of-substrings.2.test.cpp
+  - test/unittest/string/suffix-automaton.test.cpp
 documentation_of: src/string/suffix-automaton.hpp
 layout: document
 title: Suffix Automaton

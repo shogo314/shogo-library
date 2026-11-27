@@ -1217,26 +1217,26 @@ data:
   timestamp: '2026-11-17 00:43:04+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/yosupo/data_structure/area-of-union-of-rectangles.2.test.cpp
+  - test/yosupo/data_structure/point-add-range-sum.1.test.cpp
+  - test/yosupo/data_structure/area-of-union-of-rectangles.1.test.cpp
+  - test/yosupo/data_structure/range-affine-range-sum.1.test.cpp
+  - test/yosupo/data_structure/range-affine-range-sum.2.test.cpp
+  - test/yosupo/data_structure/range-add-range-min.test.cpp
+  - test/yosupo/data_structure/range-affine-point-get.1.test.cpp
+  - test/yosupo/data_structure/range-set-range-composite.test.cpp
+  - test/yosupo/data_structure/point-set-range-composite.4.test.cpp
+  - test/yosupo/data_structure/range-affine-range-sum.3.test.cpp
   - test/unittest/data_structures/dual-segtree.test.cpp
-  - test/unittest/algebra/acted-monoid-additional.test.cpp
   - test/unittest/algebra/monoid.test.cpp
-  - test/unittest/algebra/acted-monoid-linear-add-sum.test.cpp
+  - test/unittest/algebra/acted-monoid-additional.test.cpp
   - test/unittest/algebra/acted-monoid.test.cpp
+  - test/unittest/algebra/acted-monoid-linear-add-sum.test.cpp
+  - test/aoj/dsl/dsl-2-i.test.cpp
+  - test/aoj/dsl/dsl-2-h.1.test.cpp
+  - test/aoj/dsl/dsl-2-f.test.cpp
   - test/aoj/dsl/dsl-2-h.2.test.cpp
   - test/aoj/dsl/dsl-2-g.test.cpp
-  - test/aoj/dsl/dsl-2-i.test.cpp
-  - test/aoj/dsl/dsl-2-f.test.cpp
-  - test/aoj/dsl/dsl-2-h.1.test.cpp
-  - test/yosupo/data_structure/area-of-union-of-rectangles.2.test.cpp
-  - test/yosupo/data_structure/range-affine-point-get.1.test.cpp
-  - test/yosupo/data_structure/range-affine-range-sum.3.test.cpp
-  - test/yosupo/data_structure/point-set-range-composite.4.test.cpp
-  - test/yosupo/data_structure/area-of-union-of-rectangles.1.test.cpp
-  - test/yosupo/data_structure/point-add-range-sum.1.test.cpp
-  - test/yosupo/data_structure/range-set-range-composite.test.cpp
-  - test/yosupo/data_structure/range-affine-range-sum.1.test.cpp
-  - test/yosupo/data_structure/range-add-range-min.test.cpp
-  - test/yosupo/data_structure/range-affine-range-sum.2.test.cpp
   - test/yukicoder/2292.test.cpp
 documentation_of: src/data_structures/lazy-segtree.hpp
 layout: document

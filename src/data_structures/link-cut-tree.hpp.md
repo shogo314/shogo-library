@@ -479,12 +479,12 @@ data:
   timestamp: '2026-11-10 04:55:25+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/data_structures/link-cut-tree.test.cpp
-  - test/unittest/algebra/monoid.test.cpp
-  - test/yosupo/graph/incremental-minimum-spanning-forest.test.cpp
-  - test/yosupo/tree/dynamic-tree-vertex-set-path-composite.test.cpp
   - test/yosupo/tree/dynamic-tree-vertex-add-subtree-sum.test.cpp
   - test/yosupo/tree/dynamic-tree-vertex-add-path-sum.test.cpp
+  - test/yosupo/tree/dynamic-tree-vertex-set-path-composite.test.cpp
+  - test/yosupo/graph/incremental-minimum-spanning-forest.test.cpp
+  - test/unittest/data_structures/link-cut-tree.test.cpp
+  - test/unittest/algebra/monoid.test.cpp
 documentation_of: src/data_structures/link-cut-tree.hpp
 layout: document
 title: Link-Cut Tree

@@ -798,9 +798,9 @@ data:
   timestamp: '2026-11-16 21:26:45+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/yosupo/data_structure/rectangle-sum.4.test.cpp
   - test/unittest/data_structures/persistent-segtree.test.cpp
   - test/unittest/algebra/monoid.test.cpp
-  - test/yosupo/data_structure/rectangle-sum.4.test.cpp
 documentation_of: src/data_structures/persistent-segtree.hpp
 layout: document
 title: "\u6C38\u7D9A\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"

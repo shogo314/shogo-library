@@ -458,9 +458,9 @@ data:
   timestamp: '2026-11-09 05:14:57+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/yosupo/tree/tree-path-composite-sum.test.cpp
   - test/unittest/graph/rerooting-dp.test.cpp
   - test/aoj/volume15/1595.test.cpp
-  - test/yosupo/tree/tree-path-composite-sum.test.cpp
 documentation_of: src/graph/rerooting-dp.hpp
 layout: document
 title: "\u5168\u65B9\u4F4D\u6728DP"

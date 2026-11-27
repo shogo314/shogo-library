@@ -74,8 +74,8 @@ data:
   timestamp: '2026-11-03 20:20:26+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/string/lyndon.test.cpp
   - test/yosupo/string/lyndon-factorization.test.cpp
+  - test/unittest/string/lyndon.test.cpp
 documentation_of: src/string/lyndon.hpp
 layout: document
 title: "Lyndon \u5206\u89E3"

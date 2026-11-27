@@ -121,9 +121,9 @@ data:
   timestamp: '2026-10-19 05:13:57+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/yosupo/data_structure/rectangle-sum.3.test.cpp
   - test/unittest/utility/compress.test.cpp
   - test/aoj/dsl/dsl-4-a.2.test.cpp
-  - test/yosupo/data_structure/rectangle-sum.3.test.cpp
 documentation_of: src/utility/compress.hpp
 layout: document
 title: "\u5EA7\u6A19\u5727\u7E2E"

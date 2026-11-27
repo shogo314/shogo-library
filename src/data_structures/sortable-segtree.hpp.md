@@ -909,9 +909,9 @@ data:
   timestamp: '2026-11-16 21:26:45+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/yosupo/data_structure/point-set-range-sort-range-composite.test.cpp
   - test/unittest/data_structures/sortable-segtree.test.cpp
   - test/unittest/algebra/monoid.test.cpp
-  - test/yosupo/data_structure/point-set-range-sort-range-composite.test.cpp
 documentation_of: src/data_structures/sortable-segtree.hpp
 layout: document
 title: "\u533A\u9593\u30BD\u30FC\u30C8\u306E\u3067\u304D\u308B\u30BB\u30B0\u30E1\u30F3\

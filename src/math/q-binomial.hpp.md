@@ -183,8 +183,8 @@ data:
   timestamp: '2026-11-08 23:01:44+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/math/q-binomial.test.cpp
   - test/yosupo/enumerative_combinatorics/q-binomial-coefficient-prime-mod.test.cpp
+  - test/unittest/math/q-binomial.test.cpp
 documentation_of: src/math/q-binomial.hpp
 layout: document
 title: "q \u4E8C\u9805\u4FC2\u6570"

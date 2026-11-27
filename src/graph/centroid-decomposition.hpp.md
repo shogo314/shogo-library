@@ -529,8 +529,8 @@ data:
   timestamp: '2026-11-09 05:14:57+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/yosupo/tree/frequency-table-of-tree-distance.test.cpp
   - test/unittest/graph/centroid-decomposition.test.cpp
+  - test/yosupo/tree/frequency-table-of-tree-distance.test.cpp
 documentation_of: src/graph/centroid-decomposition.hpp
 layout: document
 title: "\u91CD\u5FC3\u5206\u89E3"

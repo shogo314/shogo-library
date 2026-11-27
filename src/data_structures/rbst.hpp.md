@@ -1308,10 +1308,10 @@ data:
   timestamp: '2026-11-17 00:43:04+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/yosupo/data_structure/range-reverse-range-sum.test.cpp
-  - test/yosupo/data_structure/dynamic-sequence-range-affine-range-sum.test.cpp
   - test/unittest/data_structures/rbst.test.cpp
   - test/unittest/algebra/monoid.test.cpp
+  - test/yosupo/data_structure/range-reverse-range-sum.test.cpp
+  - test/yosupo/data_structure/dynamic-sequence-range-affine-range-sum.test.cpp
 documentation_of: src/data_structures/rbst.hpp
 layout: document
 title: "\u5E73\u8861\u4E8C\u5206\u6728 (RBST)"

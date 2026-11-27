@@ -754,8 +754,8 @@ data:
   timestamp: '2026-11-10 04:55:25+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/yosupo/string/wildcard-pattern-matching.test.cpp
   - test/unittest/string/wildcard-matching.test.cpp
+  - test/yosupo/string/wildcard-pattern-matching.test.cpp
 documentation_of: src/string/wildcard-matching.hpp
 layout: document
 title: "\u30EF\u30A4\u30EB\u30C9\u30AB\u30FC\u30C9\u3064\u304D\u306E\u30D1\u30BF\u30FC\

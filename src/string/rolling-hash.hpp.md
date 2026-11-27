@@ -923,10 +923,10 @@ data:
   timestamp: '2026-11-10 04:55:25+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/yosupo/string/enumerate-palindromes.1.test.cpp
-  - test/unittest/string/rolling-hash.test.cpp
   - test/aoj/alds1/alds1-14-b.1.test.cpp
   - test/aoj/alds1/alds1-14-c.test.cpp
+  - test/unittest/string/rolling-hash.test.cpp
+  - test/yosupo/string/enumerate-palindromes.1.test.cpp
 documentation_of: src/string/rolling-hash.hpp
 layout: document
 title: "\u30ED\u30FC\u30EA\u30F3\u30B0\u30CF\u30C3\u30B7\u30E5"

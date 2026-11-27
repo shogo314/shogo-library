@@ -69,8 +69,8 @@ data:
   timestamp: '2026-11-16 20:46:23+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/utility/inversion-number.test.cpp
   - test/aoj/alds1/alds1-5-d.test.cpp
+  - test/unittest/utility/inversion-number.test.cpp
 documentation_of: src/utility/inversion-number.hpp
 layout: document
 title: "\u8EE2\u5012\u6570"

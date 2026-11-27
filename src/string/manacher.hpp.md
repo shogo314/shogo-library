@@ -133,8 +133,8 @@ data:
   timestamp: '2026-11-03 20:20:26+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/yosupo/string/enumerate-palindromes.2.test.cpp
   - test/unittest/string/manacher.test.cpp
+  - test/yosupo/string/enumerate-palindromes.2.test.cpp
 documentation_of: src/string/manacher.hpp
 layout: document
 title: "Manacher \u6CD5"

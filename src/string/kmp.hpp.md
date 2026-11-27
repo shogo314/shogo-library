@@ -148,8 +148,8 @@ data:
   timestamp: '2026-11-10 03:47:45+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/string/kmp.test.cpp
   - test/aoj/alds1/alds1-14-b.2.test.cpp
+  - test/unittest/string/kmp.test.cpp
 documentation_of: src/string/kmp.hpp
 layout: document
 title: "KMP \u6CD5"

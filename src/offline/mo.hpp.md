@@ -100,8 +100,8 @@ data:
   timestamp: '2026-11-16 20:46:23+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/yosupo/data_structure/static-range-inversions-query.test.cpp
   - test/unittest/offline/mo.test.cpp
+  - test/yosupo/data_structure/static-range-inversions-query.test.cpp
 documentation_of: src/offline/mo.hpp
 layout: document
 title: Mo's algorithm

@@ -115,8 +115,8 @@ data:
   timestamp: '2026-10-23 13:33:10+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/yosupo/graph/assignment.test.cpp
   - test/unittest/graph/hungarian.test.cpp
+  - test/yosupo/graph/assignment.test.cpp
 documentation_of: src/graph/hungarian.hpp
 layout: document
 title: "\u5272\u5F53\u554F\u984C (\u30CF\u30F3\u30AC\u30EA\u30A2\u30F3\u6CD5)"

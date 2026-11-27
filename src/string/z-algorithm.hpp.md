@@ -64,8 +64,8 @@ data:
   timestamp: '2026-11-03 20:20:26+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/yosupo/string/zalgorithm.test.cpp
   - test/unittest/string/z-algorithm.test.cpp
+  - test/yosupo/string/zalgorithm.test.cpp
 documentation_of: src/string/z-algorithm.hpp
 layout: document
 title: Z-algorithm

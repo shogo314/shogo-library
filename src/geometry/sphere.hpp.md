@@ -567,9 +567,9 @@ data:
   timestamp: '2026-11-10 04:55:25+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/geometry/sphere.test.cpp
-  - test/aoj/volume12/1289.test.cpp
   - test/aoj/volume1/0177.test.cpp
+  - test/aoj/volume12/1289.test.cpp
+  - test/unittest/geometry/sphere.test.cpp
   - test/yukicoder/3672.test.cpp
 documentation_of: src/geometry/sphere.hpp
 layout: document

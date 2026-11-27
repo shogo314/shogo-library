@@ -298,8 +298,8 @@ data:
   timestamp: '2026-10-24 23:32:00+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/string/trie.test.cpp
   - test/aoj/alds1/alds1-4-c.test.cpp
+  - test/unittest/string/trie.test.cpp
 documentation_of: src/string/trie.hpp
 layout: document
 title: Trie

@@ -64,8 +64,8 @@ data:
   timestamp: '2026-11-14 22:55:27+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/dp/maximum-subarray.test.cpp
   - test/aoj/volume0/0022.test.cpp
+  - test/unittest/dp/maximum-subarray.test.cpp
 documentation_of: src/dp/maximum-subarray.hpp
 layout: document
 title: "\u90E8\u5206\u914D\u5217\u306E\u548C\u306E\u6700\u5927\u5024 (Kadane \u306E\

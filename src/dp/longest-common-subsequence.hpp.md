@@ -99,8 +99,8 @@ data:
   timestamp: '2026-11-14 22:55:27+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/dp/edit-distance.test.cpp
   - test/aoj/alds1/alds1-10-c.test.cpp
+  - test/unittest/dp/edit-distance.test.cpp
 documentation_of: src/dp/longest-common-subsequence.hpp
 layout: document
 title: "\u6700\u9577\u5171\u901A\u90E8\u5206\u5217 (LCS)"

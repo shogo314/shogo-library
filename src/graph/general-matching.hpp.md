@@ -254,8 +254,8 @@ data:
   timestamp: '2026-11-09 05:14:57+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/yosupo/graph/general-matching.test.cpp
   - test/unittest/graph/general-matching.test.cpp
+  - test/yosupo/graph/general-matching.test.cpp
 documentation_of: src/graph/general-matching.hpp
 layout: document
 title: "\u4E00\u822C\u30B0\u30E9\u30D5\u306E\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0"

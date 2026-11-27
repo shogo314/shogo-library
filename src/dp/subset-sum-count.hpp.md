@@ -1309,8 +1309,8 @@ data:
   timestamp: '2026-11-10 04:55:25+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/yosupo/enumerative_combinatorics/sharp-p-subset-sum.2.test.cpp
   - test/unittest/dp/subset-sum.test.cpp
+  - test/yosupo/enumerative_combinatorics/sharp-p-subset-sum.2.test.cpp
 documentation_of: src/dp/subset-sum-count.hpp
 layout: document
 title: "\u90E8\u5206\u548C\u306E\u500B\u6570"

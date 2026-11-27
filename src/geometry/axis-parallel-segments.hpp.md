@@ -1018,8 +1018,8 @@ data:
   timestamp: '2026-11-16 21:26:45+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/geometry/axis-parallel-segments.test.cpp
   - test/aoj/cgl/cgl-6-a.test.cpp
+  - test/unittest/geometry/axis-parallel-segments.test.cpp
 documentation_of: src/geometry/axis-parallel-segments.hpp
 layout: document
 title: "\u8EF8\u306B\u5E73\u884C\u306A\u7DDA\u5206\u306E\u4EA4\u70B9\u306E\u500B\u6570"

@@ -123,8 +123,8 @@ data:
   timestamp: '2026-11-08 23:25:06+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/dp/edit-distance.test.cpp
   - test/aoj/dpl/dpl-1-e.test.cpp
+  - test/unittest/dp/edit-distance.test.cpp
 documentation_of: src/dp/edit-distance.hpp
 layout: document
 title: "\u7DE8\u96C6\u8DDD\u96E2 (\u30EC\u30FC\u30D9\u30F3\u30B7\u30E5\u30BF\u30A4\

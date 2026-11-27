@@ -1273,9 +1273,9 @@ data:
   timestamp: '2026-11-17 00:43:04+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/yosupo/data_structure/persistent-range-affine-range-sum.test.cpp
   - test/unittest/data_structures/persistent-lazy-segtree.test.cpp
   - test/unittest/algebra/monoid.test.cpp
+  - test/yosupo/data_structure/persistent-range-affine-range-sum.test.cpp
 documentation_of: src/data_structures/persistent-lazy-segtree.hpp
 layout: document
 title: "\u6C38\u7D9A\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"

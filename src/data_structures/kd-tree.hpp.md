@@ -427,8 +427,8 @@ data:
   timestamp: '2026-11-10 04:55:25+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/data_structures/kd-tree.test.cpp
   - test/aoj/dsl/dsl-2-c.test.cpp
+  - test/unittest/data_structures/kd-tree.test.cpp
 documentation_of: src/data_structures/kd-tree.hpp
 layout: document
 title: kd-tree

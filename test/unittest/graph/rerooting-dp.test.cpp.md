@@ -22,20 +22,25 @@ data:
     - https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A
   bundledCode: "#line 1 \"test/unittest/graph/rerooting-dp.test.cpp\"\n#define PROBLEM\
     \ \"https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A\"\n\n//\
-    \ rerooting-dp.hpp \u306E distance_sums \u3068 connected_subgraph_count \u3092\
-    \u611A\u76F4\u306A\u5B9F\u88C5\u3068\u30E9\u30F3\u30C0\u30E0\u306B\u6BD4\u8F03\
-    \u3059\u308B\n// \u8FBA\u306E\u756A\u53F7\u3068\u9802\u70B9\u756A\u53F7\u3092\
-    \ int \u3067\u53D7\u3051\u53D6\u308B\u95A2\u6570\u3092\u6E21\u3057\u3066\u3082\
-    \u4F7F\u3048\u308B\u3053\u3068\u3082\u78BA\u304B\u3081\u308B\n// \u554F\u984C\u306E\
-    \u5165\u529B\u306F\u4F7F\u308F\u305A\u3001\u3059\u3079\u3066\u4E00\u81F4\u3057\
-    \u305F\u3089 Hello World \u3092\u51FA\u529B\u3059\u308B\n\n#line 2 \"src/graph/rerooting-dp.hpp\"\
-    \n\n/**\n * @file rerooting-dp.hpp\n * @brief \u5168\u65B9\u4F4D\u6728DP\n */\n\
-    #include <algorithm>\n#include <cstddef>\n#include <type_traits>\n#include <utility>\n\
-    #include <vector>\n\n#line 2 \"src/graph/tree.hpp\"\n\n/**\n * @file tree.hpp\n\
-    \ * @brief \u6728\u306E\u6C4E\u7528\u30C6\u30F3\u30D7\u30EC\u30FC\u30C8\n */\n\
-    \n#line 9 \"src/graph/tree.hpp\"\n#include <cassert>\n#include <stack>\n#line\
-    \ 14 \"src/graph/tree.hpp\"\n\n#line 2 \"src/graph/graph.hpp\"\n\n/**\n * @file\
-    \ graph.hpp\n * @brief \u30B0\u30E9\u30D5\n */\n\n#line 9 \"src/graph/graph.hpp\"\
+    \ \u8DDD\u96E2\u548C\u30FB\u4E8C\u4E57\u548C\u30FB\u6307\u5B9A\u9802\u70B9\u3078\
+    \u306E\u8DDD\u96E2\u3001\u8FBA\u3092\u5207\u3063\u305F\u4E21\u5074\u306E DP\u3001\
+    \u9023\u7D50\u90E8\u5206\u30B0\u30E9\u30D5\u6570\u3001\u6700\u5927\u91CD\u307F\
+    \u72EC\u7ACB\u96C6\u5408\u3092\u611A\u76F4\u306A\u5B9F\u88C5\u3068\u6BD4\u8F03\
+    \u3059\u308B\n// \u6307\u5B9A\u9802\u70B9\u306E\u5FA9\u5143\u3001\u6700\u9060\u70B9\
+    \u306E\u500B\u6570\u3001\u5404\u8FBA\u3092\u4F7F\u3046\u5834\u5408\u30FB\u4F7F\
+    \u308F\u306A\u3044\u5834\u5408\u306E\u6700\u5927\u91CD\u307F\u30DE\u30C3\u30C1\
+    \u30F3\u30B0\u3082\u78BA\u8A8D\u3059\u308B\n// \u8FBA\u306E\u756A\u53F7\u3068\u9802\
+    \u70B9\u756A\u53F7\u3092 int \u3067\u53D7\u3051\u53D6\u308B\u95A2\u6570\u3092\u6E21\
+    \u3057\u3066\u3082\u4F7F\u3048\u308B\u3053\u3068\u3082\u78BA\u304B\u3081\u308B\
+    \n// \u554F\u984C\u306E\u5165\u529B\u306F\u4F7F\u308F\u305A\u3001\u3059\u3079\u3066\
+    \u4E00\u81F4\u3057\u305F\u3089 Hello World \u3092\u51FA\u529B\u3059\u308B\n\n\
+    #line 2 \"src/graph/rerooting-dp.hpp\"\n\n/**\n * @file rerooting-dp.hpp\n * @brief\
+    \ \u5168\u65B9\u4F4D\u6728DP\n */\n#include <algorithm>\n#include <cassert>\n\
+    #include <optional>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
+    \n#line 2 \"src/graph/tree.hpp\"\n\n/**\n * @file tree.hpp\n * @brief \u6728\u306E\
+    \u6C4E\u7528\u30C6\u30F3\u30D7\u30EC\u30FC\u30C8\n */\n\n#line 10 \"src/graph/tree.hpp\"\
+    \n#include <stack>\n#line 14 \"src/graph/tree.hpp\"\n\n#line 2 \"src/graph/graph.hpp\"\
+    \n\n/**\n * @file graph.hpp\n * @brief \u30B0\u30E9\u30D5\n */\n\n#line 9 \"src/graph/graph.hpp\"\
     \n#include <iostream>\n#line 12 \"src/graph/graph.hpp\"\n\n/**\n * @brief \u30B0\
     \u30E9\u30D5\u306E\u6C4E\u7528\u30AF\u30E9\u30B9\n *\n * @tparam Cost \u8FBA\u306E\
     \u30B3\u30B9\u30C8\u306E\u578B \u7701\u7565\u3057\u305F\u3089 long long (\u91CD\
@@ -358,8 +363,62 @@ data:
     \        for (long long i = 0; i < h - 1; i++) {\n            for (long long j\
     \ = 0; j < n; j++) {\n                if (doubling_par[i][j] != -1) {\n      \
     \              doubling_par[i + 1][j] = doubling_par[i][doubling_par[i][j]];\n\
-    \                }\n            }\n        }\n    }\n};\n#line 14 \"src/graph/rerooting-dp.hpp\"\
-    \n\n/**\n * @brief \u5168\u65B9\u4F4D\u6728DP\n * dp[u] = addnode(merge(addedge(dp[v1],\
+    \                }\n            }\n        }\n    }\n};\n#line 15 \"src/graph/rerooting-dp.hpp\"\
+    \n\n/** @brief \u8FBA\u3092\u5207\u3063\u305F\u3068\u304D\u306E\u4E21\u5074\u306E\
+    \ DP \u5024 */\ntemplate <typename V>\nstruct RerootingDPEdge {\n    long long\
+    \ src;  //!< \u8FBA\u306E\u7247\u7AEF (\u9802\u70B9 0 \u3092\u6839\u3068\u3057\
+    \u305F\u3068\u304D\u306E\u89AA)\n    long long dst;  //!< \u8FBA\u306E\u3082\u3046\
+    \u7247\u7AEF (\u5B50)\n    V src_dp;       //!< src \u5074\u306E\u6210\u5206\u3092\
+    \ src \u3067\u6839\u4ED8\u3051\u305F DP \u5024\n    V dst_dp;       //!< dst \u5074\
+    \u306E\u6210\u5206\u3092 dst \u3067\u6839\u4ED8\u3051\u305F DP \u5024\n};\n\n\
+    /** @brief \u6728\u5168\u4F53\u3068\u3001\u5404\u8FBA\u3092\u5207\u3063\u305F\u3068\
+    \u304D\u306E\u5168\u65B9\u4F4D\u6728 DP \u306E\u7D50\u679C */\ntemplate <typename\
+    \ V>\nstruct RerootingDP {\n    std::vector<V> vertices;                //!< \u9802\
+    \u70B9\u756A\u53F7\u9806\u306E\u6728\u5168\u4F53\u306E DP \u5024\n    std::vector<RerootingDPEdge<V>>\
+    \ edges;  //!< \u8FBA\u756A\u53F7\u9806\u306E\u4E21\u5074\u306E DP \u5024\n};\n\
+    \nnamespace internal_rerooting_dp {\n\ntemplate <bool WithEdges, typename V, typename\
+    \ E, class Merge, class AddEdge, class AddNode, typename Cost>\nRerootingDP<V>\
+    \ solve(const Tree<Cost>& tree, const E& e, Merge& merge, AddEdge& addedge, AddNode&\
+    \ addnode) {\n    static_assert(std::is_invocable_r_v<E, Merge, E, E>);\n    static_assert(std::is_invocable_r_v<E,\
+    \ AddEdge, V, Cost, long long>);\n    static_assert(std::is_invocable_r_v<V, AddNode,\
+    \ E, long long>);\n    const long long n = tree.size();\n    assert(tree.edge_count()\
+    \ == std::max(0LL, n - 1));\n    if (n == 0) return {};\n    std::vector<long\
+    \ long> order = {0}, parent_edge(n, -1);\n    order.reserve(n);\n    for (long\
+    \ long i = 0; i < static_cast<long long>(order.size()); i++) {\n        long long\
+    \ u = order[i];\n        for (const auto& edge : tree[u]) {\n            if (edge.id\
+    \ == parent_edge[u]) continue;\n            assert(edge.dst != 0 && parent_edge[edge.dst]\
+    \ == -1);\n            parent_edge[edge.dst] = edge.id;\n            order.push_back(edge.dst);\n\
+    \        }\n    }\n    assert(static_cast<long long>(order.size()) == n);\n\n\
+    \    std::vector<V> subdp(n);\n    for (auto it = order.rbegin(); it != order.rend();\
+    \ ++it) {\n        long long u = *it;\n        E merged = e;\n        for (auto\
+    \ edge : tree[u]) {\n            if (edge.id == parent_edge[u]) continue;\n  \
+    \          merged = merge(merged, addedge(subdp[edge.dst], edge.cost, edge.id));\n\
+    \        }\n        subdp[u] = addnode(merged, u);\n    }\n\n    RerootingDP<V>\
+    \ result{std::vector<V>(n), {}};\n    if constexpr (WithEdges) result.edges =\
+    \ std::vector<RerootingDPEdge<V>>(tree.edge_count());\n    std::vector<E> from_parent(n,\
+    \ e), suffix;\n    for (long long u : order) {\n        const auto& adjacent =\
+    \ tree[u];\n        suffix.clear();\n        suffix.push_back(e);\n        for\
+    \ (auto it = adjacent.rbegin(); it != adjacent.rend(); ++it) {\n            if\
+    \ (it->id == parent_edge[u]) continue;\n            const long long last = static_cast<long\
+    \ long>(suffix.size()) - 1;\n            suffix.push_back(e);\n            suffix.back()\
+    \ = merge(suffix[last], addedge(subdp[it->dst], it->cost, it->id));\n        }\n\
+    \        result.vertices[u] = addnode(merge(from_parent[u], suffix.back()), u);\n\
+    \        E prefix = from_parent[u];\n        long long remaining = static_cast<long\
+    \ long>(suffix.size()) - 1;\n        for (const auto& edge : adjacent) {\n   \
+    \         if (edge.id == parent_edge[u]) continue;\n            --remaining;\n\
+    \            if constexpr (WithEdges) {\n                auto& cut = result.edges[edge.id];\n\
+    \                cut.src = u;\n                cut.dst = edge.dst;\n         \
+    \       cut.src_dp = addnode(merge(prefix, suffix[remaining]), u);\n         \
+    \       from_parent[edge.dst] = addedge(cut.src_dp, edge.cost, edge.id);\n   \
+    \             prefix = merge(prefix, addedge(subdp[edge.dst], edge.cost, edge.id));\n\
+    \                // \u5B50\u5074\u306E\u5024\u306F\u3053\u3053\u304C\u6700\u5F8C\
+    \u306E\u53C2\u7167\n                cut.dst_dp = std::move(subdp[edge.dst]);\n\
+    \            } else {\n                from_parent[edge.dst] = addedge(addnode(merge(prefix,\
+    \ suffix[remaining]), u), edge.cost, edge.id);\n                prefix = merge(prefix,\
+    \ addedge(subdp[edge.dst], edge.cost, edge.id));\n            }\n        }\n \
+    \   }\n    return result;\n}\n\ntemplate <typename T>\nusing SumType = std::conditional_t<std::is_integral_v<T>\
+    \ && (sizeof(T) < sizeof(long long)), long long, T>;\n\n}  // namespace internal_rerooting_dp\n\
+    \n/**\n * @brief \u5168\u65B9\u4F4D\u6728DP\n * dp[u] = addnode(merge(addedge(dp[v1],\
     \ uv1.cost, uv1.id), merge(addedge(dp[v2], uv2.cost, uv2.id), ...)), u) v_i\u306F\
     u\u306E\u5B50\n *\n * @tparam E \u53EF\u63DB\u30E2\u30CE\u30A4\u30C9\n * @tparam\
     \ V DP\u306E\u578B\n * @param tree\n * @param e \u53EF\u63DB\u30E2\u30CE\u30A4\
@@ -371,126 +430,596 @@ data:
     \ @return std::vector<V>\n */\ntemplate <typename E, typename V = E, class Merge,\
     \ class AddEdge, class AddNode, typename Cost>\nstd::vector<V> rerooting_dp(const\
     \ Tree<Cost>& tree, E e, Merge merge, AddEdge addedge, AddNode addnode) {\n  \
-    \  static_assert(std::is_invocable_r_v<E, Merge, E, E>);\n    static_assert(std::is_invocable_r_v<E,\
-    \ AddEdge, V, Cost, long long>);\n    static_assert(std::is_invocable_r_v<V, AddNode,\
-    \ E, long long>);\n    RootedTree<Cost> rooted(tree, 0);\n    std::vector<V> subdp(rooted.size());\n\
-    \    for (long long u : rooted.postorder()) {\n        E tmp = e;\n        for\
-    \ (auto edge : rooted.children(u)) {\n            tmp = merge(tmp, addedge(subdp[edge.dst],\
-    \ edge.cost, edge.id));\n        }\n        subdp[u] = addnode(tmp, u);\n    }\n\
-    \    std::vector<V> dp(rooted.size());\n    std::vector<E> pe(rooted.size(), e);\n\
-    \    for (long long u : rooted.preorder()) {\n        const auto& ch = rooted.children(u);\n\
-    \        const long long d = static_cast<long long>(ch.size());\n        std::vector<E>\
-    \ ri(d + 1, e);\n        for (long long i = d - 1; i >= 0; i--) {\n          \
-    \  ri[i] = merge(ri[i + 1], addedge(subdp[ch[i].dst], ch[i].cost, ch[i].id));\n\
-    \        }\n        dp[u] = addnode(merge(pe[u], ri[0]), u);\n        E le = pe[u];\n\
-    \        for (long long i = 0; i < d; i++) {\n            pe[ch[i].dst] = addedge(addnode(merge(le,\
-    \ ri[i + 1]), u), ch[i].cost, ch[i].id);\n            le = merge(le, addedge(subdp[ch[i].dst],\
-    \ ch[i].cost, ch[i].id));\n        }\n    }\n    return dp;\n}\n\n/**\n * @brief\
-    \ \u6700\u3082\u9060\u3044\u9802\u70B9\u307E\u3067\u306E\u8DDD\u96E2\n */\ntemplate\
-    \ <typename Cost>\ninline std::vector<Cost> farthest_node_dist(const Tree<Cost>&\
-    \ tree) {\n    return rerooting_dp(\n        tree,\n        Cost{},\n        [](Cost\
-    \ a, Cost b) { return std::max<Cost>(a, b); },\n        [](Cost a, Cost c, long\
-    \ long) { return a + c; },\n        [](Cost a, long long) { return a; });\n}\n\
-    \n/**\n * @brief \u4ED6\u306E\u5168\u3066\u306E\u9802\u70B9\u3068\u306E\u8DDD\u96E2\
-    \u306E\u5408\u8A08\n */\ntemplate <typename Cost>\ninline std::vector<Cost> distance_sums(const\
-    \ Tree<Cost>& tree) {\n    using P = typename std::pair<Cost, int>;\n    auto\
-    \ tmp = rerooting_dp(\n        tree,\n        P{{}, 0},\n        [](P a, P b)\
-    \ { return P{a.first + b.first, a.second + b.second}; },\n        [](P a, Cost\
-    \ c, long long) { return P{a.first + a.second * c, a.second}; },\n        [](P\
-    \ a, long long) { return P{a.first, a.second + 1}; });\n    std::vector<Cost>\
-    \ res;\n    res.reserve(tree.size());\n    for (const P& s : tmp) res.push_back(s.first);\n\
-    \    return res;\n}\n\n/**\n * @brief \u305D\u306E\u9802\u70B9\u3092\u542B\u3080\
-    \u9023\u7D50\u306A\u90E8\u5206\u30B0\u30E9\u30D5\u306E\u500B\u6570\n */\ntemplate\
-    \ <typename V, typename Cost>\ninline std::vector<V> connected_subgraph_count(const\
-    \ Tree<Cost>& tree) {\n    return rerooting_dp(\n        tree,\n        V(1),\n\
-    \        [](V a, V b) { return a * b; },\n        [](V a, Cost, long long) { return\
-    \ a + 1; },\n        [](V a, long long) { return a; });\n}\n#line 8 \"test/unittest/graph/rerooting-dp.test.cpp\"\
-    \n\n#line 11 \"test/unittest/graph/rerooting-dp.test.cpp\"\n#include <random>\n\
-    #line 13 \"test/unittest/graph/rerooting-dp.test.cpp\"\n\nint main() {\n    std::mt19937_64\
-    \ rng(314);\n    bool ok = true;\n    for (int rep = 0; rep < 2000 && ok; rep++)\
-    \ {\n        int n = rng() % 10 + 1;\n        Tree<long long> tree(n);\n     \
-    \   std::vector<std::vector<std::pair<int, long long>>> adj(n);\n        for (int\
-    \ i = 1; i < n; i++) {\n            int p = rng() % i;\n            long long\
-    \ w = rng() % 10;\n            tree.add_edge(i, p, w);\n            adj[i].push_back({p,\
-    \ w});\n            adj[p].push_back({i, w});\n        }\n\n        // distance_sums:\
-    \ \u5404\u9802\u70B9\u304B\u3089 DFS \u3057\u3066\u8DDD\u96E2\u306E\u5408\u8A08\
-    \u3092\u6C42\u3081\u308B\n        std::vector<long long> ds = distance_sums(tree);\n\
-    \        for (int s = 0; s < n; s++) {\n            std::vector<long long> dist(n,\
-    \ -1);\n            std::vector<int> stk = {s};\n            dist[s] = 0;\n  \
-    \          long long sum = 0;\n            while (!stk.empty()) {\n          \
-    \      int u = stk.back();\n                stk.pop_back();\n                sum\
-    \ += dist[u];\n                for (auto [v, w] : adj[u]) {\n                \
-    \    if (dist[v] == -1) {\n                        dist[v] = dist[u] + w;\n  \
-    \                      stk.push_back(v);\n                    }\n            \
-    \    }\n            }\n            if (ds[s] != sum) ok = false;\n        }\n\n\
-    \        // \u8FBA\u306E\u756A\u53F7\u3068\u9802\u70B9\u756A\u53F7\u3092 int \u3067\
-    \u53D7\u3051\u53D6\u308B\u95A2\u6570\u3067\u3082\u3001farthest_node_dist \u3068\
-    \u540C\u3058\u306B\u306A\u308B\n        std::vector<long long> far = rerooting_dp(\n\
-    \            tree,\n            0LL,\n            [](long long a, long long b)\
-    \ { return std::max(a, b); },\n            [](long long x, long long c, int) {\
-    \ return x + c; },\n            [](long long a, int) { return a; });\n       \
-    \ if (far != farthest_node_dist(tree)) ok = false;\n\n        // connected_subgraph_count:\
-    \ \u9802\u70B9\u96C6\u5408\u3092\u5168\u5217\u6319\u3057\u3001\u305D\u306E\u9802\
-    \u70B9\u3092\u542B\u3080\u9023\u7D50\u306A\u3082\u306E\u3092\u6570\u3048\u308B\
-    \n        std::vector<long long> cs = connected_subgraph_count<long long>(tree);\n\
-    \        std::vector<long long> naive(n, 0);\n        for (int mask = 1; mask\
-    \ < (1 << n); mask++) {\n            int start = __builtin_ctz(mask);\n      \
-    \      int seen = 1 << start;\n            std::vector<int> stk = {start};\n \
-    \           while (!stk.empty()) {\n                int u = stk.back();\n    \
-    \            stk.pop_back();\n                for (auto [v, w] : adj[u]) {\n \
-    \                   if ((mask >> v & 1) && !(seen >> v & 1)) {\n             \
-    \           seen |= 1 << v;\n                        stk.push_back(v);\n     \
-    \               }\n                }\n            }\n            if (seen != mask)\
-    \ continue;\n            for (int v = 0; v < n; v++) {\n                if (mask\
-    \ >> v & 1) naive[v]++;\n            }\n        }\n        if (cs != naive) ok\
-    \ = false;\n    }\n    if (ok) std::cout << \"Hello World\" << std::endl;\n}\n"
-  code: "#define PROBLEM \"https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A\"\
-    \n\n// rerooting-dp.hpp \u306E distance_sums \u3068 connected_subgraph_count \u3092\
-    \u611A\u76F4\u306A\u5B9F\u88C5\u3068\u30E9\u30F3\u30C0\u30E0\u306B\u6BD4\u8F03\
-    \u3059\u308B\n// \u8FBA\u306E\u756A\u53F7\u3068\u9802\u70B9\u756A\u53F7\u3092\
-    \ int \u3067\u53D7\u3051\u53D6\u308B\u95A2\u6570\u3092\u6E21\u3057\u3066\u3082\
-    \u4F7F\u3048\u308B\u3053\u3068\u3082\u78BA\u304B\u3081\u308B\n// \u554F\u984C\u306E\
-    \u5165\u529B\u306F\u4F7F\u308F\u305A\u3001\u3059\u3079\u3066\u4E00\u81F4\u3057\
-    \u305F\u3089 Hello World \u3092\u51FA\u529B\u3059\u308B\n\n#include \"../../../src/graph/rerooting-dp.hpp\"\
-    \n\n#include <algorithm>\n#include <iostream>\n#include <random>\n#include <vector>\n\
-    \nint main() {\n    std::mt19937_64 rng(314);\n    bool ok = true;\n    for (int\
-    \ rep = 0; rep < 2000 && ok; rep++) {\n        int n = rng() % 10 + 1;\n     \
-    \   Tree<long long> tree(n);\n        std::vector<std::vector<std::pair<int, long\
-    \ long>>> adj(n);\n        for (int i = 1; i < n; i++) {\n            int p =\
-    \ rng() % i;\n            long long w = rng() % 10;\n            tree.add_edge(i,\
-    \ p, w);\n            adj[i].push_back({p, w});\n            adj[p].push_back({i,\
-    \ w});\n        }\n\n        // distance_sums: \u5404\u9802\u70B9\u304B\u3089\
-    \ DFS \u3057\u3066\u8DDD\u96E2\u306E\u5408\u8A08\u3092\u6C42\u3081\u308B\n   \
-    \     std::vector<long long> ds = distance_sums(tree);\n        for (int s = 0;\
-    \ s < n; s++) {\n            std::vector<long long> dist(n, -1);\n           \
-    \ std::vector<int> stk = {s};\n            dist[s] = 0;\n            long long\
-    \ sum = 0;\n            while (!stk.empty()) {\n                int u = stk.back();\n\
-    \                stk.pop_back();\n                sum += dist[u];\n          \
-    \      for (auto [v, w] : adj[u]) {\n                    if (dist[v] == -1) {\n\
+    \  return internal_rerooting_dp::solve<false, V>(tree, e, merge, addedge, addnode).vertices;\n\
+    }\n\n/**\n * @brief \u6728\u5168\u4F53\u306E DP \u3068\u5404\u8FBA\u3092\u5207\
+    \u3063\u305F\u3068\u304D\u306E\u4E21\u5074\u306E DP \u5024\n *\n * \u8FBA\u5074\
+    \u306E\u5024\u306F\u5207\u3063\u305F\u8FBA\u306B\u5BFE\u3059\u308B addedge \u3092\
+    \u9069\u7528\u3059\u308B\u524D\u306E\u5024 (\u578B V)\u3002\n * edges[id] \u306E\
+    \ src \u3068 dst \u304C\u5404 DP \u5024\u306E\u6839\u3002\u8FBA\u306E\u5411\u304D\
+    \u306F\u9802\u70B9 0 \u3092\u6839\u3068\u3057\u305F\u89AA\u304B\u3089\u5B50\n\
+    \ */\ntemplate <typename E, typename V = E, class Merge, class AddEdge, class\
+    \ AddNode, typename Cost>\nRerootingDP<V> rerooting_dp_with_edges(const Tree<Cost>&\
+    \ tree, E e, Merge merge, AddEdge addedge, AddNode addnode) {\n    return internal_rerooting_dp::solve<true,\
+    \ V>(tree, e, merge, addedge, addnode);\n}\n\n/**\n * @brief \u6700\u3082\u9060\
+    \u3044\u9802\u70B9\u307E\u3067\u306E\u8DDD\u96E2\n */\ntemplate <typename Cost>\n\
+    inline std::vector<Cost> farthest_node_dist(const Tree<Cost>& tree) {\n    return\
+    \ rerooting_dp(\n        tree,\n        Cost{},\n        [](Cost a, Cost b) {\
+    \ return std::max<Cost>(a, b); },\n        [](Cost a, Cost c, long long) { return\
+    \ a + c; },\n        [](Cost a, long long) { return a; });\n}\n\n/** @brief \u6307\
+    \u5B9A\u9802\u70B9\u307E\u3067\u306E\u8DDD\u96E2\u3068\u3001\u305D\u306E\u9802\
+    \u70B9\u306E\u756A\u53F7 */\ntemplate <typename Distance>\nstruct TargetDistance\
+    \ {\n    Distance distance;\n    long long vertex;\n};\n\n/** @brief \u6700\u9060\
+    \u8DDD\u96E2\u3068\u3001\u305D\u306E\u8DDD\u96E2\u306B\u3042\u308B\u9802\u70B9\
+    \u306E\u500B\u6570 */\ntemplate <typename Distance>\nstruct FarthestNodeDistance\
+    \ {\n    Distance distance;\n    long long count;\n};\n\nnamespace internal_rerooting_dp\
+    \ {\n\ninline std::vector<bool> mark_targets(long long n, const std::vector<long\
+    \ long>& targets) {\n    std::vector<bool> marked(n);\n    for (long long v :\
+    \ targets) {\n        assert(0 <= v && v < n);\n        marked[v] = true;\n  \
+    \  }\n    return marked;\n}\n\ntemplate <bool Farthest, bool Restore, typename\
+    \ Cost>\nauto selected_node_dist(const Tree<Cost>& tree, const std::vector<long\
+    \ long>& targets) {\n    using Distance = SumType<Cost>;\n    using Entry = std::conditional_t<Restore,\
+    \ TargetDistance<Distance>, Distance>;\n    using Value = std::optional<Entry>;\n\
+    \    const auto marked = mark_targets(tree.size(), targets);\n    auto better\
+    \ = [](const Distance& a, const Distance& b) {\n        if constexpr (Farthest)\
+    \ return b < a;\n        return a < b;\n    };\n    auto distance = [](auto& entry)\
+    \ -> auto& {\n        if constexpr (Restore) {\n            return entry.distance;\n\
+    \        } else {\n            return entry;\n        }\n    };\n    auto merge\
+    \ = [&](const Value& a, const Value& b) -> Value {\n        if (!a) return b;\n\
+    \        if (!b) return a;\n        if (better(distance(*b), distance(*a))) return\
+    \ b;\n        if constexpr (Restore) {\n            if (!better(distance(*a),\
+    \ distance(*b)) && b->vertex < a->vertex) return b;\n        }\n        return\
+    \ a;\n    };\n    return rerooting_dp(\n        tree,\n        Value{},\n    \
+    \    merge,\n        [&](Value a, const Cost& c, long long) {\n            if\
+    \ (a) distance(*a) = static_cast<Distance>(distance(*a) + static_cast<Distance>(c));\n\
+    \            return a;\n        },\n        [&](const Value& a, long long u) ->\
+    \ Value {\n            if (!marked[u]) return a;\n            if constexpr (Restore)\
+    \ {\n                return merge(a, Entry{Distance{}, u});\n            } else\
+    \ {\n                return merge(a, Distance{});\n            }\n        });\n\
+    }\n\ntemplate <typename Cost, typename IsTarget>\nauto farthest_node_dist_with_count(const\
+    \ Tree<Cost>& tree, IsTarget is_target) {\n    using Distance = SumType<Cost>;\n\
+    \    using Value = FarthestNodeDistance<Distance>;\n    auto merge = [](const\
+    \ Value& a, const Value& b) -> Value {\n        if (a.count == 0) return b;\n\
+    \        if (b.count == 0) return a;\n        if (a.distance < b.distance) return\
+    \ b;\n        if (b.distance < a.distance) return a;\n        return {a.distance,\
+    \ a.count + b.count};\n    };\n    return rerooting_dp(\n        tree,\n     \
+    \   Value{},\n        merge,\n        [](Value a, const Cost& cost, long long)\
+    \ {\n            if (a.count != 0) a.distance = static_cast<Distance>(a.distance\
+    \ + static_cast<Distance>(cost));\n            return a;\n        },\n       \
+    \ [&](const Value& a, long long u) { return is_target(u) ? merge(a, Value{Distance{},\
+    \ 1}) : a; });\n}\n\n}  // namespace internal_rerooting_dp\n\n/**\n * @brief \u5404\
+    \u9802\u70B9\u304B\u3089\u6307\u5B9A\u9802\u70B9\u96C6\u5408\u306E\u3046\u3061\
+    \u6700\u3082\u8FD1\u3044\u9802\u70B9\u307E\u3067\u306E\u8DDD\u96E2\n *\n * targets\
+    \ \u306F\u9802\u70B9\u756A\u53F7\u306E\u5217 (\u91CD\u8907\u53EF)\u3002\u7A7A\u306A\
+    \u3089\u5404\u8981\u7D20\u306F std::nullopt\u3002\n * \u8DDD\u96E2\u306F\u5358\
+    \u7D14\u8DEF\u306E\u8FBA\u91CD\u307F\u306E\u548C\u3002\u8FBA\u306E\u91CD\u307F\
+    \u304C\u8CA0\u3067\u3082\u3088\u3044\n */\ntemplate <typename Cost>\nauto nearest_node_dist(const\
+    \ Tree<Cost>& tree, const std::vector<long long>& targets) {\n    return internal_rerooting_dp::selected_node_dist<false,\
+    \ false>(tree, targets);\n}\n\n/**\n * @brief \u6307\u5B9A\u9802\u70B9\u96C6\u5408\
+    \u306E\u3046\u3061\u6700\u3082\u8FD1\u3044\u9802\u70B9\u3068\u3001\u305D\u306E\
+    \u9802\u70B9\u307E\u3067\u306E\u8DDD\u96E2\n *\n * \u540C\u8DDD\u96E2\u306A\u3089\
+    \u756A\u53F7\u304C\u6700\u5C0F\u306E\u9802\u70B9\u3002targets \u304C\u7A7A\u306A\
+    \u3089\u5404\u8981\u7D20\u306F std::nullopt\n */\ntemplate <typename Cost>\nauto\
+    \ nearest_node_dist_restore(const Tree<Cost>& tree, const std::vector<long long>&\
+    \ targets) {\n    return internal_rerooting_dp::selected_node_dist<false, true>(tree,\
+    \ targets);\n}\n\n/**\n * @brief \u5404\u9802\u70B9\u304B\u3089\u6307\u5B9A\u9802\
+    \u70B9\u96C6\u5408\u306E\u3046\u3061\u6700\u3082\u9060\u3044\u9802\u70B9\u307E\
+    \u3067\u306E\u8DDD\u96E2\n *\n * targets \u306F\u9802\u70B9\u756A\u53F7\u306E\u5217\
+    \ (\u91CD\u8907\u53EF)\u3002\u7A7A\u306A\u3089\u5404\u8981\u7D20\u306F std::nullopt\u3002\
+    \n * \u8DDD\u96E2\u306F\u5358\u7D14\u8DEF\u306E\u8FBA\u91CD\u307F\u306E\u548C\u3002\
+    \u8FBA\u306E\u91CD\u307F\u304C\u8CA0\u3067\u3082\u3088\u3044\n */\ntemplate <typename\
+    \ Cost>\nauto farthest_node_dist(const Tree<Cost>& tree, const std::vector<long\
+    \ long>& targets) {\n    return internal_rerooting_dp::selected_node_dist<true,\
+    \ false>(tree, targets);\n}\n\n/**\n * @brief \u6307\u5B9A\u9802\u70B9\u96C6\u5408\
+    \u306E\u3046\u3061\u6700\u3082\u9060\u3044\u9802\u70B9\u3068\u3001\u305D\u306E\
+    \u9802\u70B9\u307E\u3067\u306E\u8DDD\u96E2\n *\n * \u540C\u8DDD\u96E2\u306A\u3089\
+    \u756A\u53F7\u304C\u6700\u5C0F\u306E\u9802\u70B9\u3002targets \u304C\u7A7A\u306A\
+    \u3089\u5404\u8981\u7D20\u306F std::nullopt\n */\ntemplate <typename Cost>\nauto\
+    \ farthest_node_dist_restore(const Tree<Cost>& tree, const std::vector<long long>&\
+    \ targets) {\n    return internal_rerooting_dp::selected_node_dist<true, true>(tree,\
+    \ targets);\n}\n\n/**\n * @brief \u5404\u9802\u70B9\u304B\u3089\u306E\u6700\u9060\
+    \u8DDD\u96E2\u3068\u3001\u305D\u306E\u8DDD\u96E2\u306B\u3042\u308B\u9802\u70B9\
+    \u306E\u500B\u6570\n *\n * \u81EA\u5206\u81EA\u8EAB\u3082\u8DDD\u96E2 0 \u306E\
+    \u5019\u88DC\u306B\u542B\u3081\u308B\u3002\u8FBA\u306E\u91CD\u307F\u304C\u8CA0\
+    \u3067\u3082\u3088\u3044\n */\ntemplate <typename Cost>\nauto farthest_node_dist_with_count(const\
+    \ Tree<Cost>& tree) {\n    return internal_rerooting_dp::farthest_node_dist_with_count(tree,\
+    \ [](long long) { return true; });\n}\n\n/**\n * @brief \u5404\u9802\u70B9\u304B\
+    \u3089\u6307\u5B9A\u9802\u70B9\u3078\u306E\u6700\u9060\u8DDD\u96E2\u3068\u3001\
+    \u305D\u306E\u8DDD\u96E2\u306B\u3042\u308B\u6307\u5B9A\u9802\u70B9\u306E\u500B\
+    \u6570\n *\n * targets \u306F\u9802\u70B9\u756A\u53F7\u306E\u5217 (\u91CD\u8907\
+    \u53EF)\u3002\u7A7A\u306A\u3089\u5404\u8981\u7D20\u306F std::nullopt\n */\ntemplate\
+    \ <typename Cost>\nauto farthest_node_dist_with_count(const Tree<Cost>& tree,\
+    \ const std::vector<long long>& targets) {\n    using Value = FarthestNodeDistance<internal_rerooting_dp::SumType<Cost>>;\n\
+    \    const auto marked = internal_rerooting_dp::mark_targets(tree.size(), targets);\n\
+    \    auto dp = internal_rerooting_dp::farthest_node_dist_with_count(tree, [&](long\
+    \ long u) { return marked[u]; });\n    std::vector<std::optional<Value>> result(tree.size());\n\
+    \    for (long long u = 0; u < tree.size(); u++) {\n        if (dp[u].count !=\
+    \ 0) result[u] = std::move(dp[u]);\n    }\n    return result;\n}\n\nnamespace\
+    \ internal_rerooting_dp {\n\ntemplate <typename Sum, typename TotalWeight, typename\
+    \ Cost, typename GetWeight>\nstd::vector<Sum> distance_sums(const Tree<Cost>&\
+    \ tree, GetWeight get_weight) {\n    struct State {\n        Sum distance_sum;\n\
+    \        TotalWeight weight_sum;\n    };\n    auto dp = rerooting_dp(\n      \
+    \  tree,\n        State{},\n        [](const State& a, const State& b) {\n   \
+    \         return State{static_cast<Sum>(a.distance_sum + b.distance_sum), static_cast<TotalWeight>(a.weight_sum\
+    \ + b.weight_sum)};\n        },\n        [](const State& a, const Cost& c, long\
+    \ long) { return State{static_cast<Sum>(a.distance_sum + a.weight_sum * c), a.weight_sum};\
+    \ },\n        [&](const State& a, long long u) { return State{a.distance_sum,\
+    \ static_cast<TotalWeight>(a.weight_sum + get_weight(u))}; });\n    std::vector<Sum>\
+    \ result;\n    result.reserve(tree.size());\n    for (auto& state : dp) result.push_back(std::move(state.distance_sum));\n\
+    \    return result;\n}\n\ntemplate <typename Sum, typename Cost, typename GetWeight>\n\
+    std::vector<Sum> squared_distance_sums(const Tree<Cost>& tree, GetWeight get_weight)\
+    \ {\n    struct State {\n        Sum weight_sum;\n        Sum distance_sum;\n\
+    \        Sum squared_sum;\n    };\n    auto dp = rerooting_dp(\n        tree,\n\
+    \        State{},\n        [](const State& a, const State& b) {\n            return\
+    \ State{static_cast<Sum>(a.weight_sum + b.weight_sum), static_cast<Sum>(a.distance_sum\
+    \ + b.distance_sum),\n                         static_cast<Sum>(a.squared_sum\
+    \ + b.squared_sum)};\n        },\n        [](const State& a, const Cost& cost,\
+    \ long long) {\n            const auto c = static_cast<Sum>(cost);\n         \
+    \   const Sum shifted_sum = a.distance_sum + c * a.weight_sum;\n            //\
+    \ (d + c)^2 = d^2 + c*d + c*(d + c)\n            return State{a.weight_sum, shifted_sum,\
+    \ static_cast<Sum>(a.squared_sum + c * a.distance_sum + c * shifted_sum)};\n \
+    \       },\n        [&](const State& a, long long u) {\n            return State{static_cast<Sum>(a.weight_sum\
+    \ + get_weight(u)), a.distance_sum, a.squared_sum};\n        });\n    std::vector<Sum>\
+    \ result;\n    result.reserve(tree.size());\n    for (auto& state : dp) result.push_back(std::move(state.squared_sum));\n\
+    \    return result;\n}\n\n}  // namespace internal_rerooting_dp\n\n/**\n * @brief\
+    \ \u4ED6\u306E\u5168\u3066\u306E\u9802\u70B9\u3068\u306E\u8DDD\u96E2\u306E\u5408\
+    \u8A08\n */\ntemplate <typename Cost>\nstd::vector<Cost> distance_sums(const Tree<Cost>&\
+    \ tree) {\n    return internal_rerooting_dp::distance_sums<Cost, long long>(tree,\
+    \ [](long long) { return 1LL; });\n}\n\n/**\n * @brief \u5404\u9802\u70B9 u \u306B\
+    \u3064\u3044\u3066 sum_v weights[v] * dist(u, v) \u3092\u6C42\u3081\u308B\n *\n\
+    \ * \u9802\u70B9\u306E\u91CD\u307F\u306F\u8CA0\u3067\u3082\u3088\u3044\u3002\u7A4D\
+    \u306E\u578B\u304C long long \u3088\u308A\u5C0F\u3055\u3044\u6574\u6570\u578B\u306A\
+    \u3089 long long \u3067\u96C6\u8A08\u3059\u308B\n */\ntemplate <typename Cost,\
+    \ typename Weight>\nauto distance_sums(const Tree<Cost>& tree, const std::vector<Weight>&\
+    \ weights) {\n    assert(static_cast<long long>(weights.size()) == tree.size());\n\
+    \    using Sum = internal_rerooting_dp::SumType<decltype(std::declval<Weight>()\
+    \ * std::declval<Cost>())>;\n    return internal_rerooting_dp::distance_sums<Sum,\
+    \ Sum>(tree, [&](long long v) { return static_cast<Sum>(weights[v]); });\n}\n\n\
+    /**\n * @brief \u5404\u9802\u70B9\u304B\u3089\u4ED6\u306E\u3059\u3079\u3066\u306E\
+    \u9802\u70B9\u3078\u306E\u8DDD\u96E2\u306E\u4E8C\u4E57\u548C\n *\n * Sum \u3092\
+    \u6307\u5B9A\u3059\u308B\u3068\u3001\u305D\u306E\u578B\u3067\u96C6\u8A08\u3059\
+    \u308B\u3002\u65E2\u5B9A\u306F Cost \u306E\u7A4D\u306E\u578B (\u72ED\u3044\u6574\
+    \u6570\u578B\u306F long long)\n */\ntemplate <typename Sum = void, typename Cost>\n\
+    auto squared_distance_sums(const Tree<Cost>& tree) {\n    using Product = decltype(std::declval<Cost>()\
+    \ * std::declval<Cost>());\n    using Value = std::conditional_t<std::is_void_v<Sum>,\
+    \ internal_rerooting_dp::SumType<Product>, Sum>;\n    return internal_rerooting_dp::squared_distance_sums<Value>(tree,\
+    \ [](long long) { return static_cast<Value>(1); });\n}\n\n/**\n * @brief \u5404\
+    \u9802\u70B9 u \u306B\u3064\u3044\u3066 sum_v weights[v] * dist(u, v)^2 \u3092\
+    \u6C42\u3081\u308B\n *\n * Sum \u3092\u6307\u5B9A\u3059\u308B\u3068\u3001\u305D\
+    \u306E\u578B\u3067\u96C6\u8A08\u3059\u308B\u3002\u9802\u70B9\u306E\u91CD\u307F\
+    \u306F\u8CA0\u3067\u3082\u3088\u3044\n */\ntemplate <typename Sum = void, typename\
+    \ Cost, typename Weight>\nauto squared_distance_sums(const Tree<Cost>& tree, const\
+    \ std::vector<Weight>& weights) {\n    assert(static_cast<long long>(weights.size())\
+    \ == tree.size());\n    using Product = decltype(std::declval<Weight>() * std::declval<Cost>()\
+    \ * std::declval<Cost>());\n    using Value = std::conditional_t<std::is_void_v<Sum>,\
+    \ internal_rerooting_dp::SumType<Product>, Sum>;\n    return internal_rerooting_dp::squared_distance_sums<Value>(tree,\
+    \ [&](long long v) { return static_cast<Value>(weights[v]); });\n}\n\n/**\n *\
+    \ @brief \u305D\u306E\u9802\u70B9\u3092\u542B\u3080\u9023\u7D50\u306A\u90E8\u5206\
+    \u30B0\u30E9\u30D5\u306E\u500B\u6570\n */\ntemplate <typename V, typename Cost>\n\
+    inline std::vector<V> connected_subgraph_count(const Tree<Cost>& tree) {\n   \
+    \ return rerooting_dp(\n        tree,\n        V(1),\n        [](V a, V b) { return\
+    \ a * b; },\n        [](V a, Cost, long long) { return a + 1; },\n        [](V\
+    \ a, long long) { return a; });\n}\n\n/** @brief \u3042\u308B\u9802\u70B9\u3092\
+    \u542B\u3080\u5834\u5408\u30FB\u542B\u307E\u306A\u3044\u5834\u5408\u306E\u6700\
+    \u5927\u91CD\u307F\u72EC\u7ACB\u96C6\u5408\u306E\u91CD\u307F */\ntemplate <typename\
+    \ Weight>\nstruct MaximumWeightIndependentSet {\n    Weight included;\n    Weight\
+    \ excluded;\n};\n\n/**\n * @brief \u5404\u9802\u70B9\u3092\u5FC5\u305A\u542B\u3080\
+    \u5834\u5408\u3068\u542B\u307E\u306A\u3044\u5834\u5408\u306E\u6700\u5927\u91CD\
+    \u307F\u72EC\u7ACB\u96C6\u5408\u306E\u91CD\u307F\n *\n * \u9802\u70B9\u306E\u91CD\
+    \u307F\u306F\u8CA0\u3067\u3082\u3088\u3044\u3002\u542B\u307E\u306A\u3044\u5834\
+    \u5408\u306F\u7A7A\u96C6\u5408\u3082\u9078\u3079\u308B\u3002\u8FBA\u306E\u91CD\
+    \u307F\u306F\u4F7F\u308F\u306A\u3044\n */\ntemplate <typename Cost, typename Weight>\n\
+    auto maximum_weight_independent_set_by_vertex(const Tree<Cost>& tree, const std::vector<Weight>&\
+    \ weights) {\n    assert(static_cast<long long>(weights.size()) == tree.size());\n\
+    \    using Sum = internal_rerooting_dp::SumType<Weight>;\n    using State = MaximumWeightIndependentSet<Sum>;\n\
+    \    return rerooting_dp(\n        tree,\n        State{},\n        [](const State&\
+    \ a, const State& b) { return State{a.included + b.included, a.excluded + b.excluded};\
+    \ },\n        [](const State& a, const Cost&, long long) { return State{a.excluded,\
+    \ std::max(a.included, a.excluded)}; },\n        [&](const State& a, long long\
+    \ u) { return State{a.included + static_cast<Sum>(weights[u]), a.excluded}; });\n\
+    }\n\n/** @brief \u3042\u308B\u8FBA\u3092\u4F7F\u3046\u5834\u5408\u30FB\u4F7F\u308F\
+    \u306A\u3044\u5834\u5408\u306E\u6700\u5927\u91CD\u307F\u30DE\u30C3\u30C1\u30F3\
+    \u30B0\u306E\u91CD\u307F */\ntemplate <typename Weight>\nstruct MaximumWeightMatching\
+    \ {\n    Weight included;\n    Weight excluded;\n};\n\n/**\n * @brief \u5404\u8FBA\
+    \u3092\u5FC5\u305A\u4F7F\u3046\u5834\u5408\u3068\u4F7F\u308F\u306A\u3044\u5834\
+    \u5408\u306E\u6700\u5927\u91CD\u307F\u30DE\u30C3\u30C1\u30F3\u30B0\u306E\u91CD\
+    \u307F\n *\n * \u8FBA\u756A\u53F7\u9806\u306B\u8FD4\u3059\u3002\u8FBA\u306E\u91CD\
+    \u307F\u306F\u8CA0\u3067\u3082\u3088\u3044\u3002\u4F7F\u308F\u306A\u3044\u5834\
+    \u5408\u306F\u7A7A\u30DE\u30C3\u30C1\u30F3\u30B0\u3082\u9078\u3079\u308B\n */\n\
+    template <typename Cost>\nauto maximum_weight_matching_by_edge(const Tree<Cost>&\
+    \ tree) {\n    using Sum = internal_rerooting_dp::SumType<Cost>;\n    struct State\
+    \ {\n        Sum unmatched;  // \u6839\u3092\u30DE\u30C3\u30C1\u3055\u305B\u306A\
+    \u3044\u3068\u304D\u306E\u6700\u5927\u91CD\u307F\n        Sum gain;       // \u6839\
+    \u306E\u30DE\u30C3\u30C1\u3092\u8A31\u3057\u305F\u3068\u304D\u306E\u5897\u5206\
+    \n    };\n    auto cuts = rerooting_dp_with_edges(\n        tree,\n        State{},\n\
+    \        [](const State& a, const State& b) { return State{a.unmatched + b.unmatched,\
+    \ std::max(a.gain, b.gain)}; },\n        [](const State& child, const Cost& cost,\
+    \ long long) {\n            const Sum weight = static_cast<Sum>(cost);\n     \
+    \       // \u3053\u306E\u8FBA\u3092\u4F7F\u3046\u306A\u3089\u3001\u5B50\u306E\u6210\
+    \u5206\u3067\u306F\u5B50\u3092\u30DE\u30C3\u30C1\u3055\u305B\u3089\u308C\u306A\
+    \u3044\n            return State{child.unmatched + child.gain, child.gain < weight\
+    \ ? weight - child.gain : Sum{}};\n        },\n        [](const State& a, long\
+    \ long) { return a; });\n    std::vector<MaximumWeightMatching<Sum>> result;\n\
+    \    result.reserve(tree.edge_count());\n    for (const auto& e : tree.edges())\
+    \ {\n        const auto& cut = cuts.edges[e.id];\n        const Sum unmatched\
+    \ = cut.src_dp.unmatched + cut.dst_dp.unmatched;\n        result.push_back({unmatched\
+    \ + static_cast<Sum>(e.cost), unmatched + cut.src_dp.gain + cut.dst_dp.gain});\n\
+    \    }\n    return result;\n}\n#line 9 \"test/unittest/graph/rerooting-dp.test.cpp\"\
+    \n\n#line 12 \"test/unittest/graph/rerooting-dp.test.cpp\"\n#include <limits>\n\
+    #line 14 \"test/unittest/graph/rerooting-dp.test.cpp\"\n#include <random>\n#line\
+    \ 16 \"test/unittest/graph/rerooting-dp.test.cpp\"\n\nint main() {\n    std::mt19937_64\
+    \ rng(314);\n    bool ok = true;\n    struct RootedScore {\n        long long\
+    \ score;\n        long long root;\n    };\n    auto merge = [](long long a, long\
+    \ long b) { return a + b; };\n    auto addedge = [](const RootedScore& x, long\
+    \ long cost, long long id) { return x.score + cost * (id + 1); };\n    auto addnode\
+    \ = [](long long x, long long u) { return RootedScore{x + u + 1, u}; };\n    auto\
+    \ empty = rerooting_dp_with_edges<long long, RootedScore>(Tree<>(0), 0, merge,\
+    \ addedge, addnode);\n    if (!empty.vertices.empty() || !empty.edges.empty())\
+    \ ok = false;\n    const std::vector<int> no_weights;\n    if (!distance_sums(Tree<>(0),\
+    \ no_weights).empty() || !maximum_weight_independent_set_by_vertex(Tree<>(0),\
+    \ no_weights).empty()) ok = false;\n    if (!squared_distance_sums(Tree<>(0)).empty()\
+    \ || !squared_distance_sums(Tree<>(0), no_weights).empty()) ok = false;\n    if\
+    \ (!nearest_node_dist(Tree<>(0), {}).empty() || !farthest_node_dist(Tree<>(0),\
+    \ {}).empty()) ok = false;\n    const std::vector<std::optional<long long>> no_distance(1);\n\
+    \    if (nearest_node_dist(Tree<>(1), {}) != no_distance || farthest_node_dist(Tree<>(1),\
+    \ {}) != no_distance) ok = false;\n    auto no_nearest = nearest_node_dist_restore(Tree<>(1),\
+    \ {});\n    auto no_farthest = farthest_node_dist_restore(Tree<>(1), {});\n  \
+    \  if (no_nearest.size() != 1 || no_nearest[0] || no_farthest.size() != 1 || no_farthest[0])\
+    \ ok = false;\n    if (!nearest_node_dist_restore(Tree<>(0), {}).empty() || !farthest_node_dist_restore(Tree<>(0),\
+    \ {}).empty()) ok = false;\n    if (!maximum_weight_matching_by_edge(Tree<>(0)).empty()\
+    \ || !maximum_weight_matching_by_edge(Tree<>(1)).empty()) ok = false;\n    if\
+    \ (!farthest_node_dist_with_count(Tree<>(0)).empty() || !farthest_node_dist_with_count(Tree<>(0),\
+    \ {}).empty()) ok = false;\n    auto no_farthest_count = farthest_node_dist_with_count(Tree<>(1),\
+    \ {});\n    if (no_farthest_count.size() != 1 || no_farthest_count[0]) ok = false;\n\
+    \n    Tree<> ties(3);\n    ties.add_edge(0, 2, 0);\n    ties.add_edge(0, 1, 0);\n\
+    \    auto nearest_tie = nearest_node_dist_restore(ties, {2, 1, 2});\n    auto\
+    \ farthest_tie = farthest_node_dist_restore(ties, {2, 1, 2});\n    auto all_tie_counts\
+    \ = farthest_node_dist_with_count(ties);\n    auto target_tie_counts = farthest_node_dist_with_count(ties,\
+    \ {2, 1, 2});\n    for (long long v = 0; v < ties.size(); v++) {\n        if (!nearest_tie[v]\
+    \ || nearest_tie[v]->vertex != 1 || nearest_tie[v]->distance != 0) ok = false;\n\
+    \        if (!farthest_tie[v] || farthest_tie[v]->vertex != 1 || farthest_tie[v]->distance\
+    \ != 0) ok = false;\n        if (all_tie_counts[v].distance != 0 || all_tie_counts[v].count\
+    \ != 3) ok = false;\n        if (!target_tie_counts[v] || target_tie_counts[v]->distance\
+    \ != 0 || target_tie_counts[v]->count != 2) ok = false;\n    }\n\n    Tree<> negative(2);\n\
+    \    negative.add_edge(0, 1, -1);\n    auto negative_count = farthest_node_dist_with_count(negative);\n\
+    \    auto negative_target_count = farthest_node_dist_with_count(negative, {1});\n\
+    \    if (negative_count[0].distance != 0 || negative_count[0].count != 1) ok =\
+    \ false;\n    if (!negative_target_count[0] || negative_target_count[0]->distance\
+    \ != -1 || negative_target_count[0]->count != 1) ok = false;\n\n    Tree<int>\
+    \ matching_path(4);\n    for (long long u = 0; u < 3; u++) matching_path.add_edge(u,\
+    \ u + 1, 2000000000);\n    auto big_matching = maximum_weight_matching_by_edge(matching_path);\n\
+    \    if (big_matching.size() != 3) return 1;\n    for (long long id = 0; id <\
+    \ 3; id++) {\n        if (big_matching[id].included != (id == 1 ? 2000000000LL\
+    \ : 4000000000LL)) ok = false;\n        if (big_matching[id].excluded != (id ==\
+    \ 1 ? 4000000000LL : 2000000000LL)) ok = false;\n    }\n\n    Tree<int> path(4);\n\
+    \    for (long long u = 0; u < 3; u++) path.add_edge(u, u + 1, 1000000000);\n\
+    \    std::vector<int> large_weights(4, 1500000000);\n    if (distance_sums(path,\
+    \ large_weights) != std::vector<long long>{9000000000000000000LL, 6000000000000000000LL,\
+    \ 6000000000000000000LL, 9000000000000000000LL}) ok = false;\n    using i128 =\
+    \ __int128_t;\n    const i128 unit = 1000000000000000000LL;\n    const std::vector<i128>\
+    \ expected_squares{14 * unit, 6 * unit, 6 * unit, 14 * unit};\n    if (squared_distance_sums<i128>(path)\
+    \ != expected_squares) ok = false;\n    auto weighted_squares = squared_distance_sums<i128>(path,\
+    \ large_weights);\n    for (long long v = 0; v < 4; v++) {\n        if (weighted_squares[v]\
+    \ != expected_squares[v] * large_weights[v]) ok = false;\n    }\n    if (nearest_node_dist(path,\
+    \ {3, 3}) != std::vector<std::optional<long long>>{3000000000LL, 2000000000LL,\
+    \ 1000000000LL, 0}) ok = false;\n    if (farthest_node_dist(path, {0, 3}) != std::vector<std::optional<long\
+    \ long>>{3000000000LL, 2000000000LL, 2000000000LL, 3000000000LL}) ok = false;\n\
+    \    for (auto [included, excluded] : maximum_weight_independent_set_by_vertex(path,\
+    \ large_weights)) {\n        if (included != 3000000000LL || excluded != 3000000000LL)\
+    \ ok = false;\n    }\n\n    for (int rep = 0; rep < 2000 && ok; rep++) {\n   \
+    \     int n = rng() % 10 + 1;\n        Tree<long long> tree(n);\n        std::vector<std::vector<std::pair<int,\
+    \ long long>>> adj(n);\n        for (int i = 1; i < n; i++) {\n            int\
+    \ p = rng() % i;\n            long long w = static_cast<long long>(rng() % 21)\
+    \ - 10;\n            if (rng() % 2) {\n                tree.add_edge(i, p, w);\n\
+    \            } else {\n                tree.add_edge(p, i, w);\n            }\n\
+    \            adj[i].push_back({p, w});\n            adj[p].push_back({i, w});\n\
+    \        }\n\n        // \u5404\u9802\u70B9\u304B\u3089 DFS \u3057\u3066\u8DDD\
+    \u96E2\u3092\u6C42\u3081\u308B\n        std::vector<int> weights(n);\n       \
+    \ for (auto& w : weights) w = static_cast<int>(rng() % 21) - 10;\n        std::vector<long\
+    \ long> targets;\n        for (long long v = 0; v < n; v++) {\n            if\
+    \ (rng() % 3 == 0) targets.push_back(v);\n        }\n        std::vector<long\
+    \ long> ds = distance_sums(tree);\n        auto weighted_ds = distance_sums(tree,\
+    \ weights);\n        auto squares = squared_distance_sums(tree);\n        auto\
+    \ weighted_square_sums = squared_distance_sums(tree, weights);\n        auto nearest\
+    \ = nearest_node_dist(tree, targets);\n        auto farthest = farthest_node_dist(tree,\
+    \ targets);\n        auto nearest_with_vertex = nearest_node_dist_restore(tree,\
+    \ targets);\n        auto farthest_with_vertex = farthest_node_dist_restore(tree,\
+    \ targets);\n        auto all_farthest_counts = farthest_node_dist_with_count(tree);\n\
+    \        auto target_farthest_counts = farthest_node_dist_with_count(tree, targets);\n\
+    \        for (int s = 0; s < n; s++) {\n            std::vector<long long> dist(n);\n\
+    \            std::vector<bool> seen(n);\n            std::vector<int> stk = {s};\n\
+    \            seen[s] = true;\n            long long sum = 0, weighted_sum = 0,\
+    \ square_sum = 0, weighted_square_sum = 0;\n            while (!stk.empty()) {\n\
+    \                int u = stk.back();\n                stk.pop_back();\n      \
+    \          sum += dist[u];\n                weighted_sum += dist[u] * weights[u];\n\
+    \                square_sum += dist[u] * dist[u];\n                weighted_square_sum\
+    \ += dist[u] * dist[u] * weights[u];\n                for (auto [v, w] : adj[u])\
+    \ {\n                    if (!seen[v]) {\n                        seen[v] = true;\n\
     \                        dist[v] = dist[u] + w;\n                        stk.push_back(v);\n\
     \                    }\n                }\n            }\n            if (ds[s]\
-    \ != sum) ok = false;\n        }\n\n        // \u8FBA\u306E\u756A\u53F7\u3068\u9802\
-    \u70B9\u756A\u53F7\u3092 int \u3067\u53D7\u3051\u53D6\u308B\u95A2\u6570\u3067\u3082\
-    \u3001farthest_node_dist \u3068\u540C\u3058\u306B\u306A\u308B\n        std::vector<long\
-    \ long> far = rerooting_dp(\n            tree,\n            0LL,\n           \
-    \ [](long long a, long long b) { return std::max(a, b); },\n            [](long\
-    \ long x, long long c, int) { return x + c; },\n            [](long long a, int)\
-    \ { return a; });\n        if (far != farthest_node_dist(tree)) ok = false;\n\n\
-    \        // connected_subgraph_count: \u9802\u70B9\u96C6\u5408\u3092\u5168\u5217\
-    \u6319\u3057\u3001\u305D\u306E\u9802\u70B9\u3092\u542B\u3080\u9023\u7D50\u306A\
-    \u3082\u306E\u3092\u6570\u3048\u308B\n        std::vector<long long> cs = connected_subgraph_count<long\
-    \ long>(tree);\n        std::vector<long long> naive(n, 0);\n        for (int\
-    \ mask = 1; mask < (1 << n); mask++) {\n            int start = __builtin_ctz(mask);\n\
-    \            int seen = 1 << start;\n            std::vector<int> stk = {start};\n\
-    \            while (!stk.empty()) {\n                int u = stk.back();\n   \
-    \             stk.pop_back();\n                for (auto [v, w] : adj[u]) {\n\
-    \                    if ((mask >> v & 1) && !(seen >> v & 1)) {\n            \
-    \            seen |= 1 << v;\n                        stk.push_back(v);\n    \
-    \                }\n                }\n            }\n            if (seen !=\
-    \ mask) continue;\n            for (int v = 0; v < n; v++) {\n               \
-    \ if (mask >> v & 1) naive[v]++;\n            }\n        }\n        if (cs !=\
-    \ naive) ok = false;\n    }\n    if (ok) std::cout << \"Hello World\" << std::endl;\n\
-    }\n"
+    \ != sum || weighted_ds[s] != weighted_sum) ok = false;\n            if (squares[s]\
+    \ != square_sum || weighted_square_sums[s] != weighted_square_sum) ok = false;\n\
+    \            std::optional<long long> near, far;\n            long long near_vertex\
+    \ = -1, far_vertex = -1;\n            for (long long v : targets) {\n        \
+    \        if (!near || dist[v] < *near || (dist[v] == *near && v < near_vertex))\
+    \ {\n                    near = dist[v];\n                    near_vertex = v;\n\
+    \                }\n                if (!far || dist[v] > *far || (dist[v] ==\
+    \ *far && v < far_vertex)) {\n                    far = dist[v];\n           \
+    \         far_vertex = v;\n                }\n            }\n            if (nearest[s]\
+    \ != near || farthest[s] != far) ok = false;\n            auto check_target =\
+    \ [](const auto& restored, const auto& expected, long long v) {\n            \
+    \    if (!expected) return !restored;\n                return restored && restored->distance\
+    \ == *expected && restored->vertex == v;\n            };\n            if (!check_target(nearest_with_vertex[s],\
+    \ near, near_vertex) || !check_target(farthest_with_vertex[s], far, far_vertex))\
+    \ ok = false;\n            long long maximum = *std::max_element(dist.begin(),\
+    \ dist.end());\n            if (all_farthest_counts[s].distance != maximum ||\
+    \ all_farthest_counts[s].count != std::count(dist.begin(), dist.end(), maximum))\
+    \ ok = false;\n            const auto& target_count = target_farthest_counts[s];\n\
+    \            if (far) {\n                auto count = std::count_if(targets.begin(),\
+    \ targets.end(), [&](long long v) { return dist[v] == *far; });\n            \
+    \    if (!target_count || target_count->distance != *far || target_count->count\
+    \ != count) ok = false;\n            } else if (target_count) {\n            \
+    \    ok = false;\n            }\n        }\n\n        // \u9802\u70B9\u3068\u8FBA\
+    \u306E\u5BC4\u4E0E\u306E\u548C\u3092\u3001\u8FBA\u3092\u5916\u3057\u3066\u304B\
+    \u3089\u5168\u63A2\u7D22\u3059\u308B\n        auto score = [&](auto self, long\
+    \ long u, long long prev, long long blocked) -> long long {\n            long\
+    \ long total = u + 1;\n            for (const auto& e : tree[u]) {\n         \
+    \       if (e.dst == prev || e.id == blocked) continue;\n                total\
+    \ += e.cost * (e.id + 1) + self(self, e.dst, u, blocked);\n            }\n   \
+    \         return total;\n        };\n        auto cuts = rerooting_dp_with_edges<long\
+    \ long, RootedScore>(tree, 0, merge, addedge, addnode);\n        if (static_cast<long\
+    \ long>(cuts.edges.size()) != n - 1 || static_cast<long long>(cuts.vertices.size())\
+    \ != n) return 1;\n        for (int u = 0; u < n; u++) {\n            if (cuts.vertices[u].root\
+    \ != u || cuts.vertices[u].score != score(score, u, -1, -1)) ok = false;\n   \
+    \     }\n        for (const auto& e : tree.edges()) {\n            const auto&\
+    \ cut = cuts.edges[e.id];\n            if (cut.src != std::min(e.src, e.dst) ||\
+    \ cut.dst != std::max(e.src, e.dst)) return 1;\n            if (cut.src_dp.root\
+    \ != cut.src || cut.src_dp.score != score(score, cut.src, -1, e.id)) ok = false;\n\
+    \            if (cut.dst_dp.root != cut.dst || cut.dst_dp.score != score(score,\
+    \ cut.dst, -1, e.id)) ok = false;\n        }\n\n        // \u8FBA\u306E\u756A\u53F7\
+    \u3068\u9802\u70B9\u756A\u53F7\u3092 int \u3067\u53D7\u3051\u53D6\u308B\u95A2\u6570\
+    \u3067\u3082\u3001farthest_node_dist \u3068\u540C\u3058\u306B\u306A\u308B\n  \
+    \      std::vector<long long> far = rerooting_dp(\n            tree,\n       \
+    \     0LL,\n            [](long long a, long long b) { return std::max(a, b);\
+    \ },\n            [](long long x, long long c, int) { return x + c; },\n     \
+    \       [](long long a, int) { return a; });\n        if (far != farthest_node_dist(tree))\
+    \ ok = false;\n\n        // connected_subgraph_count: \u9802\u70B9\u96C6\u5408\
+    \u3092\u5168\u5217\u6319\u3057\u3001\u305D\u306E\u9802\u70B9\u3092\u542B\u3080\
+    \u9023\u7D50\u306A\u3082\u306E\u3092\u6570\u3048\u308B\n        std::vector<long\
+    \ long> cs = connected_subgraph_count<long long>(tree);\n        std::vector<long\
+    \ long> naive(n, 0);\n        for (int mask = 1; mask < (1 << n); mask++) {\n\
+    \            int start = __builtin_ctz(mask);\n            int seen = 1 << start;\n\
+    \            std::vector<int> stk = {start};\n            while (!stk.empty())\
+    \ {\n                int u = stk.back();\n                stk.pop_back();\n  \
+    \              for (auto [v, w] : adj[u]) {\n                    if ((mask >>\
+    \ v & 1) && !(seen >> v & 1)) {\n                        seen |= 1 << v;\n   \
+    \                     stk.push_back(v);\n                    }\n             \
+    \   }\n            }\n            if (seen != mask) continue;\n            for\
+    \ (int v = 0; v < n; v++) {\n                if (mask >> v & 1) naive[v]++;\n\
+    \            }\n        }\n        if (cs != naive) ok = false;\n\n        auto\
+    \ independent = maximum_weight_independent_set_by_vertex(tree, weights);\n   \
+    \     auto edges = tree.edges();\n        std::vector<long long> included(n, std::numeric_limits<long\
+    \ long>::lowest()), excluded(n);\n        for (int mask = 1; mask < (1 << n);\
+    \ mask++) {\n            if (std::any_of(edges.begin(), edges.end(), [&](const\
+    \ auto& e) { return (mask >> e.src & 1) && (mask >> e.dst & 1); })) continue;\n\
+    \            long long sum = 0;\n            for (int u = 0; u < n; u++) {\n \
+    \               if (mask >> u & 1) sum += weights[u];\n            }\n       \
+    \     for (int u = 0; u < n; u++) {\n                auto& best = (mask >> u &\
+    \ 1) ? included[u] : excluded[u];\n                best = std::max(best, sum);\n\
+    \            }\n        }\n        for (int u = 0; u < n; u++) {\n           \
+    \ if (independent[u].included != included[u] || independent[u].excluded != excluded[u])\
+    \ ok = false;\n        }\n\n        // \u8FBA\u96C6\u5408\u3092\u5168\u5217\u6319\
+    \u3057\u3001\u30DE\u30C3\u30C1\u30F3\u30B0\u306A\u3089\u8FBA\u306E\u63A1\u5426\
+    \u3054\u3068\u306B\u6700\u5927\u5024\u3092\u66F4\u65B0\u3059\u308B\n        long\
+    \ long m = tree.edge_count();\n        included.assign(m, std::numeric_limits<long\
+    \ long>::lowest());\n        excluded.assign(m, 0);\n        for (int mask = 1;\
+    \ mask < (1 << m); mask++) {\n            long long weight = 0;\n            int\
+    \ used = 0;\n            bool valid = true;\n            for (const auto& e :\
+    \ edges) {\n                if (!(mask >> e.id & 1)) continue;\n             \
+    \   int endpoints = (1 << e.src) | (1 << e.dst);\n                if (used & endpoints)\
+    \ {\n                    valid = false;\n                    break;\n        \
+    \        }\n                used |= endpoints;\n                weight += e.cost;\n\
+    \            }\n            if (!valid) continue;\n            for (long long\
+    \ id = 0; id < m; id++) {\n                auto& best = (mask >> id & 1) ? included[id]\
+    \ : excluded[id];\n                best = std::max(best, weight);\n          \
+    \  }\n        }\n        auto matching = maximum_weight_matching_by_edge(tree);\n\
+    \        if (static_cast<long long>(matching.size()) != m) return 1;\n       \
+    \ for (long long id = 0; id < m; id++) {\n            if (matching[id].included\
+    \ != included[id] || matching[id].excluded != excluded[id]) ok = false;\n    \
+    \    }\n    }\n    if (ok) std::cout << \"Hello World\" << std::endl;\n}\n"
+  code: "#define PROBLEM \"https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A\"\
+    \n\n// \u8DDD\u96E2\u548C\u30FB\u4E8C\u4E57\u548C\u30FB\u6307\u5B9A\u9802\u70B9\
+    \u3078\u306E\u8DDD\u96E2\u3001\u8FBA\u3092\u5207\u3063\u305F\u4E21\u5074\u306E\
+    \ DP\u3001\u9023\u7D50\u90E8\u5206\u30B0\u30E9\u30D5\u6570\u3001\u6700\u5927\u91CD\
+    \u307F\u72EC\u7ACB\u96C6\u5408\u3092\u611A\u76F4\u306A\u5B9F\u88C5\u3068\u6BD4\
+    \u8F03\u3059\u308B\n// \u6307\u5B9A\u9802\u70B9\u306E\u5FA9\u5143\u3001\u6700\u9060\
+    \u70B9\u306E\u500B\u6570\u3001\u5404\u8FBA\u3092\u4F7F\u3046\u5834\u5408\u30FB\
+    \u4F7F\u308F\u306A\u3044\u5834\u5408\u306E\u6700\u5927\u91CD\u307F\u30DE\u30C3\
+    \u30C1\u30F3\u30B0\u3082\u78BA\u8A8D\u3059\u308B\n// \u8FBA\u306E\u756A\u53F7\u3068\
+    \u9802\u70B9\u756A\u53F7\u3092 int \u3067\u53D7\u3051\u53D6\u308B\u95A2\u6570\u3092\
+    \u6E21\u3057\u3066\u3082\u4F7F\u3048\u308B\u3053\u3068\u3082\u78BA\u304B\u3081\
+    \u308B\n// \u554F\u984C\u306E\u5165\u529B\u306F\u4F7F\u308F\u305A\u3001\u3059\u3079\
+    \u3066\u4E00\u81F4\u3057\u305F\u3089 Hello World \u3092\u51FA\u529B\u3059\u308B\
+    \n\n#include \"../../../src/graph/rerooting-dp.hpp\"\n\n#include <algorithm>\n\
+    #include <iostream>\n#include <limits>\n#include <optional>\n#include <random>\n\
+    #include <vector>\n\nint main() {\n    std::mt19937_64 rng(314);\n    bool ok\
+    \ = true;\n    struct RootedScore {\n        long long score;\n        long long\
+    \ root;\n    };\n    auto merge = [](long long a, long long b) { return a + b;\
+    \ };\n    auto addedge = [](const RootedScore& x, long long cost, long long id)\
+    \ { return x.score + cost * (id + 1); };\n    auto addnode = [](long long x, long\
+    \ long u) { return RootedScore{x + u + 1, u}; };\n    auto empty = rerooting_dp_with_edges<long\
+    \ long, RootedScore>(Tree<>(0), 0, merge, addedge, addnode);\n    if (!empty.vertices.empty()\
+    \ || !empty.edges.empty()) ok = false;\n    const std::vector<int> no_weights;\n\
+    \    if (!distance_sums(Tree<>(0), no_weights).empty() || !maximum_weight_independent_set_by_vertex(Tree<>(0),\
+    \ no_weights).empty()) ok = false;\n    if (!squared_distance_sums(Tree<>(0)).empty()\
+    \ || !squared_distance_sums(Tree<>(0), no_weights).empty()) ok = false;\n    if\
+    \ (!nearest_node_dist(Tree<>(0), {}).empty() || !farthest_node_dist(Tree<>(0),\
+    \ {}).empty()) ok = false;\n    const std::vector<std::optional<long long>> no_distance(1);\n\
+    \    if (nearest_node_dist(Tree<>(1), {}) != no_distance || farthest_node_dist(Tree<>(1),\
+    \ {}) != no_distance) ok = false;\n    auto no_nearest = nearest_node_dist_restore(Tree<>(1),\
+    \ {});\n    auto no_farthest = farthest_node_dist_restore(Tree<>(1), {});\n  \
+    \  if (no_nearest.size() != 1 || no_nearest[0] || no_farthest.size() != 1 || no_farthest[0])\
+    \ ok = false;\n    if (!nearest_node_dist_restore(Tree<>(0), {}).empty() || !farthest_node_dist_restore(Tree<>(0),\
+    \ {}).empty()) ok = false;\n    if (!maximum_weight_matching_by_edge(Tree<>(0)).empty()\
+    \ || !maximum_weight_matching_by_edge(Tree<>(1)).empty()) ok = false;\n    if\
+    \ (!farthest_node_dist_with_count(Tree<>(0)).empty() || !farthest_node_dist_with_count(Tree<>(0),\
+    \ {}).empty()) ok = false;\n    auto no_farthest_count = farthest_node_dist_with_count(Tree<>(1),\
+    \ {});\n    if (no_farthest_count.size() != 1 || no_farthest_count[0]) ok = false;\n\
+    \n    Tree<> ties(3);\n    ties.add_edge(0, 2, 0);\n    ties.add_edge(0, 1, 0);\n\
+    \    auto nearest_tie = nearest_node_dist_restore(ties, {2, 1, 2});\n    auto\
+    \ farthest_tie = farthest_node_dist_restore(ties, {2, 1, 2});\n    auto all_tie_counts\
+    \ = farthest_node_dist_with_count(ties);\n    auto target_tie_counts = farthest_node_dist_with_count(ties,\
+    \ {2, 1, 2});\n    for (long long v = 0; v < ties.size(); v++) {\n        if (!nearest_tie[v]\
+    \ || nearest_tie[v]->vertex != 1 || nearest_tie[v]->distance != 0) ok = false;\n\
+    \        if (!farthest_tie[v] || farthest_tie[v]->vertex != 1 || farthest_tie[v]->distance\
+    \ != 0) ok = false;\n        if (all_tie_counts[v].distance != 0 || all_tie_counts[v].count\
+    \ != 3) ok = false;\n        if (!target_tie_counts[v] || target_tie_counts[v]->distance\
+    \ != 0 || target_tie_counts[v]->count != 2) ok = false;\n    }\n\n    Tree<> negative(2);\n\
+    \    negative.add_edge(0, 1, -1);\n    auto negative_count = farthest_node_dist_with_count(negative);\n\
+    \    auto negative_target_count = farthest_node_dist_with_count(negative, {1});\n\
+    \    if (negative_count[0].distance != 0 || negative_count[0].count != 1) ok =\
+    \ false;\n    if (!negative_target_count[0] || negative_target_count[0]->distance\
+    \ != -1 || negative_target_count[0]->count != 1) ok = false;\n\n    Tree<int>\
+    \ matching_path(4);\n    for (long long u = 0; u < 3; u++) matching_path.add_edge(u,\
+    \ u + 1, 2000000000);\n    auto big_matching = maximum_weight_matching_by_edge(matching_path);\n\
+    \    if (big_matching.size() != 3) return 1;\n    for (long long id = 0; id <\
+    \ 3; id++) {\n        if (big_matching[id].included != (id == 1 ? 2000000000LL\
+    \ : 4000000000LL)) ok = false;\n        if (big_matching[id].excluded != (id ==\
+    \ 1 ? 4000000000LL : 2000000000LL)) ok = false;\n    }\n\n    Tree<int> path(4);\n\
+    \    for (long long u = 0; u < 3; u++) path.add_edge(u, u + 1, 1000000000);\n\
+    \    std::vector<int> large_weights(4, 1500000000);\n    if (distance_sums(path,\
+    \ large_weights) != std::vector<long long>{9000000000000000000LL, 6000000000000000000LL,\
+    \ 6000000000000000000LL, 9000000000000000000LL}) ok = false;\n    using i128 =\
+    \ __int128_t;\n    const i128 unit = 1000000000000000000LL;\n    const std::vector<i128>\
+    \ expected_squares{14 * unit, 6 * unit, 6 * unit, 14 * unit};\n    if (squared_distance_sums<i128>(path)\
+    \ != expected_squares) ok = false;\n    auto weighted_squares = squared_distance_sums<i128>(path,\
+    \ large_weights);\n    for (long long v = 0; v < 4; v++) {\n        if (weighted_squares[v]\
+    \ != expected_squares[v] * large_weights[v]) ok = false;\n    }\n    if (nearest_node_dist(path,\
+    \ {3, 3}) != std::vector<std::optional<long long>>{3000000000LL, 2000000000LL,\
+    \ 1000000000LL, 0}) ok = false;\n    if (farthest_node_dist(path, {0, 3}) != std::vector<std::optional<long\
+    \ long>>{3000000000LL, 2000000000LL, 2000000000LL, 3000000000LL}) ok = false;\n\
+    \    for (auto [included, excluded] : maximum_weight_independent_set_by_vertex(path,\
+    \ large_weights)) {\n        if (included != 3000000000LL || excluded != 3000000000LL)\
+    \ ok = false;\n    }\n\n    for (int rep = 0; rep < 2000 && ok; rep++) {\n   \
+    \     int n = rng() % 10 + 1;\n        Tree<long long> tree(n);\n        std::vector<std::vector<std::pair<int,\
+    \ long long>>> adj(n);\n        for (int i = 1; i < n; i++) {\n            int\
+    \ p = rng() % i;\n            long long w = static_cast<long long>(rng() % 21)\
+    \ - 10;\n            if (rng() % 2) {\n                tree.add_edge(i, p, w);\n\
+    \            } else {\n                tree.add_edge(p, i, w);\n            }\n\
+    \            adj[i].push_back({p, w});\n            adj[p].push_back({i, w});\n\
+    \        }\n\n        // \u5404\u9802\u70B9\u304B\u3089 DFS \u3057\u3066\u8DDD\
+    \u96E2\u3092\u6C42\u3081\u308B\n        std::vector<int> weights(n);\n       \
+    \ for (auto& w : weights) w = static_cast<int>(rng() % 21) - 10;\n        std::vector<long\
+    \ long> targets;\n        for (long long v = 0; v < n; v++) {\n            if\
+    \ (rng() % 3 == 0) targets.push_back(v);\n        }\n        std::vector<long\
+    \ long> ds = distance_sums(tree);\n        auto weighted_ds = distance_sums(tree,\
+    \ weights);\n        auto squares = squared_distance_sums(tree);\n        auto\
+    \ weighted_square_sums = squared_distance_sums(tree, weights);\n        auto nearest\
+    \ = nearest_node_dist(tree, targets);\n        auto farthest = farthest_node_dist(tree,\
+    \ targets);\n        auto nearest_with_vertex = nearest_node_dist_restore(tree,\
+    \ targets);\n        auto farthest_with_vertex = farthest_node_dist_restore(tree,\
+    \ targets);\n        auto all_farthest_counts = farthest_node_dist_with_count(tree);\n\
+    \        auto target_farthest_counts = farthest_node_dist_with_count(tree, targets);\n\
+    \        for (int s = 0; s < n; s++) {\n            std::vector<long long> dist(n);\n\
+    \            std::vector<bool> seen(n);\n            std::vector<int> stk = {s};\n\
+    \            seen[s] = true;\n            long long sum = 0, weighted_sum = 0,\
+    \ square_sum = 0, weighted_square_sum = 0;\n            while (!stk.empty()) {\n\
+    \                int u = stk.back();\n                stk.pop_back();\n      \
+    \          sum += dist[u];\n                weighted_sum += dist[u] * weights[u];\n\
+    \                square_sum += dist[u] * dist[u];\n                weighted_square_sum\
+    \ += dist[u] * dist[u] * weights[u];\n                for (auto [v, w] : adj[u])\
+    \ {\n                    if (!seen[v]) {\n                        seen[v] = true;\n\
+    \                        dist[v] = dist[u] + w;\n                        stk.push_back(v);\n\
+    \                    }\n                }\n            }\n            if (ds[s]\
+    \ != sum || weighted_ds[s] != weighted_sum) ok = false;\n            if (squares[s]\
+    \ != square_sum || weighted_square_sums[s] != weighted_square_sum) ok = false;\n\
+    \            std::optional<long long> near, far;\n            long long near_vertex\
+    \ = -1, far_vertex = -1;\n            for (long long v : targets) {\n        \
+    \        if (!near || dist[v] < *near || (dist[v] == *near && v < near_vertex))\
+    \ {\n                    near = dist[v];\n                    near_vertex = v;\n\
+    \                }\n                if (!far || dist[v] > *far || (dist[v] ==\
+    \ *far && v < far_vertex)) {\n                    far = dist[v];\n           \
+    \         far_vertex = v;\n                }\n            }\n            if (nearest[s]\
+    \ != near || farthest[s] != far) ok = false;\n            auto check_target =\
+    \ [](const auto& restored, const auto& expected, long long v) {\n            \
+    \    if (!expected) return !restored;\n                return restored && restored->distance\
+    \ == *expected && restored->vertex == v;\n            };\n            if (!check_target(nearest_with_vertex[s],\
+    \ near, near_vertex) || !check_target(farthest_with_vertex[s], far, far_vertex))\
+    \ ok = false;\n            long long maximum = *std::max_element(dist.begin(),\
+    \ dist.end());\n            if (all_farthest_counts[s].distance != maximum ||\
+    \ all_farthest_counts[s].count != std::count(dist.begin(), dist.end(), maximum))\
+    \ ok = false;\n            const auto& target_count = target_farthest_counts[s];\n\
+    \            if (far) {\n                auto count = std::count_if(targets.begin(),\
+    \ targets.end(), [&](long long v) { return dist[v] == *far; });\n            \
+    \    if (!target_count || target_count->distance != *far || target_count->count\
+    \ != count) ok = false;\n            } else if (target_count) {\n            \
+    \    ok = false;\n            }\n        }\n\n        // \u9802\u70B9\u3068\u8FBA\
+    \u306E\u5BC4\u4E0E\u306E\u548C\u3092\u3001\u8FBA\u3092\u5916\u3057\u3066\u304B\
+    \u3089\u5168\u63A2\u7D22\u3059\u308B\n        auto score = [&](auto self, long\
+    \ long u, long long prev, long long blocked) -> long long {\n            long\
+    \ long total = u + 1;\n            for (const auto& e : tree[u]) {\n         \
+    \       if (e.dst == prev || e.id == blocked) continue;\n                total\
+    \ += e.cost * (e.id + 1) + self(self, e.dst, u, blocked);\n            }\n   \
+    \         return total;\n        };\n        auto cuts = rerooting_dp_with_edges<long\
+    \ long, RootedScore>(tree, 0, merge, addedge, addnode);\n        if (static_cast<long\
+    \ long>(cuts.edges.size()) != n - 1 || static_cast<long long>(cuts.vertices.size())\
+    \ != n) return 1;\n        for (int u = 0; u < n; u++) {\n            if (cuts.vertices[u].root\
+    \ != u || cuts.vertices[u].score != score(score, u, -1, -1)) ok = false;\n   \
+    \     }\n        for (const auto& e : tree.edges()) {\n            const auto&\
+    \ cut = cuts.edges[e.id];\n            if (cut.src != std::min(e.src, e.dst) ||\
+    \ cut.dst != std::max(e.src, e.dst)) return 1;\n            if (cut.src_dp.root\
+    \ != cut.src || cut.src_dp.score != score(score, cut.src, -1, e.id)) ok = false;\n\
+    \            if (cut.dst_dp.root != cut.dst || cut.dst_dp.score != score(score,\
+    \ cut.dst, -1, e.id)) ok = false;\n        }\n\n        // \u8FBA\u306E\u756A\u53F7\
+    \u3068\u9802\u70B9\u756A\u53F7\u3092 int \u3067\u53D7\u3051\u53D6\u308B\u95A2\u6570\
+    \u3067\u3082\u3001farthest_node_dist \u3068\u540C\u3058\u306B\u306A\u308B\n  \
+    \      std::vector<long long> far = rerooting_dp(\n            tree,\n       \
+    \     0LL,\n            [](long long a, long long b) { return std::max(a, b);\
+    \ },\n            [](long long x, long long c, int) { return x + c; },\n     \
+    \       [](long long a, int) { return a; });\n        if (far != farthest_node_dist(tree))\
+    \ ok = false;\n\n        // connected_subgraph_count: \u9802\u70B9\u96C6\u5408\
+    \u3092\u5168\u5217\u6319\u3057\u3001\u305D\u306E\u9802\u70B9\u3092\u542B\u3080\
+    \u9023\u7D50\u306A\u3082\u306E\u3092\u6570\u3048\u308B\n        std::vector<long\
+    \ long> cs = connected_subgraph_count<long long>(tree);\n        std::vector<long\
+    \ long> naive(n, 0);\n        for (int mask = 1; mask < (1 << n); mask++) {\n\
+    \            int start = __builtin_ctz(mask);\n            int seen = 1 << start;\n\
+    \            std::vector<int> stk = {start};\n            while (!stk.empty())\
+    \ {\n                int u = stk.back();\n                stk.pop_back();\n  \
+    \              for (auto [v, w] : adj[u]) {\n                    if ((mask >>\
+    \ v & 1) && !(seen >> v & 1)) {\n                        seen |= 1 << v;\n   \
+    \                     stk.push_back(v);\n                    }\n             \
+    \   }\n            }\n            if (seen != mask) continue;\n            for\
+    \ (int v = 0; v < n; v++) {\n                if (mask >> v & 1) naive[v]++;\n\
+    \            }\n        }\n        if (cs != naive) ok = false;\n\n        auto\
+    \ independent = maximum_weight_independent_set_by_vertex(tree, weights);\n   \
+    \     auto edges = tree.edges();\n        std::vector<long long> included(n, std::numeric_limits<long\
+    \ long>::lowest()), excluded(n);\n        for (int mask = 1; mask < (1 << n);\
+    \ mask++) {\n            if (std::any_of(edges.begin(), edges.end(), [&](const\
+    \ auto& e) { return (mask >> e.src & 1) && (mask >> e.dst & 1); })) continue;\n\
+    \            long long sum = 0;\n            for (int u = 0; u < n; u++) {\n \
+    \               if (mask >> u & 1) sum += weights[u];\n            }\n       \
+    \     for (int u = 0; u < n; u++) {\n                auto& best = (mask >> u &\
+    \ 1) ? included[u] : excluded[u];\n                best = std::max(best, sum);\n\
+    \            }\n        }\n        for (int u = 0; u < n; u++) {\n           \
+    \ if (independent[u].included != included[u] || independent[u].excluded != excluded[u])\
+    \ ok = false;\n        }\n\n        // \u8FBA\u96C6\u5408\u3092\u5168\u5217\u6319\
+    \u3057\u3001\u30DE\u30C3\u30C1\u30F3\u30B0\u306A\u3089\u8FBA\u306E\u63A1\u5426\
+    \u3054\u3068\u306B\u6700\u5927\u5024\u3092\u66F4\u65B0\u3059\u308B\n        long\
+    \ long m = tree.edge_count();\n        included.assign(m, std::numeric_limits<long\
+    \ long>::lowest());\n        excluded.assign(m, 0);\n        for (int mask = 1;\
+    \ mask < (1 << m); mask++) {\n            long long weight = 0;\n            int\
+    \ used = 0;\n            bool valid = true;\n            for (const auto& e :\
+    \ edges) {\n                if (!(mask >> e.id & 1)) continue;\n             \
+    \   int endpoints = (1 << e.src) | (1 << e.dst);\n                if (used & endpoints)\
+    \ {\n                    valid = false;\n                    break;\n        \
+    \        }\n                used |= endpoints;\n                weight += e.cost;\n\
+    \            }\n            if (!valid) continue;\n            for (long long\
+    \ id = 0; id < m; id++) {\n                auto& best = (mask >> id & 1) ? included[id]\
+    \ : excluded[id];\n                best = std::max(best, weight);\n          \
+    \  }\n        }\n        auto matching = maximum_weight_matching_by_edge(tree);\n\
+    \        if (static_cast<long long>(matching.size()) != m) return 1;\n       \
+    \ for (long long id = 0; id < m; id++) {\n            if (matching[id].included\
+    \ != included[id] || matching[id].excluded != excluded[id]) ok = false;\n    \
+    \    }\n    }\n    if (ok) std::cout << \"Hello World\" << std::endl;\n}\n"
   dependsOn:
   - src/graph/rerooting-dp.hpp
   - src/graph/tree.hpp
@@ -498,7 +1027,7 @@ data:
   isVerificationFile: true
   path: test/unittest/graph/rerooting-dp.test.cpp
   requiredBy: []
-  timestamp: '2026-11-09 05:14:57+09:00'
+  timestamp: '2026-11-27 17:49:13+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/unittest/graph/rerooting-dp.test.cpp

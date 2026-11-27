@@ -98,8 +98,8 @@ data:
   timestamp: '2026-11-03 08:30:39+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/yosupo/graph/chromatic-number.2.test.cpp
   - test/unittest/dp/set-cover.test.cpp
+  - test/yosupo/graph/chromatic-number.2.test.cpp
 documentation_of: src/dp/set-cover.hpp
 layout: document
 title: "\u96C6\u5408\u306E\u88AB\u8986 (\u4F7F\u3063\u3066\u3088\u3044\u96C6\u5408\

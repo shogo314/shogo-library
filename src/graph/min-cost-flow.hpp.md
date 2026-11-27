@@ -237,8 +237,8 @@ data:
   timestamp: '2026-10-22 13:41:47+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/graph/min-cost-flow.test.cpp
   - test/aoj/grl/grl-6-b.test.cpp
+  - test/unittest/graph/min-cost-flow.test.cpp
 documentation_of: src/graph/min-cost-flow.hpp
 layout: document
 title: "\u6700\u5C0F\u8CBB\u7528\u6D41 (primal-dual \u6CD5)"

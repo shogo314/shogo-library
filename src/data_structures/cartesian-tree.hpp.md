@@ -79,8 +79,8 @@ data:
   timestamp: '2026-10-23 19:15:30+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/yosupo/tree/cartesian-tree.test.cpp
   - test/unittest/data_structures/cartesian-tree.test.cpp
+  - test/yosupo/tree/cartesian-tree.test.cpp
 documentation_of: src/data_structures/cartesian-tree.hpp
 layout: document
 title: "Cartesian \u6728"

@@ -852,8 +852,8 @@ data:
   timestamp: '2026-11-16 21:26:45+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/yosupo/data_structure/static-rectangle-add-rectangle-sum.test.cpp
   - test/unittest/offline/static-rectangle-add-rectangle-sum.test.cpp
+  - test/yosupo/data_structure/static-rectangle-add-rectangle-sum.test.cpp
 documentation_of: src/offline/static-rectangle-add-rectangle-sum.hpp
 layout: document
 title: "\u30AA\u30D5\u30E9\u30A4\u30F3\u306E\u9577\u65B9\u5F62\u52A0\u7B97\u30FB\u9577\

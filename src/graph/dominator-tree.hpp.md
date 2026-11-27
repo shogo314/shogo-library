@@ -209,8 +209,8 @@ data:
   timestamp: '2026-11-09 05:14:57+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/yosupo/graph/dominatortree.test.cpp
   - test/unittest/graph/dominator-tree.test.cpp
+  - test/yosupo/graph/dominatortree.test.cpp
 documentation_of: src/graph/dominator-tree.hpp
 layout: document
 title: "\u652F\u914D\u6728"

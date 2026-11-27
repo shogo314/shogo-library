@@ -1287,8 +1287,8 @@ data:
   timestamp: '2026-11-10 04:55:25+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/yosupo/polynomial/polynomial-root-finding.test.cpp
   - test/unittest/math/polynomial-roots.test.cpp
+  - test/yosupo/polynomial/polynomial-root-finding.test.cpp
 documentation_of: src/math/polynomial-roots.hpp
 layout: document
 title: "\u591A\u9805\u5F0F\u306E\u6839 (Cantor-Zassenhaus \u6CD5)"

@@ -364,10 +364,10 @@ data:
   timestamp: '2026-11-10 04:55:25+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/yosupo/data_structure/segment-add-get-min.test.cpp
-  - test/yosupo/data_structure/line-add-get-min.1.test.cpp
-  - test/yosupo/data_structure/line-add-get-min.2.test.cpp
   - test/unittest/data_structures/convex-hull-trick.test.cpp
+  - test/yosupo/data_structure/line-add-get-min.1.test.cpp
+  - test/yosupo/data_structure/segment-add-get-min.test.cpp
+  - test/yosupo/data_structure/line-add-get-min.2.test.cpp
 documentation_of: src/data_structures/convex-hull-trick.hpp
 layout: document
 title: Convex Hull Trick

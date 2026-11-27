@@ -473,9 +473,9 @@ data:
   timestamp: '2026-11-10 04:55:25+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/yosupo/geo/manhattanmst.test.cpp
   - test/unittest/geometry/manhattan-mst.test.cpp
   - test/unittest/geometry/manhattan.test.cpp
+  - test/yosupo/geo/manhattanmst.test.cpp
 documentation_of: src/geometry/manhattan.hpp
 layout: document
 title: "\u30DE\u30F3\u30CF\u30C3\u30BF\u30F3\u8DDD\u96E2 (\u6700\u8FD1\u70B9\u5BFE\

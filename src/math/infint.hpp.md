@@ -310,8 +310,8 @@ data:
   timestamp: '2026-10-14 11:44:51+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/math/infint.test.cpp
   - test/aoj/grl/grl-1-c.1.test.cpp
+  - test/unittest/math/infint.test.cpp
 documentation_of: src/math/infint.hpp
 layout: document
 title: "inf \u3092\u6301\u3064\u6574\u6570\u578B"

@@ -298,8 +298,8 @@ data:
   timestamp: '2026-11-03 08:22:07+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/yosupo/string/longest-common-substring.test.cpp
   - test/unittest/string/longest-common-substring.test.cpp
+  - test/yosupo/string/longest-common-substring.test.cpp
 documentation_of: src/string/longest-common-substring.hpp
 layout: document
 title: "\u6700\u9577\u5171\u901A\u90E8\u5206\u6587\u5B57\u5217\u3068\u3001\u6700\u9577\

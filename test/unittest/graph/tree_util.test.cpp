@@ -8,6 +8,7 @@
 // rooted_tree_isomorphism: 部分木の括弧列による正規形と比べる
 // prufer_code / prufer_code_decode: 既知の Prüfer 列と比べ、小さい木の符号を全探索して往復変換する
 // tree_equal / tree_isomorphic: 辺集合の一致と頂点番号の全順列による判定と比べる
+// tree_canonical_form / tree_isomorphic_restore: 括弧列の愚直な構築と同型写像の検証
 // 問題の入力は使わず、すべて一致したら Hello World を出力する
 
 #include "../../../src/graph/tree_util.hpp"
@@ -171,6 +172,30 @@ int main() {
     auto path = prufer_code_decode({0, 1});
     if (tree_equal(star, renamed_star) || !tree_isomorphic(star, renamed_star) || tree_isomorphic(star, path)) ok = false;
 
+    auto empty_mapping = tree_isomorphic_restore(Tree<>(0), Tree<>(0));
+    auto single_mapping = tree_isomorphic_restore(Tree<>(1), Tree<int>(1));
+    if (!empty_mapping || !empty_mapping->mapping.empty() || !single_mapping || single_mapping->mapping != std::vector<long long>{0}) ok = false;
+    if (tree_isomorphic_restore(Tree<>(1), Tree<>(2))) ok = false;
+    if (tree_canonical_form(Tree<>(0)) != TreeCanonicalForm{0, ""}) ok = false;
+    if (tree_canonical_form(star) != TreeCanonicalForm{1, "(()()())"}) ok = false;
+    if (tree_canonical_form(prufer_code_decode({})) != TreeCanonicalForm{2, "(()())"}) ok = false;
+    if (tree_canonical_form(prufer_code_decode({0})) != TreeCanonicalForm{1, "(()())"}) ok = false;
+
+    auto valid_mapping = [](const auto& a, const auto& b, const TreeIsomorphism& iso) {
+        long long n = a.size();
+        if (static_cast<long long>(iso.mapping.size()) != n) return false;
+        std::vector<bool> used(n);
+        for (long long v : iso.mapping) {
+            if (v < 0 || v >= n || used[v]) return false;
+            used[v] = true;
+        }
+        for (const auto& e : a.edges()) {
+            const auto& adj = b[iso.mapping[e.src]];
+            if (std::none_of(adj.begin(), adj.end(), [&](const auto& f) { return f.dst == iso.mapping[e.dst]; })) return false;
+        }
+        return true;
+    };
+
     Tree<signed char> long_path(260);
     Tree<> reversed_path(260);
     for (long long v = 1; v < 260; v++) {
@@ -191,6 +216,31 @@ int main() {
         Tree<int> renamed(n);
         for (const auto& e : a.edges()) renamed.add_edge(perm[e.src], perm[e.dst], -3);
         if (!tree_isomorphic(a, renamed)) ok = false;
+        auto restored = tree_isomorphic_restore(a, renamed);
+        if (!restored || !valid_mapping(a, renamed, *restored)) ok = false;
+        auto form = tree_canonical_form(a);
+        if (form != tree_canonical_form(renamed)) ok = false;
+
+        auto parentheses = [&](auto self, long long v, long long parent) -> std::string {
+            std::vector<std::string> children;
+            for (const auto& e : a[v]) {
+                if (e.dst != parent) children.push_back(self(self, e.dst, v));
+            }
+            std::sort(children.begin(), children.end());
+            std::string result = "(";
+            for (const auto& child : children) result += child;
+            return result + ')';
+        };
+        auto center = tree_center(a);
+        std::string expected;
+        if (center.size() == 1) {
+            expected = parentheses(parentheses, center[0], -1);
+        } else {
+            auto left = parentheses(parentheses, center[0], center[1]), right = parentheses(parentheses, center[1], center[0]);
+            if (left > right) std::swap(left, right);
+            expected = "(" + left + right + ")";
+        }
+        if (form.center_count != static_cast<long long>(center.size()) || form.parentheses != expected) ok = false;
 
         for (auto& v : code) v = rng() % n;
         auto b = prufer_code_decode(code);
@@ -207,6 +257,9 @@ int main() {
             isomorphic = same_edges();
         } while (!isomorphic && std::next_permutation(perm.begin(), perm.end()));
         if (tree_isomorphic(a, b) != isomorphic) ok = false;
+        if ((form == tree_canonical_form(b)) != isomorphic) ok = false;
+        restored = tree_isomorphic_restore(a, b);
+        if (restored.has_value() != isomorphic || (restored && !valid_mapping(a, b, *restored))) ok = false;
     }
     if (ok) std::cout << "Hello World" << '\n';
 }

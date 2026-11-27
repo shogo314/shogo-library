@@ -21,6 +21,11 @@ auto a = prufer_code_decode({0, 0});     // 中心が 0 の星型
 auto b = prufer_code_decode({1, 1});     // 中心が 1 の星型
 bool equal = tree_equal(a, b);          // false
 bool isomorphic = tree_isomorphic(a, b); // true
+auto [center_count, parentheses] = tree_canonical_form(a); // 1, "(()()())"
+auto iso = tree_isomorphic_restore(a, b);
+if (iso) {
+    long long v = iso->mapping[0]; // 1
+}
 ```
 
 Prüfer 列は、番号が最小の葉を取り除いてその隣接頂点の番号を記録する操作を、残り 2 頂点になるまで繰り返して作ります。頂点数が 2 の木は空の列に対応します。
@@ -38,6 +43,8 @@ Prüfer 列は、番号が最小の葉を取り除いてその隣接頂点の番
 | `prufer_code_decode(code)` | 長さ $n - 2$ で、各要素が $[0, n)$ に入る Prüfer 列から、頂点数 $n$ の `Tree<>` を復元する。各辺の重みは 1 | $O(n)$ |
 | `tree_equal(a, b)` | 頂点数が同じで、同じ番号の頂点間に同じ無向辺があるか | $O(n)$ |
 | `tree_isomorphic(a, b)` | 頂点番号を付け替えて `a` と `b` の無向辺を一致させられるか | $O(n \log n)$ |
+| `tree_canonical_form(tree)` | 根なし木の正規形 `TreeCanonicalForm` (`center_count` と `parentheses`)。同型な木の正規形は等しい。比較や `std::map` のキーに使える | $O(n \log n)$ |
+| `tree_isomorphic_restore(a, b)` | `a` の各頂点を `b` の対応する頂点に写す `TreeIsomorphism` (`mapping`) を 1 つ返す。同型でなければ `std::nullopt` | $O(n \log n)$ |
 
 `tree_diameter`・`tree_diameter_restore` は辺の重みが非負であることを仮定します。
 
@@ -46,6 +53,8 @@ Prüfer 列は、番号が最小の葉を取り除いてその隣接頂点の番
 `rooted_tree_isomorphism` の分類番号は呼び出しごとに振り直します。2 つの根付き木を比べるときは、新しい頂点を 1 つ足して両方の根をその子にした 1 つの木で呼び、2 つの根の番号を比べます。
 
 `tree_equal` と `tree_isomorphic` は辺の重みと追加順を無視し、空の木どうしや 1 頂点の木どうしには `true` を返します。
+
+正規形では中心が 1 つならその頂点を根にし、中心が 2 つならその間の辺に仮の根を挿入します。葉を `()` とし、各頂点で子の括弧列を辞書順に連結して括弧で囲みます。中心の個数も含めて比較します。辺の重みと追加順は使いません。空の木の正規形は中心数 0 と空文字列で、空の木どうしの頂点対応は空の列です。
 
 ## 関連
 

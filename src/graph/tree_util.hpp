@@ -8,9 +8,14 @@
 #include <algorithm>
 #include <cassert>
 #include <map>
+#include <optional>
+#include <string>
 #include <tuple>
 #include <utility>
 #include <vector>
+#if __cplusplus >= 202002L
+#include <compare>
+#endif
 
 #include "tree.hpp"
 
@@ -300,6 +305,111 @@ bool tree_equal(const Tree<CostA>& a, const Tree<CostB>& b) {
     return prufer_code(a) == prufer_code(b);
 }
 
+/** @brief ラベルを無視した木の正規形 */
+struct TreeCanonicalForm {
+    long long center_count;   //!< 中心の個数 (空の木では 0)
+    std::string parentheses;  //!< 正規化した括弧列 (空の木では空文字列)
+
+#if __cplusplus >= 202002L
+    auto operator<=>(const TreeCanonicalForm&) const = default;
+#else
+    bool operator==(const TreeCanonicalForm& other) const { return std::tie(center_count, parentheses) == std::tie(other.center_count, other.parentheses); }
+    bool operator!=(const TreeCanonicalForm& other) const { return !(*this == other); }
+    bool operator<(const TreeCanonicalForm& other) const { return std::tie(center_count, parentheses) < std::tie(other.center_count, other.parentheses); }
+#endif
+};
+
+namespace internal_tree_util {
+
+template <typename Cost>
+TreeCanonicalForm canonical_form(const Tree<Cost>& tree, std::vector<long long>* preorder = nullptr) {
+    const long long n = tree.size();
+    if (n == 0) return {0, {}};
+    const auto center = tree_center(tree);
+    const bool split = center.size() == 2;
+    const long long root = split ? n : center.front(), nodes = n + split;
+    std::vector<std::vector<long long>> children(nodes);
+    std::vector<long long> parent(nodes, -1), order = {root}, layer = {0};
+    order.reserve(nodes);
+    if (split) {
+        children[root] = center;
+        // 中心間の辺を元の木でたどらないようにする
+        parent[center[0]] = center[1];
+        parent[center[1]] = center[0];
+        order.insert(order.end(), center.begin(), center.end());
+        layer.push_back(1);
+    }
+    for (long long i = layer.back(); i < nodes;) {
+        const long long end = order.size();
+        assert(i < end);
+        for (; i < end; i++) {
+            long long u = order[i];
+            for (const auto& e : tree[u]) {
+                if (e.dst == parent[u]) continue;
+                parent[e.dst] = u;
+                children[u].push_back(e.dst);
+                order.push_back(e.dst);
+            }
+        }
+        layer.push_back(end);
+    }
+
+    // 同じ深さの部分木に、括弧列の辞書順で順位を付ける
+    std::vector<long long> rank(nodes);
+    for (long long d = static_cast<long long>(layer.size()) - 2; d >= 0; d--) {
+        const long long begin = layer[d], end = layer[d + 1];
+        std::map<std::vector<long long>, std::vector<long long>> groups;
+        for (long long i = begin; i < end; i++) {
+            long long u = order[i];
+            auto& c = children[u];
+            std::sort(c.begin(), c.end(), [&](long long a, long long b) { return std::tie(rank[a], a) < std::tie(rank[b], b); });
+            if (begin + 1 == end) continue;
+            std::vector<long long> key;
+            key.reserve(c.size() + 1);
+            for (long long v : c) key.push_back(rank[v]);
+            // 子が続く '(' は親を閉じる ')' より小さいので、終端には最大の値を使う
+            key.push_back(nodes);
+            groups[std::move(key)].push_back(u);
+        }
+        long long r = 0;
+        for (const auto& group : groups) {
+            for (long long u : group.second) rank[u] = r;
+            ++r;
+        }
+    }
+
+    std::string parentheses;
+    parentheses.reserve(2 * nodes);
+    if (preorder) preorder->reserve(n);
+    std::vector<long long> stack = {root};
+    while (!stack.empty()) {
+        long long u = stack.back();
+        stack.pop_back();
+        if (u == -1) {
+            parentheses.push_back(')');
+            continue;
+        }
+        parentheses.push_back('(');
+        if (preorder && u < n) preorder->push_back(u);
+        stack.push_back(-1);
+        stack.insert(stack.end(), children[u].rbegin(), children[u].rend());
+    }
+    return {static_cast<long long>(center.size()), std::move(parentheses)};
+}
+
+}  // namespace internal_tree_util
+
+/**
+ * @brief 根なし木の正規形を求める O(n log n)
+ *
+ * 中心が 1 つならそこを根にし、2 つなら中心間の辺に仮の根を挿入する。
+ * 子の括弧列を辞書順に並べた根の括弧列と、中心の個数を返す。同型な木の正規形は一致する
+ */
+template <typename Cost>
+TreeCanonicalForm tree_canonical_form(const Tree<Cost>& tree) {
+    return internal_tree_util::canonical_form(tree);
+}
+
 /**
  * @brief 頂点番号を付け替えて無向辺の集合を一致させられるか判定する O(n log n)
  *
@@ -310,24 +420,28 @@ bool tree_isomorphic(const Tree<CostA>& a, const Tree<CostB>& b) {
     const long long n = a.size();
     if (n != b.size()) return false;
     if (n <= 2) return tree_equal(a, b);
+    return tree_canonical_form(a) == tree_canonical_form(b);
+}
 
-    const long long root_a = 2 * n, root_b = root_a + 1, root = root_b + 1;
-    Tree<> combined(root + 1);
-    auto append = [&](const auto& tree, long long offset, long long subtree_root) {
-        auto center = tree_center(tree);
-        long long left = center.front(), right = center.back();
-        for (long long u = 0; u < n; u++) {
-            for (const auto& e : tree[u]) {
-                // 中心が 2 つなら、その間の辺を仮の根で分割する
-                if (u < e.dst && (u != left || e.dst != right)) combined.add_edge(offset + u, offset + e.dst);
-            }
-        }
-        combined.add_edge(subtree_root, offset + left);
-        if (left != right) combined.add_edge(subtree_root, offset + right);
-        combined.add_edge(root, subtree_root);
-    };
-    append(a, 0, root_a);
-    append(b, n, root_b);
-    auto id = rooted_tree_isomorphism(combined, root);
-    return id[root_a] == id[root_b];
+/** @brief 2 本の木の同型写像 */
+struct TreeIsomorphism {
+    std::vector<long long> mapping;  //!< a の頂点 v に対応する b の頂点は mapping[v]
+};
+
+/**
+ * @brief 2 本の木の同型写像を 1 つ求める O(n log n)
+ *
+ * 同型でなければ std::nullopt。空の木どうしなら空の写像。辺の重みと追加順は使わない
+ */
+template <typename CostA, typename CostB>
+std::optional<TreeIsomorphism> tree_isomorphic_restore(const Tree<CostA>& a, const Tree<CostB>& b) {
+    const long long n = a.size();
+    if (n != b.size()) return std::nullopt;
+    std::vector<long long> order_a, order_b;
+    auto form_a = internal_tree_util::canonical_form(a, &order_a);
+    auto form_b = internal_tree_util::canonical_form(b, &order_b);
+    if (form_a != form_b) return std::nullopt;
+    std::vector<long long> mapping(n);
+    for (long long i = 0; i < n; i++) mapping[order_a[i]] = order_b[i];
+    return TreeIsomorphism{std::move(mapping)};
 }

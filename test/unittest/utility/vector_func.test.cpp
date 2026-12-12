@@ -55,6 +55,26 @@ int main() {
             check(x == expect, "v += w");
         }
 
+        // 要素ごとの差 (短い方は 0 で埋める)
+        {
+            std::vector<long long> expect(std::max(n, m));
+            for (int i = 0; i < static_cast<int>(expect.size()); i++) expect[i] = (i < n ? a[i] : 0) - (i < m ? b[i] : 0);
+            std::vector<int> small(b.begin(), b.end());
+            check(a - small == expect, "v - w");
+            std::vector<long long> x = a;
+            check(&(x -= small) == &x && x == expect, "v -= w");
+        }
+
+        // スカラーとの差
+        {
+            std::vector<long long> right = a, left = a;
+            for (auto& e : right) e -= c;
+            for (auto& e : left) e = c - e;
+            check(a - c == right && c - a == left, "v - c, c - v");
+            std::vector<long long> x = a;
+            check(&(x -= c) == &x && x == right, "v -= c");
+        }
+
         // 要素ごとの積 (どちらかにない位置は 0)
         {
             std::vector<long long> expect(std::max(n, m));

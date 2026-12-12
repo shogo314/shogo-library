@@ -8,6 +8,7 @@ documentation_of: //src/utility/vector_func.hpp
 ```cpp
 std::vector<int> a = {1, 2, 3};
 a--;                              // 0-indexed にする: {0, 1, 2}
+auto d = a - std::vector<int>{1, 0, 2, 3};  // {-1, 1, 0, -3}
 auto s = cumulative_sum(a);       // {0, 0, 1, 3}
 auto b = a | 2;                   // {0, 1, 2, 0, 1, 2}
 auto idx = argsort(a, std::greater<>());  // 値の降順に並べた添字: {2, 1, 0}
@@ -32,8 +33,11 @@ auto c = select(a, idx);          // {2, 1, 0}
 |---|---|---|
 | `++v`、`v++`、`--v`、`v--` | 全要素を ±1 (入力の 1-indexed を 0-indexed に直すときなど) | $O(n)$ |
 | `v + x`、`x + v`、`v += x` | 全要素に `x` を足す | $O(n)$ |
+| `v - x`、`v -= x` | 全要素から `x` を引く | $O(n)$ |
+| `x - v` | `x` からそれぞれの要素を引く | $O(n)$ |
 | `v * x`、`x * v`、`v *= x` | 全要素に `x` を掛ける | $O(n)$ |
 | `v + w`、`v += w` | 要素ごとの和 (短い方は 0 で埋める) | $O(\max(n, m))$ |
+| `v - w`、`v -= w` | 要素ごとの差 (短い方は 0 で埋める) | $O(\max(n, m))$ |
 | `v * w`、`v *= w` | 要素ごとの積 (長い方の余りは 0 になる) | $O(\max(n, m))$ |
 | `v |= w` | `w` を末尾に連結 (`extend` と同じ) | $O(m)$ |
 | `v | k`、`k | v`、`v |= k` | `v` を `k` 回繰り返す (`k` は 0 以上。負なら assert で落ちる) | $O(nk)$ |

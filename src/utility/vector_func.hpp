@@ -172,6 +172,72 @@ template <typename T, typename U>
 #else
 template <typename T, typename U, ENABLE_IF_T(std::is_convertible_v<U, T>)>
 #endif
+inline std::vector<T>& operator-=(std::vector<T>& v1, const std::vector<U>& v2) {
+    if (v2.size() > v1.size()) {
+        v1.resize(v2.size());
+    }
+    const long long n = v2.size();
+    for (long long i = 0; i < n; i++) {
+        v1[i] -= v2[i];
+    }
+    return v1;
+}
+
+#if __cplusplus >= 202002L
+template <typename T, typename U>
+    requires(std::convertible_to<U, T>)
+#else
+template <typename T, typename U, ENABLE_IF_T(std::is_convertible_v<U, T>)>
+#endif
+inline std::vector<T> operator-(const std::vector<T>& v1, const std::vector<U>& v2) {
+    std::vector<T> res(v1);
+    return res -= v2;
+}
+
+#if __cplusplus >= 202002L
+template <typename T, typename U>
+    requires(std::convertible_to<U, T>)
+#else
+template <typename T, typename U, ENABLE_IF_T(std::is_convertible_v<U, T>)>
+#endif
+inline std::vector<T>& operator-=(std::vector<T>& v, const U& u) {
+    for (T& e : v) {
+        e -= u;
+    }
+    return v;
+}
+
+#if __cplusplus >= 202002L
+template <typename T, typename U>
+    requires(std::convertible_to<U, T>)
+#else
+template <typename T, typename U, ENABLE_IF_T(std::is_convertible_v<U, T>)>
+#endif
+inline std::vector<T> operator-(const std::vector<T>& v, const U& u) {
+    std::vector<T> res(v);
+    return res -= u;
+}
+
+#if __cplusplus >= 202002L
+template <typename T, typename U>
+    requires(std::convertible_to<U, T>)
+#else
+template <typename T, typename U, ENABLE_IF_T(std::is_convertible_v<U, T>)>
+#endif
+inline std::vector<T> operator-(const U& u, const std::vector<T>& v) {
+    std::vector<T> res(v);
+    for (T& e : res) {
+        e = u - e;
+    }
+    return res;
+}
+
+#if __cplusplus >= 202002L
+template <typename T, typename U>
+    requires(std::convertible_to<U, T>)
+#else
+template <typename T, typename U, ENABLE_IF_T(std::is_convertible_v<U, T>)>
+#endif
 inline std::vector<T>& operator*=(std::vector<T>& v1, const std::vector<U>& v2) {
     if (v2.size() > v1.size()) {
         v1.resize(v2.size());

@@ -919,13 +919,35 @@ data:
     \    return res += u;\n}\n\n#if __cplusplus >= 202002L\ntemplate <typename T,\
     \ typename U>\n    requires(std::convertible_to<U, T>)\n#else\ntemplate <typename\
     \ T, typename U, ENABLE_IF_T(std::is_convertible_v<U, T>)>\n#endif\ninline std::vector<T>&\
-    \ operator*=(std::vector<T>& v1, const std::vector<U>& v2) {\n    if (v2.size()\
-    \ > v1.size()) {\n        v1.resize(v2.size());\n    }\n    for (std::size_t i\
-    \ = 0; i < v2.size(); i++) {\n        v1[i] *= v2[i];\n    }\n    for (std::size_t\
-    \ i = v2.size(); i < v1.size(); i++) {\n        v1[i] *= U(0);\n    }\n    return\
-    \ v1;\n}\n\n#if __cplusplus >= 202002L\ntemplate <typename T, typename U>\n  \
-    \  requires(std::convertible_to<U, T>)\n#else\ntemplate <typename T, typename\
-    \ U, ENABLE_IF_T(std::is_convertible_v<U, T>)>\n#endif\ninline std::vector<T>\
+    \ operator-=(std::vector<T>& v1, const std::vector<U>& v2) {\n    if (v2.size()\
+    \ > v1.size()) {\n        v1.resize(v2.size());\n    }\n    const long long n\
+    \ = v2.size();\n    for (long long i = 0; i < n; i++) {\n        v1[i] -= v2[i];\n\
+    \    }\n    return v1;\n}\n\n#if __cplusplus >= 202002L\ntemplate <typename T,\
+    \ typename U>\n    requires(std::convertible_to<U, T>)\n#else\ntemplate <typename\
+    \ T, typename U, ENABLE_IF_T(std::is_convertible_v<U, T>)>\n#endif\ninline std::vector<T>\
+    \ operator-(const std::vector<T>& v1, const std::vector<U>& v2) {\n    std::vector<T>\
+    \ res(v1);\n    return res -= v2;\n}\n\n#if __cplusplus >= 202002L\ntemplate <typename\
+    \ T, typename U>\n    requires(std::convertible_to<U, T>)\n#else\ntemplate <typename\
+    \ T, typename U, ENABLE_IF_T(std::is_convertible_v<U, T>)>\n#endif\ninline std::vector<T>&\
+    \ operator-=(std::vector<T>& v, const U& u) {\n    for (T& e : v) {\n        e\
+    \ -= u;\n    }\n    return v;\n}\n\n#if __cplusplus >= 202002L\ntemplate <typename\
+    \ T, typename U>\n    requires(std::convertible_to<U, T>)\n#else\ntemplate <typename\
+    \ T, typename U, ENABLE_IF_T(std::is_convertible_v<U, T>)>\n#endif\ninline std::vector<T>\
+    \ operator-(const std::vector<T>& v, const U& u) {\n    std::vector<T> res(v);\n\
+    \    return res -= u;\n}\n\n#if __cplusplus >= 202002L\ntemplate <typename T,\
+    \ typename U>\n    requires(std::convertible_to<U, T>)\n#else\ntemplate <typename\
+    \ T, typename U, ENABLE_IF_T(std::is_convertible_v<U, T>)>\n#endif\ninline std::vector<T>\
+    \ operator-(const U& u, const std::vector<T>& v) {\n    std::vector<T> res(v);\n\
+    \    for (T& e : res) {\n        e = u - e;\n    }\n    return res;\n}\n\n#if\
+    \ __cplusplus >= 202002L\ntemplate <typename T, typename U>\n    requires(std::convertible_to<U,\
+    \ T>)\n#else\ntemplate <typename T, typename U, ENABLE_IF_T(std::is_convertible_v<U,\
+    \ T>)>\n#endif\ninline std::vector<T>& operator*=(std::vector<T>& v1, const std::vector<U>&\
+    \ v2) {\n    if (v2.size() > v1.size()) {\n        v1.resize(v2.size());\n   \
+    \ }\n    for (std::size_t i = 0; i < v2.size(); i++) {\n        v1[i] *= v2[i];\n\
+    \    }\n    for (std::size_t i = v2.size(); i < v1.size(); i++) {\n        v1[i]\
+    \ *= U(0);\n    }\n    return v1;\n}\n\n#if __cplusplus >= 202002L\ntemplate <typename\
+    \ T, typename U>\n    requires(std::convertible_to<U, T>)\n#else\ntemplate <typename\
+    \ T, typename U, ENABLE_IF_T(std::is_convertible_v<U, T>)>\n#endif\ninline std::vector<T>\
     \ operator*(const std::vector<T>& v1, const std::vector<U>& v2) {\n    std::vector<T>\
     \ res(v1);\n    return res *= v2;\n}\n\n#if __cplusplus >= 202002L\ntemplate <typename\
     \ T, typename U>\n    requires(std::convertible_to<U, T>)\n#else\ntemplate <typename\
@@ -1023,7 +1045,7 @@ data:
   isVerificationFile: true
   path: test/aoj/dsl/dsl-4-a.1.test.cpp
   requiredBy: []
-  timestamp: '2026-11-14 22:55:27+09:00'
+  timestamp: '2026-12-12 22:58:18+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/aoj/dsl/dsl-4-a.1.test.cpp

@@ -320,8 +320,8 @@ data:
   timestamp: '2026-11-15 09:59:26+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/aoj/itp2/itp2-7-d.test.cpp
   - test/aoj/volume0/0029.test.cpp
+  - test/aoj/itp2/itp2-7-d.test.cpp
   - test/unittest/data_structures/counter.test.cpp
   - test/yosupo/data_structure/associative-array.test.cpp
 documentation_of: src/data_structures/counter.hpp

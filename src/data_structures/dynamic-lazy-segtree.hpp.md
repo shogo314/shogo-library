@@ -1069,9 +1069,9 @@ data:
   timestamp: '2026-11-17 00:43:04+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/data_structures/dynamic-lazy-segtree.test.cpp
-  - test/unittest/algebra/acted-monoid-linear-add-sum.test.cpp
   - test/unittest/algebra/acted-monoid-additional.test.cpp
+  - test/unittest/algebra/acted-monoid-linear-add-sum.test.cpp
+  - test/unittest/data_structures/dynamic-lazy-segtree.test.cpp
   - test/yosupo/data_structure/range-affine-range-sum-large-array.test.cpp
 documentation_of: src/data_structures/dynamic-lazy-segtree.hpp
 layout: document

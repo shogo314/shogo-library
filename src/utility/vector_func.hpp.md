@@ -189,13 +189,35 @@ data:
     \    return res += u;\n}\n\n#if __cplusplus >= 202002L\ntemplate <typename T,\
     \ typename U>\n    requires(std::convertible_to<U, T>)\n#else\ntemplate <typename\
     \ T, typename U, ENABLE_IF_T(std::is_convertible_v<U, T>)>\n#endif\ninline std::vector<T>&\
-    \ operator*=(std::vector<T>& v1, const std::vector<U>& v2) {\n    if (v2.size()\
-    \ > v1.size()) {\n        v1.resize(v2.size());\n    }\n    for (std::size_t i\
-    \ = 0; i < v2.size(); i++) {\n        v1[i] *= v2[i];\n    }\n    for (std::size_t\
-    \ i = v2.size(); i < v1.size(); i++) {\n        v1[i] *= U(0);\n    }\n    return\
-    \ v1;\n}\n\n#if __cplusplus >= 202002L\ntemplate <typename T, typename U>\n  \
-    \  requires(std::convertible_to<U, T>)\n#else\ntemplate <typename T, typename\
-    \ U, ENABLE_IF_T(std::is_convertible_v<U, T>)>\n#endif\ninline std::vector<T>\
+    \ operator-=(std::vector<T>& v1, const std::vector<U>& v2) {\n    if (v2.size()\
+    \ > v1.size()) {\n        v1.resize(v2.size());\n    }\n    const long long n\
+    \ = v2.size();\n    for (long long i = 0; i < n; i++) {\n        v1[i] -= v2[i];\n\
+    \    }\n    return v1;\n}\n\n#if __cplusplus >= 202002L\ntemplate <typename T,\
+    \ typename U>\n    requires(std::convertible_to<U, T>)\n#else\ntemplate <typename\
+    \ T, typename U, ENABLE_IF_T(std::is_convertible_v<U, T>)>\n#endif\ninline std::vector<T>\
+    \ operator-(const std::vector<T>& v1, const std::vector<U>& v2) {\n    std::vector<T>\
+    \ res(v1);\n    return res -= v2;\n}\n\n#if __cplusplus >= 202002L\ntemplate <typename\
+    \ T, typename U>\n    requires(std::convertible_to<U, T>)\n#else\ntemplate <typename\
+    \ T, typename U, ENABLE_IF_T(std::is_convertible_v<U, T>)>\n#endif\ninline std::vector<T>&\
+    \ operator-=(std::vector<T>& v, const U& u) {\n    for (T& e : v) {\n        e\
+    \ -= u;\n    }\n    return v;\n}\n\n#if __cplusplus >= 202002L\ntemplate <typename\
+    \ T, typename U>\n    requires(std::convertible_to<U, T>)\n#else\ntemplate <typename\
+    \ T, typename U, ENABLE_IF_T(std::is_convertible_v<U, T>)>\n#endif\ninline std::vector<T>\
+    \ operator-(const std::vector<T>& v, const U& u) {\n    std::vector<T> res(v);\n\
+    \    return res -= u;\n}\n\n#if __cplusplus >= 202002L\ntemplate <typename T,\
+    \ typename U>\n    requires(std::convertible_to<U, T>)\n#else\ntemplate <typename\
+    \ T, typename U, ENABLE_IF_T(std::is_convertible_v<U, T>)>\n#endif\ninline std::vector<T>\
+    \ operator-(const U& u, const std::vector<T>& v) {\n    std::vector<T> res(v);\n\
+    \    for (T& e : res) {\n        e = u - e;\n    }\n    return res;\n}\n\n#if\
+    \ __cplusplus >= 202002L\ntemplate <typename T, typename U>\n    requires(std::convertible_to<U,\
+    \ T>)\n#else\ntemplate <typename T, typename U, ENABLE_IF_T(std::is_convertible_v<U,\
+    \ T>)>\n#endif\ninline std::vector<T>& operator*=(std::vector<T>& v1, const std::vector<U>&\
+    \ v2) {\n    if (v2.size() > v1.size()) {\n        v1.resize(v2.size());\n   \
+    \ }\n    for (std::size_t i = 0; i < v2.size(); i++) {\n        v1[i] *= v2[i];\n\
+    \    }\n    for (std::size_t i = v2.size(); i < v1.size(); i++) {\n        v1[i]\
+    \ *= U(0);\n    }\n    return v1;\n}\n\n#if __cplusplus >= 202002L\ntemplate <typename\
+    \ T, typename U>\n    requires(std::convertible_to<U, T>)\n#else\ntemplate <typename\
+    \ T, typename U, ENABLE_IF_T(std::is_convertible_v<U, T>)>\n#endif\ninline std::vector<T>\
     \ operator*(const std::vector<T>& v1, const std::vector<U>& v2) {\n    std::vector<T>\
     \ res(v1);\n    return res *= v2;\n}\n\n#if __cplusplus >= 202002L\ntemplate <typename\
     \ T, typename U>\n    requires(std::convertible_to<U, T>)\n#else\ntemplate <typename\
@@ -318,13 +340,35 @@ data:
     \    return res += u;\n}\n\n#if __cplusplus >= 202002L\ntemplate <typename T,\
     \ typename U>\n    requires(std::convertible_to<U, T>)\n#else\ntemplate <typename\
     \ T, typename U, ENABLE_IF_T(std::is_convertible_v<U, T>)>\n#endif\ninline std::vector<T>&\
-    \ operator*=(std::vector<T>& v1, const std::vector<U>& v2) {\n    if (v2.size()\
-    \ > v1.size()) {\n        v1.resize(v2.size());\n    }\n    for (std::size_t i\
-    \ = 0; i < v2.size(); i++) {\n        v1[i] *= v2[i];\n    }\n    for (std::size_t\
-    \ i = v2.size(); i < v1.size(); i++) {\n        v1[i] *= U(0);\n    }\n    return\
-    \ v1;\n}\n\n#if __cplusplus >= 202002L\ntemplate <typename T, typename U>\n  \
-    \  requires(std::convertible_to<U, T>)\n#else\ntemplate <typename T, typename\
-    \ U, ENABLE_IF_T(std::is_convertible_v<U, T>)>\n#endif\ninline std::vector<T>\
+    \ operator-=(std::vector<T>& v1, const std::vector<U>& v2) {\n    if (v2.size()\
+    \ > v1.size()) {\n        v1.resize(v2.size());\n    }\n    const long long n\
+    \ = v2.size();\n    for (long long i = 0; i < n; i++) {\n        v1[i] -= v2[i];\n\
+    \    }\n    return v1;\n}\n\n#if __cplusplus >= 202002L\ntemplate <typename T,\
+    \ typename U>\n    requires(std::convertible_to<U, T>)\n#else\ntemplate <typename\
+    \ T, typename U, ENABLE_IF_T(std::is_convertible_v<U, T>)>\n#endif\ninline std::vector<T>\
+    \ operator-(const std::vector<T>& v1, const std::vector<U>& v2) {\n    std::vector<T>\
+    \ res(v1);\n    return res -= v2;\n}\n\n#if __cplusplus >= 202002L\ntemplate <typename\
+    \ T, typename U>\n    requires(std::convertible_to<U, T>)\n#else\ntemplate <typename\
+    \ T, typename U, ENABLE_IF_T(std::is_convertible_v<U, T>)>\n#endif\ninline std::vector<T>&\
+    \ operator-=(std::vector<T>& v, const U& u) {\n    for (T& e : v) {\n        e\
+    \ -= u;\n    }\n    return v;\n}\n\n#if __cplusplus >= 202002L\ntemplate <typename\
+    \ T, typename U>\n    requires(std::convertible_to<U, T>)\n#else\ntemplate <typename\
+    \ T, typename U, ENABLE_IF_T(std::is_convertible_v<U, T>)>\n#endif\ninline std::vector<T>\
+    \ operator-(const std::vector<T>& v, const U& u) {\n    std::vector<T> res(v);\n\
+    \    return res -= u;\n}\n\n#if __cplusplus >= 202002L\ntemplate <typename T,\
+    \ typename U>\n    requires(std::convertible_to<U, T>)\n#else\ntemplate <typename\
+    \ T, typename U, ENABLE_IF_T(std::is_convertible_v<U, T>)>\n#endif\ninline std::vector<T>\
+    \ operator-(const U& u, const std::vector<T>& v) {\n    std::vector<T> res(v);\n\
+    \    for (T& e : res) {\n        e = u - e;\n    }\n    return res;\n}\n\n#if\
+    \ __cplusplus >= 202002L\ntemplate <typename T, typename U>\n    requires(std::convertible_to<U,\
+    \ T>)\n#else\ntemplate <typename T, typename U, ENABLE_IF_T(std::is_convertible_v<U,\
+    \ T>)>\n#endif\ninline std::vector<T>& operator*=(std::vector<T>& v1, const std::vector<U>&\
+    \ v2) {\n    if (v2.size() > v1.size()) {\n        v1.resize(v2.size());\n   \
+    \ }\n    for (std::size_t i = 0; i < v2.size(); i++) {\n        v1[i] *= v2[i];\n\
+    \    }\n    for (std::size_t i = v2.size(); i < v1.size(); i++) {\n        v1[i]\
+    \ *= U(0);\n    }\n    return v1;\n}\n\n#if __cplusplus >= 202002L\ntemplate <typename\
+    \ T, typename U>\n    requires(std::convertible_to<U, T>)\n#else\ntemplate <typename\
+    \ T, typename U, ENABLE_IF_T(std::is_convertible_v<U, T>)>\n#endif\ninline std::vector<T>\
     \ operator*(const std::vector<T>& v1, const std::vector<U>& v2) {\n    std::vector<T>\
     \ res(v1);\n    return res *= v2;\n}\n\n#if __cplusplus >= 202002L\ntemplate <typename\
     \ T, typename U>\n    requires(std::convertible_to<U, T>)\n#else\ntemplate <typename\
@@ -384,7 +428,7 @@ data:
   isVerificationFile: false
   path: src/utility/vector_func.hpp
   requiredBy: []
-  timestamp: '2026-11-10 04:55:25+09:00'
+  timestamp: '2026-12-12 22:58:18+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/aoj/dsl/dsl-4-a.1.test.cpp
@@ -400,6 +444,7 @@ title: "vector \u306B\u5BFE\u3059\u308B\u6F14\u7B97\u5B50\u3068\u95A2\u6570"
 ```cpp
 std::vector<int> a = {1, 2, 3};
 a--;                              // 0-indexed にする: {0, 1, 2}
+auto d = a - std::vector<int>{1, 0, 2, 3};  // {-1, 1, 0, -3}
 auto s = cumulative_sum(a);       // {0, 0, 1, 3}
 auto b = a | 2;                   // {0, 1, 2, 0, 1, 2}
 auto idx = argsort(a, std::greater<>());  // 値の降順に並べた添字: {2, 1, 0}
@@ -424,8 +469,11 @@ auto c = select(a, idx);          // {2, 1, 0}
 |---|---|---|
 | `++v`、`v++`、`--v`、`v--` | 全要素を ±1 (入力の 1-indexed を 0-indexed に直すときなど) | $O(n)$ |
 | `v + x`、`x + v`、`v += x` | 全要素に `x` を足す | $O(n)$ |
+| `v - x`、`v -= x` | 全要素から `x` を引く | $O(n)$ |
+| `x - v` | `x` からそれぞれの要素を引く | $O(n)$ |
 | `v * x`、`x * v`、`v *= x` | 全要素に `x` を掛ける | $O(n)$ |
 | `v + w`、`v += w` | 要素ごとの和 (短い方は 0 で埋める) | $O(\max(n, m))$ |
+| `v - w`、`v -= w` | 要素ごとの差 (短い方は 0 で埋める) | $O(\max(n, m))$ |
 | `v * w`、`v *= w` | 要素ごとの積 (長い方の余りは 0 になる) | $O(\max(n, m))$ |
 | `v |= w` | `w` を末尾に連結 (`extend` と同じ) | $O(m)$ |
 | `v | k`、`k | v`、`v |= k` | `v` を `k` 回繰り返す (`k` は 0 以上。負なら assert で落ちる) | $O(nk)$ |

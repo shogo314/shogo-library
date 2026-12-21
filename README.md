@@ -3,7 +3,7 @@
 競技プログラミング用の C++ ライブラリです。
 [ou-library](https://github.com/shogo314/ou-library) と [sh-library](https://github.com/shogo314/sh-library) を統合したものです。
 
-ドキュメント: <https://shogo314.github.io/shogo-library/>
+ドキュメント: <https://shogo314.com/shogo-library/>
 
 ## ディレクトリ構成
 

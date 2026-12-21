@@ -1,5 +1,7 @@
 title: shogo-library
 description: 競技プログラミング用の C++ ライブラリ
+url: https://shogo314.com
+baseurl: /shogo-library
 # CI で検証しない AtCoder のテスト (README 参照)
 exclude:
   - test/atcoder

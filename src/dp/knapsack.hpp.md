@@ -335,11 +335,11 @@ data:
   timestamp: '2026-11-03 08:52:44+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/aoj/dpl/dpl-1-h.test.cpp
   - test/aoj/dpl/dpl-1-f.test.cpp
   - test/aoj/dpl/dpl-1-b.test.cpp
-  - test/aoj/dpl/dpl-1-c.test.cpp
-  - test/aoj/dpl/dpl-1-h.test.cpp
   - test/aoj/dpl/dpl-1-g.test.cpp
+  - test/aoj/dpl/dpl-1-c.test.cpp
   - test/unittest/dp/knapsack.test.cpp
 documentation_of: src/dp/knapsack.hpp
 layout: document

@@ -53,15 +53,20 @@ data:
     \ u;\n        int lc = copy_rec(pool->child[t][0], pool->child[u][0], a, h - 1,\
     \ l, r);\n        int rc = copy_rec(pool->child[t][1], pool->child[u][1], a +\
     \ (1LL << (h - 1)), h - 1, l, r);\n        return pool->make_node(lc, rc);\n \
-    \   }\n    int build(const std::vector<T>& v, long long a, int h) {\n        if\
-    \ (h == 0) return pool->make_leaf(a < n ? v[a] : T());\n        int l = build(v,\
+    \   }\n    int build(const std::vector<T>& v, long long a, int h) {\n        //\
+    \ \u914D\u5217\u306E\u7BC4\u56F2\u5916\u3092\u8868\u3059\u90E8\u5206\u6728\u306F\
+    \u30A2\u30AF\u30BB\u30B9\u3055\u308C\u306A\u3044\u3002\n        if (a >= n) return\
+    \ -1;\n        if (h == 0) return pool->make_leaf(v[a]);\n        int l = build(v,\
     \ a, h - 1);\n        int r = build(v, a + (1LL << (h - 1)), h - 1);\n       \
-    \ return pool->make_node(l, r);\n    }\n\n   public:\n    /**\n     * @brief \u30B3\
+    \ return pool->make_node(l, r);\n    }\n\n    int leaf_at(long long k) const {\n\
+    \        int t = root;\n        for (int h = height - 1; h >= 0; h--) t = pool->child[t][k\
+    \ >> h & 1];\n        return t;\n    }\n\n   public:\n    PersistentArray() :\
+    \ pool(nullptr), n(0), height(0), root(-1) {}\n\n    /**\n     * @brief \u30B3\
     \u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\n     *\n     * \u540C\u3058\u5024\u306E\u90E8\
     \u5206\u6728\u306F\u5171\u6709\u3059\u308B\u306E\u3067\u3001n \u304C\u5927\u304D\
     \u304F\u3066\u3082 O(log n) \u3067\u4F5C\u308C\u308B\n     *\n     * @param n\
     \ \u8981\u7D20\u6570\n     * @param x \u521D\u671F\u5024\n     */\n    explicit\
-    \ PersistentArray(long long n = 0, const T& x = T()) : pool(nullptr), n(n), height(0),\
+    \ PersistentArray(long long n, const T& x = T()) : pool(nullptr), n(n), height(0),\
     \ root(-1) {\n        assert(0 <= n);\n        if (n == 0) return;\n        pool\
     \ = std::make_shared<Pool>();\n        init_height();\n        root = pool->make_leaf(x);\n\
     \        for (int h = 0; h < height; h++) root = pool->make_node(root, root);\n\
@@ -74,22 +79,21 @@ data:
     \    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u306E\u5024\
     \u3092\u8FD4\u3059\n     *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\
     \n     * @return T \u5024\n     */\n    T get(long long k) const {\n        assert(0\
-    \ <= k && k < n);\n        int t = root;\n        for (int h = height - 1; h >=\
-    \ 0; h--) t = pool->child[t][k >> h & 1];\n        return pool->leaf[t];\n   \
-    \ }\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u306E\u5024\
-    \u3092\u8FD4\u3059\n     *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\
-    \n     * @return T \u5024\n     */\n    T operator[](long long k) const { return\
-    \ get(k); }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\
-    \u306E\u5024\u3092x\u306B\u3057\u305F\u65B0\u3057\u3044\u7248\u3092\u8FD4\u3059\
-    \n     *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n     * @param\
-    \ x \u65B0\u3057\u3044\u5024\n     * @return PersistentArray \u65B0\u3057\u3044\
-    \u7248 (\u81EA\u8EAB\u306F\u5909\u308F\u3089\u306A\u3044)\n     */\n    PersistentArray\
-    \ set(long long k, const T& x) const {\n        assert(0 <= k && k < n);\n   \
-    \     std::vector<int> path(height);\n        int t = root;\n        for (int\
-    \ h = height - 1; h >= 0; h--) {\n            path[h] = t;\n            t = pool->child[t][k\
-    \ >> h & 1];\n        }\n        t = pool->make_leaf(x);\n        for (int h =\
-    \ 0; h < height; h++) {\n            std::array<int, 2> c = pool->child[path[h]];\n\
-    \            c[k >> h & 1] = t;\n            t = pool->make_node(c[0], c[1]);\n\
+    \ <= k && k < n);\n        return pool->leaf[leaf_at(k)];\n    }\n    /**\n  \
+    \   * @brief \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u306E\u5024\u3092\u8FD4\
+    \u3059\n     *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n     * @return\
+    \ T \u5024\n     */\n    T operator[](long long k) const { return get(k); }\n\n\
+    \    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u306E\u5024\
+    \u3092x\u306B\u3057\u305F\u65B0\u3057\u3044\u7248\u3092\u8FD4\u3059\n     *\n\
+    \     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n     * @param x \u65B0\u3057\
+    \u3044\u5024\n     * @return PersistentArray \u65B0\u3057\u3044\u7248 (\u81EA\u8EAB\
+    \u306F\u5909\u308F\u3089\u306A\u3044)\n     */\n    PersistentArray set(long long\
+    \ k, const T& x) const {\n        assert(0 <= k && k < n);\n        std::vector<int>\
+    \ path(height);\n        int t = root;\n        for (int h = height - 1; h >=\
+    \ 0; h--) {\n            path[h] = t;\n            t = pool->child[t][k >> h &\
+    \ 1];\n        }\n        t = pool->make_leaf(x);\n        for (int h = 0; h <\
+    \ height; h++) {\n            std::array<int, 2> c = pool->child[path[h]];\n \
+    \           c[k >> h & 1] = t;\n            t = pool->make_node(c[0], c[1]);\n\
     \        }\n        return PersistentArray(pool, n, height, t);\n    }\n    /**\n\
     \     * @brief [l, r)\u306E\u533A\u9593\u3092\u5225\u306E\u7248\u306E\u5024\u306B\
     \u3057\u305F\u65B0\u3057\u3044\u7248\u3092\u8FD4\u3059\n     *\n     * @param\
@@ -113,17 +117,24 @@ data:
     \ < rhs.n; i++) {\n            if (i != 0) os << CharT(' ');\n            os <<\
     \ rhs[i];\n        }\n        return os;\n    }\n\n    /**\n     * @brief \u3059\
     \u3079\u3066\u306E\u8981\u7D20\u3092\u4E26\u3079\u305F\u5217\u3092\u8FD4\u3059\
-    \n     */\n    std::vector<T> to_vector() const {\n        std::vector<T> res(n);\n\
-    \        for (long long i = 0; i < n; i++) res[i] = get(i);\n        return res;\n\
-    \    }\n};\n#line 8 \"test/unittest/data_structures/persistent-array.test.cpp\"\
-    \n\n#include <iostream>\n#include <random>\n#include <sstream>\n#include <string>\n\
-    #line 15 \"test/unittest/data_structures/persistent-array.test.cpp\"\n\nint main()\
-    \ {\n    std::mt19937 rng(314);\n    bool ok = true;\n    for (int rep = 0; rep\
-    \ < 3000 && ok; rep++) {\n        int n = rng() % 20 + 1;\n        std::vector<std::vector<std::string>>\
-    \ naive;\n        std::vector<PersistentArray<std::string>> arr;\n        switch\
-    \ (rep % 3) {\n            case 0:\n                arr.emplace_back(n);\n   \
-    \             naive.emplace_back(n);\n                break;\n            case\
-    \ 1:\n                arr.emplace_back(n, \"x\");\n                naive.emplace_back(n,\
+    \n     */\n    std::vector<T> to_vector() const {\n        std::vector<T> res;\n\
+    \        res.reserve(n);\n        for (long long i = 0; i < n; i++) res.push_back(pool->leaf[leaf_at(i)]);\n\
+    \        return res;\n    }\n};\n#line 8 \"test/unittest/data_structures/persistent-array.test.cpp\"\
+    \n\n#line 10 \"test/unittest/data_structures/persistent-array.test.cpp\"\n#include\
+    \ <iostream>\n#include <random>\n#include <sstream>\n#include <string>\n#line\
+    \ 16 \"test/unittest/data_structures/persistent-array.test.cpp\"\n\nstruct NoDefault\
+    \ {\n    explicit NoDefault(int x) : x(x) {}\n    NoDefault& operator=(const NoDefault&)\
+    \ = delete;\n    int x;\n};\n\nint main() {\n    const PersistentArray<NoDefault>\
+    \ empty;\n    assert(empty.to_vector().empty());\n    const PersistentArray a(std::vector<NoDefault>{NoDefault(1),\
+    \ NoDefault(2), NoDefault(3)});\n    const auto b = a.set(2, NoDefault(4));\n\
+    \    const auto c = a.copy(b, 1, 3).to_vector();\n    assert(c[0].x == 1 && c[1].x\
+    \ == 2 && c[2].x == 4 && a[2].x == 3);\n\n    std::mt19937 rng(314);\n    bool\
+    \ ok = true;\n    for (int rep = 0; rep < 3000 && ok; rep++) {\n        int n\
+    \ = rng() % 20 + 1;\n        std::vector<std::vector<std::string>> naive;\n  \
+    \      std::vector<PersistentArray<std::string>> arr;\n        switch (rep % 3)\
+    \ {\n            case 0:\n                arr.emplace_back(n);\n             \
+    \   naive.emplace_back(n);\n                break;\n            case 1:\n    \
+    \            arr.emplace_back(n, \"x\");\n                naive.emplace_back(n,\
     \ \"x\");\n                break;\n            default: {\n                std::vector<std::string>\
     \ v(n);\n                for (auto& s : v) s = std::to_string(rng() % 100);\n\
     \                arr.emplace_back(v);\n                naive.push_back(v);\n \
@@ -164,14 +175,20 @@ data:
     )\n// \u554F\u984C\u306E\u5165\u529B\u306F\u4F7F\u308F\u305A\u3001\u3059\u3079\
     \u3066\u4E00\u81F4\u3057\u305F\u3089 Hello World \u3092\u51FA\u529B\u3059\u308B\
     \n\n#include \"../../../src/data_structures/persistent-array.hpp\"\n\n#include\
-    \ <iostream>\n#include <random>\n#include <sstream>\n#include <string>\n#include\
-    \ <utility>\n#include <vector>\n\nint main() {\n    std::mt19937 rng(314);\n \
-    \   bool ok = true;\n    for (int rep = 0; rep < 3000 && ok; rep++) {\n      \
-    \  int n = rng() % 20 + 1;\n        std::vector<std::vector<std::string>> naive;\n\
-    \        std::vector<PersistentArray<std::string>> arr;\n        switch (rep %\
-    \ 3) {\n            case 0:\n                arr.emplace_back(n);\n          \
-    \      naive.emplace_back(n);\n                break;\n            case 1:\n \
-    \               arr.emplace_back(n, \"x\");\n                naive.emplace_back(n,\
+    \ <cassert>\n#include <iostream>\n#include <random>\n#include <sstream>\n#include\
+    \ <string>\n#include <utility>\n#include <vector>\n\nstruct NoDefault {\n    explicit\
+    \ NoDefault(int x) : x(x) {}\n    NoDefault& operator=(const NoDefault&) = delete;\n\
+    \    int x;\n};\n\nint main() {\n    const PersistentArray<NoDefault> empty;\n\
+    \    assert(empty.to_vector().empty());\n    const PersistentArray a(std::vector<NoDefault>{NoDefault(1),\
+    \ NoDefault(2), NoDefault(3)});\n    const auto b = a.set(2, NoDefault(4));\n\
+    \    const auto c = a.copy(b, 1, 3).to_vector();\n    assert(c[0].x == 1 && c[1].x\
+    \ == 2 && c[2].x == 4 && a[2].x == 3);\n\n    std::mt19937 rng(314);\n    bool\
+    \ ok = true;\n    for (int rep = 0; rep < 3000 && ok; rep++) {\n        int n\
+    \ = rng() % 20 + 1;\n        std::vector<std::vector<std::string>> naive;\n  \
+    \      std::vector<PersistentArray<std::string>> arr;\n        switch (rep % 3)\
+    \ {\n            case 0:\n                arr.emplace_back(n);\n             \
+    \   naive.emplace_back(n);\n                break;\n            case 1:\n    \
+    \            arr.emplace_back(n, \"x\");\n                naive.emplace_back(n,\
     \ \"x\");\n                break;\n            default: {\n                std::vector<std::string>\
     \ v(n);\n                for (auto& s : v) s = std::to_string(rng() % 100);\n\
     \                arr.emplace_back(v);\n                naive.push_back(v);\n \
@@ -208,7 +225,7 @@ data:
   isVerificationFile: true
   path: test/unittest/data_structures/persistent-array.test.cpp
   requiredBy: []
-  timestamp: '2026-10-21 13:32:25+09:00'
+  timestamp: '2026-12-22 23:29:09+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/unittest/data_structures/persistent-array.test.cpp

@@ -34,6 +34,9 @@ data:
   - name: src/data_structures
     pages:
     - icon: ':heavy_check_mark:'
+      path: src/data_structures/array.hpp
+      title: "\u56FA\u5B9A\u9577\u914D\u5217"
+    - icon: ':heavy_check_mark:'
       path: src/data_structures/binary-trie.hpp
       title: Binary Trie
     - icon: ':heavy_check_mark:'
@@ -110,12 +113,15 @@ data:
     - icon: ':heavy_check_mark:'
       path: src/data_structures/persistent-array.hpp
       title: "\u6C38\u7D9A\u914D\u5217"
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: src/data_structures/persistent-dynamic-sequence.hpp
       title: "\u6C38\u7D9A\u5217"
     - icon: ':heavy_check_mark:'
       path: src/data_structures/persistent-foldable-array.hpp
       title: "\u6C38\u7D9A\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
+    - icon: ':heavy_check_mark:'
+      path: src/data_structures/persistent-foldable-dynamic-sequence.hpp
+      title: "\u533A\u9593\u96C6\u7D04\u4ED8\u304D\u6C38\u7D9A\u52D5\u7684\u5217"
     - icon: ':heavy_check_mark:'
       path: src/data_structures/persistent-lazy-foldable-array.hpp
       title: "\u6C38\u7D9A\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
@@ -178,6 +184,11 @@ data:
     - icon: ':heavy_check_mark:'
       path: src/data_structures/wavelet-matrix.hpp
       title: Wavelet Matrix
+  - name: src/data_structures/internal
+    pages:
+    - icon: ':heavy_check_mark:'
+      path: src/data_structures/internal/persistent_dynamic_sequence.hpp
+      title: src/data_structures/internal/persistent_dynamic_sequence.hpp
   - name: src/dp
     pages:
     - icon: ':heavy_check_mark:'
@@ -1005,6 +1016,9 @@ data:
   - name: test/unittest/data_structures
     pages:
     - icon: ':heavy_check_mark:'
+      path: test/unittest/data_structures/array.test.cpp
+      title: test/unittest/data_structures/array.test.cpp
+    - icon: ':heavy_check_mark:'
       path: test/unittest/data_structures/binary-trie.1.test.cpp
       title: test/unittest/data_structures/binary-trie.1.test.cpp
     - icon: ':heavy_check_mark:'
@@ -1079,6 +1093,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: test/unittest/data_structures/persistent-foldable-array.test.cpp
       title: test/unittest/data_structures/persistent-foldable-array.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/unittest/data_structures/persistent-foldable-dynamic-sequence.test.cpp
+      title: test/unittest/data_structures/persistent-foldable-dynamic-sequence.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/unittest/data_structures/persistent-lazy-foldable-array.test.cpp
       title: test/unittest/data_structures/persistent-lazy-foldable-array.test.cpp
@@ -2237,10 +2254,10 @@ LazyFoldableArray<acted_monoid::AffineSum<mint>> lseg(v);
 
 表は命名規則を表します。現在は以下の型が使えます。
 
-- 固定長・密の区間集約には `FoldableArray` と `LazyFoldableArray`、固定長・疎の区間集約には `SparseFoldableArray` と `SparseLazyFoldableArray` があります。
+- 固定長・密の基本型は `Array` です。区間集約には `FoldableArray` と `LazyFoldableArray`、固定長・疎の区間集約には `SparseFoldableArray` と `SparseLazyFoldableArray` があります。
 - `PersistentArray`、`PersistentFoldableArray`、`PersistentLazyFoldableArray` は、配列からの構築と、初期値が同じ部分木を共有する初期化の両方に対応します。
 - `FoldableDynamicSequence` はモノイドを渡すと区間集約、作用素付きモノイドを渡すと区間集約と区間作用が使えます。
-- `PersistentDynamicSequence` は添字での取得・点更新、両端操作、`slice` と `concat` を提供します。
+- `PersistentDynamicSequence` は任意の位置での挿入・削除と、`slice`・`split`・`concat`・`reverse` に対応します。`PersistentFoldableDynamicSequence` は同じ列操作に加えて、区間集約と、作用素付きモノイドでの区間作用に対応します。
 
 ### 旧名からの移行
 

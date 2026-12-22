@@ -238,8 +238,8 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/aoj/alds1/alds1-4-d.test.cpp
-  - test/unittest/utility/binary-search.test.cpp
   - test/unittest/base/functions.test.cpp
+  - test/unittest/utility/binary-search.test.cpp
 documentation_of: src/utility/binary-search.hpp
 layout: document
 title: "\u4E8C\u5206\u63A2\u7D22"

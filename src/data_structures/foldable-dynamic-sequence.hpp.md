@@ -1324,10 +1324,10 @@ data:
   timestamp: '2026-12-22 13:49:10+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/data_structures/foldable-dynamic-sequence.test.cpp
   - test/unittest/algebra/monoid.test.cpp
-  - test/yosupo/data_structure/range-reverse-range-sum.test.cpp
+  - test/unittest/data_structures/foldable-dynamic-sequence.test.cpp
   - test/yosupo/data_structure/dynamic-sequence-range-affine-range-sum.test.cpp
+  - test/yosupo/data_structure/range-reverse-range-sum.test.cpp
 documentation_of: src/data_structures/foldable-dynamic-sequence.hpp
 layout: document
 title: "\u533A\u9593\u96C6\u7D04\u4ED8\u304D\u52D5\u7684\u5217"

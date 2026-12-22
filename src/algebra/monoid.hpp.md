@@ -48,6 +48,9 @@ data:
     path: src/data_structures/persistent-foldable-array.hpp
     title: "\u6C38\u7D9A\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
   - icon: ':heavy_check_mark:'
+    path: src/data_structures/persistent-foldable-dynamic-sequence.hpp
+    title: "\u533A\u9593\u96C6\u7D04\u4ED8\u304D\u6C38\u7D9A\u52D5\u7684\u5217"
+  - icon: ':heavy_check_mark:'
     path: src/data_structures/persistent-lazy-foldable-array.hpp
     title: "\u6C38\u7D9A\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
   - icon: ':heavy_check_mark:'
@@ -196,6 +199,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/persistent-foldable-array.test.cpp
     title: test/unittest/data_structures/persistent-foldable-array.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/unittest/data_structures/persistent-foldable-dynamic-sequence.test.cpp
+    title: test/unittest/data_structures/persistent-foldable-dynamic-sequence.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/persistent-lazy-foldable-array.test.cpp
     title: test/unittest/data_structures/persistent-lazy-foldable-array.test.cpp
@@ -1083,135 +1089,137 @@ data:
   isVerificationFile: false
   path: src/algebra/monoid.hpp
   requiredBy:
-  - src/data_structures/sparse-table.hpp
-  - src/data_structures/merge-sort-tree.hpp
-  - src/data_structures/dual-segtree-2d.hpp
-  - src/data_structures/foldable-array.hpp
-  - src/data_structures/dual-segtree.hpp
-  - src/data_structures/foldable-dynamic-sequence.hpp
-  - src/data_structures/segtree-2d.hpp
-  - src/data_structures/sortable-segtree.hpp
-  - src/data_structures/persistent-foldable-array.hpp
-  - src/data_structures/segtree-beats.hpp
-  - src/data_structures/sparse-lazy-foldable-array.hpp
-  - src/data_structures/fenwick-tree.hpp
-  - src/data_structures/monoid-unionfind.hpp
-  - src/data_structures/sparse-foldable-array.hpp
-  - src/data_structures/lazy-foldable-array.hpp
-  - src/data_structures/persistent-lazy-foldable-array.hpp
-  - src/data_structures/potentialized-unionfind.hpp
-  - src/data_structures/imos.hpp
-  - src/data_structures/disjoint-sparse-table.hpp
-  - src/data_structures/sliding-window-aggregation.hpp
-  - src/offline/static-rectangle-add-rectangle-sum.hpp
-  - src/geometry/axis-parallel-segments.hpp
   - src/algebra/group.hpp
   - src/algebra/beats-acted-monoid.hpp
   - src/algebra/acted-monoid.hpp
+  - src/data_structures/dual-segtree.hpp
+  - src/data_structures/persistent-lazy-foldable-array.hpp
+  - src/data_structures/imos.hpp
+  - src/data_structures/sliding-window-aggregation.hpp
+  - src/data_structures/lazy-foldable-array.hpp
+  - src/data_structures/persistent-foldable-dynamic-sequence.hpp
+  - src/data_structures/dual-segtree-2d.hpp
+  - src/data_structures/disjoint-sparse-table.hpp
+  - src/data_structures/foldable-array.hpp
+  - src/data_structures/sparse-table.hpp
+  - src/data_structures/fenwick-tree.hpp
+  - src/data_structures/sparse-lazy-foldable-array.hpp
+  - src/data_structures/foldable-dynamic-sequence.hpp
+  - src/data_structures/persistent-foldable-array.hpp
+  - src/data_structures/monoid-unionfind.hpp
+  - src/data_structures/segtree-2d.hpp
+  - src/data_structures/segtree-beats.hpp
+  - src/data_structures/sortable-segtree.hpp
+  - src/data_structures/sparse-foldable-array.hpp
+  - src/data_structures/potentialized-unionfind.hpp
+  - src/data_structures/merge-sort-tree.hpp
+  - src/offline/static-rectangle-add-rectangle-sum.hpp
+  - src/geometry/axis-parallel-segments.hpp
   timestamp: '2026-12-22 13:49:10+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/aoj/itp2/itp2-3-b.1.test.cpp
-  - test/aoj/itp2/itp2-3-b.2.test.cpp
-  - test/aoj/itp2/itp2-3-b.3.test.cpp
-  - test/aoj/dsl/dsl-1-b.2.test.cpp
-  - test/aoj/dsl/dsl-2-h.1.test.cpp
-  - test/aoj/dsl/dsl-3-d.test.cpp
-  - test/aoj/dsl/dsl-2-h.2.test.cpp
-  - test/aoj/dsl/dsl-5-a.test.cpp
-  - test/aoj/dsl/dsl-2-d.test.cpp
-  - test/aoj/dsl/dsl-2-b.1.test.cpp
-  - test/aoj/dsl/dsl-2-a.test.cpp
-  - test/aoj/dsl/dsl-2-f.test.cpp
-  - test/aoj/dsl/dsl-2-g.test.cpp
-  - test/aoj/dsl/dsl-2-i.test.cpp
-  - test/aoj/dsl/dsl-2-b.2.test.cpp
-  - test/aoj/dsl/dsl-1-b.1.test.cpp
-  - test/aoj/dsl/dsl-2-e.test.cpp
-  - test/aoj/grl/grl-5-d.test.cpp
+  - test/aoj/volume29/2971.test.cpp
   - test/aoj/ntl/ntl-1-c.test.cpp
   - test/aoj/cgl/cgl-6-a.test.cpp
-  - test/aoj/volume29/2971.test.cpp
-  - test/unittest/data_structures/persistent-foldable-array.test.cpp
-  - test/unittest/data_structures/foldable-dynamic-sequence.test.cpp
-  - test/unittest/data_structures/sparse-lazy-foldable-array.test.cpp
-  - test/unittest/data_structures/disjoint-sparse-table.test.cpp
-  - test/unittest/data_structures/sparse-foldable-array.test.cpp
-  - test/unittest/data_structures/imos.test.cpp
-  - test/unittest/data_structures/fenwick-tree.test.cpp
-  - test/unittest/data_structures/dual-segtree.test.cpp
-  - test/unittest/data_structures/link-cut-tree.test.cpp
-  - test/unittest/data_structures/dual-segtree-2d.test.cpp
-  - test/unittest/data_structures/persistent-lazy-foldable-array.test.cpp
-  - test/unittest/data_structures/sparse-table.test.cpp
-  - test/unittest/data_structures/monoid-unionfind.test.cpp
-  - test/unittest/data_structures/potentialized-unionfind.test.cpp
-  - test/unittest/data_structures/segtree-2d.test.cpp
-  - test/unittest/data_structures/sliding-window-aggregation.test.cpp
-  - test/unittest/data_structures/sortable-segtree.test.cpp
-  - test/unittest/data_structures/segtree-beats.test.cpp
-  - test/unittest/offline/static-rectangle-add-rectangle-sum.test.cpp
-  - test/unittest/geometry/axis-parallel-segments.test.cpp
-  - test/unittest/algebra/acted-monoid-linear-add-sum.test.cpp
-  - test/unittest/algebra/mapping.test.cpp
-  - test/unittest/algebra/beats-acted-monoid-extended.test.cpp
-  - test/unittest/algebra/beats-acted-monoid.test.cpp
-  - test/unittest/algebra/monoid.test.cpp
-  - test/unittest/algebra/acted-monoid.test.cpp
-  - test/unittest/algebra/acted-monoid-additional.test.cpp
+  - test/aoj/itp2/itp2-3-b.3.test.cpp
+  - test/aoj/itp2/itp2-3-b.2.test.cpp
+  - test/aoj/itp2/itp2-3-b.1.test.cpp
+  - test/aoj/dsl/dsl-2-h.1.test.cpp
+  - test/aoj/dsl/dsl-2-e.test.cpp
+  - test/aoj/dsl/dsl-2-d.test.cpp
+  - test/aoj/dsl/dsl-2-h.2.test.cpp
+  - test/aoj/dsl/dsl-2-i.test.cpp
+  - test/aoj/dsl/dsl-2-a.test.cpp
+  - test/aoj/dsl/dsl-2-b.2.test.cpp
+  - test/aoj/dsl/dsl-2-b.1.test.cpp
+  - test/aoj/dsl/dsl-1-b.2.test.cpp
+  - test/aoj/dsl/dsl-5-a.test.cpp
+  - test/aoj/dsl/dsl-2-g.test.cpp
+  - test/aoj/dsl/dsl-2-f.test.cpp
+  - test/aoj/dsl/dsl-1-b.1.test.cpp
+  - test/aoj/dsl/dsl-3-d.test.cpp
+  - test/aoj/grl/grl-5-d.test.cpp
   - test/yukicoder/3652.test.cpp
-  - test/yukicoder/1036.1.test.cpp
-  - test/yukicoder/1641.test.cpp
   - test/yukicoder/1036.2.test.cpp
   - test/yukicoder/2292.test.cpp
+  - test/yukicoder/1036.1.test.cpp
+  - test/yukicoder/1641.test.cpp
   - test/yukicoder/674.1.test.cpp
-  - test/yosupo/tree/vertex-add-path-sum.test.cpp
-  - test/yosupo/tree/vertex-add-subtree-sum.2.test.cpp
+  - test/unittest/algebra/acted-monoid-additional.test.cpp
+  - test/unittest/algebra/beats-acted-monoid-extended.test.cpp
+  - test/unittest/algebra/acted-monoid-linear-add-sum.test.cpp
+  - test/unittest/algebra/mapping.test.cpp
+  - test/unittest/algebra/monoid.test.cpp
+  - test/unittest/algebra/beats-acted-monoid.test.cpp
+  - test/unittest/algebra/acted-monoid.test.cpp
+  - test/unittest/data_structures/dual-segtree-2d.test.cpp
+  - test/unittest/data_structures/sliding-window-aggregation.test.cpp
+  - test/unittest/data_structures/sparse-foldable-array.test.cpp
+  - test/unittest/data_structures/imos.test.cpp
+  - test/unittest/data_structures/persistent-lazy-foldable-array.test.cpp
+  - test/unittest/data_structures/foldable-dynamic-sequence.test.cpp
+  - test/unittest/data_structures/disjoint-sparse-table.test.cpp
+  - test/unittest/data_structures/sparse-lazy-foldable-array.test.cpp
+  - test/unittest/data_structures/fenwick-tree.test.cpp
+  - test/unittest/data_structures/monoid-unionfind.test.cpp
+  - test/unittest/data_structures/link-cut-tree.test.cpp
+  - test/unittest/data_structures/potentialized-unionfind.test.cpp
+  - test/unittest/data_structures/dual-segtree.test.cpp
+  - test/unittest/data_structures/sortable-segtree.test.cpp
+  - test/unittest/data_structures/segtree-2d.test.cpp
+  - test/unittest/data_structures/segtree-beats.test.cpp
+  - test/unittest/data_structures/persistent-foldable-array.test.cpp
+  - test/unittest/data_structures/persistent-foldable-dynamic-sequence.test.cpp
+  - test/unittest/data_structures/sparse-table.test.cpp
+  - test/unittest/offline/static-rectangle-add-rectangle-sum.test.cpp
+  - test/unittest/geometry/axis-parallel-segments.test.cpp
   - test/yosupo/tree/lca.2.test.cpp
-  - test/yosupo/tree/dynamic-tree-vertex-add-subtree-sum.test.cpp
+  - test/yosupo/tree/vertex-add-path-sum.test.cpp
   - test/yosupo/tree/dynamic-tree-vertex-set-path-composite.test.cpp
-  - test/yosupo/tree/vertex-add-subtree-sum.1.test.cpp
   - test/yosupo/tree/vertex-set-path-composite.test.cpp
   - test/yosupo/tree/dynamic-tree-vertex-add-path-sum.test.cpp
-  - test/yosupo/data_structure/point-set-range-composite.1.test.cpp
-  - test/yosupo/data_structure/range-chmin-chmax-add-range-sum.3.test.cpp
-  - test/yosupo/data_structure/deque-operate-all-composite.test.cpp
-  - test/yosupo/data_structure/range-reverse-range-sum.test.cpp
-  - test/yosupo/data_structure/point-add-range-sum.2.test.cpp
-  - test/yosupo/data_structure/point-add-range-sum.3.test.cpp
-  - test/yosupo/data_structure/area-of-union-of-rectangles.2.test.cpp
-  - test/yosupo/data_structure/queue-operate-all-composite.test.cpp
-  - test/yosupo/data_structure/rectangle-sum.4.test.cpp
-  - test/yosupo/data_structure/persistent-range-affine-range-sum.test.cpp
-  - test/yosupo/data_structure/point-set-range-sort-range-composite.test.cpp
-  - test/yosupo/data_structure/area-of-union-of-rectangles.1.test.cpp
-  - test/yosupo/data_structure/range-affine-range-sum.1.test.cpp
-  - test/yosupo/data_structure/range-affine-range-sum.3.test.cpp
-  - test/yosupo/data_structure/range-chmin-chmax-add-range-sum.4.test.cpp
-  - test/yosupo/data_structure/range-affine-point-get.1.test.cpp
-  - test/yosupo/data_structure/static-rectangle-add-rectangle-sum.test.cpp
-  - test/yosupo/data_structure/range-affine-point-get.2.test.cpp
-  - test/yosupo/data_structure/point-set-range-composite.4.test.cpp
-  - test/yosupo/data_structure/range-affine-range-sum.2.test.cpp
-  - test/yosupo/data_structure/staticrmq.test.cpp
-  - test/yosupo/data_structure/dynamic-sequence-range-affine-range-sum.test.cpp
-  - test/yosupo/data_structure/point-set-range-composite-large-array.test.cpp
-  - test/yosupo/data_structure/point-set-range-composite.2.test.cpp
-  - test/yosupo/data_structure/point-add-range-sum.1.test.cpp
-  - test/yosupo/data_structure/point-add-rectangle-sum.test.cpp
-  - test/yosupo/data_structure/rectangle-add-point-get.2.test.cpp
-  - test/yosupo/data_structure/range-chmin-chmax-add-range-sum.1.test.cpp
-  - test/yosupo/data_structure/range-affine-range-sum-large-array.test.cpp
+  - test/yosupo/tree/vertex-add-subtree-sum.2.test.cpp
+  - test/yosupo/tree/dynamic-tree-vertex-add-subtree-sum.test.cpp
+  - test/yosupo/tree/vertex-add-subtree-sum.1.test.cpp
   - test/yosupo/data_structure/range-chmin-chmax-add-range-sum.2.test.cpp
-  - test/yosupo/data_structure/rectangle-sum.2.test.cpp
-  - test/yosupo/data_structure/rectangle-add-point-get.1.test.cpp
+  - test/yosupo/data_structure/range-affine-point-get.1.test.cpp
+  - test/yosupo/data_structure/point-add-range-sum.3.test.cpp
+  - test/yosupo/data_structure/queue-operate-all-composite.test.cpp
+  - test/yosupo/data_structure/point-add-rectangle-sum.test.cpp
+  - test/yosupo/data_structure/range-affine-range-sum.3.test.cpp
+  - test/yosupo/data_structure/range-add-range-min.test.cpp
+  - test/yosupo/data_structure/point-set-range-composite.1.test.cpp
+  - test/yosupo/data_structure/staticrmq.test.cpp
   - test/yosupo/data_structure/range-set-range-composite.test.cpp
   - test/yosupo/data_structure/point-set-range-composite.3.test.cpp
-  - test/yosupo/data_structure/unionfind-with-potential-non-commutative-group.test.cpp
-  - test/yosupo/data_structure/rectangle-sum.1.test.cpp
+  - test/yosupo/data_structure/static-rectangle-add-rectangle-sum.test.cpp
+  - test/yosupo/data_structure/point-set-range-composite.2.test.cpp
+  - test/yosupo/data_structure/rectangle-add-point-get.1.test.cpp
+  - test/yosupo/data_structure/area-of-union-of-rectangles.2.test.cpp
+  - test/yosupo/data_structure/deque-operate-all-composite.test.cpp
+  - test/yosupo/data_structure/dynamic-sequence-range-affine-range-sum.test.cpp
+  - test/yosupo/data_structure/area-of-union-of-rectangles.1.test.cpp
+  - test/yosupo/data_structure/rectangle-sum.4.test.cpp
+  - test/yosupo/data_structure/point-add-range-sum.2.test.cpp
   - test/yosupo/data_structure/unionfind-with-potential.test.cpp
-  - test/yosupo/data_structure/range-add-range-min.test.cpp
+  - test/yosupo/data_structure/range-chmin-chmax-add-range-sum.4.test.cpp
+  - test/yosupo/data_structure/rectangle-add-point-get.2.test.cpp
+  - test/yosupo/data_structure/range-affine-range-sum-large-array.test.cpp
+  - test/yosupo/data_structure/point-add-range-sum.1.test.cpp
+  - test/yosupo/data_structure/range-affine-point-get.2.test.cpp
+  - test/yosupo/data_structure/point-set-range-composite-large-array.test.cpp
+  - test/yosupo/data_structure/rectangle-sum.2.test.cpp
+  - test/yosupo/data_structure/range-chmin-chmax-add-range-sum.3.test.cpp
+  - test/yosupo/data_structure/persistent-range-affine-range-sum.test.cpp
   - test/yosupo/data_structure/rectangle-sum.3.test.cpp
+  - test/yosupo/data_structure/point-set-range-sort-range-composite.test.cpp
+  - test/yosupo/data_structure/range-chmin-chmax-add-range-sum.1.test.cpp
+  - test/yosupo/data_structure/point-set-range-composite.4.test.cpp
+  - test/yosupo/data_structure/range-affine-range-sum.2.test.cpp
+  - test/yosupo/data_structure/range-reverse-range-sum.test.cpp
+  - test/yosupo/data_structure/rectangle-sum.1.test.cpp
+  - test/yosupo/data_structure/range-affine-range-sum.1.test.cpp
+  - test/yosupo/data_structure/unionfind-with-potential-non-commutative-group.test.cpp
 documentation_of: src/algebra/monoid.hpp
 layout: document
 title: "\u30E2\u30CE\u30A4\u30C9\u306E\u5B9A\u7FA9"

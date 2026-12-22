@@ -7,8 +7,8 @@ data:
   _extendedRequiredBy: []
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/dynamic-segtree.test.cpp
-    title: test/unittest/data_structures/dynamic-segtree.test.cpp
+    path: test/unittest/data_structures/sparse-foldable-array.test.cpp
+    title: test/unittest/data_structures/sparse-foldable-array.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/yosupo/data_structure/point-set-range-composite-large-array.test.cpp
     title: test/yosupo/data_structure/point-set-range-composite-large-array.test.cpp
@@ -18,13 +18,13 @@ data:
   attributes:
     document_title: "\u52D5\u7684\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
     links: []
-  bundledCode: "#line 2 \"src/data_structures/dynamic-segtree.hpp\"\n\n/**\n * @file\
-    \ dynamic-segtree.hpp\n * @brief \u52D5\u7684\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\
-    \n */\n\n#include <cassert>\n#include <utility>\n#include <vector>\n\n#line 2\
-    \ \"src/algebra/monoid.hpp\"\n\n/**\n * @file monoid.hpp\n * @brief \u30E2\u30CE\
-    \u30A4\u30C9\u306E\u5B9A\u7FA9\n *\n * \u30E2\u30CE\u30A4\u30C9\u306F\u6B21\u306E\
-    \u30E1\u30F3\u30D0\u3092\u6301\u3064\u578B\u3068\u3057\u3066\u8868\u3059\n * -\
-    \ using S: \u8981\u7D20\u306E\u578B\n * - S op(const S& a, const S& b): \u7A4D\
+  bundledCode: "#line 2 \"src/data_structures/sparse-foldable-array.hpp\"\n\n/**\n\
+    \ * @file sparse-foldable-array.hpp\n * @brief \u52D5\u7684\u30BB\u30B0\u30E1\u30F3\
+    \u30C8\u6728\n */\n\n#include <cassert>\n#include <utility>\n#include <vector>\n\
+    \n#line 2 \"src/algebra/monoid.hpp\"\n\n/**\n * @file monoid.hpp\n * @brief \u30E2\
+    \u30CE\u30A4\u30C9\u306E\u5B9A\u7FA9\n *\n * \u30E2\u30CE\u30A4\u30C9\u306F\u6B21\
+    \u306E\u30E1\u30F3\u30D0\u3092\u6301\u3064\u578B\u3068\u3057\u3066\u8868\u3059\
+    \n * - using S: \u8981\u7D20\u306E\u578B\n * - S op(const S& a, const S& b): \u7A4D\
     \ (\u7D50\u5408\u7684)\n * - S e(): \u5358\u4F4D\u5143\n * op, e \u306F static\
     \ \u3067\u3082\u975E static \u3067\u3082\u3088\u3044 (\u30C7\u30FC\u30BF\u69CB\
     \u9020\u306F\u30E2\u30CE\u30A4\u30C9\u306E\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\
@@ -157,14 +157,14 @@ data:
     \u9069\u7528\u3059\u308B)\u3002\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_l(...f_{r-1}(x))\
     \ \u3092\u8868\u3059\n * \u5DE6\u304B\u3089\u9806\u306B\u9069\u7528\u3057\u305F\
     \u3044\u5834\u5408\u306F monoid::Reverse<monoid::Mapping<N>> \u3092\u4F7F\u3046\
-    \n * \u4F8B: SegTree<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n * swap(i,\
-    \ j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\u3092\u4F5C\
-    \u308C\u308B\n *\n * @tparam N \u5199\u50CF\u306E\u5B9A\u7FA9\u57DF\u30FB\u5024\
-    \u57DF\u306E\u5927\u304D\u3055\n */\ntemplate <std::size_t N>\nstruct Mapping\
-    \ {\n    using S = std::array<int, N>;\n    static constexpr S op(const S& f,\
-    \ const S& g) {\n        S h{};\n        for (std::size_t x = 0; x < N; x++) h[x]\
-    \ = f[g[x]];\n        return h;\n    }\n    static constexpr S e() {\n       \
-    \ S h{};\n        for (std::size_t x = 0; x < N; x++) h[x] = static_cast<int>(x);\n\
+    \n * \u4F8B: FoldableArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n\
+    \ * swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
+    \u3092\u4F5C\u308C\u308B\n *\n * @tparam N \u5199\u50CF\u306E\u5B9A\u7FA9\u57DF\
+    \u30FB\u5024\u57DF\u306E\u5927\u304D\u3055\n */\ntemplate <std::size_t N>\nstruct\
+    \ Mapping {\n    using S = std::array<int, N>;\n    static constexpr S op(const\
+    \ S& f, const S& g) {\n        S h{};\n        for (std::size_t x = 0; x < N;\
+    \ x++) h[x] = f[g[x]];\n        return h;\n    }\n    static constexpr S e() {\n\
+    \        S h{};\n        for (std::size_t x = 0; x < N; x++) h[x] = static_cast<int>(x);\n\
     \        return h;\n    }\n    // i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u3001\
     \u307B\u304B\u306F\u52D5\u304B\u3055\u306A\u3044\u5199\u50CF (\u4E92\u63DB)\n\
     \    static constexpr S swap(long long i, long long j) {\n        S h = e();\n\
@@ -346,7 +346,7 @@ data:
     \ + b.sum),\n                 std::max({a.best, b.best, a.suffix + b.prefix}));\n\
     \    }\n    static constexpr S e() { return S(); }\n};\n\n/**\n * @brief \u7A4D\
     \u306E\u9806\u5E8F\u3092\u9006\u306B\u3057\u305F\u30E2\u30CE\u30A4\u30C9 op(a,\
-    \ b) = M::op(b, a)\n *\n * \u4F8B: SegTree<monoid::Reverse<monoid::Composite<mint>>>\
+    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldableArray<monoid::Reverse<monoid::Composite<mint>>>\
     \ seg(v); \u306E\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_{r-1}(...f_l(x))\n *\n\
     \ * @tparam M \u3082\u3068\u306E\u30E2\u30CE\u30A4\u30C9\n */\ntemplate <typename\
     \ M>\nstruct Reverse {\n    using S = typename M::S;\n    M m;\n    constexpr\
@@ -355,58 +355,59 @@ data:
     \ constexpr S e() const { return m.e(); }\n};\n\n}  // namespace monoid\n\n/**\n\
     \ * @brief \u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u3068\u5358\u4F4D\u5143\
     \u304B\u3089\u5B9F\u884C\u6642\u306B\u4F5C\u308B\u30E2\u30CE\u30A4\u30C9\n * \u30E9\
-    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: SegTree seg(v, Monoid([](int\
-    \ a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T \u8981\u7D20\u306E\
-    \u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\
-    \u306E\u578B\n */\ntemplate <typename T, typename Op>\nstruct Monoid {\n    using\
-    \ S = T;\n    Op op_object;\n    S identity;\n    Monoid() = default;\n    constexpr\
-    \ Monoid(Op op, const S& e) : op_object(std::move(op)), identity(e) {}\n    constexpr\
-    \ S op(const S& a, const S& b) const { return op_object(a, b); }\n    constexpr\
-    \ S e() const { return identity; }\n};\ntemplate <typename Op, typename T>\nMonoid(Op,\
-    \ T) -> Monoid<T, Op>;\n#line 13 \"src/data_structures/dynamic-segtree.hpp\"\n\
-    \n/**\n * @brief \u52D5\u7684\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\n *\n * \u8981\
+    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldableArray seg(v,\
+    \ Monoid([](int a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T\
+    \ \u8981\u7D20\u306E\u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\
+    \u30B8\u30A7\u30AF\u30C8\u306E\u578B\n */\ntemplate <typename T, typename Op>\n\
+    struct Monoid {\n    using S = T;\n    Op op_object;\n    S identity;\n    Monoid()\
+    \ = default;\n    constexpr Monoid(Op op, const S& e) : op_object(std::move(op)),\
+    \ identity(e) {}\n    constexpr S op(const S& a, const S& b) const { return op_object(a,\
+    \ b); }\n    constexpr S e() const { return identity; }\n};\ntemplate <typename\
+    \ Op, typename T>\nMonoid(Op, T) -> Monoid<T, Op>;\n#line 13 \"src/data_structures/sparse-foldable-array.hpp\"\
+    \n\n/**\n * @brief \u52D5\u7684\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\n *\n * \u8981\
     \u7D20\u6570\u304C\u5927\u304D\u304F\u3066\u3082\u4F7F\u3048\u308B\u30BB\u30B0\
     \u30E1\u30F3\u30C8\u6728\u3002\u6700\u521D\u306F\u3059\u3079\u3066\u5358\u4F4D\
     \u5143\u3067\u3001\u66F4\u65B0\u3057\u305F\u3068\u3053\u308D\u306E\u30CE\u30FC\
-    \u30C9\u3060\u3051\u3092\u4F5C\u308B\n * \u4F8B:\n * DynamicSegTree<monoid::Sum<long\
+    \u30C9\u3060\u3051\u3092\u4F5C\u308B\n * \u4F8B:\n * SparseFoldableArray<monoid::Sum<long\
     \ long>> seg(1000000000000000000);\n * seg.set(123456789012, 5);\n * seg.prod(0,\
     \ 1000000000000000000);  // 5\n *\n * @tparam M \u30E2\u30CE\u30A4\u30C9 (algebra/monoid.hpp)\n\
-    \ */\ntemplate <typename M>\nclass DynamicSegTree {\n   public:\n    using S =\
-    \ typename M::S;\n\n   private:\n    M m;\n    S op(const S& a, const S& b) const\
-    \ { return m.op(a, b); }\n    S e() const { return m.e(); }\n\n    long long n;\n\
-    \    int root;  // \u307E\u3060\u4F5C\u3063\u3066\u3044\u306A\u3044\u30CE\u30FC\
-    \u30C9\u306F -1 \u3067\u3001\u533A\u9593\u306E\u3059\u3079\u3066\u306E\u8981\u7D20\
-    \u304C\u5358\u4F4D\u5143\u3067\u3042\u308B\u3053\u3068\u3092\u8868\u3059\n   \
-    \ std::vector<S> val;\n    std::vector<int> left, right;\n\n    S value(int t)\
-    \ const { return t == -1 ? e() : val[t]; }\n    int make_node() {\n        val.push_back(e());\n\
-    \        left.push_back(-1);\n        right.push_back(-1);\n        return static_cast<int>(val.size())\
-    \ - 1;\n    }\n\n    class DynamicSegTreeReference {\n        DynamicSegTree&\
-    \ segtree;\n        long long k;\n\n       public:\n        DynamicSegTreeReference(DynamicSegTree&\
-    \ segtree, long long k) : segtree(segtree), k(k) {}\n        DynamicSegTreeReference&\
-    \ operator=(const S& x) {\n            segtree.set(k, x);\n            return\
-    \ *this;\n        }\n        operator S() const { return segtree.get(k); }\n \
-    \   };\n\n    int set_rec(int t, long long a, long long b, long long k, const\
-    \ S& x) {\n        if (t == -1) t = make_node();\n        if (b - a == 1) {\n\
-    \            val[t] = x;\n            return t;\n        }\n        long long\
-    \ mid = (a + b) / 2;\n        if (k < mid) {\n            int c = set_rec(left[t],\
-    \ a, mid, k, x);\n            left[t] = c;\n        } else {\n            int\
-    \ c = set_rec(right[t], mid, b, k, x);\n            right[t] = c;\n        }\n\
-    \        val[t] = op(value(left[t]), value(right[t]));\n        return t;\n  \
-    \  }\n    S prod_rec(int t, long long a, long long b, long long l, long long r)\
-    \ const {\n        if (t == -1 || r <= a || b <= l) return e();\n        if (l\
-    \ <= a && b <= r) return val[t];\n        long long mid = (a + b) / 2;\n     \
-    \   return op(prod_rec(left[t], a, mid, l, r), prod_rec(right[t], mid, b, l, r));\n\
-    \    }\n    // [a, b) \u306E\u3046\u3061 l \u4EE5\u964D\u3067\u3001sum \u306B\u639B\
-    \u3051\u308B\u3068 f \u304C\u507D\u306B\u306A\u308B\u6700\u521D\u306E\u4F4D\u7F6E\
-    \ (\u306A\u3051\u308C\u3070 b)\n    template <typename F>\n    long long max_right_rec(int\
-    \ t, long long a, long long b, long long l, F& f, S& sum) const {\n        //\
-    \ \u4F5C\u3063\u3066\u3044\u306A\u3044\u30CE\u30FC\u30C9\u306F\u5358\u4F4D\u5143\
-    \u3060\u3051\u306A\u306E\u3067\u3001f \u306F\u507D\u306B\u306A\u3089\u306A\u3044\
-    \n        if (t == -1 || b <= l) return b;\n        if (l <= a) {\n          \
-    \  S s = op(sum, val[t]);\n            if (f(s)) {\n                sum = s;\n\
-    \                return b;\n            }\n            if (b - a == 1) return\
-    \ a;\n        }\n        long long mid = (a + b) / 2;\n        long long x = max_right_rec(left[t],\
-    \ a, mid, l, f, sum);\n        if (x < mid) return x;\n        return max_right_rec(right[t],\
+    \ */\ntemplate <typename M>\nclass SparseFoldableArray {\n   public:\n    using\
+    \ S = typename M::S;\n\n   private:\n    M m;\n    S op(const S& a, const S& b)\
+    \ const { return m.op(a, b); }\n    S e() const { return m.e(); }\n\n    long\
+    \ long n;\n    int root;  // \u307E\u3060\u4F5C\u3063\u3066\u3044\u306A\u3044\u30CE\
+    \u30FC\u30C9\u306F -1 \u3067\u3001\u533A\u9593\u306E\u3059\u3079\u3066\u306E\u8981\
+    \u7D20\u304C\u5358\u4F4D\u5143\u3067\u3042\u308B\u3053\u3068\u3092\u8868\u3059\
+    \n    std::vector<S> val;\n    std::vector<int> left, right;\n\n    S value(int\
+    \ t) const { return t == -1 ? e() : val[t]; }\n    int make_node() {\n       \
+    \ val.push_back(e());\n        left.push_back(-1);\n        right.push_back(-1);\n\
+    \        return static_cast<int>(val.size()) - 1;\n    }\n\n    class SparseFoldableArrayReference\
+    \ {\n        SparseFoldableArray& segtree;\n        long long k;\n\n       public:\n\
+    \        SparseFoldableArrayReference(SparseFoldableArray& segtree, long long\
+    \ k) : segtree(segtree), k(k) {}\n        SparseFoldableArrayReference& operator=(const\
+    \ S& x) {\n            segtree.set(k, x);\n            return *this;\n       \
+    \ }\n        operator S() const { return segtree.get(k); }\n    };\n\n    int\
+    \ set_rec(int t, long long a, long long b, long long k, const S& x) {\n      \
+    \  if (t == -1) t = make_node();\n        if (b - a == 1) {\n            val[t]\
+    \ = x;\n            return t;\n        }\n        long long mid = (a + b) / 2;\n\
+    \        if (k < mid) {\n            int c = set_rec(left[t], a, mid, k, x);\n\
+    \            left[t] = c;\n        } else {\n            int c = set_rec(right[t],\
+    \ mid, b, k, x);\n            right[t] = c;\n        }\n        val[t] = op(value(left[t]),\
+    \ value(right[t]));\n        return t;\n    }\n    S prod_rec(int t, long long\
+    \ a, long long b, long long l, long long r) const {\n        if (t == -1 || r\
+    \ <= a || b <= l) return e();\n        if (l <= a && b <= r) return val[t];\n\
+    \        long long mid = (a + b) / 2;\n        return op(prod_rec(left[t], a,\
+    \ mid, l, r), prod_rec(right[t], mid, b, l, r));\n    }\n    // [a, b) \u306E\u3046\
+    \u3061 l \u4EE5\u964D\u3067\u3001sum \u306B\u639B\u3051\u308B\u3068 f \u304C\u507D\
+    \u306B\u306A\u308B\u6700\u521D\u306E\u4F4D\u7F6E (\u306A\u3051\u308C\u3070 b)\n\
+    \    template <typename F>\n    long long max_right_rec(int t, long long a, long\
+    \ long b, long long l, F& f, S& sum) const {\n        // \u4F5C\u3063\u3066\u3044\
+    \u306A\u3044\u30CE\u30FC\u30C9\u306F\u5358\u4F4D\u5143\u3060\u3051\u306A\u306E\
+    \u3067\u3001f \u306F\u507D\u306B\u306A\u3089\u306A\u3044\n        if (t == -1\
+    \ || b <= l) return b;\n        if (l <= a) {\n            S s = op(sum, val[t]);\n\
+    \            if (f(s)) {\n                sum = s;\n                return b;\n\
+    \            }\n            if (b - a == 1) return a;\n        }\n        long\
+    \ long mid = (a + b) / 2;\n        long long x = max_right_rec(left[t], a, mid,\
+    \ l, f, sum);\n        if (x < mid) return x;\n        return max_right_rec(right[t],\
     \ mid, b, l, f, sum);\n    }\n    // [a, b) \u306E\u3046\u3061 r \u3088\u308A\u524D\
     \u3067\u3001sum \u306B\u5DE6\u304B\u3089\u639B\u3051\u308B\u3068 f \u304C\u507D\
     \u306B\u306A\u308B\u6700\u5F8C\u306E\u4F4D\u7F6E + 1 (\u306A\u3051\u308C\u3070\
@@ -422,49 +423,50 @@ data:
     \u3092\u5358\u4F4D\u5143\u3067\u521D\u671F\u5316\u3059\u308B\u3002\u30CE\u30FC\
     \u30C9\u306F\u66F4\u65B0\u3057\u305F\u3068\u304D\u306B\u4F5C\u308B\u306E\u3067\
     \ O(1)\n     *\n     * @param n \u8981\u7D20\u6570\n     * @param m \u30E2\u30CE\
-    \u30A4\u30C9\n     */\n    explicit DynamicSegTree(long long n = 0, M m = M())\
-    \ : m(std::move(m)), n(n), root(-1) {\n        assert(0 <= n);\n    }\n\n    /**\n\
-    \     * @brief \u8981\u7D20\u6570\u3092\u8FD4\u3059\n     */\n    long long size()\
-    \ const { return n; }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\
-    \u8981\u7D20\u306E\u5024\u3092\u8FD4\u3059\n     *\n     * @param k \u30A4\u30F3\
-    \u30C7\u30C3\u30AF\u30B9\n     * @return S \u5024\n     */\n    S get(long long\
-    \ k) const {\n        assert(0 <= k && k < n);\n        int t = root;\n      \
-    \  long long a = 0, b = n;\n        while (t != -1 && b - a > 1) {\n         \
-    \   long long mid = (a + b) / 2;\n            if (k < mid) {\n               \
-    \ t = left[t];\n                b = mid;\n            } else {\n             \
-    \   t = right[t];\n                a = mid;\n            }\n        }\n      \
-    \  return value(t);\n    }\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\
-    \u8981\u7D20\u306E\u5024\u3092\u8FD4\u3059\n     *\n     * @param k \u30A4\u30F3\
-    \u30C7\u30C3\u30AF\u30B9\n     * @return S \u5024\n     */\n    S operator[](long\
-    \ long k) const { return get(k); }\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\
-    \u305F\u8981\u7D20\u3078\u306E\u53C2\u7167\u3092\u8FD4\u3059\n     *\n     * @param\
-    \ k\n     * @return DynamicSegTreeReference \u8981\u7D20\u3078\u306E\u53C2\u7167\
-    \ \u4EE3\u5165\u3055\u308C\u308B\u3068set()\u304C\u547C\u3070\u308C\u308B\n  \
-    \   */\n    DynamicSegTreeReference operator[](long long k) { return DynamicSegTreeReference(*this,\
-    \ k); }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u306E\
-    \u5024\u3092x\u306B\u66F4\u65B0\u3059\u308B\n     *\n     * @param k \u30A4\u30F3\
-    \u30C7\u30C3\u30AF\u30B9\n     * @param x \u65B0\u3057\u3044\u5024\n     */\n\
-    \    void set(long long k, const S& x) {\n        assert(0 <= k && k < n);\n \
-    \       root = set_rec(root, 0, n, k, x);\n    }\n    /**\n     * @brief \u6307\
-    \u5B9A\u3055\u308C\u305F\u8981\u7D20\u306E\u5024\u306Bx\u3092\u4F5C\u7528\u3055\
-    \u305B\u308B\n     *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n \
-    \    * @param x \u4F5C\u7528\u7D20\n     */\n    void apply(long long k, const\
-    \ S& x) { set(k, op(get(k), x)); }\n\n    /**\n     * @brief [l, r)\u306E\u533A\
-    \u9593\u306E\u7DCF\u7A4D\u3092\u8FD4\u3059\n     *\n     * @param l \u534A\u958B\
-    \u533A\u9593\u306E\u958B\u59CB\n     * @param r \u534A\u958B\u533A\u9593\u306E\
-    \u7D42\u7AEF 0<=l<=r<=n\n     * @return S \u7DCF\u7A4D\n     */\n    S prod(long\
-    \ long l, long long r) const {\n        assert(0 <= l && l <= r && r <= n);\n\
-    \        return prod_rec(root, 0, n, l, r);\n    }\n    /**\n     * @brief \u3059\
-    \u3079\u3066\u306E\u8981\u7D20\u306E\u7DCF\u7A4D\u3092\u8FD4\u3059\n     *\n \
-    \    * @return S \u7DCF\u7A4D\n     */\n    S all_prod() const { return value(root);\
-    \ }\n\n    /**\n     * @brief (r = l or f(prod([l, r))) = true) and (r = n or\
-    \ f(prod([l, r+1))) = false)\u3068\u306A\u308Br\u3092\u8FD4\u3059\n     * f\u304C\
-    \u5358\u8ABF\u306A\u3089\u3001f(prod([l, r))) = true\u3068\u306A\u308B\u6700\u5927\
-    \u306Er\n     *\n     * @tparam F\n     * @param l \u534A\u958B\u533A\u9593\u306E\
-    \u958B\u59CB 0<=l<=n\n     * @param f \u5224\u5B9A\u95A2\u6570 f(e) = true\n \
-    \    * @return long long\n     */\n    template <typename F>\n    long long max_right(long\
-    \ long l, F f) const {\n        assert(f(e()));\n        assert(0 <= l && l <=\
-    \ n);\n        if (l == n) return n;\n        S sum = e();\n        return max_right_rec(root,\
+    \u30A4\u30C9\n     */\n    explicit SparseFoldableArray(long long n = 0, M m =\
+    \ M()) : m(std::move(m)), n(n), root(-1) {\n        assert(0 <= n);\n    }\n\n\
+    \    /**\n     * @brief \u8981\u7D20\u6570\u3092\u8FD4\u3059\n     */\n    long\
+    \ long size() const { return n; }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\
+    \u308C\u305F\u8981\u7D20\u306E\u5024\u3092\u8FD4\u3059\n     *\n     * @param\
+    \ k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n     * @return S \u5024\n     */\n \
+    \   S get(long long k) const {\n        assert(0 <= k && k < n);\n        int\
+    \ t = root;\n        long long a = 0, b = n;\n        while (t != -1 && b - a\
+    \ > 1) {\n            long long mid = (a + b) / 2;\n            if (k < mid) {\n\
+    \                t = left[t];\n                b = mid;\n            } else {\n\
+    \                t = right[t];\n                a = mid;\n            }\n    \
+    \    }\n        return value(t);\n    }\n    /**\n     * @brief \u6307\u5B9A\u3055\
+    \u308C\u305F\u8981\u7D20\u306E\u5024\u3092\u8FD4\u3059\n     *\n     * @param\
+    \ k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n     * @return S \u5024\n     */\n \
+    \   S operator[](long long k) const { return get(k); }\n    /**\n     * @brief\
+    \ \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u3078\u306E\u53C2\u7167\u3092\u8FD4\
+    \u3059\n     *\n     * @param k\n     * @return SparseFoldableArrayReference \u8981\
+    \u7D20\u3078\u306E\u53C2\u7167 \u4EE3\u5165\u3055\u308C\u308B\u3068set()\u304C\
+    \u547C\u3070\u308C\u308B\n     */\n    SparseFoldableArrayReference operator[](long\
+    \ long k) { return SparseFoldableArrayReference(*this, k); }\n\n    /**\n    \
+    \ * @brief \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u306E\u5024\u3092x\u306B\
+    \u66F4\u65B0\u3059\u308B\n     *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\
+    \u30B9\n     * @param x \u65B0\u3057\u3044\u5024\n     */\n    void set(long long\
+    \ k, const S& x) {\n        assert(0 <= k && k < n);\n        root = set_rec(root,\
+    \ 0, n, k, x);\n    }\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\u8981\
+    \u7D20\u306E\u5024\u306Bx\u3092\u4F5C\u7528\u3055\u305B\u308B\n     *\n     *\
+    \ @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n     * @param x \u4F5C\u7528\u7D20\
+    \n     */\n    void apply(long long k, const S& x) { set(k, op(get(k), x)); }\n\
+    \n    /**\n     * @brief [l, r)\u306E\u533A\u9593\u306E\u7DCF\u7A4D\u3092\u8FD4\
+    \u3059\n     *\n     * @param l \u534A\u958B\u533A\u9593\u306E\u958B\u59CB\n \
+    \    * @param r \u534A\u958B\u533A\u9593\u306E\u7D42\u7AEF 0<=l<=r<=n\n     *\
+    \ @return S \u7DCF\u7A4D\n     */\n    S prod(long long l, long long r) const\
+    \ {\n        assert(0 <= l && l <= r && r <= n);\n        return prod_rec(root,\
+    \ 0, n, l, r);\n    }\n    /**\n     * @brief \u3059\u3079\u3066\u306E\u8981\u7D20\
+    \u306E\u7DCF\u7A4D\u3092\u8FD4\u3059\n     *\n     * @return S \u7DCF\u7A4D\n\
+    \     */\n    S all_prod() const { return value(root); }\n\n    /**\n     * @brief\
+    \ (r = l or f(prod([l, r))) = true) and (r = n or f(prod([l, r+1))) = false)\u3068\
+    \u306A\u308Br\u3092\u8FD4\u3059\n     * f\u304C\u5358\u8ABF\u306A\u3089\u3001\
+    f(prod([l, r))) = true\u3068\u306A\u308B\u6700\u5927\u306Er\n     *\n     * @tparam\
+    \ F\n     * @param l \u534A\u958B\u533A\u9593\u306E\u958B\u59CB 0<=l<=n\n    \
+    \ * @param f \u5224\u5B9A\u95A2\u6570 f(e) = true\n     * @return long long\n\
+    \     */\n    template <typename F>\n    long long max_right(long long l, F f)\
+    \ const {\n        assert(f(e()));\n        assert(0 <= l && l <= n);\n      \
+    \  if (l == n) return n;\n        S sum = e();\n        return max_right_rec(root,\
     \ 0, n, l, f, sum);\n    }\n    /**\n     * @brief (l = 0 or f(prod([l, r))) =\
     \ true) and (l = r or f(prod([l-1, r))) = false)\u3068\u306A\u308Bl\u3092\u8FD4\
     \u3059\n     * f\u304C\u5358\u8ABF\u306A\u3089\u3001f(prod([l, r))) = true\u3068\
@@ -474,53 +476,54 @@ data:
     \ F>\n    long long min_left(long long r, F f) const {\n        assert(f(e()));\n\
     \        assert(0 <= r && r <= n);\n        if (r == 0) return 0;\n        S sum\
     \ = e();\n        return min_left_rec(root, 0, n, r, f, sum);\n    }\n};\n\ntemplate\
-    \ <typename M>\nDynamicSegTree(long long, M) -> DynamicSegTree<M>;\n"
-  code: "#pragma once\n\n/**\n * @file dynamic-segtree.hpp\n * @brief \u52D5\u7684\
-    \u30BB\u30B0\u30E1\u30F3\u30C8\u6728\n */\n\n#include <cassert>\n#include <utility>\n\
-    #include <vector>\n\n#include \"../algebra/monoid.hpp\"\n\n/**\n * @brief \u52D5\
-    \u7684\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\n *\n * \u8981\u7D20\u6570\u304C\u5927\
-    \u304D\u304F\u3066\u3082\u4F7F\u3048\u308B\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\
-    \u3002\u6700\u521D\u306F\u3059\u3079\u3066\u5358\u4F4D\u5143\u3067\u3001\u66F4\
-    \u65B0\u3057\u305F\u3068\u3053\u308D\u306E\u30CE\u30FC\u30C9\u3060\u3051\u3092\
-    \u4F5C\u308B\n * \u4F8B:\n * DynamicSegTree<monoid::Sum<long long>> seg(1000000000000000000);\n\
-    \ * seg.set(123456789012, 5);\n * seg.prod(0, 1000000000000000000);  // 5\n *\n\
-    \ * @tparam M \u30E2\u30CE\u30A4\u30C9 (algebra/monoid.hpp)\n */\ntemplate <typename\
-    \ M>\nclass DynamicSegTree {\n   public:\n    using S = typename M::S;\n\n   private:\n\
-    \    M m;\n    S op(const S& a, const S& b) const { return m.op(a, b); }\n   \
-    \ S e() const { return m.e(); }\n\n    long long n;\n    int root;  // \u307E\u3060\
-    \u4F5C\u3063\u3066\u3044\u306A\u3044\u30CE\u30FC\u30C9\u306F -1 \u3067\u3001\u533A\
-    \u9593\u306E\u3059\u3079\u3066\u306E\u8981\u7D20\u304C\u5358\u4F4D\u5143\u3067\
-    \u3042\u308B\u3053\u3068\u3092\u8868\u3059\n    std::vector<S> val;\n    std::vector<int>\
-    \ left, right;\n\n    S value(int t) const { return t == -1 ? e() : val[t]; }\n\
-    \    int make_node() {\n        val.push_back(e());\n        left.push_back(-1);\n\
-    \        right.push_back(-1);\n        return static_cast<int>(val.size()) - 1;\n\
-    \    }\n\n    class DynamicSegTreeReference {\n        DynamicSegTree& segtree;\n\
-    \        long long k;\n\n       public:\n        DynamicSegTreeReference(DynamicSegTree&\
-    \ segtree, long long k) : segtree(segtree), k(k) {}\n        DynamicSegTreeReference&\
-    \ operator=(const S& x) {\n            segtree.set(k, x);\n            return\
-    \ *this;\n        }\n        operator S() const { return segtree.get(k); }\n \
-    \   };\n\n    int set_rec(int t, long long a, long long b, long long k, const\
-    \ S& x) {\n        if (t == -1) t = make_node();\n        if (b - a == 1) {\n\
-    \            val[t] = x;\n            return t;\n        }\n        long long\
-    \ mid = (a + b) / 2;\n        if (k < mid) {\n            int c = set_rec(left[t],\
-    \ a, mid, k, x);\n            left[t] = c;\n        } else {\n            int\
-    \ c = set_rec(right[t], mid, b, k, x);\n            right[t] = c;\n        }\n\
-    \        val[t] = op(value(left[t]), value(right[t]));\n        return t;\n  \
-    \  }\n    S prod_rec(int t, long long a, long long b, long long l, long long r)\
-    \ const {\n        if (t == -1 || r <= a || b <= l) return e();\n        if (l\
-    \ <= a && b <= r) return val[t];\n        long long mid = (a + b) / 2;\n     \
-    \   return op(prod_rec(left[t], a, mid, l, r), prod_rec(right[t], mid, b, l, r));\n\
-    \    }\n    // [a, b) \u306E\u3046\u3061 l \u4EE5\u964D\u3067\u3001sum \u306B\u639B\
-    \u3051\u308B\u3068 f \u304C\u507D\u306B\u306A\u308B\u6700\u521D\u306E\u4F4D\u7F6E\
-    \ (\u306A\u3051\u308C\u3070 b)\n    template <typename F>\n    long long max_right_rec(int\
-    \ t, long long a, long long b, long long l, F& f, S& sum) const {\n        //\
-    \ \u4F5C\u3063\u3066\u3044\u306A\u3044\u30CE\u30FC\u30C9\u306F\u5358\u4F4D\u5143\
-    \u3060\u3051\u306A\u306E\u3067\u3001f \u306F\u507D\u306B\u306A\u3089\u306A\u3044\
-    \n        if (t == -1 || b <= l) return b;\n        if (l <= a) {\n          \
-    \  S s = op(sum, val[t]);\n            if (f(s)) {\n                sum = s;\n\
-    \                return b;\n            }\n            if (b - a == 1) return\
-    \ a;\n        }\n        long long mid = (a + b) / 2;\n        long long x = max_right_rec(left[t],\
-    \ a, mid, l, f, sum);\n        if (x < mid) return x;\n        return max_right_rec(right[t],\
+    \ <typename M>\nSparseFoldableArray(long long, M) -> SparseFoldableArray<M>;\n"
+  code: "#pragma once\n\n/**\n * @file sparse-foldable-array.hpp\n * @brief \u52D5\
+    \u7684\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\n */\n\n#include <cassert>\n#include\
+    \ <utility>\n#include <vector>\n\n#include \"../algebra/monoid.hpp\"\n\n/**\n\
+    \ * @brief \u52D5\u7684\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\n *\n * \u8981\u7D20\
+    \u6570\u304C\u5927\u304D\u304F\u3066\u3082\u4F7F\u3048\u308B\u30BB\u30B0\u30E1\
+    \u30F3\u30C8\u6728\u3002\u6700\u521D\u306F\u3059\u3079\u3066\u5358\u4F4D\u5143\
+    \u3067\u3001\u66F4\u65B0\u3057\u305F\u3068\u3053\u308D\u306E\u30CE\u30FC\u30C9\
+    \u3060\u3051\u3092\u4F5C\u308B\n * \u4F8B:\n * SparseFoldableArray<monoid::Sum<long\
+    \ long>> seg(1000000000000000000);\n * seg.set(123456789012, 5);\n * seg.prod(0,\
+    \ 1000000000000000000);  // 5\n *\n * @tparam M \u30E2\u30CE\u30A4\u30C9 (algebra/monoid.hpp)\n\
+    \ */\ntemplate <typename M>\nclass SparseFoldableArray {\n   public:\n    using\
+    \ S = typename M::S;\n\n   private:\n    M m;\n    S op(const S& a, const S& b)\
+    \ const { return m.op(a, b); }\n    S e() const { return m.e(); }\n\n    long\
+    \ long n;\n    int root;  // \u307E\u3060\u4F5C\u3063\u3066\u3044\u306A\u3044\u30CE\
+    \u30FC\u30C9\u306F -1 \u3067\u3001\u533A\u9593\u306E\u3059\u3079\u3066\u306E\u8981\
+    \u7D20\u304C\u5358\u4F4D\u5143\u3067\u3042\u308B\u3053\u3068\u3092\u8868\u3059\
+    \n    std::vector<S> val;\n    std::vector<int> left, right;\n\n    S value(int\
+    \ t) const { return t == -1 ? e() : val[t]; }\n    int make_node() {\n       \
+    \ val.push_back(e());\n        left.push_back(-1);\n        right.push_back(-1);\n\
+    \        return static_cast<int>(val.size()) - 1;\n    }\n\n    class SparseFoldableArrayReference\
+    \ {\n        SparseFoldableArray& segtree;\n        long long k;\n\n       public:\n\
+    \        SparseFoldableArrayReference(SparseFoldableArray& segtree, long long\
+    \ k) : segtree(segtree), k(k) {}\n        SparseFoldableArrayReference& operator=(const\
+    \ S& x) {\n            segtree.set(k, x);\n            return *this;\n       \
+    \ }\n        operator S() const { return segtree.get(k); }\n    };\n\n    int\
+    \ set_rec(int t, long long a, long long b, long long k, const S& x) {\n      \
+    \  if (t == -1) t = make_node();\n        if (b - a == 1) {\n            val[t]\
+    \ = x;\n            return t;\n        }\n        long long mid = (a + b) / 2;\n\
+    \        if (k < mid) {\n            int c = set_rec(left[t], a, mid, k, x);\n\
+    \            left[t] = c;\n        } else {\n            int c = set_rec(right[t],\
+    \ mid, b, k, x);\n            right[t] = c;\n        }\n        val[t] = op(value(left[t]),\
+    \ value(right[t]));\n        return t;\n    }\n    S prod_rec(int t, long long\
+    \ a, long long b, long long l, long long r) const {\n        if (t == -1 || r\
+    \ <= a || b <= l) return e();\n        if (l <= a && b <= r) return val[t];\n\
+    \        long long mid = (a + b) / 2;\n        return op(prod_rec(left[t], a,\
+    \ mid, l, r), prod_rec(right[t], mid, b, l, r));\n    }\n    // [a, b) \u306E\u3046\
+    \u3061 l \u4EE5\u964D\u3067\u3001sum \u306B\u639B\u3051\u308B\u3068 f \u304C\u507D\
+    \u306B\u306A\u308B\u6700\u521D\u306E\u4F4D\u7F6E (\u306A\u3051\u308C\u3070 b)\n\
+    \    template <typename F>\n    long long max_right_rec(int t, long long a, long\
+    \ long b, long long l, F& f, S& sum) const {\n        // \u4F5C\u3063\u3066\u3044\
+    \u306A\u3044\u30CE\u30FC\u30C9\u306F\u5358\u4F4D\u5143\u3060\u3051\u306A\u306E\
+    \u3067\u3001f \u306F\u507D\u306B\u306A\u3089\u306A\u3044\n        if (t == -1\
+    \ || b <= l) return b;\n        if (l <= a) {\n            S s = op(sum, val[t]);\n\
+    \            if (f(s)) {\n                sum = s;\n                return b;\n\
+    \            }\n            if (b - a == 1) return a;\n        }\n        long\
+    \ long mid = (a + b) / 2;\n        long long x = max_right_rec(left[t], a, mid,\
+    \ l, f, sum);\n        if (x < mid) return x;\n        return max_right_rec(right[t],\
     \ mid, b, l, f, sum);\n    }\n    // [a, b) \u306E\u3046\u3061 r \u3088\u308A\u524D\
     \u3067\u3001sum \u306B\u5DE6\u304B\u3089\u639B\u3051\u308B\u3068 f \u304C\u507D\
     \u306B\u306A\u308B\u6700\u5F8C\u306E\u4F4D\u7F6E + 1 (\u306A\u3051\u308C\u3070\
@@ -536,49 +539,50 @@ data:
     \u3092\u5358\u4F4D\u5143\u3067\u521D\u671F\u5316\u3059\u308B\u3002\u30CE\u30FC\
     \u30C9\u306F\u66F4\u65B0\u3057\u305F\u3068\u304D\u306B\u4F5C\u308B\u306E\u3067\
     \ O(1)\n     *\n     * @param n \u8981\u7D20\u6570\n     * @param m \u30E2\u30CE\
-    \u30A4\u30C9\n     */\n    explicit DynamicSegTree(long long n = 0, M m = M())\
-    \ : m(std::move(m)), n(n), root(-1) {\n        assert(0 <= n);\n    }\n\n    /**\n\
-    \     * @brief \u8981\u7D20\u6570\u3092\u8FD4\u3059\n     */\n    long long size()\
-    \ const { return n; }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\
-    \u8981\u7D20\u306E\u5024\u3092\u8FD4\u3059\n     *\n     * @param k \u30A4\u30F3\
-    \u30C7\u30C3\u30AF\u30B9\n     * @return S \u5024\n     */\n    S get(long long\
-    \ k) const {\n        assert(0 <= k && k < n);\n        int t = root;\n      \
-    \  long long a = 0, b = n;\n        while (t != -1 && b - a > 1) {\n         \
-    \   long long mid = (a + b) / 2;\n            if (k < mid) {\n               \
-    \ t = left[t];\n                b = mid;\n            } else {\n             \
-    \   t = right[t];\n                a = mid;\n            }\n        }\n      \
-    \  return value(t);\n    }\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\
-    \u8981\u7D20\u306E\u5024\u3092\u8FD4\u3059\n     *\n     * @param k \u30A4\u30F3\
-    \u30C7\u30C3\u30AF\u30B9\n     * @return S \u5024\n     */\n    S operator[](long\
-    \ long k) const { return get(k); }\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\
-    \u305F\u8981\u7D20\u3078\u306E\u53C2\u7167\u3092\u8FD4\u3059\n     *\n     * @param\
-    \ k\n     * @return DynamicSegTreeReference \u8981\u7D20\u3078\u306E\u53C2\u7167\
-    \ \u4EE3\u5165\u3055\u308C\u308B\u3068set()\u304C\u547C\u3070\u308C\u308B\n  \
-    \   */\n    DynamicSegTreeReference operator[](long long k) { return DynamicSegTreeReference(*this,\
-    \ k); }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u306E\
-    \u5024\u3092x\u306B\u66F4\u65B0\u3059\u308B\n     *\n     * @param k \u30A4\u30F3\
-    \u30C7\u30C3\u30AF\u30B9\n     * @param x \u65B0\u3057\u3044\u5024\n     */\n\
-    \    void set(long long k, const S& x) {\n        assert(0 <= k && k < n);\n \
-    \       root = set_rec(root, 0, n, k, x);\n    }\n    /**\n     * @brief \u6307\
-    \u5B9A\u3055\u308C\u305F\u8981\u7D20\u306E\u5024\u306Bx\u3092\u4F5C\u7528\u3055\
-    \u305B\u308B\n     *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n \
-    \    * @param x \u4F5C\u7528\u7D20\n     */\n    void apply(long long k, const\
-    \ S& x) { set(k, op(get(k), x)); }\n\n    /**\n     * @brief [l, r)\u306E\u533A\
-    \u9593\u306E\u7DCF\u7A4D\u3092\u8FD4\u3059\n     *\n     * @param l \u534A\u958B\
-    \u533A\u9593\u306E\u958B\u59CB\n     * @param r \u534A\u958B\u533A\u9593\u306E\
-    \u7D42\u7AEF 0<=l<=r<=n\n     * @return S \u7DCF\u7A4D\n     */\n    S prod(long\
-    \ long l, long long r) const {\n        assert(0 <= l && l <= r && r <= n);\n\
-    \        return prod_rec(root, 0, n, l, r);\n    }\n    /**\n     * @brief \u3059\
-    \u3079\u3066\u306E\u8981\u7D20\u306E\u7DCF\u7A4D\u3092\u8FD4\u3059\n     *\n \
-    \    * @return S \u7DCF\u7A4D\n     */\n    S all_prod() const { return value(root);\
-    \ }\n\n    /**\n     * @brief (r = l or f(prod([l, r))) = true) and (r = n or\
-    \ f(prod([l, r+1))) = false)\u3068\u306A\u308Br\u3092\u8FD4\u3059\n     * f\u304C\
-    \u5358\u8ABF\u306A\u3089\u3001f(prod([l, r))) = true\u3068\u306A\u308B\u6700\u5927\
-    \u306Er\n     *\n     * @tparam F\n     * @param l \u534A\u958B\u533A\u9593\u306E\
-    \u958B\u59CB 0<=l<=n\n     * @param f \u5224\u5B9A\u95A2\u6570 f(e) = true\n \
-    \    * @return long long\n     */\n    template <typename F>\n    long long max_right(long\
-    \ long l, F f) const {\n        assert(f(e()));\n        assert(0 <= l && l <=\
-    \ n);\n        if (l == n) return n;\n        S sum = e();\n        return max_right_rec(root,\
+    \u30A4\u30C9\n     */\n    explicit SparseFoldableArray(long long n = 0, M m =\
+    \ M()) : m(std::move(m)), n(n), root(-1) {\n        assert(0 <= n);\n    }\n\n\
+    \    /**\n     * @brief \u8981\u7D20\u6570\u3092\u8FD4\u3059\n     */\n    long\
+    \ long size() const { return n; }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\
+    \u308C\u305F\u8981\u7D20\u306E\u5024\u3092\u8FD4\u3059\n     *\n     * @param\
+    \ k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n     * @return S \u5024\n     */\n \
+    \   S get(long long k) const {\n        assert(0 <= k && k < n);\n        int\
+    \ t = root;\n        long long a = 0, b = n;\n        while (t != -1 && b - a\
+    \ > 1) {\n            long long mid = (a + b) / 2;\n            if (k < mid) {\n\
+    \                t = left[t];\n                b = mid;\n            } else {\n\
+    \                t = right[t];\n                a = mid;\n            }\n    \
+    \    }\n        return value(t);\n    }\n    /**\n     * @brief \u6307\u5B9A\u3055\
+    \u308C\u305F\u8981\u7D20\u306E\u5024\u3092\u8FD4\u3059\n     *\n     * @param\
+    \ k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n     * @return S \u5024\n     */\n \
+    \   S operator[](long long k) const { return get(k); }\n    /**\n     * @brief\
+    \ \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u3078\u306E\u53C2\u7167\u3092\u8FD4\
+    \u3059\n     *\n     * @param k\n     * @return SparseFoldableArrayReference \u8981\
+    \u7D20\u3078\u306E\u53C2\u7167 \u4EE3\u5165\u3055\u308C\u308B\u3068set()\u304C\
+    \u547C\u3070\u308C\u308B\n     */\n    SparseFoldableArrayReference operator[](long\
+    \ long k) { return SparseFoldableArrayReference(*this, k); }\n\n    /**\n    \
+    \ * @brief \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u306E\u5024\u3092x\u306B\
+    \u66F4\u65B0\u3059\u308B\n     *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\
+    \u30B9\n     * @param x \u65B0\u3057\u3044\u5024\n     */\n    void set(long long\
+    \ k, const S& x) {\n        assert(0 <= k && k < n);\n        root = set_rec(root,\
+    \ 0, n, k, x);\n    }\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\u8981\
+    \u7D20\u306E\u5024\u306Bx\u3092\u4F5C\u7528\u3055\u305B\u308B\n     *\n     *\
+    \ @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n     * @param x \u4F5C\u7528\u7D20\
+    \n     */\n    void apply(long long k, const S& x) { set(k, op(get(k), x)); }\n\
+    \n    /**\n     * @brief [l, r)\u306E\u533A\u9593\u306E\u7DCF\u7A4D\u3092\u8FD4\
+    \u3059\n     *\n     * @param l \u534A\u958B\u533A\u9593\u306E\u958B\u59CB\n \
+    \    * @param r \u534A\u958B\u533A\u9593\u306E\u7D42\u7AEF 0<=l<=r<=n\n     *\
+    \ @return S \u7DCF\u7A4D\n     */\n    S prod(long long l, long long r) const\
+    \ {\n        assert(0 <= l && l <= r && r <= n);\n        return prod_rec(root,\
+    \ 0, n, l, r);\n    }\n    /**\n     * @brief \u3059\u3079\u3066\u306E\u8981\u7D20\
+    \u306E\u7DCF\u7A4D\u3092\u8FD4\u3059\n     *\n     * @return S \u7DCF\u7A4D\n\
+    \     */\n    S all_prod() const { return value(root); }\n\n    /**\n     * @brief\
+    \ (r = l or f(prod([l, r))) = true) and (r = n or f(prod([l, r+1))) = false)\u3068\
+    \u306A\u308Br\u3092\u8FD4\u3059\n     * f\u304C\u5358\u8ABF\u306A\u3089\u3001\
+    f(prod([l, r))) = true\u3068\u306A\u308B\u6700\u5927\u306Er\n     *\n     * @tparam\
+    \ F\n     * @param l \u534A\u958B\u533A\u9593\u306E\u958B\u59CB 0<=l<=n\n    \
+    \ * @param f \u5224\u5B9A\u95A2\u6570 f(e) = true\n     * @return long long\n\
+    \     */\n    template <typename F>\n    long long max_right(long long l, F f)\
+    \ const {\n        assert(f(e()));\n        assert(0 <= l && l <= n);\n      \
+    \  if (l == n) return n;\n        S sum = e();\n        return max_right_rec(root,\
     \ 0, n, l, f, sum);\n    }\n    /**\n     * @brief (l = 0 or f(prod([l, r))) =\
     \ true) and (l = r or f(prod([l-1, r))) = false)\u3068\u306A\u308Bl\u3092\u8FD4\
     \u3059\n     * f\u304C\u5358\u8ABF\u306A\u3089\u3001f(prod([l, r))) = true\u3068\
@@ -588,18 +592,18 @@ data:
     \ F>\n    long long min_left(long long r, F f) const {\n        assert(f(e()));\n\
     \        assert(0 <= r && r <= n);\n        if (r == 0) return 0;\n        S sum\
     \ = e();\n        return min_left_rec(root, 0, n, r, f, sum);\n    }\n};\n\ntemplate\
-    \ <typename M>\nDynamicSegTree(long long, M) -> DynamicSegTree<M>;\n"
+    \ <typename M>\nSparseFoldableArray(long long, M) -> SparseFoldableArray<M>;\n"
   dependsOn:
   - src/algebra/monoid.hpp
   isVerificationFile: false
-  path: src/data_structures/dynamic-segtree.hpp
+  path: src/data_structures/sparse-foldable-array.hpp
   requiredBy: []
-  timestamp: '2026-11-16 21:26:45+09:00'
+  timestamp: '2026-12-22 13:49:10+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/data_structures/dynamic-segtree.test.cpp
+  - test/unittest/data_structures/sparse-foldable-array.test.cpp
   - test/yosupo/data_structure/point-set-range-composite-large-array.test.cpp
-documentation_of: src/data_structures/dynamic-segtree.hpp
+documentation_of: src/data_structures/sparse-foldable-array.hpp
 layout: document
 title: "\u52D5\u7684\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
 ---
@@ -607,7 +611,7 @@ title: "\u52D5\u7684\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
 要素数が大きくても使えるセグメント木です。最初はすべて単位元で、更新したところのノードだけを作ります。添字は `long long` で、要素数が $10^{18}$ でも使えます。座標圧縮ができない (クエリがオンラインで来る) ときに使います。
 
 ```cpp
-DynamicSegTree<monoid::Sum<long long>> seg(1000000000000000000);
+SparseFoldableArray<monoid::Sum<long long>> seg(1000000000000000000);
 seg.set(123456789012, 5);
 seg[3] = 2;
 seg.prod(0, 1000000000000000000);   // 7
@@ -622,7 +626,7 @@ $N$ を要素数とします。ノードは `set` 1 回につき $O(\log N)$ 個
 
 | 関数 | 説明 | 計算量 |
 |---|---|---|
-| `DynamicSegTree(n, m = M())` | 要素数 `n` (`long long`)、すべて単位元で初期化 | $O(1)$ |
+| `SparseFoldableArray(n, m = M())` | 要素数 `n` (`long long`)、すべて単位元で初期化 | $O(1)$ |
 | `size()` | 要素数 (`long long`) | $O(1)$ |
 | `get(k)` / `seg[k]` | `k` 番目の値 | $O(\log N)$ |
 | `set(k, x)` / `seg[k] = x` | `k` 番目を `x` に更新 | $O(\log N)$ |
@@ -634,6 +638,6 @@ $N$ を要素数とします。ノードは `set` 1 回につき $O(\log N)$ 個
 
 ## 関連
 
-- 要素数が小さいなら [セグメント木](segtree.hpp) の方が速い
-- 区間作用が必要なら [動的遅延伝搬セグメント木](dynamic-lazy-segtree.hpp)
-- 過去の版も使うなら [永続セグメント木](persistent-segtree.hpp)
+- 要素数が小さいなら [セグメント木](foldable-array.hpp) の方が速い
+- 区間作用が必要なら [動的遅延伝搬セグメント木](sparse-lazy-foldable-array.hpp)
+- 過去の版も使うなら [永続セグメント木](persistent-foldable-array.hpp)

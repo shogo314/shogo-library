@@ -65,12 +65,6 @@ data:
       title: "\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728 (\u533A\u9593\u4F5C\
         \u7528\u30011\u70B9\u53D6\u5F97)"
     - icon: ':heavy_check_mark:'
-      path: src/data_structures/dynamic-lazy-segtree.hpp
-      title: "\u52D5\u7684\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
-    - icon: ':heavy_check_mark:'
-      path: src/data_structures/dynamic-segtree.hpp
-      title: "\u52D5\u7684\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
-    - icon: ':heavy_check_mark:'
       path: src/data_structures/erasable-priority-queue.hpp
       title: "\u524A\u9664\u53EF\u80FD\u306A\u512A\u5148\u5EA6\u4ED8\u304D\u30AD\u30E5\
         \u30FC"
@@ -80,6 +74,12 @@ data:
     - icon: ':heavy_check_mark:'
       path: src/data_structures/fenwick-tree.hpp
       title: Fenwick Tree (Binary Indexed Tree)
+    - icon: ':heavy_check_mark:'
+      path: src/data_structures/foldable-array.hpp
+      title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
+    - icon: ':heavy_check_mark:'
+      path: src/data_structures/foldable-dynamic-sequence.hpp
+      title: "\u533A\u9593\u96C6\u7D04\u4ED8\u304D\u52D5\u7684\u5217"
     - icon: ':heavy_check_mark:'
       path: src/data_structures/imos-2d.hpp
       title: "2 \u6B21\u5143\u306E\u3044\u3082\u3059\u6CD5"
@@ -93,7 +93,7 @@ data:
       path: src/data_structures/kd-tree.hpp
       title: kd-tree
     - icon: ':heavy_check_mark:'
-      path: src/data_structures/lazy-segtree.hpp
+      path: src/data_structures/lazy-foldable-array.hpp
       title: "\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
     - icon: ':heavy_check_mark:'
       path: src/data_structures/link-cut-tree.hpp
@@ -110,15 +110,18 @@ data:
     - icon: ':heavy_check_mark:'
       path: src/data_structures/persistent-array.hpp
       title: "\u6C38\u7D9A\u914D\u5217"
+    - icon: ':warning:'
+      path: src/data_structures/persistent-dynamic-sequence.hpp
+      title: "\u6C38\u7D9A\u5217"
     - icon: ':heavy_check_mark:'
-      path: src/data_structures/persistent-lazy-segtree.hpp
+      path: src/data_structures/persistent-foldable-array.hpp
+      title: "\u6C38\u7D9A\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
+    - icon: ':heavy_check_mark:'
+      path: src/data_structures/persistent-lazy-foldable-array.hpp
       title: "\u6C38\u7D9A\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
     - icon: ':heavy_check_mark:'
       path: src/data_structures/persistent-queue.hpp
       title: "\u6C38\u7D9A\u30AD\u30E5\u30FC"
-    - icon: ':heavy_check_mark:'
-      path: src/data_structures/persistent-segtree.hpp
-      title: "\u6C38\u7D9A\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
     - icon: ':heavy_check_mark:'
       path: src/data_structures/persistent-stack.hpp
       title: "\u6C38\u7D9A\u30B9\u30BF\u30C3\u30AF"
@@ -141,9 +144,6 @@ data:
       path: src/data_structures/range-mode.hpp
       title: "\u533A\u9593\u306E\u6700\u983B\u5024"
     - icon: ':heavy_check_mark:'
-      path: src/data_structures/rbst.hpp
-      title: "\u5E73\u8861\u4E8C\u5206\u6728 (RBST)"
-    - icon: ':heavy_check_mark:'
       path: src/data_structures/rollback-unionfind.hpp
       title: "\u5DFB\u304D\u623B\u3057\u306E\u3067\u304D\u308B UnionFind"
     - icon: ':heavy_check_mark:'
@@ -153,9 +153,6 @@ data:
       path: src/data_structures/segtree-beats.hpp
       title: Segment Tree Beats
     - icon: ':heavy_check_mark:'
-      path: src/data_structures/segtree.hpp
-      title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
-    - icon: ':heavy_check_mark:'
       path: src/data_structures/sliding-window-aggregation.hpp
       title: "Sliding Window Aggregation (\u30AD\u30E5\u30FC\u3068\u4E21\u7AEF\u30AD\
         \u30E5\u30FC) \u3068\u30B9\u30E9\u30A4\u30C9\u6700\u5C0F\u5024"
@@ -163,6 +160,12 @@ data:
       path: src/data_structures/sortable-segtree.hpp
       title: "\u533A\u9593\u30BD\u30FC\u30C8\u306E\u3067\u304D\u308B\u30BB\u30B0\u30E1\
         \u30F3\u30C8\u6728"
+    - icon: ':heavy_check_mark:'
+      path: src/data_structures/sparse-foldable-array.hpp
+      title: "\u52D5\u7684\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
+    - icon: ':heavy_check_mark:'
+      path: src/data_structures/sparse-lazy-foldable-array.hpp
+      title: "\u52D5\u7684\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
     - icon: ':heavy_check_mark:'
       path: src/data_structures/sparse-table.hpp
       title: Sparse Table
@@ -1032,12 +1035,6 @@ data:
       path: test/unittest/data_structures/dual-segtree.test.cpp
       title: test/unittest/data_structures/dual-segtree.test.cpp
     - icon: ':heavy_check_mark:'
-      path: test/unittest/data_structures/dynamic-lazy-segtree.test.cpp
-      title: test/unittest/data_structures/dynamic-lazy-segtree.test.cpp
-    - icon: ':heavy_check_mark:'
-      path: test/unittest/data_structures/dynamic-segtree.test.cpp
-      title: test/unittest/data_structures/dynamic-segtree.test.cpp
-    - icon: ':heavy_check_mark:'
       path: test/unittest/data_structures/erasable-priority-queue.test.cpp
       title: test/unittest/data_structures/erasable-priority-queue.test.cpp
     - icon: ':heavy_check_mark:'
@@ -1049,6 +1046,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: test/unittest/data_structures/find-cycle.test.cpp
       title: test/unittest/data_structures/find-cycle.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/unittest/data_structures/foldable-dynamic-sequence.test.cpp
+      title: test/unittest/data_structures/foldable-dynamic-sequence.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/unittest/data_structures/graph_util.test.cpp
       title: test/unittest/data_structures/graph_util.test.cpp
@@ -1077,14 +1077,14 @@ data:
       path: test/unittest/data_structures/persistent-array.test.cpp
       title: test/unittest/data_structures/persistent-array.test.cpp
     - icon: ':heavy_check_mark:'
-      path: test/unittest/data_structures/persistent-lazy-segtree.test.cpp
-      title: test/unittest/data_structures/persistent-lazy-segtree.test.cpp
+      path: test/unittest/data_structures/persistent-foldable-array.test.cpp
+      title: test/unittest/data_structures/persistent-foldable-array.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/unittest/data_structures/persistent-lazy-foldable-array.test.cpp
+      title: test/unittest/data_structures/persistent-lazy-foldable-array.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/unittest/data_structures/persistent-queue.test.cpp
       title: test/unittest/data_structures/persistent-queue.test.cpp
-    - icon: ':heavy_check_mark:'
-      path: test/unittest/data_structures/persistent-segtree.test.cpp
-      title: test/unittest/data_structures/persistent-segtree.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/unittest/data_structures/persistent-stack.test.cpp
       title: test/unittest/data_structures/persistent-stack.test.cpp
@@ -1107,9 +1107,6 @@ data:
       path: test/unittest/data_structures/range-mode.test.cpp
       title: test/unittest/data_structures/range-mode.test.cpp
     - icon: ':heavy_check_mark:'
-      path: test/unittest/data_structures/rbst.test.cpp
-      title: test/unittest/data_structures/rbst.test.cpp
-    - icon: ':heavy_check_mark:'
       path: test/unittest/data_structures/rollback-unionfind.test.cpp
       title: test/unittest/data_structures/rollback-unionfind.test.cpp
     - icon: ':heavy_check_mark:'
@@ -1124,6 +1121,12 @@ data:
     - icon: ':heavy_check_mark:'
       path: test/unittest/data_structures/sortable-segtree.test.cpp
       title: test/unittest/data_structures/sortable-segtree.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/unittest/data_structures/sparse-foldable-array.test.cpp
+      title: test/unittest/data_structures/sparse-foldable-array.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/unittest/data_structures/sparse-lazy-foldable-array.test.cpp
+      title: test/unittest/data_structures/sparse-lazy-foldable-array.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/unittest/data_structures/sparse-table.test.cpp
       title: test/unittest/data_structures/sparse-table.test.cpp
@@ -2206,7 +2209,7 @@ layout: toppage
 `src/` を include パスに追加して、必要なヘッダを include します。
 
 ```cpp
-#include "data_structures/segtree.hpp"
+#include "data_structures/foldable-array.hpp"
 #include "math/modint.hpp"
 ```
 
@@ -2217,7 +2220,39 @@ C++17 以上の GNU 拡張つき (`-std=gnu++17` など。AtCoder の GCC と同
 データ構造には `algebra/` のモノイドを渡します。ラムダ式から作ることもできます。
 
 ```cpp
-SegTree<monoid::Max<int>> seg(n);
-SegTree seg2(v, Monoid([](int a, int b) { return a + b; }, 0));
-LazySegTree<acted_monoid::AffineSum<mint>> lseg(v);
+FoldableArray<monoid::Max<int>> seg(n);
+FoldableArray seg2(v, Monoid([](int a, int b) { return a + b; }, 0));
+LazyFoldableArray<acted_monoid::AffineSum<mint>> lseg(v);
 ```
+
+## 配列と動的列の命名
+
+| 列の種類 | 基本 | 区間集約付き | 区間集約・区間作用付き |
+|---|---|---|---|
+| 固定長・密 | `Array` | `FoldableArray` | `LazyFoldableArray` |
+| 固定長・疎 | `SparseArray` | `SparseFoldableArray` | `SparseLazyFoldableArray` |
+| 可変長・途中への挿入と削除が可能 | `DynamicSequence` | `FoldableDynamicSequence` | `LazyFoldableDynamicSequence` |
+
+`Sparse` は固定の添字範囲のうち、必要な部分だけを確保することを表します。`Foldable` は区間集約 `prod(l, r)`、`LazyFoldable` は区間集約と区間作用 `apply(l, r, f)` を表します。元の版を保持して更新できる型には先頭に `Persistent` を付けます。AVL 木などの実装方式は各型の説明に記載します。
+
+表は命名規則を表します。現在は以下の型が使えます。
+
+- 固定長・密の区間集約には `FoldableArray` と `LazyFoldableArray`、固定長・疎の区間集約には `SparseFoldableArray` と `SparseLazyFoldableArray` があります。
+- `PersistentArray`、`PersistentFoldableArray`、`PersistentLazyFoldableArray` は、配列からの構築と、初期値が同じ部分木を共有する初期化の両方に対応します。
+- `FoldableDynamicSequence` はモノイドを渡すと区間集約、作用素付きモノイドを渡すと区間集約と区間作用が使えます。
+- `PersistentDynamicSequence` は添字での取得・点更新、両端操作、`slice` と `concat` を提供します。
+
+### 旧名からの移行
+
+型名と include 先を次のように変更してください。ヘッダはすべて `data_structures/` 以下にあります。
+
+| 旧型名 | 現行の型名 | 現行のヘッダ |
+|---|---|---|
+| `SegTree` | `FoldableArray` | `foldable-array.hpp` |
+| `LazySegTree` | `LazyFoldableArray` | `lazy-foldable-array.hpp` |
+| `DynamicSegTree` | `SparseFoldableArray` | `sparse-foldable-array.hpp` |
+| `DynamicLazySegTree` | `SparseLazyFoldableArray` | `sparse-lazy-foldable-array.hpp` |
+| `PersistentSegTree` | `PersistentFoldableArray` | `persistent-foldable-array.hpp` |
+| `PersistentLazySegTree` | `PersistentLazyFoldableArray` | `persistent-lazy-foldable-array.hpp` |
+| `RBST` | `FoldableDynamicSequence` | `foldable-dynamic-sequence.hpp` |
+| `PersistentSequence` | `PersistentDynamicSequence` | `persistent-dynamic-sequence.hpp` |

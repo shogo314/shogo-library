@@ -24,6 +24,12 @@ data:
     path: src/data_structures/fenwick-tree.hpp
     title: Fenwick Tree (Binary Indexed Tree)
   - icon: ':heavy_check_mark:'
+    path: src/data_structures/foldable-array.hpp
+    title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
+  - icon: ':heavy_check_mark:'
+    path: src/data_structures/foldable-dynamic-sequence.hpp
+    title: "\u533A\u9593\u96C6\u7D04\u4ED8\u304D\u52D5\u7684\u5217"
+  - icon: ':heavy_check_mark:'
     path: src/data_structures/imos.hpp
     title: "imos\u6CD5\u3067\u533A\u9593\u4F5C\u7528\u30011\u70B9\u53D6\u5F97"
   - icon: ':heavy_check_mark:'
@@ -33,7 +39,7 @@ data:
     path: src/data_structures/kd-tree.hpp
     title: kd-tree
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/lazy-segtree.hpp
+    path: src/data_structures/lazy-foldable-array.hpp
     title: "\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
   - icon: ':heavy_check_mark:'
     path: src/data_structures/link-cut-tree.hpp
@@ -42,26 +48,20 @@ data:
     path: src/data_structures/monoid-unionfind.hpp
     title: "\u53EF\u63DB\u30E2\u30CE\u30A4\u30C9\u3092\u4E57\u305B\u308BUnionFind"
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/persistent-lazy-segtree.hpp
-    title: "\u6C38\u7D9A\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
-  - icon: ':heavy_check_mark:'
-    path: src/data_structures/persistent-segtree.hpp
+    path: src/data_structures/persistent-foldable-array.hpp
     title: "\u6C38\u7D9A\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
+  - icon: ':heavy_check_mark:'
+    path: src/data_structures/persistent-lazy-foldable-array.hpp
+    title: "\u6C38\u7D9A\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
   - icon: ':heavy_check_mark:'
     path: src/data_structures/priority_counter.hpp
     title: "\u4E0A\u4F4D K \u500B\u306E\u5024\u3068\u305D\u306E\u500B\u6570"
-  - icon: ':heavy_check_mark:'
-    path: src/data_structures/rbst.hpp
-    title: "\u5E73\u8861\u4E8C\u5206\u6728 (RBST)"
   - icon: ':heavy_check_mark:'
     path: src/data_structures/segtree-2d.hpp
     title: "2\u6B21\u5143\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
   - icon: ':heavy_check_mark:'
     path: src/data_structures/segtree-beats.hpp
     title: Segment Tree Beats
-  - icon: ':heavy_check_mark:'
-    path: src/data_structures/segtree.hpp
-    title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
   - icon: ':heavy_check_mark:'
     path: src/data_structures/sortable-segtree.hpp
     title: "\u533A\u9593\u30BD\u30FC\u30C8\u306E\u3067\u304D\u308B\u30BB\u30B0\u30E1\
@@ -448,14 +448,11 @@ data:
     path: test/unittest/data_structures/dual-segtree.test.cpp
     title: test/unittest/data_structures/dual-segtree.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/dynamic-lazy-segtree.test.cpp
-    title: test/unittest/data_structures/dynamic-lazy-segtree.test.cpp
-  - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/dynamic-segtree.test.cpp
-    title: test/unittest/data_structures/dynamic-segtree.test.cpp
-  - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/fenwick-tree.test.cpp
     title: test/unittest/data_structures/fenwick-tree.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/unittest/data_structures/foldable-dynamic-sequence.test.cpp
+    title: test/unittest/data_structures/foldable-dynamic-sequence.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/imos.test.cpp
     title: test/unittest/data_structures/imos.test.cpp
@@ -472,17 +469,14 @@ data:
     path: test/unittest/data_structures/monoid-unionfind.test.cpp
     title: test/unittest/data_structures/monoid-unionfind.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/persistent-lazy-segtree.test.cpp
-    title: test/unittest/data_structures/persistent-lazy-segtree.test.cpp
+    path: test/unittest/data_structures/persistent-foldable-array.test.cpp
+    title: test/unittest/data_structures/persistent-foldable-array.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/persistent-segtree.test.cpp
-    title: test/unittest/data_structures/persistent-segtree.test.cpp
+    path: test/unittest/data_structures/persistent-lazy-foldable-array.test.cpp
+    title: test/unittest/data_structures/persistent-lazy-foldable-array.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/priority_counter.test.cpp
     title: test/unittest/data_structures/priority_counter.test.cpp
-  - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/rbst.test.cpp
-    title: test/unittest/data_structures/rbst.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/segtree-2d.test.cpp
     title: test/unittest/data_structures/segtree-2d.test.cpp
@@ -495,6 +489,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/sortable-segtree.test.cpp
     title: test/unittest/data_structures/sortable-segtree.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/unittest/data_structures/sparse-foldable-array.test.cpp
+    title: test/unittest/data_structures/sparse-foldable-array.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/unittest/data_structures/sparse-lazy-foldable-array.test.cpp
+    title: test/unittest/data_structures/sparse-lazy-foldable-array.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/sparse-table.test.cpp
     title: test/unittest/data_structures/sparse-table.test.cpp
@@ -1248,346 +1248,346 @@ data:
   isVerificationFile: false
   path: src/utility/traits.hpp
   requiredBy:
-  - src/data_structures/persistent-segtree.hpp
-  - src/data_structures/dual-segtree.hpp
-  - src/data_structures/imos.hpp
-  - src/data_structures/dual-segtree-2d.hpp
-  - src/data_structures/disjoint-sparse-table.hpp
-  - src/data_structures/lazy-segtree.hpp
-  - src/data_structures/link-cut-tree.hpp
-  - src/data_structures/sparse-table.hpp
-  - src/data_structures/fenwick-tree.hpp
-  - src/data_structures/counter.hpp
-  - src/data_structures/convex-hull-trick.hpp
-  - src/data_structures/persistent-lazy-segtree.hpp
-  - src/data_structures/interval-set.hpp
-  - src/data_structures/segtree.hpp
-  - src/data_structures/monoid-unionfind.hpp
-  - src/data_structures/segtree-2d.hpp
-  - src/data_structures/segtree-beats.hpp
-  - src/data_structures/sortable-segtree.hpp
-  - src/data_structures/rbst.hpp
-  - src/data_structures/kd-tree.hpp
-  - src/data_structures/priority_counter.hpp
   - src/string/wildcard-matching.hpp
   - src/string/rolling-hash.hpp
-  - src/offline/static-rectangle-add-rectangle-sum.hpp
-  - src/math/sparse-fps.hpp
-  - src/math/convolution.hpp
-  - src/math/fps.hpp
-  - src/math/combinatorial-sequences.hpp
-  - src/math/linear-recurrence.hpp
-  - src/math/multipoint.hpp
-  - src/math/fps-composition.hpp
-  - src/math/polynomial-roots.hpp
-  - src/math/modint.hpp
-  - src/utility/repr.hpp
-  - src/utility/vector_func.hpp
-  - src/utility/binary-search.hpp
-  - src/utility/container_func.hpp
+  - src/data_structures/link-cut-tree.hpp
+  - src/data_structures/sparse-table.hpp
+  - src/data_structures/dual-segtree-2d.hpp
+  - src/data_structures/foldable-array.hpp
+  - src/data_structures/priority_counter.hpp
+  - src/data_structures/counter.hpp
+  - src/data_structures/dual-segtree.hpp
+  - src/data_structures/foldable-dynamic-sequence.hpp
+  - src/data_structures/segtree-2d.hpp
+  - src/data_structures/sortable-segtree.hpp
+  - src/data_structures/persistent-foldable-array.hpp
+  - src/data_structures/interval-set.hpp
+  - src/data_structures/convex-hull-trick.hpp
+  - src/data_structures/segtree-beats.hpp
+  - src/data_structures/fenwick-tree.hpp
+  - src/data_structures/monoid-unionfind.hpp
+  - src/data_structures/lazy-foldable-array.hpp
+  - src/data_structures/persistent-lazy-foldable-array.hpp
+  - src/data_structures/kd-tree.hpp
+  - src/data_structures/imos.hpp
+  - src/data_structures/disjoint-sparse-table.hpp
   - src/dp/subset-sum-count.hpp
+  - src/offline/static-rectangle-add-rectangle-sum.hpp
+  - src/geometry/polygon.hpp
   - src/geometry/plane.hpp
   - src/geometry/circle.hpp
-  - src/geometry/triangle.hpp
-  - src/geometry/segment.hpp
-  - src/geometry/internal/predicates.hpp
-  - src/geometry/polygon.hpp
-  - src/geometry/rectangle-union.hpp
-  - src/geometry/manhattan.hpp
-  - src/geometry/sphere.hpp
   - src/geometry/rectangle.hpp
-  - src/geometry/manhattan-mst.hpp
-  - src/geometry/point-pair.hpp
-  - src/geometry/line.hpp
-  - src/geometry/vector.hpp
   - src/geometry/axis-parallel-segments.hpp
+  - src/geometry/triangle.hpp
+  - src/geometry/sphere.hpp
+  - src/geometry/segment.hpp
+  - src/geometry/manhattan.hpp
+  - src/geometry/vector.hpp
+  - src/geometry/manhattan-mst.hpp
+  - src/geometry/rectangle-union.hpp
+  - src/geometry/line.hpp
+  - src/geometry/internal/predicates.hpp
+  - src/geometry/point-pair.hpp
+  - src/math/linear-recurrence.hpp
+  - src/math/multipoint.hpp
+  - src/math/fps.hpp
+  - src/math/modint.hpp
+  - src/math/combinatorial-sequences.hpp
+  - src/math/fps-composition.hpp
+  - src/math/polynomial-roots.hpp
+  - src/math/sparse-fps.hpp
+  - src/math/convolution.hpp
+  - src/utility/container_func.hpp
+  - src/utility/binary-search.hpp
+  - src/utility/vector_func.hpp
+  - src/utility/repr.hpp
   timestamp: '2026-11-10 04:55:25+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/aoj/volume29/2971.test.cpp
-  - test/aoj/ntl/ntl-1-c.test.cpp
-  - test/aoj/volume0/0029.test.cpp
-  - test/aoj/cgl/cgl-2-d.test.cpp
-  - test/aoj/cgl/cgl-7-b.test.cpp
-  - test/aoj/cgl/cgl-7-c.test.cpp
-  - test/aoj/cgl/cgl-2-b.test.cpp
-  - test/aoj/cgl/cgl-7-a.test.cpp
-  - test/aoj/cgl/cgl-3-c.test.cpp
-  - test/aoj/cgl/cgl-5-a.test.cpp
-  - test/aoj/cgl/cgl-7-d.test.cpp
-  - test/aoj/cgl/cgl-6-a.test.cpp
-  - test/aoj/cgl/cgl-2-c.test.cpp
-  - test/aoj/cgl/cgl-4-c.test.cpp
-  - test/aoj/cgl/cgl-4-b.test.cpp
-  - test/aoj/cgl/cgl-3-a.test.cpp
-  - test/aoj/cgl/cgl-7-h.test.cpp
-  - test/aoj/cgl/cgl-7-f.test.cpp
-  - test/aoj/cgl/cgl-3-b.test.cpp
-  - test/aoj/cgl/cgl-1-c.test.cpp
-  - test/aoj/cgl/cgl-1-a.test.cpp
-  - test/aoj/cgl/cgl-2-a.test.cpp
-  - test/aoj/cgl/cgl-7-g.test.cpp
-  - test/aoj/cgl/cgl-7-e.test.cpp
-  - test/aoj/cgl/cgl-1-b.test.cpp
-  - test/aoj/cgl/cgl-7-i.test.cpp
-  - test/aoj/cgl/cgl-4-a.test.cpp
-  - test/aoj/alds1/alds1-14-b.1.test.cpp
-  - test/aoj/alds1/alds1-4-b.test.cpp
-  - test/aoj/alds1/alds1-1-b.test.cpp
-  - test/aoj/alds1/alds1-14-c.test.cpp
-  - test/aoj/alds1/alds1-4-d.test.cpp
-  - test/aoj/volume12/1289.test.cpp
-  - test/aoj/itp1/itp1-2-c.test.cpp
-  - test/aoj/itp1/itp1-4-d.test.cpp
-  - test/aoj/itp1/itp1-6-a.test.cpp
-  - test/aoj/itp1/itp1-10-c.test.cpp
-  - test/aoj/itp2/itp2-3-b.3.test.cpp
-  - test/aoj/itp2/itp2-3-b.2.test.cpp
+  - test/aoj/itp2/itp2-5-a.1.test.cpp
   - test/aoj/itp2/itp2-3-b.1.test.cpp
   - test/aoj/itp2/itp2-5-b.test.cpp
-  - test/aoj/itp2/itp2-7-d.test.cpp
-  - test/aoj/itp2/itp2-3-c.test.cpp
-  - test/aoj/itp2/itp2-5-a.1.test.cpp
+  - test/aoj/itp2/itp2-3-b.2.test.cpp
   - test/aoj/itp2/itp2-5-a.2.test.cpp
+  - test/aoj/itp2/itp2-7-d.test.cpp
+  - test/aoj/itp2/itp2-3-b.3.test.cpp
+  - test/aoj/itp2/itp2-3-c.test.cpp
+  - test/aoj/alds1/alds1-14-b.1.test.cpp
+  - test/aoj/alds1/alds1-1-b.test.cpp
+  - test/aoj/alds1/alds1-14-c.test.cpp
+  - test/aoj/alds1/alds1-4-b.test.cpp
+  - test/aoj/alds1/alds1-4-d.test.cpp
+  - test/aoj/dsl/dsl-2-h.1.test.cpp
+  - test/aoj/dsl/dsl-4-a.2.test.cpp
+  - test/aoj/dsl/dsl-2-c.test.cpp
+  - test/aoj/dsl/dsl-4-a.3.test.cpp
+  - test/aoj/dsl/dsl-2-h.2.test.cpp
+  - test/aoj/dsl/dsl-5-a.test.cpp
+  - test/aoj/dsl/dsl-2-d.test.cpp
+  - test/aoj/dsl/dsl-2-b.1.test.cpp
+  - test/aoj/dsl/dsl-2-a.test.cpp
+  - test/aoj/dsl/dsl-2-f.test.cpp
+  - test/aoj/dsl/dsl-2-g.test.cpp
+  - test/aoj/dsl/dsl-2-i.test.cpp
+  - test/aoj/dsl/dsl-2-b.2.test.cpp
+  - test/aoj/dsl/dsl-2-e.test.cpp
+  - test/aoj/dsl/dsl-4-a.1.test.cpp
+  - test/aoj/volume26/2641.test.cpp
+  - test/aoj/volume1/0115.test.cpp
+  - test/aoj/volume1/0177.test.cpp
+  - test/aoj/grl/grl-5-d.test.cpp
+  - test/aoj/ntl/ntl-1-c.test.cpp
+  - test/aoj/itp1/itp1-2-c.test.cpp
+  - test/aoj/itp1/itp1-10-c.test.cpp
+  - test/aoj/itp1/itp1-4-d.test.cpp
+  - test/aoj/itp1/itp1-6-a.test.cpp
+  - test/aoj/cgl/cgl-2-d.test.cpp
+  - test/aoj/cgl/cgl-7-e.test.cpp
+  - test/aoj/cgl/cgl-7-i.test.cpp
+  - test/aoj/cgl/cgl-1-c.test.cpp
+  - test/aoj/cgl/cgl-2-c.test.cpp
+  - test/aoj/cgl/cgl-3-b.test.cpp
+  - test/aoj/cgl/cgl-4-c.test.cpp
+  - test/aoj/cgl/cgl-7-c.test.cpp
+  - test/aoj/cgl/cgl-7-g.test.cpp
+  - test/aoj/cgl/cgl-1-a.test.cpp
+  - test/aoj/cgl/cgl-5-a.test.cpp
+  - test/aoj/cgl/cgl-7-b.test.cpp
+  - test/aoj/cgl/cgl-4-b.test.cpp
+  - test/aoj/cgl/cgl-2-a.test.cpp
+  - test/aoj/cgl/cgl-7-h.test.cpp
+  - test/aoj/cgl/cgl-4-a.test.cpp
+  - test/aoj/cgl/cgl-7-a.test.cpp
+  - test/aoj/cgl/cgl-6-a.test.cpp
+  - test/aoj/cgl/cgl-2-b.test.cpp
+  - test/aoj/cgl/cgl-3-c.test.cpp
+  - test/aoj/cgl/cgl-1-b.test.cpp
+  - test/aoj/cgl/cgl-7-d.test.cpp
+  - test/aoj/cgl/cgl-7-f.test.cpp
+  - test/aoj/cgl/cgl-3-a.test.cpp
+  - test/aoj/volume29/2971.test.cpp
+  - test/aoj/volume0/0029.test.cpp
+  - test/aoj/volume12/1289.test.cpp
   - test/aoj/volume33/3314.test.cpp
-  - test/aoj/dpl/dpl-5-e.2.test.cpp
-  - test/aoj/dpl/dpl-5-b.2.test.cpp
-  - test/aoj/dpl/dpl-5-d.2.test.cpp
   - test/aoj/dpl/dpl-5-d.1.test.cpp
+  - test/aoj/dpl/dpl-5-e.2.test.cpp
+  - test/aoj/dpl/dpl-5-f.test.cpp
+  - test/aoj/dpl/dpl-5-d.2.test.cpp
   - test/aoj/dpl/dpl-5-e.1.test.cpp
   - test/aoj/dpl/dpl-5-b.1.test.cpp
-  - test/aoj/dpl/dpl-5-f.test.cpp
-  - test/aoj/dsl/dsl-2-h.1.test.cpp
-  - test/aoj/dsl/dsl-2-e.test.cpp
-  - test/aoj/dsl/dsl-2-d.test.cpp
-  - test/aoj/dsl/dsl-4-a.1.test.cpp
-  - test/aoj/dsl/dsl-2-h.2.test.cpp
-  - test/aoj/dsl/dsl-2-i.test.cpp
-  - test/aoj/dsl/dsl-2-a.test.cpp
-  - test/aoj/dsl/dsl-2-b.2.test.cpp
-  - test/aoj/dsl/dsl-2-b.1.test.cpp
-  - test/aoj/dsl/dsl-4-a.3.test.cpp
-  - test/aoj/dsl/dsl-5-a.test.cpp
-  - test/aoj/dsl/dsl-4-a.2.test.cpp
-  - test/aoj/dsl/dsl-2-g.test.cpp
-  - test/aoj/dsl/dsl-2-f.test.cpp
-  - test/aoj/dsl/dsl-2-c.test.cpp
-  - test/aoj/volume1/0177.test.cpp
-  - test/aoj/volume1/0115.test.cpp
-  - test/aoj/grl/grl-5-d.test.cpp
-  - test/aoj/volume26/2641.test.cpp
-  - test/yukicoder/1340.test.cpp
-  - test/yukicoder/3770.test.cpp
-  - test/yukicoder/3652.test.cpp
-  - test/yukicoder/3771.test.cpp
-  - test/yukicoder/3672.test.cpp
-  - test/yukicoder/1036.2.test.cpp
-  - test/yukicoder/2292.test.cpp
-  - test/yukicoder/1036.1.test.cpp
-  - test/yukicoder/1641.test.cpp
-  - test/yukicoder/674.1.test.cpp
-  - test/yukicoder/674.2.test.cpp
-  - test/yukicoder/117.test.cpp
-  - test/yukicoder/132.test.cpp
-  - test/unittest/algebra/acted-monoid-additional.test.cpp
-  - test/unittest/algebra/beats-acted-monoid-extended.test.cpp
-  - test/unittest/algebra/acted-monoid-linear-add-sum.test.cpp
-  - test/unittest/algebra/mapping.test.cpp
-  - test/unittest/algebra/monoid.test.cpp
-  - test/unittest/algebra/beats-acted-monoid.test.cpp
-  - test/unittest/algebra/acted-monoid.test.cpp
-  - test/unittest/data_structures/dual-segtree-2d.test.cpp
-  - test/unittest/data_structures/sliding-window-aggregation.test.cpp
-  - test/unittest/data_structures/imos.test.cpp
-  - test/unittest/data_structures/priority_counter.test.cpp
-  - test/unittest/data_structures/rbst.test.cpp
-  - test/unittest/data_structures/disjoint-sparse-table.test.cpp
-  - test/unittest/data_structures/fenwick-tree.test.cpp
-  - test/unittest/data_structures/monoid-unionfind.test.cpp
-  - test/unittest/data_structures/kd-tree.test.cpp
-  - test/unittest/data_structures/link-cut-tree.test.cpp
-  - test/unittest/data_structures/dual-segtree.test.cpp
-  - test/unittest/data_structures/sortable-segtree.test.cpp
-  - test/unittest/data_structures/segtree-2d.test.cpp
-  - test/unittest/data_structures/segtree-beats.test.cpp
-  - test/unittest/data_structures/persistent-lazy-segtree.test.cpp
-  - test/unittest/data_structures/interval-set.test.cpp
-  - test/unittest/data_structures/counter.test.cpp
-  - test/unittest/data_structures/convex-hull-trick.test.cpp
-  - test/unittest/data_structures/circular-sum.test.cpp
-  - test/unittest/data_structures/dynamic-segtree.test.cpp
-  - test/unittest/data_structures/persistent-segtree.test.cpp
-  - test/unittest/data_structures/dynamic-lazy-segtree.test.cpp
-  - test/unittest/data_structures/sparse-table.test.cpp
-  - test/unittest/string/wildcard-matching.test.cpp
+  - test/aoj/dpl/dpl-5-b.2.test.cpp
   - test/unittest/string/rolling-hash.test.cpp
-  - test/unittest/offline/static-rectangle-add-rectangle-sum.test.cpp
-  - test/unittest/base/functions.test.cpp
-  - test/unittest/math/divisor-transform.test.cpp
-  - test/unittest/math/fps.test.cpp
-  - test/unittest/math/combinatorial-sequences.test.cpp
-  - test/unittest/math/sparse-fps.test.cpp
-  - test/unittest/math/fps-composition.test.cpp
-  - test/unittest/math/fps-gcd.test.cpp
-  - test/unittest/math/bitwise-transform.test.cpp
-  - test/unittest/math/multipoint.test.cpp
-  - test/unittest/math/sum-of-exp-times-poly.test.cpp
-  - test/unittest/math/linear-recurrence.test.cpp
-  - test/unittest/math/combinatorics.test.cpp
-  - test/unittest/math/polynomial-roots.test.cpp
-  - test/unittest/math/prime-counting.test.cpp
-  - test/unittest/math/convolution.test.cpp
-  - test/unittest/math/lagrange-interpolation.test.cpp
-  - test/unittest/math/modint.test.cpp
-  - test/unittest/math/matrix.test.cpp
-  - test/unittest/utility/container_func-member.test.cpp
-  - test/unittest/utility/vector_func.test.cpp
-  - test/unittest/utility/repr.test.cpp
-  - test/unittest/utility/container_func.test.cpp
-  - test/unittest/utility/binary-search.test.cpp
+  - test/unittest/string/wildcard-matching.test.cpp
+  - test/unittest/data_structures/persistent-foldable-array.test.cpp
+  - test/unittest/data_structures/foldable-dynamic-sequence.test.cpp
+  - test/unittest/data_structures/priority_counter.test.cpp
+  - test/unittest/data_structures/sparse-lazy-foldable-array.test.cpp
+  - test/unittest/data_structures/disjoint-sparse-table.test.cpp
+  - test/unittest/data_structures/sparse-foldable-array.test.cpp
+  - test/unittest/data_structures/imos.test.cpp
+  - test/unittest/data_structures/fenwick-tree.test.cpp
+  - test/unittest/data_structures/dual-segtree.test.cpp
+  - test/unittest/data_structures/kd-tree.test.cpp
+  - test/unittest/data_structures/interval-set.test.cpp
+  - test/unittest/data_structures/link-cut-tree.test.cpp
+  - test/unittest/data_structures/circular-sum.test.cpp
+  - test/unittest/data_structures/dual-segtree-2d.test.cpp
+  - test/unittest/data_structures/persistent-lazy-foldable-array.test.cpp
+  - test/unittest/data_structures/counter.test.cpp
+  - test/unittest/data_structures/sparse-table.test.cpp
+  - test/unittest/data_structures/monoid-unionfind.test.cpp
+  - test/unittest/data_structures/segtree-2d.test.cpp
+  - test/unittest/data_structures/sliding-window-aggregation.test.cpp
+  - test/unittest/data_structures/sortable-segtree.test.cpp
+  - test/unittest/data_structures/convex-hull-trick.test.cpp
+  - test/unittest/data_structures/segtree-beats.test.cpp
   - test/unittest/dp/subset-sum.test.cpp
-  - test/unittest/geometry/polygon-centroid.test.cpp
-  - test/unittest/geometry/manhattan.test.cpp
+  - test/unittest/offline/static-rectangle-add-rectangle-sum.test.cpp
   - test/unittest/geometry/polygon-convex-cut.test.cpp
-  - test/unittest/geometry/sphere.test.cpp
-  - test/unittest/geometry/circle.test.cpp
-  - test/unittest/geometry/vector.test.cpp
-  - test/unittest/geometry/angle.test.cpp
-  - test/unittest/geometry/segment.test.cpp
-  - test/unittest/geometry/axis-parallel-segments.test.cpp
-  - test/unittest/geometry/manhattan-mst.test.cpp
-  - test/unittest/geometry/triangle.test.cpp
-  - test/unittest/geometry/plane.test.cpp
-  - test/unittest/geometry/rectangle-union.test.cpp
+  - test/unittest/geometry/polygon-centroid.test.cpp
   - test/unittest/geometry/rectangle.test.cpp
   - test/unittest/geometry/point-pair.test.cpp
-  - test/yosupo/convolution/convolution-mod-2-64.1.test.cpp
-  - test/yosupo/convolution/bitwise-and-convolution.test.cpp
-  - test/yosupo/convolution/lcm-convolution.test.cpp
-  - test/yosupo/convolution/gcd-convolution.test.cpp
-  - test/yosupo/convolution/convolution-mod.test.cpp
-  - test/yosupo/convolution/bitwise-xor-convolution.test.cpp
-  - test/yosupo/convolution/convolution-mod-1000000007.test.cpp
-  - test/yosupo/convolution/convolution-mod-2-64.2.test.cpp
+  - test/unittest/geometry/manhattan-mst.test.cpp
+  - test/unittest/geometry/triangle.test.cpp
+  - test/unittest/geometry/manhattan.test.cpp
+  - test/unittest/geometry/circle.test.cpp
+  - test/unittest/geometry/rectangle-union.test.cpp
+  - test/unittest/geometry/sphere.test.cpp
+  - test/unittest/geometry/axis-parallel-segments.test.cpp
+  - test/unittest/geometry/segment.test.cpp
+  - test/unittest/geometry/angle.test.cpp
+  - test/unittest/geometry/vector.test.cpp
+  - test/unittest/geometry/plane.test.cpp
+  - test/unittest/math/modint.test.cpp
+  - test/unittest/math/polynomial-roots.test.cpp
+  - test/unittest/math/fps.test.cpp
+  - test/unittest/math/divisor-transform.test.cpp
+  - test/unittest/math/prime-counting.test.cpp
+  - test/unittest/math/sparse-fps.test.cpp
+  - test/unittest/math/multipoint.test.cpp
+  - test/unittest/math/convolution.test.cpp
+  - test/unittest/math/fps-composition.test.cpp
+  - test/unittest/math/lagrange-interpolation.test.cpp
+  - test/unittest/math/bitwise-transform.test.cpp
+  - test/unittest/math/sum-of-exp-times-poly.test.cpp
+  - test/unittest/math/fps-gcd.test.cpp
+  - test/unittest/math/combinatorial-sequences.test.cpp
+  - test/unittest/math/combinatorics.test.cpp
+  - test/unittest/math/matrix.test.cpp
+  - test/unittest/math/linear-recurrence.test.cpp
+  - test/unittest/algebra/acted-monoid-linear-add-sum.test.cpp
+  - test/unittest/algebra/mapping.test.cpp
+  - test/unittest/algebra/beats-acted-monoid-extended.test.cpp
+  - test/unittest/algebra/beats-acted-monoid.test.cpp
+  - test/unittest/algebra/monoid.test.cpp
+  - test/unittest/algebra/acted-monoid.test.cpp
+  - test/unittest/algebra/acted-monoid-additional.test.cpp
+  - test/unittest/utility/container_func-member.test.cpp
+  - test/unittest/utility/binary-search.test.cpp
+  - test/unittest/utility/repr.test.cpp
+  - test/unittest/utility/vector_func.test.cpp
+  - test/unittest/utility/container_func.test.cpp
+  - test/unittest/base/functions.test.cpp
+  - test/yukicoder/3652.test.cpp
+  - test/yukicoder/3771.test.cpp
+  - test/yukicoder/674.2.test.cpp
+  - test/yukicoder/1036.1.test.cpp
+  - test/yukicoder/3770.test.cpp
+  - test/yukicoder/1641.test.cpp
+  - test/yukicoder/1036.2.test.cpp
+  - test/yukicoder/117.test.cpp
+  - test/yukicoder/2292.test.cpp
+  - test/yukicoder/1340.test.cpp
+  - test/yukicoder/132.test.cpp
+  - test/yukicoder/3672.test.cpp
+  - test/yukicoder/674.1.test.cpp
   - test/yosupo/number_theory/sum-of-totient-function.test.cpp
   - test/yosupo/number_theory/bernoulli-number.test.cpp
   - test/yosupo/number_theory/sum-of-multiplicative-function.test.cpp
-  - test/yosupo/polynomial/polynomial-taylor-shift.test.cpp
-  - test/yosupo/polynomial/composition-of-formal-power-series-large.test.cpp
-  - test/yosupo/polynomial/product-of-polynomial-sequence.test.cpp
-  - test/yosupo/polynomial/pow-of-formal-power-series-sparse.test.cpp
-  - test/yosupo/polynomial/exp-of-fps.test.cpp
-  - test/yosupo/polynomial/inv-of-fps.test.cpp
-  - test/yosupo/polynomial/division-of-polynomials.test.cpp
-  - test/yosupo/polynomial/log-of-formal-power-series-sparse.test.cpp
-  - test/yosupo/polynomial/exp-of-formal-power-series-sparse.test.cpp
-  - test/yosupo/polynomial/polynomial-root-finding.test.cpp
-  - test/yosupo/polynomial/compositional-inverse-of-formal-power-series-large.test.cpp
-  - test/yosupo/polynomial/sqrt-of-formal-power-series.test.cpp
-  - test/yosupo/polynomial/inv-of-polynomials.test.cpp
-  - test/yosupo/polynomial/compositional-inverse-of-formal-power-series.test.cpp
-  - test/yosupo/polynomial/log-of-fps.test.cpp
-  - test/yosupo/polynomial/polynomial-interpolation.test.cpp
-  - test/yosupo/polynomial/composition-of-formal-power-series.test.cpp
-  - test/yosupo/polynomial/inv-of-formal-power-series-sparse.test.cpp
-  - test/yosupo/polynomial/polynomial-interpolation-on-geometric-sequence.test.cpp
-  - test/yosupo/polynomial/multipoint-evaluation.test.cpp
-  - test/yosupo/polynomial/pow-of-fps.test.cpp
-  - test/yosupo/polynomial/sqrt-of-formal-power-series-sparse.test.cpp
-  - test/yosupo/polynomial/shift-of-sampling-points-of-polynomial.test.cpp
-  - test/yosupo/polynomial/multipoint-evaluation-on-geometric-sequence.test.cpp
-  - test/yosupo/string/wildcard-pattern-matching.test.cpp
-  - test/yosupo/string/enumerate-palindromes.1.test.cpp
-  - test/yosupo/other/kth-term-of-linearly-recurrent-sequence.test.cpp
-  - test/yosupo/other/sum-of-exponential-times-polynomial-limit.test.cpp
-  - test/yosupo/other/sum-of-exponential-times-polynomial.test.cpp
-  - test/yosupo/other/find-linear-recurrence.test.cpp
-  - test/yosupo/set_power_series/subset-convolution.test.cpp
-  - test/yosupo/set_power_series/exp-of-set-power-series.test.cpp
-  - test/yosupo/set_power_series/log-of-set-power-series.test.cpp
-  - test/yosupo/enumerative_combinatorics/stirling-number-of-the-first-kind.test.cpp
-  - test/yosupo/enumerative_combinatorics/partition-function.1.test.cpp
-  - test/yosupo/enumerative_combinatorics/bell-number.test.cpp
-  - test/yosupo/enumerative_combinatorics/stirling-number-of-the-second-kind.test.cpp
-  - test/yosupo/enumerative_combinatorics/stirling-number-of-the-second-kind-fixed-k.test.cpp
-  - test/yosupo/enumerative_combinatorics/partition-function.2.test.cpp
-  - test/yosupo/enumerative_combinatorics/sharp-p-subset-sum.1.test.cpp
-  - test/yosupo/enumerative_combinatorics/stirling-number-of-the-first-kind-fixed-k.test.cpp
-  - test/yosupo/enumerative_combinatorics/factorial.test.cpp
-  - test/yosupo/enumerative_combinatorics/binomial-coefficient-prime-mod.1.test.cpp
-  - test/yosupo/enumerative_combinatorics/binomial-coefficient-prime-mod.2.test.cpp
-  - test/yosupo/enumerative_combinatorics/partition-function.3.test.cpp
-  - test/yosupo/enumerative_combinatorics/sharp-p-subset-sum.2.test.cpp
-  - test/yosupo/graph/counting-spanning-tree-undirected.test.cpp
-  - test/yosupo/graph/counting-spanning-tree-directed.test.cpp
-  - test/yosupo/graph/enumerate-triangles.test.cpp
-  - test/yosupo/graph/incremental-minimum-spanning-forest.test.cpp
-  - test/yosupo/tree/frequency-table-of-tree-distance.test.cpp
-  - test/yosupo/tree/lca.2.test.cpp
-  - test/yosupo/tree/tree-path-composite-sum.test.cpp
-  - test/yosupo/tree/vertex-add-path-sum.test.cpp
-  - test/yosupo/tree/dynamic-tree-vertex-set-path-composite.test.cpp
-  - test/yosupo/tree/vertex-set-path-composite.test.cpp
-  - test/yosupo/tree/dynamic-tree-vertex-add-path-sum.test.cpp
-  - test/yosupo/tree/vertex-add-subtree-sum.2.test.cpp
-  - test/yosupo/tree/dynamic-tree-vertex-add-subtree-sum.test.cpp
-  - test/yosupo/tree/vertex-add-subtree-sum.1.test.cpp
-  - test/yosupo/data_structure/line-add-get-min.1.test.cpp
-  - test/yosupo/data_structure/range-chmin-chmax-add-range-sum.2.test.cpp
-  - test/yosupo/data_structure/area-of-union-of-rectangles.3.test.cpp
-  - test/yosupo/data_structure/range-affine-point-get.1.test.cpp
-  - test/yosupo/data_structure/point-add-range-sum.3.test.cpp
-  - test/yosupo/data_structure/queue-operate-all-composite.test.cpp
-  - test/yosupo/data_structure/point-add-rectangle-sum.test.cpp
-  - test/yosupo/data_structure/range-affine-range-sum.3.test.cpp
-  - test/yosupo/data_structure/range-add-range-min.test.cpp
-  - test/yosupo/data_structure/point-set-range-composite.1.test.cpp
-  - test/yosupo/data_structure/staticrmq.test.cpp
-  - test/yosupo/data_structure/range-set-range-composite.test.cpp
-  - test/yosupo/data_structure/point-set-range-composite.3.test.cpp
-  - test/yosupo/data_structure/static-rectangle-add-rectangle-sum.test.cpp
-  - test/yosupo/data_structure/point-set-range-composite.2.test.cpp
-  - test/yosupo/data_structure/associative-array.test.cpp
-  - test/yosupo/data_structure/rectangle-add-point-get.1.test.cpp
-  - test/yosupo/data_structure/area-of-union-of-rectangles.2.test.cpp
-  - test/yosupo/data_structure/deque-operate-all-composite.test.cpp
-  - test/yosupo/data_structure/dynamic-sequence-range-affine-range-sum.test.cpp
-  - test/yosupo/data_structure/area-of-union-of-rectangles.1.test.cpp
-  - test/yosupo/data_structure/rectangle-sum.4.test.cpp
-  - test/yosupo/data_structure/point-add-range-sum.2.test.cpp
-  - test/yosupo/data_structure/unionfind-with-potential.test.cpp
-  - test/yosupo/data_structure/range-chmin-chmax-add-range-sum.4.test.cpp
-  - test/yosupo/data_structure/rectangle-add-point-get.2.test.cpp
-  - test/yosupo/data_structure/range-affine-range-sum-large-array.test.cpp
-  - test/yosupo/data_structure/point-add-range-sum.1.test.cpp
-  - test/yosupo/data_structure/range-affine-point-get.2.test.cpp
-  - test/yosupo/data_structure/point-set-range-composite-large-array.test.cpp
-  - test/yosupo/data_structure/range-chmin-chmax-add-range-sum.3.test.cpp
-  - test/yosupo/data_structure/persistent-range-affine-range-sum.test.cpp
-  - test/yosupo/data_structure/rectangle-sum.3.test.cpp
-  - test/yosupo/data_structure/point-set-range-sort-range-composite.test.cpp
-  - test/yosupo/data_structure/range-chmin-chmax-add-range-sum.1.test.cpp
-  - test/yosupo/data_structure/point-set-range-composite.4.test.cpp
-  - test/yosupo/data_structure/line-add-get-min.2.test.cpp
-  - test/yosupo/data_structure/range-affine-range-sum.2.test.cpp
-  - test/yosupo/data_structure/range-reverse-range-sum.test.cpp
-  - test/yosupo/data_structure/static-range-sum.test.cpp
-  - test/yosupo/data_structure/segment-add-get-min.test.cpp
-  - test/yosupo/data_structure/range-affine-range-sum.1.test.cpp
-  - test/yosupo/data_structure/unionfind-with-potential-non-commutative-group.test.cpp
-  - test/yosupo/geo/manhattanmst.test.cpp
-  - test/yosupo/geo/sort-points-by-argument.1.test.cpp
-  - test/yosupo/geo/furthest-pair.test.cpp
-  - test/yosupo/geo/static-convex-hull.test.cpp
   - test/yosupo/geo/closest-pair.test.cpp
+  - test/yosupo/geo/static-convex-hull.test.cpp
+  - test/yosupo/geo/furthest-pair.test.cpp
+  - test/yosupo/geo/manhattanmst.test.cpp
   - test/yosupo/geo/minimum-enclosing-circle.test.cpp
-  - test/yosupo/linear_algebra/inverse-matrix.test.cpp
-  - test/yosupo/linear_algebra/characteristic-polynomial.test.cpp
-  - test/yosupo/linear_algebra/pow-of-matrix.test.cpp
-  - test/yosupo/linear_algebra/matrix-det.test.cpp
+  - test/yosupo/geo/sort-points-by-argument.1.test.cpp
   - test/yosupo/linear_algebra/system-of-linear-equations.test.cpp
+  - test/yosupo/linear_algebra/inverse-matrix.test.cpp
+  - test/yosupo/linear_algebra/pow-of-matrix.test.cpp
+  - test/yosupo/linear_algebra/characteristic-polynomial.test.cpp
   - test/yosupo/linear_algebra/matrix-rank.test.cpp
   - test/yosupo/linear_algebra/matrix-product.test.cpp
+  - test/yosupo/linear_algebra/matrix-det.test.cpp
+  - test/yosupo/string/enumerate-palindromes.1.test.cpp
+  - test/yosupo/string/wildcard-pattern-matching.test.cpp
+  - test/yosupo/set_power_series/exp-of-set-power-series.test.cpp
+  - test/yosupo/set_power_series/subset-convolution.test.cpp
+  - test/yosupo/set_power_series/log-of-set-power-series.test.cpp
+  - test/yosupo/tree/vertex-add-path-sum.test.cpp
+  - test/yosupo/tree/vertex-add-subtree-sum.2.test.cpp
+  - test/yosupo/tree/lca.2.test.cpp
+  - test/yosupo/tree/dynamic-tree-vertex-add-subtree-sum.test.cpp
+  - test/yosupo/tree/dynamic-tree-vertex-set-path-composite.test.cpp
+  - test/yosupo/tree/frequency-table-of-tree-distance.test.cpp
+  - test/yosupo/tree/vertex-add-subtree-sum.1.test.cpp
+  - test/yosupo/tree/vertex-set-path-composite.test.cpp
+  - test/yosupo/tree/tree-path-composite-sum.test.cpp
+  - test/yosupo/tree/dynamic-tree-vertex-add-path-sum.test.cpp
+  - test/yosupo/other/kth-term-of-linearly-recurrent-sequence.test.cpp
+  - test/yosupo/other/find-linear-recurrence.test.cpp
+  - test/yosupo/other/sum-of-exponential-times-polynomial-limit.test.cpp
+  - test/yosupo/other/sum-of-exponential-times-polynomial.test.cpp
+  - test/yosupo/polynomial/polynomial-root-finding.test.cpp
+  - test/yosupo/polynomial/exp-of-formal-power-series-sparse.test.cpp
+  - test/yosupo/polynomial/division-of-polynomials.test.cpp
+  - test/yosupo/polynomial/sqrt-of-formal-power-series-sparse.test.cpp
+  - test/yosupo/polynomial/pow-of-formal-power-series-sparse.test.cpp
+  - test/yosupo/polynomial/pow-of-fps.test.cpp
+  - test/yosupo/polynomial/polynomial-taylor-shift.test.cpp
+  - test/yosupo/polynomial/multipoint-evaluation.test.cpp
+  - test/yosupo/polynomial/inv-of-formal-power-series-sparse.test.cpp
+  - test/yosupo/polynomial/compositional-inverse-of-formal-power-series-large.test.cpp
+  - test/yosupo/polynomial/log-of-formal-power-series-sparse.test.cpp
+  - test/yosupo/polynomial/inv-of-fps.test.cpp
+  - test/yosupo/polynomial/log-of-fps.test.cpp
+  - test/yosupo/polynomial/product-of-polynomial-sequence.test.cpp
+  - test/yosupo/polynomial/exp-of-fps.test.cpp
+  - test/yosupo/polynomial/polynomial-interpolation.test.cpp
+  - test/yosupo/polynomial/compositional-inverse-of-formal-power-series.test.cpp
+  - test/yosupo/polynomial/shift-of-sampling-points-of-polynomial.test.cpp
+  - test/yosupo/polynomial/composition-of-formal-power-series.test.cpp
+  - test/yosupo/polynomial/multipoint-evaluation-on-geometric-sequence.test.cpp
+  - test/yosupo/polynomial/inv-of-polynomials.test.cpp
+  - test/yosupo/polynomial/composition-of-formal-power-series-large.test.cpp
+  - test/yosupo/polynomial/sqrt-of-formal-power-series.test.cpp
+  - test/yosupo/polynomial/polynomial-interpolation-on-geometric-sequence.test.cpp
+  - test/yosupo/enumerative_combinatorics/binomial-coefficient-prime-mod.1.test.cpp
+  - test/yosupo/enumerative_combinatorics/partition-function.2.test.cpp
+  - test/yosupo/enumerative_combinatorics/factorial.test.cpp
+  - test/yosupo/enumerative_combinatorics/bell-number.test.cpp
+  - test/yosupo/enumerative_combinatorics/stirling-number-of-the-second-kind.test.cpp
+  - test/yosupo/enumerative_combinatorics/sharp-p-subset-sum.2.test.cpp
+  - test/yosupo/enumerative_combinatorics/partition-function.3.test.cpp
+  - test/yosupo/enumerative_combinatorics/partition-function.1.test.cpp
+  - test/yosupo/enumerative_combinatorics/binomial-coefficient-prime-mod.2.test.cpp
+  - test/yosupo/enumerative_combinatorics/stirling-number-of-the-first-kind-fixed-k.test.cpp
+  - test/yosupo/enumerative_combinatorics/sharp-p-subset-sum.1.test.cpp
+  - test/yosupo/enumerative_combinatorics/stirling-number-of-the-second-kind-fixed-k.test.cpp
+  - test/yosupo/enumerative_combinatorics/stirling-number-of-the-first-kind.test.cpp
+  - test/yosupo/graph/incremental-minimum-spanning-forest.test.cpp
+  - test/yosupo/graph/enumerate-triangles.test.cpp
+  - test/yosupo/graph/counting-spanning-tree-undirected.test.cpp
+  - test/yosupo/graph/counting-spanning-tree-directed.test.cpp
+  - test/yosupo/convolution/bitwise-and-convolution.test.cpp
+  - test/yosupo/convolution/convolution-mod-2-64.2.test.cpp
+  - test/yosupo/convolution/convolution-mod.test.cpp
+  - test/yosupo/convolution/gcd-convolution.test.cpp
+  - test/yosupo/convolution/bitwise-xor-convolution.test.cpp
+  - test/yosupo/convolution/convolution-mod-2-64.1.test.cpp
+  - test/yosupo/convolution/convolution-mod-1000000007.test.cpp
+  - test/yosupo/convolution/lcm-convolution.test.cpp
+  - test/yosupo/data_structure/point-set-range-composite.1.test.cpp
+  - test/yosupo/data_structure/range-chmin-chmax-add-range-sum.3.test.cpp
+  - test/yosupo/data_structure/deque-operate-all-composite.test.cpp
+  - test/yosupo/data_structure/range-reverse-range-sum.test.cpp
+  - test/yosupo/data_structure/point-add-range-sum.2.test.cpp
+  - test/yosupo/data_structure/point-add-range-sum.3.test.cpp
+  - test/yosupo/data_structure/area-of-union-of-rectangles.2.test.cpp
+  - test/yosupo/data_structure/queue-operate-all-composite.test.cpp
+  - test/yosupo/data_structure/associative-array.test.cpp
+  - test/yosupo/data_structure/rectangle-sum.4.test.cpp
+  - test/yosupo/data_structure/persistent-range-affine-range-sum.test.cpp
+  - test/yosupo/data_structure/point-set-range-sort-range-composite.test.cpp
+  - test/yosupo/data_structure/area-of-union-of-rectangles.1.test.cpp
+  - test/yosupo/data_structure/static-range-sum.test.cpp
+  - test/yosupo/data_structure/range-affine-range-sum.1.test.cpp
+  - test/yosupo/data_structure/range-affine-range-sum.3.test.cpp
+  - test/yosupo/data_structure/range-chmin-chmax-add-range-sum.4.test.cpp
+  - test/yosupo/data_structure/range-affine-point-get.1.test.cpp
+  - test/yosupo/data_structure/static-rectangle-add-rectangle-sum.test.cpp
+  - test/yosupo/data_structure/range-affine-point-get.2.test.cpp
+  - test/yosupo/data_structure/area-of-union-of-rectangles.3.test.cpp
+  - test/yosupo/data_structure/point-set-range-composite.4.test.cpp
+  - test/yosupo/data_structure/range-affine-range-sum.2.test.cpp
+  - test/yosupo/data_structure/staticrmq.test.cpp
+  - test/yosupo/data_structure/dynamic-sequence-range-affine-range-sum.test.cpp
+  - test/yosupo/data_structure/point-set-range-composite-large-array.test.cpp
+  - test/yosupo/data_structure/point-set-range-composite.2.test.cpp
+  - test/yosupo/data_structure/point-add-range-sum.1.test.cpp
+  - test/yosupo/data_structure/point-add-rectangle-sum.test.cpp
+  - test/yosupo/data_structure/rectangle-add-point-get.2.test.cpp
+  - test/yosupo/data_structure/range-chmin-chmax-add-range-sum.1.test.cpp
+  - test/yosupo/data_structure/range-affine-range-sum-large-array.test.cpp
+  - test/yosupo/data_structure/range-chmin-chmax-add-range-sum.2.test.cpp
+  - test/yosupo/data_structure/line-add-get-min.1.test.cpp
+  - test/yosupo/data_structure/rectangle-add-point-get.1.test.cpp
+  - test/yosupo/data_structure/range-set-range-composite.test.cpp
+  - test/yosupo/data_structure/point-set-range-composite.3.test.cpp
+  - test/yosupo/data_structure/segment-add-get-min.test.cpp
+  - test/yosupo/data_structure/unionfind-with-potential-non-commutative-group.test.cpp
+  - test/yosupo/data_structure/unionfind-with-potential.test.cpp
+  - test/yosupo/data_structure/line-add-get-min.2.test.cpp
+  - test/yosupo/data_structure/range-add-range-min.test.cpp
+  - test/yosupo/data_structure/rectangle-sum.3.test.cpp
 documentation_of: src/utility/traits.hpp
 layout: document
 title: "\u578B\u7279\u6027"

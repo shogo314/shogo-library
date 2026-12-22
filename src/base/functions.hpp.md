@@ -215,40 +215,40 @@ data:
   isVerificationFile: false
   path: src/base/functions.hpp
   requiredBy:
-  - src/math/rational.hpp
   - src/math/stern-brocot.hpp
   - src/math/quotients.hpp
-  - src/utility/binary-search.hpp
+  - src/math/rational.hpp
   - src/utility/container_func.hpp
+  - src/utility/binary-search.hpp
   timestamp: '2026-10-20 02:23:35+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/aoj/ntl/ntl-1-e.test.cpp
-  - test/aoj/alds1/alds1-4-b.test.cpp
+  - test/aoj/itp2/itp2-5-a.1.test.cpp
+  - test/aoj/itp2/itp2-5-b.test.cpp
+  - test/aoj/itp2/itp2-5-a.2.test.cpp
+  - test/aoj/itp2/itp2-3-c.test.cpp
   - test/aoj/alds1/alds1-1-b.test.cpp
+  - test/aoj/alds1/alds1-4-b.test.cpp
   - test/aoj/alds1/alds1-4-d.test.cpp
+  - test/aoj/dsl/dsl-5-a.test.cpp
+  - test/aoj/dsl/dsl-4-a.1.test.cpp
+  - test/aoj/ntl/ntl-1-e.test.cpp
   - test/aoj/itp1/itp1-2-c.test.cpp
+  - test/aoj/itp1/itp1-10-c.test.cpp
   - test/aoj/itp1/itp1-4-d.test.cpp
   - test/aoj/itp1/itp1-6-a.test.cpp
-  - test/aoj/itp1/itp1-10-c.test.cpp
-  - test/aoj/itp2/itp2-5-b.test.cpp
-  - test/aoj/itp2/itp2-3-c.test.cpp
-  - test/aoj/itp2/itp2-5-a.1.test.cpp
-  - test/aoj/itp2/itp2-5-a.2.test.cpp
-  - test/aoj/dsl/dsl-4-a.1.test.cpp
-  - test/aoj/dsl/dsl-5-a.test.cpp
-  - test/unittest/base/functions.test.cpp
-  - test/unittest/math/stern-brocot.test.cpp
-  - test/unittest/math/quotients.test.cpp
   - test/unittest/math/rational.test.cpp
+  - test/unittest/math/stern-brocot.test.cpp
   - test/unittest/math/prime-counting.test.cpp
+  - test/unittest/math/quotients.test.cpp
   - test/unittest/math/quotients-linear.test.cpp
   - test/unittest/utility/container_func-member.test.cpp
-  - test/unittest/utility/container_func.test.cpp
   - test/unittest/utility/binary-search.test.cpp
+  - test/unittest/utility/container_func.test.cpp
+  - test/unittest/base/functions.test.cpp
+  - test/yosupo/number_theory/stern-brocot-tree.test.cpp
   - test/yosupo/number_theory/enumerate-quotients.2.test.cpp
   - test/yosupo/number_theory/rational-approximation.test.cpp
-  - test/yosupo/number_theory/stern-brocot-tree.test.cpp
 documentation_of: src/base/functions.hpp
 layout: document
 title: "\u6C4E\u7528\u95A2\u6570 (chmin, chmax \u306A\u3069)"
@@ -274,7 +274,7 @@ if (inrect(i, j, h, w)) { /* グリッドの範囲内 */ }
 | `inrange(x, a, b)` | $a \le x < b$ か | $O(1)$ |
 | `inrect(x, y, a, b)` | $0 \le x < a$ かつ $0 \le y < b$ か | $O(1)$ |
 | `max(a, b)` / `min(a, b)` | `long long` に揃えて比較する (`int` と `long long` を混ぜて渡せる) | $O(1)$ |
-| `len(c)` | 要素数を `long long` で返す (`std::ssize` の `long long` 版)。`size()` を持つ型なら、`begin()`・`end()` のない自作の型 (ライブラリの `FastSet`・`RBST` など) にも使える。C++20 では `std::ranges::size` を使うので、`views::iota` など大きさの分かる range 全般にも使える。文字列リテラルは終端の `'\0'` も数える | $O(1)$ |
+| `len(c)` | 要素数を `long long` で返す (`std::ssize` の `long long` 版)。`size()` を持つ型なら、`begin()`・`end()` のない自作の型 (ライブラリの `FastSet`・`FoldableDynamicSequence` など) にも使える。C++20 では `std::ranges::size` を使うので、`views::iota` など大きさの分かる range 全般にも使える。文字列リテラルは終端の `'\0'` も数える | $O(1)$ |
 | `abs(x)` | `std::abs` | $O(1)$ |
 | `gcd(a, b)` / `lcm(a, b)` | `std::gcd` / `std::lcm` | $O(\log \max(\lvert a \rvert, \lvert b \rvert))$ |
 | `size(c)` | `std::size` (コンテナや配列の要素数) | $O(1)$ |

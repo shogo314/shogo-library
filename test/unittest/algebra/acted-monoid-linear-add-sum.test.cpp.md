@@ -12,14 +12,14 @@ data:
     title: "\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728 (\u533A\u9593\u4F5C\u7528\
       \u30011\u70B9\u53D6\u5F97)"
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/dynamic-lazy-segtree.hpp
-    title: "\u52D5\u7684\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
-  - icon: ':heavy_check_mark:'
     path: src/data_structures/imos.hpp
     title: "imos\u6CD5\u3067\u533A\u9593\u4F5C\u7528\u30011\u70B9\u53D6\u5F97"
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/lazy-segtree.hpp
+    path: src/data_structures/lazy-foldable-array.hpp
     title: "\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
+  - icon: ':heavy_check_mark:'
+    path: src/data_structures/sparse-lazy-foldable-array.hpp
+    title: "\u52D5\u7684\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
   - icon: ':heavy_check_mark:'
     path: src/math/modint.hpp
     title: "\u56DB\u5247\u6F14\u7B97\u306B\u304A\u3044\u3066\u81EA\u52D5\u3067 mod\
@@ -194,14 +194,14 @@ data:
     \u9069\u7528\u3059\u308B)\u3002\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_l(...f_{r-1}(x))\
     \ \u3092\u8868\u3059\n * \u5DE6\u304B\u3089\u9806\u306B\u9069\u7528\u3057\u305F\
     \u3044\u5834\u5408\u306F monoid::Reverse<monoid::Mapping<N>> \u3092\u4F7F\u3046\
-    \n * \u4F8B: SegTree<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n * swap(i,\
-    \ j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\u3092\u4F5C\
-    \u308C\u308B\n *\n * @tparam N \u5199\u50CF\u306E\u5B9A\u7FA9\u57DF\u30FB\u5024\
-    \u57DF\u306E\u5927\u304D\u3055\n */\ntemplate <std::size_t N>\nstruct Mapping\
-    \ {\n    using S = std::array<int, N>;\n    static constexpr S op(const S& f,\
-    \ const S& g) {\n        S h{};\n        for (std::size_t x = 0; x < N; x++) h[x]\
-    \ = f[g[x]];\n        return h;\n    }\n    static constexpr S e() {\n       \
-    \ S h{};\n        for (std::size_t x = 0; x < N; x++) h[x] = static_cast<int>(x);\n\
+    \n * \u4F8B: FoldableArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n\
+    \ * swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
+    \u3092\u4F5C\u308C\u308B\n *\n * @tparam N \u5199\u50CF\u306E\u5B9A\u7FA9\u57DF\
+    \u30FB\u5024\u57DF\u306E\u5927\u304D\u3055\n */\ntemplate <std::size_t N>\nstruct\
+    \ Mapping {\n    using S = std::array<int, N>;\n    static constexpr S op(const\
+    \ S& f, const S& g) {\n        S h{};\n        for (std::size_t x = 0; x < N;\
+    \ x++) h[x] = f[g[x]];\n        return h;\n    }\n    static constexpr S e() {\n\
+    \        S h{};\n        for (std::size_t x = 0; x < N; x++) h[x] = static_cast<int>(x);\n\
     \        return h;\n    }\n    // i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u3001\
     \u307B\u304B\u306F\u52D5\u304B\u3055\u306A\u3044\u5199\u50CF (\u4E92\u63DB)\n\
     \    static constexpr S swap(long long i, long long j) {\n        S h = e();\n\
@@ -383,7 +383,7 @@ data:
     \ + b.sum),\n                 std::max({a.best, b.best, a.suffix + b.prefix}));\n\
     \    }\n    static constexpr S e() { return S(); }\n};\n\n/**\n * @brief \u7A4D\
     \u306E\u9806\u5E8F\u3092\u9006\u306B\u3057\u305F\u30E2\u30CE\u30A4\u30C9 op(a,\
-    \ b) = M::op(b, a)\n *\n * \u4F8B: SegTree<monoid::Reverse<monoid::Composite<mint>>>\
+    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldableArray<monoid::Reverse<monoid::Composite<mint>>>\
     \ seg(v); \u306E\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_{r-1}(...f_l(x))\n *\n\
     \ * @tparam M \u3082\u3068\u306E\u30E2\u30CE\u30A4\u30C9\n */\ntemplate <typename\
     \ M>\nstruct Reverse {\n    using S = typename M::S;\n    M m;\n    constexpr\
@@ -392,18 +392,18 @@ data:
     \ constexpr S e() const { return m.e(); }\n};\n\n}  // namespace monoid\n\n/**\n\
     \ * @brief \u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u3068\u5358\u4F4D\u5143\
     \u304B\u3089\u5B9F\u884C\u6642\u306B\u4F5C\u308B\u30E2\u30CE\u30A4\u30C9\n * \u30E9\
-    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: SegTree seg(v, Monoid([](int\
-    \ a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T \u8981\u7D20\u306E\
-    \u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\
-    \u306E\u578B\n */\ntemplate <typename T, typename Op>\nstruct Monoid {\n    using\
-    \ S = T;\n    Op op_object;\n    S identity;\n    Monoid() = default;\n    constexpr\
-    \ Monoid(Op op, const S& e) : op_object(std::move(op)), identity(e) {}\n    constexpr\
-    \ S op(const S& a, const S& b) const { return op_object(a, b); }\n    constexpr\
-    \ S e() const { return identity; }\n};\ntemplate <typename Op, typename T>\nMonoid(Op,\
-    \ T) -> Monoid<T, Op>;\n#line 29 \"src/algebra/acted-monoid.hpp\"\n\n#if __cplusplus\
-    \ < 202002L\nnamespace internal_acted_monoid {\ntemplate <typename A, typename\
-    \ = void>\nstruct has_mapping_lr : std::false_type {};\ntemplate <typename A>\n\
-    struct has_mapping_lr<A, std::void_t<decltype(std::declval<const A&>().mapping(std::declval<const\
+    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldableArray seg(v,\
+    \ Monoid([](int a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T\
+    \ \u8981\u7D20\u306E\u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\
+    \u30B8\u30A7\u30AF\u30C8\u306E\u578B\n */\ntemplate <typename T, typename Op>\n\
+    struct Monoid {\n    using S = T;\n    Op op_object;\n    S identity;\n    Monoid()\
+    \ = default;\n    constexpr Monoid(Op op, const S& e) : op_object(std::move(op)),\
+    \ identity(e) {}\n    constexpr S op(const S& a, const S& b) const { return op_object(a,\
+    \ b); }\n    constexpr S e() const { return identity; }\n};\ntemplate <typename\
+    \ Op, typename T>\nMonoid(Op, T) -> Monoid<T, Op>;\n#line 29 \"src/algebra/acted-monoid.hpp\"\
+    \n\n#if __cplusplus < 202002L\nnamespace internal_acted_monoid {\ntemplate <typename\
+    \ A, typename = void>\nstruct has_mapping_lr : std::false_type {};\ntemplate <typename\
+    \ A>\nstruct has_mapping_lr<A, std::void_t<decltype(std::declval<const A&>().mapping(std::declval<const\
     \ typename A::F&>(), std::declval<const typename A::S&>(), 0, 0))>> : std::true_type\
     \ {};\ntemplate <typename A, typename = void>\nstruct has_mapping_sz : std::false_type\
     \ {};\ntemplate <typename A>\nstruct has_mapping_sz<A, std::void_t<decltype(std::declval<const\
@@ -941,183 +941,20 @@ data:
     \n */\ntemplate <typename S>\nusing RChmaxQ = DualSegTree<acted_monoid::ChmaxMax<S>>;\n\
     /**\n * @brief \u533A\u9593\u30A2\u30D5\u30A3\u30F3\u5909\u63DB x <- a * x + b\
     \ (Affine)\u30011\u70B9\u53D6\u5F97\n *\n * @tparam S \u578B\n */\ntemplate <typename\
-    \ S>\nusing RAffineQ = DualSegTree<acted_monoid::AffineSum<S>>;\n#line 2 \"src/data_structures/dynamic-lazy-segtree.hpp\"\
-    \n\n/**\n * @file dynamic-lazy-segtree.hpp\n * @brief \u52D5\u7684\u9045\u5EF6\
-    \u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\n */\n\n#line 12 \"src/data_structures/dynamic-lazy-segtree.hpp\"\
-    \n\n#line 14 \"src/data_structures/dynamic-lazy-segtree.hpp\"\n\n/**\n * @brief\
-    \ \u52D5\u7684\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\n *\n\
-    \ * \u8981\u7D20\u6570\u304C\u5927\u304D\u304F\u3066\u3082\u4F7F\u3048\u308B\u9045\
-    \u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\u3002\u6700\u521D\u306F\
-    \u3059\u3079\u3066\u5358\u4F4D\u5143\u3067\u3001\u66F4\u65B0\u3057\u305F\u3068\
-    \u3053\u308D\u306E\u30CE\u30FC\u30C9\u3060\u3051\u3092\u4F5C\u308B\n * \u4F8B\
-    :\n * DynamicLazySegTree<acted_monoid::AddSum<long long>> seg(1000000000000000000);\n\
-    \ * seg.apply(0, 1000000000000000000, 1);\n * seg.prod(10, 20);  // 10\n *\n *\
-    \ @tparam A \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9 (algebra/acted-monoid.hpp)\n\
-    \ */\ntemplate <typename A>\nclass DynamicLazySegTree {\n   public:\n    using\
-    \ S = typename A::S;\n    using F = typename A::F;\n\n   private:\n    A a;\n\
-    \    S op(const S& x, const S& y) const { return a.op(x, y); }\n    S e() const\
-    \ { return a.e(); }\n    S mapping(const F& f, const S& x, long long l, long long\
-    \ r) const { return acted_monoid::apply_mapping(a, f, x, l, r); }\n    F composition(const\
-    \ F& f, const F& g) const { return a.composition(f, g); }\n    F id() const {\
-    \ return a.id(); }\n\n    long long n;\n    int root;  // \u307E\u3060\u4F5C\u3063\
-    \u3066\u3044\u306A\u3044\u30CE\u30FC\u30C9\u306F -1 \u3067\u3001\u533A\u9593\u306E\
-    \u3059\u3079\u3066\u306E\u8981\u7D20\u304C\u5358\u4F4D\u5143\u3067\u3042\u308B\
-    \u3053\u3068\u3092\u8868\u3059\n    // val \u306F\u30CE\u30FC\u30C9\u306E\u533A\
-    \u9593\u306E\u7A4D\u3067\u3001\u305D\u306E\u30CE\u30FC\u30C9\u306E lazy \u306F\
-    \u9069\u7528\u6E08\u307F\u3002lazy \u306F\u5B50\u306B\u307E\u3060\u4F1D\u3048\u3066\
-    \u3044\u306A\u3044\u4F5C\u7528\u7D20\n    std::vector<S> val;\n    std::vector<F>\
-    \ lazy;\n    std::vector<int> left, right;\n\n    class DynamicLazySegTreeReference\
-    \ {\n        DynamicLazySegTree& segtree;\n        long long k;\n\n       public:\n\
-    \        DynamicLazySegTreeReference(DynamicLazySegTree& segtree, long long k)\
-    \ : segtree(segtree), k(k) {}\n        DynamicLazySegTreeReference& operator=(const\
-    \ S& x) {\n            segtree.set(k, x);\n            return *this;\n       \
-    \ }\n        operator S() const { return segtree.get(k); }\n    };\n\n    int\
-    \ make_node(const S& x, const F& f) {\n        val.push_back(x);\n        lazy.push_back(f);\n\
-    \        left.push_back(-1);\n        right.push_back(-1);\n        return static_cast<int>(val.size())\
-    \ - 1;\n    }\n    // \u30CE\u30FC\u30C9 t ([a, b)) \u306B f \u3092\u4F5C\u7528\
-    \u3055\u305B\u308B\u3002t \u304C -1 \u306A\u3089\u30CE\u30FC\u30C9\u3092\u4F5C\
-    \u308B\n    int apply_node(int t, long long a, long long b, const F& f) {\n  \
-    \      if (t == -1) return make_node(mapping(f, e(), a, b), f);\n        val[t]\
-    \ = mapping(f, val[t], a, b);\n        lazy[t] = composition(f, lazy[t]);\n  \
-    \      return t;\n    }\n    // \u30CE\u30FC\u30C9 t ([a, b)) \u306E lazy \u3092\
-    \u5B50\u306B\u4F1D\u3048\u308B\n    void push(int t, long long a, long long b)\
-    \ {\n        long long mid = (a + b) / 2;\n        const F f = lazy[t];\n    \
-    \    int l = apply_node(left[t], a, mid, f);\n        left[t] = l;\n        int\
-    \ r = apply_node(right[t], mid, b, f);\n        right[t] = r;\n        lazy[t]\
-    \ = id();\n    }\n    S value(int t) const { return t == -1 ? e() : val[t]; }\n\
-    \    void update(int t) { val[t] = op(value(left[t]), value(right[t])); }\n\n\
-    \    int set_rec(int t, long long a, long long b, long long k, const S& x) {\n\
-    \        if (b - a == 1) {\n            if (t == -1) return make_node(x, id());\n\
-    \            val[t] = x;\n            return t;\n        }\n        long long\
-    \ mid = (a + b) / 2;\n        // \u4F5C\u3063\u305F\u3070\u304B\u308A\u306E\u30CE\
-    \u30FC\u30C9\u306F\u5B50\u304C\u306A\u304F lazy \u3082\u6052\u7B49\u5199\u50CF\
-    \u306A\u306E\u3067\u3001\u4F1D\u3048\u306A\u304F\u3066\u3088\u3044\n        if\
-    \ (t == -1)\n            t = make_node(e(), id());\n        else\n           \
-    \ push(t, a, b);\n        if (k < mid) {\n            int c = set_rec(left[t],\
-    \ a, mid, k, x);\n            left[t] = c;\n        } else {\n            int\
-    \ c = set_rec(right[t], mid, b, k, x);\n            right[t] = c;\n        }\n\
-    \        update(t);\n        return t;\n    }\n    int apply_rec(int t, long long\
-    \ a, long long b, long long l, long long r, const F& f) {\n        if (r <= a\
-    \ || b <= l) return t;\n        if (l <= a && b <= r) return apply_node(t, a,\
-    \ b, f);\n        long long mid = (a + b) / 2;\n        if (t == -1)\n       \
-    \     t = make_node(e(), id());\n        else\n            push(t, a, b);\n  \
-    \      int lc = apply_rec(left[t], a, mid, l, r, f);\n        left[t] = lc;\n\
-    \        int rc = apply_rec(right[t], mid, b, l, r, f);\n        right[t] = rc;\n\
-    \        update(t);\n        return t;\n    }\n    // f \u306F\u30CE\u30FC\u30C9\
-    \ t \u306E\u7956\u5148\u306B\u3042\u3063\u3066\u3001\u307E\u3060 t \u306B\u9069\
-    \u7528\u3057\u3066\u3044\u306A\u3044\u4F5C\u7528\u7D20\n    S prod_rec(int t,\
-    \ long long a, long long b, long long l, long long r, const F& f) const {\n  \
-    \      if (r <= a || b <= l) return e();\n        // \u4F5C\u3063\u3066\u3044\u306A\
-    \u3044\u30CE\u30FC\u30C9\u306E\u533A\u9593\u306F\u5358\u4F4D\u5143\u3060\u3051\
-    \u306A\u306E\u3067\u3001f \u3092\u4F5C\u7528\u3055\u305B\u305F\u5024\u306F\u533A\
-    \u9593\u306E\u4F4D\u7F6E\u3060\u3051\u3067\u6C7A\u307E\u308B\n        if (t ==\
-    \ -1) return mapping(f, e(), std::max(a, l), std::min(b, r));\n        if (l <=\
-    \ a && b <= r) return mapping(f, val[t], a, b);\n        long long mid = (a +\
-    \ b) / 2;\n        F g = composition(f, lazy[t]);\n        return op(prod_rec(left[t],\
-    \ a, mid, l, r, g), prod_rec(right[t], mid, b, l, r, g));\n    }\n    // [a, b)\
-    \ \u306E\u3046\u3061 l \u4EE5\u964D\u3067\u3001sum \u306B\u639B\u3051\u308B\u3068\
-    \ g \u304C\u507D\u306B\u306A\u308B\u6700\u521D\u306E\u4F4D\u7F6E (\u306A\u3051\
-    \u308C\u3070 b)\n    template <typename G>\n    long long max_right_rec(int t,\
-    \ long long a, long long b, long long l, G& g, S& sum, const F& f) const {\n \
-    \       if (b <= l) return b;\n        if (l <= a) {\n            S s = op(sum,\
-    \ t == -1 ? mapping(f, e(), a, b) : mapping(f, val[t], a, b));\n            if\
-    \ (g(s)) {\n                sum = s;\n                return b;\n            }\n\
-    \            if (b - a == 1) return a;\n        }\n        long long mid = (a\
-    \ + b) / 2;\n        F h = t == -1 ? f : composition(f, lazy[t]);\n        long\
-    \ long x = max_right_rec(t == -1 ? -1 : left[t], a, mid, l, g, sum, h);\n    \
-    \    if (x < mid) return x;\n        return max_right_rec(t == -1 ? -1 : right[t],\
-    \ mid, b, l, g, sum, h);\n    }\n    // [a, b) \u306E\u3046\u3061 r \u3088\u308A\
-    \u524D\u3067\u3001sum \u306B\u5DE6\u304B\u3089\u639B\u3051\u308B\u3068 g \u304C\
-    \u507D\u306B\u306A\u308B\u6700\u5F8C\u306E\u4F4D\u7F6E + 1 (\u306A\u3051\u308C\
-    \u3070 a)\n    template <typename G>\n    long long min_left_rec(int t, long long\
-    \ a, long long b, long long r, G& g, S& sum, const F& f) const {\n        if (r\
-    \ <= a) return a;\n        if (b <= r) {\n            S s = op(t == -1 ? mapping(f,\
-    \ e(), a, b) : mapping(f, val[t], a, b), sum);\n            if (g(s)) {\n    \
-    \            sum = s;\n                return a;\n            }\n            if\
-    \ (b - a == 1) return b;\n        }\n        long long mid = (a + b) / 2;\n  \
-    \      F h = t == -1 ? f : composition(f, lazy[t]);\n        long long x = min_left_rec(t\
-    \ == -1 ? -1 : right[t], mid, b, r, g, sum, h);\n        if (x > mid) return x;\n\
-    \        return min_left_rec(t == -1 ? -1 : left[t], a, mid, r, g, sum, h);\n\
-    \    }\n\n   public:\n    /**\n     * @brief \u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\
-    \u30BF\n     *\n     * \u3059\u3079\u3066\u306E\u8981\u7D20\u3092\u5358\u4F4D\u5143\
-    \u3067\u521D\u671F\u5316\u3059\u308B\u3002\u30CE\u30FC\u30C9\u306F\u66F4\u65B0\
-    \u3057\u305F\u3068\u304D\u306B\u4F5C\u308B\u306E\u3067 O(1)\n     *\n     * @param\
-    \ n \u8981\u7D20\u6570\n     * @param a \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\
-    \u30A4\u30C9\n     */\n    explicit DynamicLazySegTree(long long n = 0, A a =\
-    \ A()) : a(std::move(a)), n(n), root(-1) {\n        assert(0 <= n);\n    }\n\n\
-    \    /**\n     * @brief \u8981\u7D20\u6570\u3092\u8FD4\u3059\n     */\n    long\
-    \ long size() const { return n; }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\
-    \u308C\u305F\u8981\u7D20\u306E\u5024\u3092\u8FD4\u3059\n     *\n     * @param\
-    \ k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n     * @return S \u5024\n     */\n \
-    \   S get(long long k) const {\n        assert(0 <= k && k < n);\n        int\
-    \ t = root;\n        long long a = 0, b = n;\n        F f = id();\n        while\
-    \ (t != -1 && b - a > 1) {\n            f = composition(f, lazy[t]);\n       \
-    \     long long mid = (a + b) / 2;\n            if (k < mid) {\n             \
-    \   t = left[t];\n                b = mid;\n            } else {\n           \
-    \     t = right[t];\n                a = mid;\n            }\n        }\n    \
-    \    return mapping(f, t == -1 ? e() : val[t], k, k + 1);\n    }\n    /**\n  \
-    \   * @brief \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u306E\u5024\u3092\u8FD4\
-    \u3059\n     *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n     * @return\
-    \ S \u5024\n     */\n    S operator[](long long k) const { return get(k); }\n\
-    \    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u3078\u306E\
-    \u53C2\u7167\u3092\u8FD4\u3059\n     *\n     * @param k\n     * @return DynamicLazySegTreeReference\
-    \ \u8981\u7D20\u3078\u306E\u53C2\u7167 \u4EE3\u5165\u3055\u308C\u308B\u3068set()\u304C\
-    \u547C\u3070\u308C\u308B\n     */\n    DynamicLazySegTreeReference operator[](long\
-    \ long k) { return DynamicLazySegTreeReference(*this, k); }\n\n    /**\n     *\
-    \ @brief \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u306E\u5024\u3092x\u306B\u66F4\
-    \u65B0\u3059\u308B\n     *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\
-    \n     * @param x \u65B0\u3057\u3044\u5024\n     */\n    void set(long long k,\
-    \ const S& x) {\n        assert(0 <= k && k < n);\n        root = set_rec(root,\
-    \ 0, n, k, x);\n    }\n\n    /**\n     * @brief [l, r)\u306E\u533A\u9593\u306E\
-    \u7DCF\u7A4D\u3092\u8FD4\u3059\n     *\n     * @param l \u534A\u958B\u533A\u9593\
-    \u306E\u958B\u59CB\n     * @param r \u534A\u958B\u533A\u9593\u306E\u7D42\u7AEF\
-    \ 0<=l<=r<=n\n     * @return S \u7DCF\u7A4D\n     */\n    S prod(long long l,\
-    \ long long r) const {\n        assert(0 <= l && l <= r && r <= n);\n        if\
-    \ (l == r) return e();\n        return prod_rec(root, 0, n, l, r, id());\n   \
-    \ }\n    /**\n     * @brief \u3059\u3079\u3066\u306E\u8981\u7D20\u306E\u7DCF\u7A4D\
-    \u3092\u8FD4\u3059\n     *\n     * @return S \u7DCF\u7A4D\n     */\n    S all_prod()\
-    \ const { return value(root); }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\
-    \u305F\u8981\u7D20\u306E\u5024\u306Bf\u3092\u4F5C\u7528\u3055\u305B\u308B\n  \
-    \   *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n     * @param f \u4F5C\
-    \u7528\u7D20\n     */\n    void apply(long long k, const F& f) {\n        assert(0\
-    \ <= k && k < n);\n        apply(k, k + 1, f);\n    }\n    /**\n     * @brief\
-    \ [l, r)\u306E\u533A\u9593\u306E\u5024\u306Bf\u3092\u4F5C\u7528\u3055\u305B\u308B\
-    \n     *\n     * @param l \u534A\u958B\u533A\u9593\u306E\u958B\u59CB\n     * @param\
-    \ r \u534A\u958B\u533A\u9593\u306E\u7D42\u7AEF 0<=l<=r<=n\n     * @param f \u4F5C\
-    \u7528\u7D20\n     */\n    void apply(long long l, long long r, const F& f) {\n\
-    \        assert(0 <= l && l <= r && r <= n);\n        if (l == r) return;\n  \
-    \      root = apply_rec(root, 0, n, l, r, f);\n    }\n\n    /**\n     * @brief\
-    \ (r = l or g(prod([l, r))) = true) and (r = n or g(prod([l, r+1))) = false)\u3068\
-    \u306A\u308Br\u3092\u8FD4\u3059\n     * g\u304C\u5358\u8ABF\u306A\u3089\u3001\
-    g(prod([l, r))) = true\u3068\u306A\u308B\u6700\u5927\u306Er\n     *\n     * @tparam\
-    \ G\n     * @param l \u534A\u958B\u533A\u9593\u306E\u958B\u59CB 0<=l<=n\n    \
-    \ * @param g \u5224\u5B9A\u95A2\u6570 g(e) = true\n     * @return long long\n\
-    \     */\n    template <typename G>\n    long long max_right(long long l, G g)\
-    \ const {\n        assert(g(e()));\n        assert(0 <= l && l <= n);\n      \
-    \  if (l == n) return n;\n        S sum = e();\n        return max_right_rec(root,\
-    \ 0, n, l, g, sum, id());\n    }\n    /**\n     * @brief (l = 0 or g(prod([l,\
-    \ r))) = true) and (l = r or g(prod([l-1, r))) = false)\u3068\u306A\u308Bl\u3092\
-    \u8FD4\u3059\n     * g\u304C\u5358\u8ABF\u306A\u3089\u3001g(prod([l, r))) = true\u3068\
-    \u306A\u308B\u6700\u5C0F\u306El\n     *\n     * @tparam G\n     * @param r \u534A\
-    \u958B\u533A\u9593\u306E\u7D42\u7AEF 0<=r<=n\n     * @param g \u5224\u5B9A\u95A2\
-    \u6570 g(e) = true\n     * @return long long\n     */\n    template <typename\
-    \ G>\n    long long min_left(long long r, G g) const {\n        assert(g(e()));\n\
-    \        assert(0 <= r && r <= n);\n        if (r == 0) return 0;\n        S sum\
-    \ = e();\n        return min_left_rec(root, 0, n, r, g, sum, id());\n    }\n};\n\
-    \ntemplate <typename A>\nDynamicLazySegTree(long long, A) -> DynamicLazySegTree<A>;\n\
-    #line 2 \"src/data_structures/imos.hpp\"\n\n/**\n * @file imos.hpp\n * @brief\
-    \ imos\u6CD5\u3067\u533A\u9593\u4F5C\u7528\u30011\u70B9\u53D6\u5F97\n */\n\n#line\
-    \ 13 \"src/data_structures/imos.hpp\"\n\n#line 16 \"src/data_structures/imos.hpp\"\
-    \n\n/**\n * @brief imos\u6CD5\u3067\u533A\u9593\u4F5C\u7528\u30011\u70B9\u53D6\
-    \u5F97\u3059\u308B\u3002\n *\n * \u4F8B: Imos<acted_monoid::AddSum<long long>>\
-    \ imos(n);\n *\n * @tparam A \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\
-    \ (algebra/acted-monoid.hpp)\n *           \u4F5C\u7528\u7D20\u306F\u30A2\u30FC\
-    \u30D9\u30EB\u7FA4(\u53EF\u63DB\u7FA4)\u3092\u306A\u3057\u3001inv \u3092\u6301\
-    \u3064\u5FC5\u8981\u304C\u3042\u308B \u5024\u306E\u30E2\u30CE\u30A4\u30C9\u306E\
-    \u6F14\u7B97\u306F\u4F7F\u308F\u306A\u3044\n */\ntemplate <typename A>\nclass\
-    \ Imos {\n   public:\n    using S = typename A::S;\n    using F = typename A::F;\n\
-    \n   private:\n    A a;\n    long long _n, t;\n    std::vector<S> data;\n    std::vector<F>\
-    \ lazy;\n\n    S mapping(const F& f, const S& x, long long k) const { return acted_monoid::apply_mapping(a,\
+    \ S>\nusing RAffineQ = DualSegTree<acted_monoid::AffineSum<S>>;\n#line 2 \"src/data_structures/imos.hpp\"\
+    \n\n/**\n * @file imos.hpp\n * @brief imos\u6CD5\u3067\u533A\u9593\u4F5C\u7528\
+    \u30011\u70B9\u53D6\u5F97\n */\n\n#line 13 \"src/data_structures/imos.hpp\"\n\n\
+    #line 16 \"src/data_structures/imos.hpp\"\n\n/**\n * @brief imos\u6CD5\u3067\u533A\
+    \u9593\u4F5C\u7528\u30011\u70B9\u53D6\u5F97\u3059\u308B\u3002\n *\n * \u4F8B:\
+    \ Imos<acted_monoid::AddSum<long long>> imos(n);\n *\n * @tparam A \u4F5C\u7528\
+    \u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9 (algebra/acted-monoid.hpp)\n *    \
+    \       \u4F5C\u7528\u7D20\u306F\u30A2\u30FC\u30D9\u30EB\u7FA4(\u53EF\u63DB\u7FA4\
+    )\u3092\u306A\u3057\u3001inv \u3092\u6301\u3064\u5FC5\u8981\u304C\u3042\u308B\
+    \ \u5024\u306E\u30E2\u30CE\u30A4\u30C9\u306E\u6F14\u7B97\u306F\u4F7F\u308F\u306A\
+    \u3044\n */\ntemplate <typename A>\nclass Imos {\n   public:\n    using S = typename\
+    \ A::S;\n    using F = typename A::F;\n\n   private:\n    A a;\n    long long\
+    \ _n, t;\n    std::vector<S> data;\n    std::vector<F> lazy;\n\n    S mapping(const\
+    \ F& f, const S& x, long long k) const { return acted_monoid::apply_mapping(a,\
     \ f, x, k, k + 1); }\n    F composition(const F& f, const F& g) const { return\
     \ a.composition(f, g); }\n    F id() const { return a.id(); }\n    F inv(const\
     \ F& f) const { return a.inv(f); }\n\n   public:\n    /**\n     * @param n \u8981\
@@ -1156,32 +993,33 @@ data:
     \ data[k];\n    }\n};\n\ntemplate <typename A>\nImos(long long, A) -> Imos<A>;\n\
     template <typename A>\nImos(long long, typename A::S, A) -> Imos<A>;\ntemplate\
     \ <class R, typename A>\nImos(R&&, A) -> Imos<A>;\ntemplate <typename A>\nImos(std::initializer_list<typename\
-    \ A::S>, A) -> Imos<A>;\n#line 2 \"src/data_structures/lazy-segtree.hpp\"\n\n\
-    /**\n * @file lazy-segtree.hpp\n * @brief \u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\
-    \u30E1\u30F3\u30C8\u6728\n */\n\n#line 15 \"src/data_structures/lazy-segtree.hpp\"\
-    \n\n#line 18 \"src/data_structures/lazy-segtree.hpp\"\n\n/**\n * @brief \u9045\
-    \u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\n *\n * \u4F8B:\n * LazySegTree<acted_monoid::AffineSum<mint>>\
-    \ seg(v);\n *\n * @tparam A \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\
-    \ (algebra/acted-monoid.hpp)\n */\ntemplate <typename A>\nclass LazySegTree {\n\
-    \   public:\n    using S = typename A::S;\n    using F = typename A::F;\n\n  \
-    \ private:\n    A a;\n    S op(const S& x, const S& y) const { return a.op(x,\
-    \ y); }\n    S e() const { return a.e(); }\n    S mapping(const F& f, const S&\
-    \ x, long long l, long long r) const { return acted_monoid::apply_mapping(a, f,\
-    \ x, l, r); }\n    F composition(const F& f, const F& g) const { return a.composition(f,\
-    \ g); }\n    F id() const { return a.id(); }\n\n    long long n, sz;\n    int\
-    \ height;\n    std::vector<S> data;\n    std::vector<F> lazy;\n\n    void update(long\
-    \ long k) { data[k] = op(data[2 * k], data[2 * k + 1]); }\n    void apply_node(long\
-    \ long k, int h, const F& f) {\n        // \u672B\u5C3E\u306E\u8981\u7D20\u6570\
-    \u3092 2 \u3079\u304D\u306B\u305D\u308D\u3048\u308B\u305F\u3081\u306E\u4F59\u308A\
-    \u306E\u90E8\u5206\u306F\u533A\u9593\u306B\u542B\u3081\u306A\u3044\n        long\
-    \ long l = std::min((k << h) & (sz - 1), n);\n        long long r = std::min(((k\
-    \ << h) & (sz - 1)) + (1LL << h), n);\n        data[k] = mapping(f, data[k], l,\
-    \ r);\n        if (k < sz) lazy[k] = composition(f, lazy[k]);\n    }\n    void\
-    \ push(long long k, int h) {\n        apply_node(2 * k, h - 1, lazy[k]);\n   \
-    \     apply_node(2 * k + 1, h - 1, lazy[k]);\n        lazy[k] = id();\n    }\n\
-    \n    class LazySegTreeReference {\n        LazySegTree& segtree;\n        long\
-    \ long k;\n\n       public:\n        LazySegTreeReference(LazySegTree& segtree,\
-    \ long long k) : segtree(segtree), k(k) {}\n        LazySegTreeReference& operator=(const\
+    \ A::S>, A) -> Imos<A>;\n#line 2 \"src/data_structures/lazy-foldable-array.hpp\"\
+    \n\n/**\n * @file lazy-foldable-array.hpp\n * @brief \u9045\u5EF6\u4F1D\u642C\u30BB\
+    \u30B0\u30E1\u30F3\u30C8\u6728\n */\n\n#line 15 \"src/data_structures/lazy-foldable-array.hpp\"\
+    \n\n#line 18 \"src/data_structures/lazy-foldable-array.hpp\"\n\n/**\n * @brief\
+    \ \u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\n *\n * \u4F8B\
+    :\n * LazyFoldableArray<acted_monoid::AffineSum<mint>> seg(v);\n *\n * @tparam\
+    \ A \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9 (algebra/acted-monoid.hpp)\n\
+    \ */\ntemplate <typename A>\nclass LazyFoldableArray {\n   public:\n    using\
+    \ S = typename A::S;\n    using F = typename A::F;\n\n   private:\n    A a;\n\
+    \    S op(const S& x, const S& y) const { return a.op(x, y); }\n    S e() const\
+    \ { return a.e(); }\n    S mapping(const F& f, const S& x, long long l, long long\
+    \ r) const { return acted_monoid::apply_mapping(a, f, x, l, r); }\n    F composition(const\
+    \ F& f, const F& g) const { return a.composition(f, g); }\n    F id() const {\
+    \ return a.id(); }\n\n    long long n, sz;\n    int height;\n    std::vector<S>\
+    \ data;\n    std::vector<F> lazy;\n\n    void update(long long k) { data[k] =\
+    \ op(data[2 * k], data[2 * k + 1]); }\n    void apply_node(long long k, int h,\
+    \ const F& f) {\n        // \u672B\u5C3E\u306E\u8981\u7D20\u6570\u3092 2 \u3079\
+    \u304D\u306B\u305D\u308D\u3048\u308B\u305F\u3081\u306E\u4F59\u308A\u306E\u90E8\
+    \u5206\u306F\u533A\u9593\u306B\u542B\u3081\u306A\u3044\n        long long l =\
+    \ std::min((k << h) & (sz - 1), n);\n        long long r = std::min(((k << h)\
+    \ & (sz - 1)) + (1LL << h), n);\n        data[k] = mapping(f, data[k], l, r);\n\
+    \        if (k < sz) lazy[k] = composition(f, lazy[k]);\n    }\n    void push(long\
+    \ long k, int h) {\n        apply_node(2 * k, h - 1, lazy[k]);\n        apply_node(2\
+    \ * k + 1, h - 1, lazy[k]);\n        lazy[k] = id();\n    }\n\n    class LazyFoldableArrayReference\
+    \ {\n        LazyFoldableArray& segtree;\n        long long k;\n\n       public:\n\
+    \        LazyFoldableArrayReference(LazyFoldableArray& segtree, long long k) :\
+    \ segtree(segtree), k(k) {}\n        LazyFoldableArrayReference& operator=(const\
     \ S& x) {\n            segtree.set(k, x);\n            return *this;\n       \
     \ }\n        operator S() { return segtree.get(k); }\n    };\n\n    void construct_data()\
     \ {\n        sz = 1;\n        height = 0;\n        while (sz < n) {\n        \
@@ -1189,14 +1027,14 @@ data:
     \ e());\n        lazy.assign(sz * 2, id());\n    }\n\n   public:\n    /**\n  \
     \   * @brief \u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\n     *\n     * @param\
     \ n \u8981\u7D20\u6570\n     * @param a \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\
-    \u30A4\u30C9\n     */\n    explicit LazySegTree(long long n = 0, A a = A()) :\
-    \ a(std::move(a)), n(n) {\n        construct_data();\n    }\n    /**\n     * @brief\
-    \ \u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\n     *\n     * @param v \u521D\u671F\
-    \u306E\u8981\u7D20\n     * @param a \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\
-    \u30A4\u30C9\n     */\n#if __cplusplus >= 202002L\n    template <class R = std::initializer_list<S>>\n\
-    \        requires internal_traits::sized_constructible_range<R, S>\n#else\n  \
-    \  template <class R = std::initializer_list<S>, ENABLE_IF_T(internal_traits::is_sized_constructible_range<R,\
-    \ S>::value)>\n#endif\n    explicit LazySegTree(R&& v, A a = A()) : LazySegTree(internal_traits::range_size(v),\
+    \u30A4\u30C9\n     */\n    explicit LazyFoldableArray(long long n = 0, A a = A())\
+    \ : a(std::move(a)), n(n) {\n        construct_data();\n    }\n    /**\n     *\
+    \ @brief \u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\n     *\n     * @param v \u521D\
+    \u671F\u306E\u8981\u7D20\n     * @param a \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\
+    \u30CE\u30A4\u30C9\n     */\n#if __cplusplus >= 202002L\n    template <class R\
+    \ = std::initializer_list<S>>\n        requires internal_traits::sized_constructible_range<R,\
+    \ S>\n#else\n    template <class R = std::initializer_list<S>, ENABLE_IF_T(internal_traits::is_sized_constructible_range<R,\
+    \ S>::value)>\n#endif\n    explicit LazyFoldableArray(R&& v, A a = A()) : LazyFoldableArray(internal_traits::range_size(v),\
     \ std::move(a)) {\n        long long k = sz;\n        for (auto&& x : v) data[k++]\
     \ = S(std::forward<decltype(x)>(x));\n        for (long long i = sz - 1; i > 0;\
     \ i--) update(i);\n    }\n\n    /**\n     * @brief \u8981\u7D20\u6570\u3092\u8FD4\
@@ -1207,20 +1045,20 @@ data:
     \        k += sz;\n        for (int h = height; h > 0; h--) {\n            push(k\
     \ >> h, h);\n        }\n        return data[k];\n    }\n    /**\n     * @brief\
     \ \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u3078\u306E\u53C2\u7167\u3092\u8FD4\
-    \u3059\n     *\n     * @param k\n     * @return SegTreeReference \u8981\u7D20\u3078\
-    \u306E\u53C2\u7167 \u4EE3\u5165\u3055\u308C\u308B\u3068set()\u304C\u547C\u3070\
-    \u308C\u308B\n     */\n    LazySegTreeReference operator[](long long k) { return\
-    \ LazySegTreeReference(*this, k); }\n\n    /**\n     * @brief \u5185\u5BB9\u3092\
-    \u51FA\u529B\u3059\u308B\n     *\n     * @tparam CharT \u51FA\u529B\u30B9\u30C8\
-    \u30EA\u30FC\u30E0\u306E\u6587\u5B57\u578B\n     * @tparam Traits \u51FA\u529B\
-    \u30B9\u30C8\u30EA\u30FC\u30E0\u306E\u6587\u5B57\u578B\u7279\u6027\n     * @param\
-    \ os \u51FA\u529B\u30B9\u30C8\u30EA\u30FC\u30E0\n     * @param rhs \u30BB\u30B0\
-    \u30E1\u30F3\u30C8\u6728\n     * @return std::basic_ostream<CharT, Traits>& \u51FA\
-    \u529B\u30B9\u30C8\u30EA\u30FC\u30E0\n     */\n    template <class CharT, class\
-    \ Traits>\n    friend std::basic_ostream<CharT, Traits>& operator<<(std::basic_ostream<CharT,\
-    \ Traits>& os, LazySegTree& rhs) {\n        for (long long i = 0; i < rhs.n; i++)\
-    \ {\n            if (i != 0) os << CharT(' ');\n            os << rhs[i];\n  \
-    \      }\n        return os;\n    }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\
+    \u3059\n     *\n     * @param k\n     * @return FoldableArrayReference \u8981\u7D20\
+    \u3078\u306E\u53C2\u7167 \u4EE3\u5165\u3055\u308C\u308B\u3068set()\u304C\u547C\
+    \u3070\u308C\u308B\n     */\n    LazyFoldableArrayReference operator[](long long\
+    \ k) { return LazyFoldableArrayReference(*this, k); }\n\n    /**\n     * @brief\
+    \ \u5185\u5BB9\u3092\u51FA\u529B\u3059\u308B\n     *\n     * @tparam CharT \u51FA\
+    \u529B\u30B9\u30C8\u30EA\u30FC\u30E0\u306E\u6587\u5B57\u578B\n     * @tparam Traits\
+    \ \u51FA\u529B\u30B9\u30C8\u30EA\u30FC\u30E0\u306E\u6587\u5B57\u578B\u7279\u6027\
+    \n     * @param os \u51FA\u529B\u30B9\u30C8\u30EA\u30FC\u30E0\n     * @param rhs\
+    \ \u30BB\u30B0\u30E1\u30F3\u30C8\u6728\n     * @return std::basic_ostream<CharT,\
+    \ Traits>& \u51FA\u529B\u30B9\u30C8\u30EA\u30FC\u30E0\n     */\n    template <class\
+    \ CharT, class Traits>\n    friend std::basic_ostream<CharT, Traits>& operator<<(std::basic_ostream<CharT,\
+    \ Traits>& os, LazyFoldableArray& rhs) {\n        for (long long i = 0; i < rhs.n;\
+    \ i++) {\n            if (i != 0) os << CharT(' ');\n            os << rhs[i];\n\
+    \        }\n        return os;\n    }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\
     \u308C\u305F\u8981\u7D20\u306E\u5024\u3092x\u306B\u66F4\u65B0\u3059\u308B\n  \
     \   *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n     * @param x \u65B0\
     \u3057\u3044\u5024\n     */\n    void set(long long k, const S& x) {\n       \
@@ -1295,27 +1133,191 @@ data:
     \ sum))) {\n                        sum = op(data[r], sum);\n                \
     \        r--;\n                    }\n                }\n                return\
     \ r + 1 - sz;\n            }\n            sum = op(data[r], sum);\n        } while\
-    \ ((r & -r) != r);\n        return 0;\n    }\n};\n\ntemplate <typename A>\nLazySegTree(long\
-    \ long, A) -> LazySegTree<A>;\ntemplate <class R, typename A>\nLazySegTree(R&&,\
-    \ A) -> LazySegTree<A>;\ntemplate <typename A>\nLazySegTree(std::initializer_list<typename\
-    \ A::S>, A) -> LazySegTree<A>;\n\n/**\n * @brief \u533A\u9593\u6700\u5C0F\u5024\
-    \u66F4\u65B0\u3001\u533A\u9593\u6700\u5C0F\u5024\n *\n * @tparam S \u578B\n */\n\
-    template <typename S>\nusing RChminMinQ = LazySegTree<acted_monoid::ChminMin<S>>;\n\
+    \ ((r & -r) != r);\n        return 0;\n    }\n};\n\ntemplate <typename A>\nLazyFoldableArray(long\
+    \ long, A) -> LazyFoldableArray<A>;\ntemplate <class R, typename A>\nLazyFoldableArray(R&&,\
+    \ A) -> LazyFoldableArray<A>;\ntemplate <typename A>\nLazyFoldableArray(std::initializer_list<typename\
+    \ A::S>, A) -> LazyFoldableArray<A>;\n\n/**\n * @brief \u533A\u9593\u6700\u5C0F\
+    \u5024\u66F4\u65B0\u3001\u533A\u9593\u6700\u5C0F\u5024\n *\n * @tparam S \u578B\
+    \n */\ntemplate <typename S>\nusing RChminMinQ = LazyFoldableArray<acted_monoid::ChminMin<S>>;\n\
     /**\n * @brief \u533A\u9593\u6700\u5927\u5024\u66F4\u65B0\u3001\u533A\u9593\u6700\
     \u5927\u5024\n *\n * @tparam S \u578B\n */\ntemplate <typename S>\nusing RChmaxMaxQ\
-    \ = LazySegTree<acted_monoid::ChmaxMax<S>>;\n/**\n * @brief \u533A\u9593\u52A0\
-    \u7B97\u3001\u533A\u9593\u6700\u5C0F\u5024\n *\n * @tparam S \u578B\n */\ntemplate\
-    \ <typename S>\nusing RAddMinQ = LazySegTree<acted_monoid::AddMin<S>>;\n/**\n\
-    \ * @brief \u533A\u9593\u52A0\u7B97\u3001\u533A\u9593\u6700\u5927\u5024\n *\n\
-    \ * @tparam S \u578B\n */\ntemplate <typename S>\nusing RAddMaxQ = LazySegTree<acted_monoid::AddMax<S>>;\n\
+    \ = LazyFoldableArray<acted_monoid::ChmaxMax<S>>;\n/**\n * @brief \u533A\u9593\
+    \u52A0\u7B97\u3001\u533A\u9593\u6700\u5C0F\u5024\n *\n * @tparam S \u578B\n */\n\
+    template <typename S>\nusing RAddMinQ = LazyFoldableArray<acted_monoid::AddMin<S>>;\n\
+    /**\n * @brief \u533A\u9593\u52A0\u7B97\u3001\u533A\u9593\u6700\u5927\u5024\n\
+    \ *\n * @tparam S \u578B\n */\ntemplate <typename S>\nusing RAddMaxQ = LazyFoldableArray<acted_monoid::AddMax<S>>;\n\
     /**\n * @brief \u533A\u9593\u52A0\u7B97\u3001\u533A\u9593\u548C\n *\n * @tparam\
-    \ S \u578B\n */\ntemplate <typename S>\nusing RAddSumQ = LazySegTree<acted_monoid::AddSum<S>>;\n\
+    \ S \u578B\n */\ntemplate <typename S>\nusing RAddSumQ = LazyFoldableArray<acted_monoid::AddSum<S>>;\n\
     /**\n * @brief \u533A\u9593\u5909\u66F4\u3001\u533A\u9593\u6700\u5C0F\u5024\n\
-    \ *\n * @tparam S \u578B\n */\ntemplate <typename S>\nusing RUpdateMinQ = LazySegTree<acted_monoid::UpdateMin<S>>;\n\
+    \ *\n * @tparam S \u578B\n */\ntemplate <typename S>\nusing RUpdateMinQ = LazyFoldableArray<acted_monoid::UpdateMin<S>>;\n\
     /**\n * @brief \u533A\u9593\u5909\u66F4\u3001\u533A\u9593\u6700\u5927\u5024\n\
-    \ *\n * @tparam S \u578B\n */\ntemplate <typename S>\nusing RUpdateMaxQ = LazySegTree<acted_monoid::UpdateMax<S>>;\n\
+    \ *\n * @tparam S \u578B\n */\ntemplate <typename S>\nusing RUpdateMaxQ = LazyFoldableArray<acted_monoid::UpdateMax<S>>;\n\
     /**\n * @brief \u533A\u9593\u5909\u66F4\u3001\u533A\u9593\u548C\n *\n * @tparam\
-    \ S \u578B\n */\ntemplate <typename S>\nusing RUpdateSumQ = LazySegTree<acted_monoid::UpdateSum<S>>;\n\
+    \ S \u578B\n */\ntemplate <typename S>\nusing RUpdateSumQ = LazyFoldableArray<acted_monoid::UpdateSum<S>>;\n\
+    #line 2 \"src/data_structures/sparse-lazy-foldable-array.hpp\"\n\n/**\n * @file\
+    \ sparse-lazy-foldable-array.hpp\n * @brief \u52D5\u7684\u9045\u5EF6\u4F1D\u642C\
+    \u30BB\u30B0\u30E1\u30F3\u30C8\u6728\n */\n\n#line 12 \"src/data_structures/sparse-lazy-foldable-array.hpp\"\
+    \n\n#line 14 \"src/data_structures/sparse-lazy-foldable-array.hpp\"\n\n/**\n *\
+    \ @brief \u52D5\u7684\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\
+    \n *\n * \u8981\u7D20\u6570\u304C\u5927\u304D\u304F\u3066\u3082\u4F7F\u3048\u308B\
+    \u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\u3002\u6700\u521D\
+    \u306F\u3059\u3079\u3066\u5358\u4F4D\u5143\u3067\u3001\u66F4\u65B0\u3057\u305F\
+    \u3068\u3053\u308D\u306E\u30CE\u30FC\u30C9\u3060\u3051\u3092\u4F5C\u308B\n * \u4F8B\
+    :\n * SparseLazyFoldableArray<acted_monoid::AddSum<long long>> seg(1000000000000000000);\n\
+    \ * seg.apply(0, 1000000000000000000, 1);\n * seg.prod(10, 20);  // 10\n *\n *\
+    \ @tparam A \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9 (algebra/acted-monoid.hpp)\n\
+    \ */\ntemplate <typename A>\nclass SparseLazyFoldableArray {\n   public:\n   \
+    \ using S = typename A::S;\n    using F = typename A::F;\n\n   private:\n    A\
+    \ a;\n    S op(const S& x, const S& y) const { return a.op(x, y); }\n    S e()\
+    \ const { return a.e(); }\n    S mapping(const F& f, const S& x, long long l,\
+    \ long long r) const { return acted_monoid::apply_mapping(a, f, x, l, r); }\n\
+    \    F composition(const F& f, const F& g) const { return a.composition(f, g);\
+    \ }\n    F id() const { return a.id(); }\n\n    long long n;\n    int root;  //\
+    \ \u307E\u3060\u4F5C\u3063\u3066\u3044\u306A\u3044\u30CE\u30FC\u30C9\u306F -1\
+    \ \u3067\u3001\u533A\u9593\u306E\u3059\u3079\u3066\u306E\u8981\u7D20\u304C\u5358\
+    \u4F4D\u5143\u3067\u3042\u308B\u3053\u3068\u3092\u8868\u3059\n    // val \u306F\
+    \u30CE\u30FC\u30C9\u306E\u533A\u9593\u306E\u7A4D\u3067\u3001\u305D\u306E\u30CE\
+    \u30FC\u30C9\u306E lazy \u306F\u9069\u7528\u6E08\u307F\u3002lazy \u306F\u5B50\u306B\
+    \u307E\u3060\u4F1D\u3048\u3066\u3044\u306A\u3044\u4F5C\u7528\u7D20\n    std::vector<S>\
+    \ val;\n    std::vector<F> lazy;\n    std::vector<int> left, right;\n\n    class\
+    \ SparseLazyFoldableArrayReference {\n        SparseLazyFoldableArray& segtree;\n\
+    \        long long k;\n\n       public:\n        SparseLazyFoldableArrayReference(SparseLazyFoldableArray&\
+    \ segtree, long long k) : segtree(segtree), k(k) {}\n        SparseLazyFoldableArrayReference&\
+    \ operator=(const S& x) {\n            segtree.set(k, x);\n            return\
+    \ *this;\n        }\n        operator S() const { return segtree.get(k); }\n \
+    \   };\n\n    int make_node(const S& x, const F& f) {\n        val.push_back(x);\n\
+    \        lazy.push_back(f);\n        left.push_back(-1);\n        right.push_back(-1);\n\
+    \        return static_cast<int>(val.size()) - 1;\n    }\n    // \u30CE\u30FC\u30C9\
+    \ t ([a, b)) \u306B f \u3092\u4F5C\u7528\u3055\u305B\u308B\u3002t \u304C -1 \u306A\
+    \u3089\u30CE\u30FC\u30C9\u3092\u4F5C\u308B\n    int apply_node(int t, long long\
+    \ a, long long b, const F& f) {\n        if (t == -1) return make_node(mapping(f,\
+    \ e(), a, b), f);\n        val[t] = mapping(f, val[t], a, b);\n        lazy[t]\
+    \ = composition(f, lazy[t]);\n        return t;\n    }\n    // \u30CE\u30FC\u30C9\
+    \ t ([a, b)) \u306E lazy \u3092\u5B50\u306B\u4F1D\u3048\u308B\n    void push(int\
+    \ t, long long a, long long b) {\n        long long mid = (a + b) / 2;\n     \
+    \   const F f = lazy[t];\n        int l = apply_node(left[t], a, mid, f);\n  \
+    \      left[t] = l;\n        int r = apply_node(right[t], mid, b, f);\n      \
+    \  right[t] = r;\n        lazy[t] = id();\n    }\n    S value(int t) const { return\
+    \ t == -1 ? e() : val[t]; }\n    void update(int t) { val[t] = op(value(left[t]),\
+    \ value(right[t])); }\n\n    int set_rec(int t, long long a, long long b, long\
+    \ long k, const S& x) {\n        if (b - a == 1) {\n            if (t == -1) return\
+    \ make_node(x, id());\n            val[t] = x;\n            return t;\n      \
+    \  }\n        long long mid = (a + b) / 2;\n        // \u4F5C\u3063\u305F\u3070\
+    \u304B\u308A\u306E\u30CE\u30FC\u30C9\u306F\u5B50\u304C\u306A\u304F lazy \u3082\
+    \u6052\u7B49\u5199\u50CF\u306A\u306E\u3067\u3001\u4F1D\u3048\u306A\u304F\u3066\
+    \u3088\u3044\n        if (t == -1)\n            t = make_node(e(), id());\n  \
+    \      else\n            push(t, a, b);\n        if (k < mid) {\n            int\
+    \ c = set_rec(left[t], a, mid, k, x);\n            left[t] = c;\n        } else\
+    \ {\n            int c = set_rec(right[t], mid, b, k, x);\n            right[t]\
+    \ = c;\n        }\n        update(t);\n        return t;\n    }\n    int apply_rec(int\
+    \ t, long long a, long long b, long long l, long long r, const F& f) {\n     \
+    \   if (r <= a || b <= l) return t;\n        if (l <= a && b <= r) return apply_node(t,\
+    \ a, b, f);\n        long long mid = (a + b) / 2;\n        if (t == -1)\n    \
+    \        t = make_node(e(), id());\n        else\n            push(t, a, b);\n\
+    \        int lc = apply_rec(left[t], a, mid, l, r, f);\n        left[t] = lc;\n\
+    \        int rc = apply_rec(right[t], mid, b, l, r, f);\n        right[t] = rc;\n\
+    \        update(t);\n        return t;\n    }\n    // f \u306F\u30CE\u30FC\u30C9\
+    \ t \u306E\u7956\u5148\u306B\u3042\u3063\u3066\u3001\u307E\u3060 t \u306B\u9069\
+    \u7528\u3057\u3066\u3044\u306A\u3044\u4F5C\u7528\u7D20\n    S prod_rec(int t,\
+    \ long long a, long long b, long long l, long long r, const F& f) const {\n  \
+    \      if (r <= a || b <= l) return e();\n        // \u4F5C\u3063\u3066\u3044\u306A\
+    \u3044\u30CE\u30FC\u30C9\u306E\u533A\u9593\u306F\u5358\u4F4D\u5143\u3060\u3051\
+    \u306A\u306E\u3067\u3001f \u3092\u4F5C\u7528\u3055\u305B\u305F\u5024\u306F\u533A\
+    \u9593\u306E\u4F4D\u7F6E\u3060\u3051\u3067\u6C7A\u307E\u308B\n        if (t ==\
+    \ -1) return mapping(f, e(), std::max(a, l), std::min(b, r));\n        if (l <=\
+    \ a && b <= r) return mapping(f, val[t], a, b);\n        long long mid = (a +\
+    \ b) / 2;\n        F g = composition(f, lazy[t]);\n        return op(prod_rec(left[t],\
+    \ a, mid, l, r, g), prod_rec(right[t], mid, b, l, r, g));\n    }\n    // [a, b)\
+    \ \u306E\u3046\u3061 l \u4EE5\u964D\u3067\u3001sum \u306B\u639B\u3051\u308B\u3068\
+    \ g \u304C\u507D\u306B\u306A\u308B\u6700\u521D\u306E\u4F4D\u7F6E (\u306A\u3051\
+    \u308C\u3070 b)\n    template <typename G>\n    long long max_right_rec(int t,\
+    \ long long a, long long b, long long l, G& g, S& sum, const F& f) const {\n \
+    \       if (b <= l) return b;\n        if (l <= a) {\n            S s = op(sum,\
+    \ t == -1 ? mapping(f, e(), a, b) : mapping(f, val[t], a, b));\n            if\
+    \ (g(s)) {\n                sum = s;\n                return b;\n            }\n\
+    \            if (b - a == 1) return a;\n        }\n        long long mid = (a\
+    \ + b) / 2;\n        F h = t == -1 ? f : composition(f, lazy[t]);\n        long\
+    \ long x = max_right_rec(t == -1 ? -1 : left[t], a, mid, l, g, sum, h);\n    \
+    \    if (x < mid) return x;\n        return max_right_rec(t == -1 ? -1 : right[t],\
+    \ mid, b, l, g, sum, h);\n    }\n    // [a, b) \u306E\u3046\u3061 r \u3088\u308A\
+    \u524D\u3067\u3001sum \u306B\u5DE6\u304B\u3089\u639B\u3051\u308B\u3068 g \u304C\
+    \u507D\u306B\u306A\u308B\u6700\u5F8C\u306E\u4F4D\u7F6E + 1 (\u306A\u3051\u308C\
+    \u3070 a)\n    template <typename G>\n    long long min_left_rec(int t, long long\
+    \ a, long long b, long long r, G& g, S& sum, const F& f) const {\n        if (r\
+    \ <= a) return a;\n        if (b <= r) {\n            S s = op(t == -1 ? mapping(f,\
+    \ e(), a, b) : mapping(f, val[t], a, b), sum);\n            if (g(s)) {\n    \
+    \            sum = s;\n                return a;\n            }\n            if\
+    \ (b - a == 1) return b;\n        }\n        long long mid = (a + b) / 2;\n  \
+    \      F h = t == -1 ? f : composition(f, lazy[t]);\n        long long x = min_left_rec(t\
+    \ == -1 ? -1 : right[t], mid, b, r, g, sum, h);\n        if (x > mid) return x;\n\
+    \        return min_left_rec(t == -1 ? -1 : left[t], a, mid, r, g, sum, h);\n\
+    \    }\n\n   public:\n    /**\n     * @brief \u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\
+    \u30BF\n     *\n     * \u3059\u3079\u3066\u306E\u8981\u7D20\u3092\u5358\u4F4D\u5143\
+    \u3067\u521D\u671F\u5316\u3059\u308B\u3002\u30CE\u30FC\u30C9\u306F\u66F4\u65B0\
+    \u3057\u305F\u3068\u304D\u306B\u4F5C\u308B\u306E\u3067 O(1)\n     *\n     * @param\
+    \ n \u8981\u7D20\u6570\n     * @param a \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\
+    \u30A4\u30C9\n     */\n    explicit SparseLazyFoldableArray(long long n = 0, A\
+    \ a = A()) : a(std::move(a)), n(n), root(-1) {\n        assert(0 <= n);\n    }\n\
+    \n    /**\n     * @brief \u8981\u7D20\u6570\u3092\u8FD4\u3059\n     */\n    long\
+    \ long size() const { return n; }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\
+    \u308C\u305F\u8981\u7D20\u306E\u5024\u3092\u8FD4\u3059\n     *\n     * @param\
+    \ k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n     * @return S \u5024\n     */\n \
+    \   S get(long long k) const {\n        assert(0 <= k && k < n);\n        int\
+    \ t = root;\n        long long a = 0, b = n;\n        F f = id();\n        while\
+    \ (t != -1 && b - a > 1) {\n            f = composition(f, lazy[t]);\n       \
+    \     long long mid = (a + b) / 2;\n            if (k < mid) {\n             \
+    \   t = left[t];\n                b = mid;\n            } else {\n           \
+    \     t = right[t];\n                a = mid;\n            }\n        }\n    \
+    \    return mapping(f, t == -1 ? e() : val[t], k, k + 1);\n    }\n    /**\n  \
+    \   * @brief \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u306E\u5024\u3092\u8FD4\
+    \u3059\n     *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n     * @return\
+    \ S \u5024\n     */\n    S operator[](long long k) const { return get(k); }\n\
+    \    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u3078\u306E\
+    \u53C2\u7167\u3092\u8FD4\u3059\n     *\n     * @param k\n     * @return SparseLazyFoldableArrayReference\
+    \ \u8981\u7D20\u3078\u306E\u53C2\u7167 \u4EE3\u5165\u3055\u308C\u308B\u3068set()\u304C\
+    \u547C\u3070\u308C\u308B\n     */\n    SparseLazyFoldableArrayReference operator[](long\
+    \ long k) { return SparseLazyFoldableArrayReference(*this, k); }\n\n    /**\n\
+    \     * @brief \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u306E\u5024\u3092x\u306B\
+    \u66F4\u65B0\u3059\u308B\n     *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\
+    \u30B9\n     * @param x \u65B0\u3057\u3044\u5024\n     */\n    void set(long long\
+    \ k, const S& x) {\n        assert(0 <= k && k < n);\n        root = set_rec(root,\
+    \ 0, n, k, x);\n    }\n\n    /**\n     * @brief [l, r)\u306E\u533A\u9593\u306E\
+    \u7DCF\u7A4D\u3092\u8FD4\u3059\n     *\n     * @param l \u534A\u958B\u533A\u9593\
+    \u306E\u958B\u59CB\n     * @param r \u534A\u958B\u533A\u9593\u306E\u7D42\u7AEF\
+    \ 0<=l<=r<=n\n     * @return S \u7DCF\u7A4D\n     */\n    S prod(long long l,\
+    \ long long r) const {\n        assert(0 <= l && l <= r && r <= n);\n        if\
+    \ (l == r) return e();\n        return prod_rec(root, 0, n, l, r, id());\n   \
+    \ }\n    /**\n     * @brief \u3059\u3079\u3066\u306E\u8981\u7D20\u306E\u7DCF\u7A4D\
+    \u3092\u8FD4\u3059\n     *\n     * @return S \u7DCF\u7A4D\n     */\n    S all_prod()\
+    \ const { return value(root); }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\
+    \u305F\u8981\u7D20\u306E\u5024\u306Bf\u3092\u4F5C\u7528\u3055\u305B\u308B\n  \
+    \   *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n     * @param f \u4F5C\
+    \u7528\u7D20\n     */\n    void apply(long long k, const F& f) {\n        assert(0\
+    \ <= k && k < n);\n        apply(k, k + 1, f);\n    }\n    /**\n     * @brief\
+    \ [l, r)\u306E\u533A\u9593\u306E\u5024\u306Bf\u3092\u4F5C\u7528\u3055\u305B\u308B\
+    \n     *\n     * @param l \u534A\u958B\u533A\u9593\u306E\u958B\u59CB\n     * @param\
+    \ r \u534A\u958B\u533A\u9593\u306E\u7D42\u7AEF 0<=l<=r<=n\n     * @param f \u4F5C\
+    \u7528\u7D20\n     */\n    void apply(long long l, long long r, const F& f) {\n\
+    \        assert(0 <= l && l <= r && r <= n);\n        if (l == r) return;\n  \
+    \      root = apply_rec(root, 0, n, l, r, f);\n    }\n\n    /**\n     * @brief\
+    \ (r = l or g(prod([l, r))) = true) and (r = n or g(prod([l, r+1))) = false)\u3068\
+    \u306A\u308Br\u3092\u8FD4\u3059\n     * g\u304C\u5358\u8ABF\u306A\u3089\u3001\
+    g(prod([l, r))) = true\u3068\u306A\u308B\u6700\u5927\u306Er\n     *\n     * @tparam\
+    \ G\n     * @param l \u534A\u958B\u533A\u9593\u306E\u958B\u59CB 0<=l<=n\n    \
+    \ * @param g \u5224\u5B9A\u95A2\u6570 g(e) = true\n     * @return long long\n\
+    \     */\n    template <typename G>\n    long long max_right(long long l, G g)\
+    \ const {\n        assert(g(e()));\n        assert(0 <= l && l <= n);\n      \
+    \  if (l == n) return n;\n        S sum = e();\n        return max_right_rec(root,\
+    \ 0, n, l, g, sum, id());\n    }\n    /**\n     * @brief (l = 0 or g(prod([l,\
+    \ r))) = true) and (l = r or g(prod([l-1, r))) = false)\u3068\u306A\u308Bl\u3092\
+    \u8FD4\u3059\n     * g\u304C\u5358\u8ABF\u306A\u3089\u3001g(prod([l, r))) = true\u3068\
+    \u306A\u308B\u6700\u5C0F\u306El\n     *\n     * @tparam G\n     * @param r \u534A\
+    \u958B\u533A\u9593\u306E\u7D42\u7AEF 0<=r<=n\n     * @param g \u5224\u5B9A\u95A2\
+    \u6570 g(e) = true\n     * @return long long\n     */\n    template <typename\
+    \ G>\n    long long min_left(long long r, G g) const {\n        assert(g(e()));\n\
+    \        assert(0 <= r && r <= n);\n        if (r == 0) return 0;\n        S sum\
+    \ = e();\n        return min_left_rec(root, 0, n, r, g, sum, id());\n    }\n};\n\
+    \ntemplate <typename A>\nSparseLazyFoldableArray(long long, A) -> SparseLazyFoldableArray<A>;\n\
     #line 2 \"src/math/modint.hpp\"\n\n/**\n * @file modint.hpp\n * @brief \u56DB\u5247\
     \u6F14\u7B97\u306B\u304A\u3044\u3066\u81EA\u52D5\u3067 mod \u3092\u53D6\u308B\u30AF\
     \u30E9\u30B9\n */\n\n#line 9 \"src/math/modint.hpp\"\n#include <cstdint>\n#line\
@@ -1551,11 +1553,11 @@ data:
     \n\ntemplate <typename T>\nvoid test_random() {\n    using A = acted_monoid::LinearAddSum<T>;\n\
     \    std::mt19937_64 rng(314);\n    for (int rep = 0; rep < 80; ++rep) {\n   \
     \     long long n = rng() % 35 + 1;\n        std::vector<T> values(n, T(0));\n\
-    \        LazySegTree<A> seg(values);\n        DynamicLazySegTree<A> dynamic(n);\n\
-    \        DualSegTree<A> dual(values);\n        Imos<A> imos(values);\n       \
-    \ for (int step = 0; step < 150; ++step) {\n            long long l = rng() %\
-    \ (n + 1), r = rng() % (n + 1);\n            if (l > r) std::swap(l, r);\n   \
-    \         T first(static_cast<long long>(rng() % 31) - 15);\n            T diff(static_cast<long\
+    \        LazyFoldableArray<A> seg(values);\n        SparseLazyFoldableArray<A>\
+    \ dynamic(n);\n        DualSegTree<A> dual(values);\n        Imos<A> imos(values);\n\
+    \        for (int step = 0; step < 150; ++step) {\n            long long l = rng()\
+    \ % (n + 1), r = rng() % (n + 1);\n            if (l > r) std::swap(l, r);\n \
+    \           T first(static_cast<long long>(rng() % 31) - 15);\n            T diff(static_cast<long\
     \ long>(rng() % 11) - 5);\n            auto f = A::arithmetic_progression(l, first,\
     \ diff);\n            if (step % 3 != 0) {\n                seg.apply(l, r, f);\n\
     \                dynamic.apply(l, r, f);\n                dual.apply(l, r, f);\n\
@@ -1587,25 +1589,26 @@ data:
     \ = static_cast<__int128_t>(lo) * width + static_cast<__int128_t>(width) * (width\
     \ - 1) / 2;\n        T expected = T(3) * T(width) - T(2) * T(static_cast<__uint128_t>(sum));\n\
     \        assert(A::mapping(f, T(0), lo, hi) == expected);\n    }\n    const long\
-    \ long n = 1000000000000LL;\n    DynamicLazySegTree<A> large(n);\n    large.apply(n\
+    \ long n = 1000000000000LL;\n    SparseLazyFoldableArray<A> large(n);\n    large.apply(n\
     \ - 10, n, A::arithmetic_progression(n - 10, T(2), T(3)));\n    assert(large.prod(n\
     \ - 10, n) == T(155));\n    assert(large.get(n - 1) == T(29));\n}\n\nint main()\
     \ {\n    using A = acted_monoid::LinearAddSum<>;\n    static_assert(A::mapping(A::arithmetic_progression(2,\
     \ 3, 4), 0, 2, 5) == 21);\n    test_random<long long>();\n    test_random<modint998244353>();\n\
     \    test_random<static_modint<12>>();\n    test_mapping<__int128_t>();\n    test_mapping<modint998244353>();\n\
-    \    test_mapping<static_modint<12>>();\n    LazySegTree<A> empty(0);\n    empty.apply(0,\
-    \ 0, {3, 4});\n    assert(empty.prod(0, 0) == 0);\n    std::cout << \"Hello World\\\
-    n\";\n}\n"
+    \    test_mapping<static_modint<12>>();\n    LazyFoldableArray<A> empty(0);\n\
+    \    empty.apply(0, 0, {3, 4});\n    assert(empty.prod(0, 0) == 0);\n    std::cout\
+    \ << \"Hello World\\n\";\n}\n"
   code: "#define PROBLEM \"https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A\"\
     \n\n#include <cassert>\n#include <iostream>\n#include <limits>\n#include <random>\n\
     #include <vector>\n\n#include \"../../../src/algebra/acted-monoid.hpp\"\n#include\
-    \ \"../../../src/data_structures/dual-segtree.hpp\"\n#include \"../../../src/data_structures/dynamic-lazy-segtree.hpp\"\
-    \n#include \"../../../src/data_structures/imos.hpp\"\n#include \"../../../src/data_structures/lazy-segtree.hpp\"\
-    \n#include \"../../../src/math/modint.hpp\"\n\ntemplate <typename T>\nvoid test_random()\
-    \ {\n    using A = acted_monoid::LinearAddSum<T>;\n    std::mt19937_64 rng(314);\n\
+    \ \"../../../src/data_structures/dual-segtree.hpp\"\n#include \"../../../src/data_structures/imos.hpp\"\
+    \n#include \"../../../src/data_structures/lazy-foldable-array.hpp\"\n#include\
+    \ \"../../../src/data_structures/sparse-lazy-foldable-array.hpp\"\n#include \"\
+    ../../../src/math/modint.hpp\"\n\ntemplate <typename T>\nvoid test_random() {\n\
+    \    using A = acted_monoid::LinearAddSum<T>;\n    std::mt19937_64 rng(314);\n\
     \    for (int rep = 0; rep < 80; ++rep) {\n        long long n = rng() % 35 +\
-    \ 1;\n        std::vector<T> values(n, T(0));\n        LazySegTree<A> seg(values);\n\
-    \        DynamicLazySegTree<A> dynamic(n);\n        DualSegTree<A> dual(values);\n\
+    \ 1;\n        std::vector<T> values(n, T(0));\n        LazyFoldableArray<A> seg(values);\n\
+    \        SparseLazyFoldableArray<A> dynamic(n);\n        DualSegTree<A> dual(values);\n\
     \        Imos<A> imos(values);\n        for (int step = 0; step < 150; ++step)\
     \ {\n            long long l = rng() % (n + 1), r = rng() % (n + 1);\n       \
     \     if (l > r) std::swap(l, r);\n            T first(static_cast<long long>(rng()\
@@ -1641,28 +1644,28 @@ data:
     \ + static_cast<__int128_t>(width) * (width - 1) / 2;\n        T expected = T(3)\
     \ * T(width) - T(2) * T(static_cast<__uint128_t>(sum));\n        assert(A::mapping(f,\
     \ T(0), lo, hi) == expected);\n    }\n    const long long n = 1000000000000LL;\n\
-    \    DynamicLazySegTree<A> large(n);\n    large.apply(n - 10, n, A::arithmetic_progression(n\
+    \    SparseLazyFoldableArray<A> large(n);\n    large.apply(n - 10, n, A::arithmetic_progression(n\
     \ - 10, T(2), T(3)));\n    assert(large.prod(n - 10, n) == T(155));\n    assert(large.get(n\
     \ - 1) == T(29));\n}\n\nint main() {\n    using A = acted_monoid::LinearAddSum<>;\n\
     \    static_assert(A::mapping(A::arithmetic_progression(2, 3, 4), 0, 2, 5) ==\
     \ 21);\n    test_random<long long>();\n    test_random<modint998244353>();\n \
     \   test_random<static_modint<12>>();\n    test_mapping<__int128_t>();\n    test_mapping<modint998244353>();\n\
-    \    test_mapping<static_modint<12>>();\n    LazySegTree<A> empty(0);\n    empty.apply(0,\
-    \ 0, {3, 4});\n    assert(empty.prod(0, 0) == 0);\n    std::cout << \"Hello World\\\
-    n\";\n}\n"
+    \    test_mapping<static_modint<12>>();\n    LazyFoldableArray<A> empty(0);\n\
+    \    empty.apply(0, 0, {3, 4});\n    assert(empty.prod(0, 0) == 0);\n    std::cout\
+    \ << \"Hello World\\n\";\n}\n"
   dependsOn:
   - src/algebra/acted-monoid.hpp
   - src/algebra/monoid.hpp
   - src/data_structures/dual-segtree.hpp
   - src/utility/traits.hpp
-  - src/data_structures/dynamic-lazy-segtree.hpp
   - src/data_structures/imos.hpp
-  - src/data_structures/lazy-segtree.hpp
+  - src/data_structures/lazy-foldable-array.hpp
+  - src/data_structures/sparse-lazy-foldable-array.hpp
   - src/math/modint.hpp
   isVerificationFile: true
   path: test/unittest/algebra/acted-monoid-linear-add-sum.test.cpp
   requiredBy: []
-  timestamp: '2026-11-17 00:43:04+09:00'
+  timestamp: '2026-12-22 13:49:10+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/unittest/algebra/acted-monoid-linear-add-sum.test.cpp

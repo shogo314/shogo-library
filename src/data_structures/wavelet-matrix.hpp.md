@@ -429,15 +429,15 @@ data:
   timestamp: '2026-10-19 05:13:57+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/data_structures/range-lis.test.cpp
   - test/unittest/data_structures/wavelet-matrix.test.cpp
+  - test/unittest/data_structures/range-lis.test.cpp
   - test/unittest/data_structures/range-count-distinct.test.cpp
-  - test/yosupo/data_structure/rectangle-sum.5.test.cpp
   - test/yosupo/data_structure/range-kth-smallest.test.cpp
-  - test/yosupo/data_structure/static-range-frequency.test.cpp
-  - test/yosupo/data_structure/static-range-lis-query.test.cpp
-  - test/yosupo/data_structure/static-range-count-distinct.test.cpp
   - test/yosupo/data_structure/static-range-sum-with-upper-bound.test.cpp
+  - test/yosupo/data_structure/static-range-frequency.test.cpp
+  - test/yosupo/data_structure/static-range-count-distinct.test.cpp
+  - test/yosupo/data_structure/rectangle-sum.5.test.cpp
+  - test/yosupo/data_structure/static-range-lis-query.test.cpp
 documentation_of: src/data_structures/wavelet-matrix.hpp
 layout: document
 title: Wavelet Matrix
@@ -494,4 +494,4 @@ $n$ を要素数、$\sigma$ を値の種類数とします。
 
 - 列を更新したいなら [2次元セグメント木](segtree-2d.hpp) (更新する点を先読みする)
 - 区間内の値の範囲の積 (和以外の群) なら [マージソートツリー](merge-sort-tree.hpp) ($O(\log^2 n)$)
-- 過去の版を使う問題なら [永続セグメント木](persistent-segtree.hpp)
+- 過去の版を使う問題なら [永続セグメント木](persistent-foldable-array.hpp)

@@ -14,23 +14,23 @@ data:
     title: "\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728 (\u533A\u9593\u4F5C\u7528\
       \u30011\u70B9\u53D6\u5F97)"
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/dynamic-lazy-segtree.hpp
-    title: "\u52D5\u7684\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
+    path: src/data_structures/foldable-dynamic-sequence.hpp
+    title: "\u533A\u9593\u96C6\u7D04\u4ED8\u304D\u52D5\u7684\u5217"
   - icon: ':heavy_check_mark:'
     path: src/data_structures/imos.hpp
     title: "imos\u6CD5\u3067\u533A\u9593\u4F5C\u7528\u30011\u70B9\u53D6\u5F97"
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/lazy-segtree.hpp
+    path: src/data_structures/lazy-foldable-array.hpp
     title: "\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/persistent-lazy-segtree.hpp
+    path: src/data_structures/persistent-lazy-foldable-array.hpp
     title: "\u6C38\u7D9A\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
-  - icon: ':heavy_check_mark:'
-    path: src/data_structures/rbst.hpp
-    title: "\u5E73\u8861\u4E8C\u5206\u6728 (RBST)"
   - icon: ':heavy_check_mark:'
     path: src/data_structures/segtree-beats.hpp
     title: Segment Tree Beats
+  - icon: ':heavy_check_mark:'
+    path: src/data_structures/sparse-lazy-foldable-array.hpp
+    title: "\u52D5\u7684\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/aoj/dsl/dsl-2-d.test.cpp
@@ -81,20 +81,20 @@ data:
     path: test/unittest/data_structures/dual-segtree.test.cpp
     title: test/unittest/data_structures/dual-segtree.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/dynamic-lazy-segtree.test.cpp
-    title: test/unittest/data_structures/dynamic-lazy-segtree.test.cpp
+    path: test/unittest/data_structures/foldable-dynamic-sequence.test.cpp
+    title: test/unittest/data_structures/foldable-dynamic-sequence.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/imos.test.cpp
     title: test/unittest/data_structures/imos.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/persistent-lazy-segtree.test.cpp
-    title: test/unittest/data_structures/persistent-lazy-segtree.test.cpp
-  - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/rbst.test.cpp
-    title: test/unittest/data_structures/rbst.test.cpp
+    path: test/unittest/data_structures/persistent-lazy-foldable-array.test.cpp
+    title: test/unittest/data_structures/persistent-lazy-foldable-array.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/segtree-beats.test.cpp
     title: test/unittest/data_structures/segtree-beats.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/unittest/data_structures/sparse-lazy-foldable-array.test.cpp
+    title: test/unittest/data_structures/sparse-lazy-foldable-array.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/yosupo/data_structure/area-of-union-of-rectangles.1.test.cpp
     title: test/yosupo/data_structure/area-of-union-of-rectangles.1.test.cpp
@@ -319,14 +319,14 @@ data:
     \u9069\u7528\u3059\u308B)\u3002\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_l(...f_{r-1}(x))\
     \ \u3092\u8868\u3059\n * \u5DE6\u304B\u3089\u9806\u306B\u9069\u7528\u3057\u305F\
     \u3044\u5834\u5408\u306F monoid::Reverse<monoid::Mapping<N>> \u3092\u4F7F\u3046\
-    \n * \u4F8B: SegTree<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n * swap(i,\
-    \ j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\u3092\u4F5C\
-    \u308C\u308B\n *\n * @tparam N \u5199\u50CF\u306E\u5B9A\u7FA9\u57DF\u30FB\u5024\
-    \u57DF\u306E\u5927\u304D\u3055\n */\ntemplate <std::size_t N>\nstruct Mapping\
-    \ {\n    using S = std::array<int, N>;\n    static constexpr S op(const S& f,\
-    \ const S& g) {\n        S h{};\n        for (std::size_t x = 0; x < N; x++) h[x]\
-    \ = f[g[x]];\n        return h;\n    }\n    static constexpr S e() {\n       \
-    \ S h{};\n        for (std::size_t x = 0; x < N; x++) h[x] = static_cast<int>(x);\n\
+    \n * \u4F8B: FoldableArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n\
+    \ * swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
+    \u3092\u4F5C\u308C\u308B\n *\n * @tparam N \u5199\u50CF\u306E\u5B9A\u7FA9\u57DF\
+    \u30FB\u5024\u57DF\u306E\u5927\u304D\u3055\n */\ntemplate <std::size_t N>\nstruct\
+    \ Mapping {\n    using S = std::array<int, N>;\n    static constexpr S op(const\
+    \ S& f, const S& g) {\n        S h{};\n        for (std::size_t x = 0; x < N;\
+    \ x++) h[x] = f[g[x]];\n        return h;\n    }\n    static constexpr S e() {\n\
+    \        S h{};\n        for (std::size_t x = 0; x < N; x++) h[x] = static_cast<int>(x);\n\
     \        return h;\n    }\n    // i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u3001\
     \u307B\u304B\u306F\u52D5\u304B\u3055\u306A\u3044\u5199\u50CF (\u4E92\u63DB)\n\
     \    static constexpr S swap(long long i, long long j) {\n        S h = e();\n\
@@ -508,7 +508,7 @@ data:
     \ + b.sum),\n                 std::max({a.best, b.best, a.suffix + b.prefix}));\n\
     \    }\n    static constexpr S e() { return S(); }\n};\n\n/**\n * @brief \u7A4D\
     \u306E\u9806\u5E8F\u3092\u9006\u306B\u3057\u305F\u30E2\u30CE\u30A4\u30C9 op(a,\
-    \ b) = M::op(b, a)\n *\n * \u4F8B: SegTree<monoid::Reverse<monoid::Composite<mint>>>\
+    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldableArray<monoid::Reverse<monoid::Composite<mint>>>\
     \ seg(v); \u306E\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_{r-1}(...f_l(x))\n *\n\
     \ * @tparam M \u3082\u3068\u306E\u30E2\u30CE\u30A4\u30C9\n */\ntemplate <typename\
     \ M>\nstruct Reverse {\n    using S = typename M::S;\n    M m;\n    constexpr\
@@ -517,18 +517,18 @@ data:
     \ constexpr S e() const { return m.e(); }\n};\n\n}  // namespace monoid\n\n/**\n\
     \ * @brief \u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u3068\u5358\u4F4D\u5143\
     \u304B\u3089\u5B9F\u884C\u6642\u306B\u4F5C\u308B\u30E2\u30CE\u30A4\u30C9\n * \u30E9\
-    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: SegTree seg(v, Monoid([](int\
-    \ a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T \u8981\u7D20\u306E\
-    \u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\
-    \u306E\u578B\n */\ntemplate <typename T, typename Op>\nstruct Monoid {\n    using\
-    \ S = T;\n    Op op_object;\n    S identity;\n    Monoid() = default;\n    constexpr\
-    \ Monoid(Op op, const S& e) : op_object(std::move(op)), identity(e) {}\n    constexpr\
-    \ S op(const S& a, const S& b) const { return op_object(a, b); }\n    constexpr\
-    \ S e() const { return identity; }\n};\ntemplate <typename Op, typename T>\nMonoid(Op,\
-    \ T) -> Monoid<T, Op>;\n#line 29 \"src/algebra/acted-monoid.hpp\"\n\n#if __cplusplus\
-    \ < 202002L\nnamespace internal_acted_monoid {\ntemplate <typename A, typename\
-    \ = void>\nstruct has_mapping_lr : std::false_type {};\ntemplate <typename A>\n\
-    struct has_mapping_lr<A, std::void_t<decltype(std::declval<const A&>().mapping(std::declval<const\
+    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldableArray seg(v,\
+    \ Monoid([](int a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T\
+    \ \u8981\u7D20\u306E\u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\
+    \u30B8\u30A7\u30AF\u30C8\u306E\u578B\n */\ntemplate <typename T, typename Op>\n\
+    struct Monoid {\n    using S = T;\n    Op op_object;\n    S identity;\n    Monoid()\
+    \ = default;\n    constexpr Monoid(Op op, const S& e) : op_object(std::move(op)),\
+    \ identity(e) {}\n    constexpr S op(const S& a, const S& b) const { return op_object(a,\
+    \ b); }\n    constexpr S e() const { return identity; }\n};\ntemplate <typename\
+    \ Op, typename T>\nMonoid(Op, T) -> Monoid<T, Op>;\n#line 29 \"src/algebra/acted-monoid.hpp\"\
+    \n\n#if __cplusplus < 202002L\nnamespace internal_acted_monoid {\ntemplate <typename\
+    \ A, typename = void>\nstruct has_mapping_lr : std::false_type {};\ntemplate <typename\
+    \ A>\nstruct has_mapping_lr<A, std::void_t<decltype(std::declval<const A&>().mapping(std::declval<const\
     \ typename A::F&>(), std::declval<const typename A::S&>(), 0, 0))>> : std::true_type\
     \ {};\ntemplate <typename A, typename = void>\nstruct has_mapping_sz : std::false_type\
     \ {};\ntemplate <typename A>\nstruct has_mapping_sz<A, std::void_t<decltype(std::declval<const\
@@ -1239,65 +1239,65 @@ data:
   isVerificationFile: false
   path: src/algebra/acted-monoid.hpp
   requiredBy:
-  - src/data_structures/dual-segtree.hpp
-  - src/data_structures/imos.hpp
   - src/data_structures/dual-segtree-2d.hpp
-  - src/data_structures/dynamic-lazy-segtree.hpp
-  - src/data_structures/lazy-segtree.hpp
-  - src/data_structures/persistent-lazy-segtree.hpp
+  - src/data_structures/dual-segtree.hpp
+  - src/data_structures/foldable-dynamic-sequence.hpp
   - src/data_structures/segtree-beats.hpp
-  - src/data_structures/rbst.hpp
-  timestamp: '2026-11-17 00:43:04+09:00'
+  - src/data_structures/sparse-lazy-foldable-array.hpp
+  - src/data_structures/lazy-foldable-array.hpp
+  - src/data_structures/persistent-lazy-foldable-array.hpp
+  - src/data_structures/imos.hpp
+  timestamp: '2026-12-22 13:49:10+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/aoj/dsl/dsl-2-h.1.test.cpp
-  - test/aoj/dsl/dsl-2-e.test.cpp
-  - test/aoj/dsl/dsl-2-d.test.cpp
   - test/aoj/dsl/dsl-2-h.2.test.cpp
-  - test/aoj/dsl/dsl-2-i.test.cpp
   - test/aoj/dsl/dsl-5-a.test.cpp
-  - test/aoj/dsl/dsl-2-g.test.cpp
+  - test/aoj/dsl/dsl-2-d.test.cpp
   - test/aoj/dsl/dsl-2-f.test.cpp
-  - test/yukicoder/2292.test.cpp
-  - test/unittest/algebra/acted-monoid-additional.test.cpp
-  - test/unittest/algebra/beats-acted-monoid-extended.test.cpp
-  - test/unittest/algebra/acted-monoid-linear-add-sum.test.cpp
-  - test/unittest/algebra/monoid.test.cpp
-  - test/unittest/algebra/beats-acted-monoid.test.cpp
-  - test/unittest/algebra/acted-monoid.test.cpp
-  - test/unittest/data_structures/dual-segtree-2d.test.cpp
+  - test/aoj/dsl/dsl-2-g.test.cpp
+  - test/aoj/dsl/dsl-2-i.test.cpp
+  - test/aoj/dsl/dsl-2-e.test.cpp
+  - test/unittest/data_structures/foldable-dynamic-sequence.test.cpp
+  - test/unittest/data_structures/sparse-lazy-foldable-array.test.cpp
   - test/unittest/data_structures/imos.test.cpp
-  - test/unittest/data_structures/rbst.test.cpp
   - test/unittest/data_structures/dual-segtree.test.cpp
+  - test/unittest/data_structures/dual-segtree-2d.test.cpp
+  - test/unittest/data_structures/persistent-lazy-foldable-array.test.cpp
   - test/unittest/data_structures/segtree-beats.test.cpp
-  - test/unittest/data_structures/persistent-lazy-segtree.test.cpp
-  - test/unittest/data_structures/dynamic-lazy-segtree.test.cpp
-  - test/yosupo/data_structure/range-chmin-chmax-add-range-sum.2.test.cpp
-  - test/yosupo/data_structure/range-affine-point-get.1.test.cpp
-  - test/yosupo/data_structure/range-affine-range-sum.3.test.cpp
-  - test/yosupo/data_structure/range-add-range-min.test.cpp
-  - test/yosupo/data_structure/range-set-range-composite.test.cpp
-  - test/yosupo/data_structure/area-of-union-of-rectangles.2.test.cpp
-  - test/yosupo/data_structure/dynamic-sequence-range-affine-range-sum.test.cpp
-  - test/yosupo/data_structure/area-of-union-of-rectangles.1.test.cpp
-  - test/yosupo/data_structure/range-chmin-chmax-add-range-sum.4.test.cpp
-  - test/yosupo/data_structure/rectangle-add-point-get.2.test.cpp
-  - test/yosupo/data_structure/range-affine-range-sum-large-array.test.cpp
-  - test/yosupo/data_structure/point-add-range-sum.1.test.cpp
-  - test/yosupo/data_structure/range-affine-point-get.2.test.cpp
+  - test/unittest/algebra/acted-monoid-linear-add-sum.test.cpp
+  - test/unittest/algebra/beats-acted-monoid-extended.test.cpp
+  - test/unittest/algebra/beats-acted-monoid.test.cpp
+  - test/unittest/algebra/monoid.test.cpp
+  - test/unittest/algebra/acted-monoid.test.cpp
+  - test/unittest/algebra/acted-monoid-additional.test.cpp
+  - test/yukicoder/2292.test.cpp
   - test/yosupo/data_structure/range-chmin-chmax-add-range-sum.3.test.cpp
+  - test/yosupo/data_structure/range-reverse-range-sum.test.cpp
+  - test/yosupo/data_structure/area-of-union-of-rectangles.2.test.cpp
   - test/yosupo/data_structure/persistent-range-affine-range-sum.test.cpp
-  - test/yosupo/data_structure/range-chmin-chmax-add-range-sum.1.test.cpp
+  - test/yosupo/data_structure/area-of-union-of-rectangles.1.test.cpp
+  - test/yosupo/data_structure/range-affine-range-sum.1.test.cpp
+  - test/yosupo/data_structure/range-affine-range-sum.3.test.cpp
+  - test/yosupo/data_structure/range-chmin-chmax-add-range-sum.4.test.cpp
+  - test/yosupo/data_structure/range-affine-point-get.1.test.cpp
+  - test/yosupo/data_structure/range-affine-point-get.2.test.cpp
   - test/yosupo/data_structure/point-set-range-composite.4.test.cpp
   - test/yosupo/data_structure/range-affine-range-sum.2.test.cpp
-  - test/yosupo/data_structure/range-reverse-range-sum.test.cpp
-  - test/yosupo/data_structure/range-affine-range-sum.1.test.cpp
+  - test/yosupo/data_structure/dynamic-sequence-range-affine-range-sum.test.cpp
+  - test/yosupo/data_structure/point-add-range-sum.1.test.cpp
+  - test/yosupo/data_structure/rectangle-add-point-get.2.test.cpp
+  - test/yosupo/data_structure/range-chmin-chmax-add-range-sum.1.test.cpp
+  - test/yosupo/data_structure/range-affine-range-sum-large-array.test.cpp
+  - test/yosupo/data_structure/range-chmin-chmax-add-range-sum.2.test.cpp
+  - test/yosupo/data_structure/range-set-range-composite.test.cpp
+  - test/yosupo/data_structure/range-add-range-min.test.cpp
 documentation_of: src/algebra/acted-monoid.hpp
 layout: document
 title: "\u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\u306E\u5B9A\u7FA9"
 ---
 
-[遅延伝搬セグメント木](../data_structures/lazy-segtree.hpp) などに渡す作用素付きモノイドです。
+[遅延伝搬セグメント木](../data_structures/lazy-foldable-array.hpp) などに渡す作用素付きモノイドです。
 
 作用素付きモノイドは、[モノイド](monoid.hpp) のメンバに加えて次のメンバを持つ型として表します。
 
@@ -1308,7 +1308,7 @@ title: "\u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\u306E\u5B9A\u7FA9
 - `F inv(const F& f)`: 逆作用素 ([imos法](../data_structures/imos.hpp) で使う場合のみ)
 
 ```cpp
-LazySegTree<acted_monoid::AddMin<long long>> seg(v);  // 区間加算・区間最小値
+LazyFoldableArray<acted_monoid::AddMin<long long>> seg(v);  // 区間加算・区間最小値
 seg.apply(l, r, x);                                   // [l, r) に x を足す
 long long m = seg.prod(l, r);                         // [l, r) の最小値
 ```
@@ -1352,7 +1352,7 @@ long long m = seg.prod(l, r);                         // [l, r) の最小値
 `ClampMin`・`ClampMax`・`ClampMinMax` の作用素は、chmin (`{ {}, x}`)・chmax (`{x, {}}`)・代入 (`{x, x}`) をまとめて表せます。`ClampAddMin`・`ClampAddMax`・`ClampAddMinMax` の作用素は、さらに加算もまとめて表せます (書き方は [`ClampAdd<T>`](monoid.hpp))。どちらも単調非減少なので最小値・最大値にはそのまま作用しますが、区間和には作用しません。区間和が欲しい場合は [Beats 用の作用素付きモノイド](beats-acted-monoid.hpp) の `ChminChmaxAddSum` を使います。
 
 ```cpp
-LazySegTree<acted_monoid::ClampAddMin<long long>> seg(v);
+LazyFoldableArray<acted_monoid::ClampAddMin<long long>> seg(v);
 seg.apply(l, r, { {}, {}, x});  // [l, r) に x を足す
 seg.apply(l, r, { {}, x});      // chmin
 seg.apply(l, r, {x, {}});       // chmax
@@ -1367,7 +1367,7 @@ seg.apply(l, r, {x, x});        // 代入
 
 ```cpp
 using A = acted_monoid::LinearAddSum<>;
-LazySegTree<A> seg(std::vector<long long>(6, 0));
+LazyFoldableArray<A> seg(std::vector<long long>(6, 0));
 seg.apply(2, 5, A::arithmetic_progression(2, 3, 4));
 // a = {0, 0, 3, 7, 11, 0}
 long long sum = seg.prod(2, 5);  // 21
@@ -1388,13 +1388,13 @@ seg.apply(0, 6, {2, 3});        // 各位置 i に 2 + 3*i を加算
 | `id()` | 加算しない作用素 | $O(1)$ |
 | `inv(f)` | 加算を取り消す作用素 | $O(1)$ |
 
-遅延セグメント木での区間加算・区間和は $O(\log n)$ です。絶対位置を使うため、要素の挿入・削除・反転で位置が変わる RBST などにはそのまま渡せません。
+遅延セグメント木での区間加算・区間和は $O(\log n)$ です。絶対位置を使うため、要素の挿入・削除・反転で位置が変わる FoldableDynamicSequence などにはそのまま渡せません。
 
 ## アフィン変換と最小値・最大値 `AffineMinMax<T>`
 
 ```cpp
 using A = acted_monoid::AffineMinMax<>;
-LazySegTree<A> seg(std::vector<long long>{2, -3, 5});
+LazyFoldableArray<A> seg(std::vector<long long>{2, -3, 5});
 seg.apply(0, 3, {-2, 1});  // 各値 x を -2*x + 1 にする
 auto s = seg.prod(0, 3);   // s.min = -9, s.max = 7
 ```
@@ -1415,7 +1415,7 @@ auto s = seg.prod(0, 3);   // s.min = -9, s.max = 7
 
 ```cpp
 using A = acted_monoid::AffinePowerSum<modint998244353, 2>;
-LazySegTree<A> seg(std::vector<modint998244353>{1, 2, 3});
+LazyFoldableArray<A> seg(std::vector<modint998244353>{1, 2, 3});
 seg.apply(0, 3, {2, 1});   // {3, 5, 7}
 auto s = seg.prod(0, 3);   // s[0] = 3, s[1] = 15, s[2] = 83
 ```
@@ -1437,7 +1437,7 @@ auto s = seg.prod(0, 3);   // s[0] = 3, s[1] = 15, s[2] = 83
 
 ```cpp
 using A = acted_monoid::AddGcd<>;
-LazySegTree<A> seg(std::vector<long long>{6, 10, 14});
+LazyFoldableArray<A> seg(std::vector<long long>{6, 10, 14});
 seg.apply(0, 3, 2);
 long long g = seg.prod(0, 3).val();  // gcd(8, 12, 16) = 4
 ```
@@ -1462,7 +1462,7 @@ long long g = seg.prod(0, 3).val();  // gcd(8, 12, 16) = 4
 ```cpp
 using A = acted_monoid::AddProductSum<modint998244353>;
 std::vector<A::S> values = { {1, 4}, {2, 5}, {3, 6} };
-LazySegTree<A> seg(values);
+LazyFoldableArray<A> seg(values);
 seg.apply(0, 3, {2, 0});  // A 列だけに 2 を足す
 seg.apply(1, 3, {0, 3});  // B 列だけに 3 を足す
 auto s = seg.prod(0, 3);  // s.sum_a, s.sum_b, s.product_sum
@@ -1486,7 +1486,7 @@ auto s = seg.prod(0, 3);  // s.sum_a, s.sum_b, s.product_sum
 
 ```cpp
 using A = acted_monoid::PolynomialAddSum<modint998244353, 2>;
-LazySegTree<A> seg(std::vector<modint998244353>(5, 0));
+LazyFoldableArray<A> seg(std::vector<modint998244353>(5, 0));
 seg.apply(1, 4, {2, 3, 1});  // 位置 i に 2 + 3*i + i*i を足す
 auto sum = seg.prod(1, 4);    // 6 + 12 + 20 = 38
 ```
@@ -1502,7 +1502,7 @@ auto sum = seg.prod(1, 4);    // 6 + 12 + 20 = 38
 | `mapping(f, s, l, r)` | 多項式の区間和を `s` に加算 | $O((K+1)^2)$ 演算・gcd 計算 |
 | `composition(f, g)` / `id()` / `inv(f)` | 係数ごとの加算・0・符号反転 | $O(K+1)$ |
 
-gcd 計算を定数時間と数えると、遅延セグメント木の更新・取得は $O((K+1)^2\log n)$、領域は $O(n(K+1))$ です。次数 1 以下では、より軽い `LinearAddSum`・`AddSum` も使えます。位置を使うため、RBST の挿入・削除・反転と組み合わせてそのまま使うことはできません。
+gcd 計算を定数時間と数えると、遅延セグメント木の更新・取得は $O((K+1)^2\log n)$、領域は $O(n(K+1))$ です。次数 1 以下では、より軽い `LinearAddSum`・`AddSum` も使えます。位置を使うため、FoldableDynamicSequence の挿入・削除・反転と組み合わせてそのまま使うことはできません。
 
 ## 成分の並べ替え `Rearrange<M, N>`
 
@@ -1515,7 +1515,7 @@ gcd 計算を定数時間と数えると、遅延セグメント木の更新・�
 ```cpp
 // 区間の 0 と 1 を反転し、区間の 1 の個数を求める
 using A = acted_monoid::Rearrange<monoid::Sum<long long>, 2>;
-LazySegTree<A> seg(std::vector<A::S>(n, {1, 0}));  // {0 の個数, 1 の個数}
+LazyFoldableArray<A> seg(std::vector<A::S>(n, {1, 0}));  // {0 の個数, 1 の個数}
 seg.apply(l, r, A::swap(0, 1));                    // [l, r) を反転
 long long c = seg.prod(l, r)[1];                   // [l, r) の 1 の個数
 ```
@@ -1527,5 +1527,5 @@ long long c = seg.prod(l, r)[1];                   // [l, r) の 1 の個数
 ## 関連
 
 - 作用素を持たないものは [モノイド](monoid.hpp)
-- 作用素付きモノイドを渡して使うデータ構造は [遅延伝搬セグメント木](../data_structures/lazy-segtree.hpp)、[双対セグメント木](../data_structures/dual-segtree.hpp)、[imos法](../data_structures/imos.hpp)、[Segment Tree Beats](../data_structures/segtree-beats.hpp)
+- 作用素付きモノイドを渡して使うデータ構造は [遅延伝搬セグメント木](../data_structures/lazy-foldable-array.hpp)、[双対セグメント木](../data_structures/dual-segtree.hpp)、[imos法](../data_structures/imos.hpp)、[Segment Tree Beats](../data_structures/segtree-beats.hpp)
 - Segment Tree Beats に渡すもの (`mapping` が失敗を返せる) は [Beats 用の作用素付きモノイド](beats-acted-monoid.hpp)

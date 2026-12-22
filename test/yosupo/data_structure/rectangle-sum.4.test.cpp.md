@@ -5,7 +5,7 @@ data:
     path: src/algebra/monoid.hpp
     title: "\u30E2\u30CE\u30A4\u30C9\u306E\u5B9A\u7FA9"
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/persistent-segtree.hpp
+    path: src/data_structures/persistent-foldable-array.hpp
     title: "\u6C38\u7D9A\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
   - icon: ':heavy_check_mark:'
     path: src/utility/traits.hpp
@@ -23,32 +23,32 @@ data:
   bundledCode: "#line 1 \"test/yosupo/data_structure/rectangle-sum.4.test.cpp\"\n\
     #define PROBLEM \"https://judge.yosupo.jp/problem/rectangle_sum\"\n\n#include\
     \ <algorithm>\n#include <array>\n#include <iostream>\n#include <vector>\n\n#line\
-    \ 2 \"src/data_structures/persistent-segtree.hpp\"\n\n/**\n * @file persistent-segtree.hpp\n\
+    \ 2 \"src/data_structures/persistent-foldable-array.hpp\"\n\n/**\n * @file persistent-foldable-array.hpp\n\
     \ * @brief \u6C38\u7D9A\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\n */\n\n#include <cassert>\n\
     #include <initializer_list>\n#include <memory>\n#include <ostream>\n#include <type_traits>\n\
-    #include <utility>\n#line 15 \"src/data_structures/persistent-segtree.hpp\"\n\n\
-    #line 2 \"src/algebra/monoid.hpp\"\n\n/**\n * @file monoid.hpp\n * @brief \u30E2\
-    \u30CE\u30A4\u30C9\u306E\u5B9A\u7FA9\n *\n * \u30E2\u30CE\u30A4\u30C9\u306F\u6B21\
-    \u306E\u30E1\u30F3\u30D0\u3092\u6301\u3064\u578B\u3068\u3057\u3066\u8868\u3059\
-    \n * - using S: \u8981\u7D20\u306E\u578B\n * - S op(const S& a, const S& b): \u7A4D\
-    \ (\u7D50\u5408\u7684)\n * - S e(): \u5358\u4F4D\u5143\n * op, e \u306F static\
-    \ \u3067\u3082\u975E static \u3067\u3082\u3088\u3044 (\u30C7\u30FC\u30BF\u69CB\
-    \u9020\u306F\u30E2\u30CE\u30A4\u30C9\u306E\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\
-    \u3092\u4FDD\u6301\u3057\u3066\u547C\u3073\u51FA\u3059)\n */\n\n#line 16 \"src/algebra/monoid.hpp\"\
-    \n#include <cstddef>\n#include <istream>\n#include <limits>\n#include <numeric>\n\
-    #include <optional>\n#line 24 \"src/algebra/monoid.hpp\"\n\n/**\n * @brief 1\u6B21\
-    \u95A2\u6570 f(x) = a * x + b\n *\n * monoid::Composite \u306E\u8981\u7D20\u3084\
-    \ acted_monoid::AffineSum \u306E\u4F5C\u7528\u7D20\u306B\u4F7F\u3046\n * \u4F8B\
-    : Affine<mint> f{2, 3}; f(x) \u306F 2x + 3\u3002\u7701\u7565\u3059\u308B\u3068\
-    \u6052\u7B49\u5199\u50CF {1, 0}\n */\ntemplate <typename T>\nstruct Affine {\n\
-    \    T a = T(1);  //!< \u50BE\u304D\n    T b = T(0);  //!< \u5207\u7247\n    constexpr\
-    \ T operator()(const T& x) const { return a * x + b; }\n    friend constexpr bool\
-    \ operator==(const Affine& f, const Affine& g) { return f.a == g.a && f.b == g.b;\
-    \ }\n    friend constexpr bool operator!=(const Affine& f, const Affine& g) {\
-    \ return !(f == g); }\n    template <class CharT, class Traits>\n    friend std::basic_istream<CharT,\
-    \ Traits>& operator>>(std::basic_istream<CharT, Traits>& is, Affine& f) {\n  \
-    \      return is >> f.a >> f.b;\n    }\n    template <class CharT, class Traits>\n\
-    \    friend std::basic_ostream<CharT, Traits>& operator<<(std::basic_ostream<CharT,\
+    #include <utility>\n#line 15 \"src/data_structures/persistent-foldable-array.hpp\"\
+    \n\n#line 2 \"src/algebra/monoid.hpp\"\n\n/**\n * @file monoid.hpp\n * @brief\
+    \ \u30E2\u30CE\u30A4\u30C9\u306E\u5B9A\u7FA9\n *\n * \u30E2\u30CE\u30A4\u30C9\u306F\
+    \u6B21\u306E\u30E1\u30F3\u30D0\u3092\u6301\u3064\u578B\u3068\u3057\u3066\u8868\
+    \u3059\n * - using S: \u8981\u7D20\u306E\u578B\n * - S op(const S& a, const S&\
+    \ b): \u7A4D (\u7D50\u5408\u7684)\n * - S e(): \u5358\u4F4D\u5143\n * op, e \u306F\
+    \ static \u3067\u3082\u975E static \u3067\u3082\u3088\u3044 (\u30C7\u30FC\u30BF\
+    \u69CB\u9020\u306F\u30E2\u30CE\u30A4\u30C9\u306E\u30AA\u30D6\u30B8\u30A7\u30AF\
+    \u30C8\u3092\u4FDD\u6301\u3057\u3066\u547C\u3073\u51FA\u3059)\n */\n\n#line 16\
+    \ \"src/algebra/monoid.hpp\"\n#include <cstddef>\n#include <istream>\n#include\
+    \ <limits>\n#include <numeric>\n#include <optional>\n#line 24 \"src/algebra/monoid.hpp\"\
+    \n\n/**\n * @brief 1\u6B21\u95A2\u6570 f(x) = a * x + b\n *\n * monoid::Composite\
+    \ \u306E\u8981\u7D20\u3084 acted_monoid::AffineSum \u306E\u4F5C\u7528\u7D20\u306B\
+    \u4F7F\u3046\n * \u4F8B: Affine<mint> f{2, 3}; f(x) \u306F 2x + 3\u3002\u7701\u7565\
+    \u3059\u308B\u3068\u6052\u7B49\u5199\u50CF {1, 0}\n */\ntemplate <typename T>\n\
+    struct Affine {\n    T a = T(1);  //!< \u50BE\u304D\n    T b = T(0);  //!< \u5207\
+    \u7247\n    constexpr T operator()(const T& x) const { return a * x + b; }\n \
+    \   friend constexpr bool operator==(const Affine& f, const Affine& g) { return\
+    \ f.a == g.a && f.b == g.b; }\n    friend constexpr bool operator!=(const Affine&\
+    \ f, const Affine& g) { return !(f == g); }\n    template <class CharT, class\
+    \ Traits>\n    friend std::basic_istream<CharT, Traits>& operator>>(std::basic_istream<CharT,\
+    \ Traits>& is, Affine& f) {\n        return is >> f.a >> f.b;\n    }\n    template\
+    \ <class CharT, class Traits>\n    friend std::basic_ostream<CharT, Traits>& operator<<(std::basic_ostream<CharT,\
     \ Traits>& os, const Affine& f) {\n        return os << f.a << CharT(' ') << f.b;\n\
     \    }\n};\n\n/**\n * @brief clamp \u3059\u308B\u95A2\u6570 f(x) = min(max(x,\
     \ lb), ub)\n *\n * monoid::ClampComposite \u306E\u8981\u7D20\u3084 acted_monoid::ClampMin\
@@ -162,14 +162,14 @@ data:
     \u9069\u7528\u3059\u308B)\u3002\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_l(...f_{r-1}(x))\
     \ \u3092\u8868\u3059\n * \u5DE6\u304B\u3089\u9806\u306B\u9069\u7528\u3057\u305F\
     \u3044\u5834\u5408\u306F monoid::Reverse<monoid::Mapping<N>> \u3092\u4F7F\u3046\
-    \n * \u4F8B: SegTree<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n * swap(i,\
-    \ j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\u3092\u4F5C\
-    \u308C\u308B\n *\n * @tparam N \u5199\u50CF\u306E\u5B9A\u7FA9\u57DF\u30FB\u5024\
-    \u57DF\u306E\u5927\u304D\u3055\n */\ntemplate <std::size_t N>\nstruct Mapping\
-    \ {\n    using S = std::array<int, N>;\n    static constexpr S op(const S& f,\
-    \ const S& g) {\n        S h{};\n        for (std::size_t x = 0; x < N; x++) h[x]\
-    \ = f[g[x]];\n        return h;\n    }\n    static constexpr S e() {\n       \
-    \ S h{};\n        for (std::size_t x = 0; x < N; x++) h[x] = static_cast<int>(x);\n\
+    \n * \u4F8B: FoldableArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n\
+    \ * swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
+    \u3092\u4F5C\u308C\u308B\n *\n * @tparam N \u5199\u50CF\u306E\u5B9A\u7FA9\u57DF\
+    \u30FB\u5024\u57DF\u306E\u5927\u304D\u3055\n */\ntemplate <std::size_t N>\nstruct\
+    \ Mapping {\n    using S = std::array<int, N>;\n    static constexpr S op(const\
+    \ S& f, const S& g) {\n        S h{};\n        for (std::size_t x = 0; x < N;\
+    \ x++) h[x] = f[g[x]];\n        return h;\n    }\n    static constexpr S e() {\n\
+    \        S h{};\n        for (std::size_t x = 0; x < N; x++) h[x] = static_cast<int>(x);\n\
     \        return h;\n    }\n    // i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u3001\
     \u307B\u304B\u306F\u52D5\u304B\u3055\u306A\u3044\u5199\u50CF (\u4E92\u63DB)\n\
     \    static constexpr S swap(long long i, long long j) {\n        S h = e();\n\
@@ -351,7 +351,7 @@ data:
     \ + b.sum),\n                 std::max({a.best, b.best, a.suffix + b.prefix}));\n\
     \    }\n    static constexpr S e() { return S(); }\n};\n\n/**\n * @brief \u7A4D\
     \u306E\u9806\u5E8F\u3092\u9006\u306B\u3057\u305F\u30E2\u30CE\u30A4\u30C9 op(a,\
-    \ b) = M::op(b, a)\n *\n * \u4F8B: SegTree<monoid::Reverse<monoid::Composite<mint>>>\
+    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldableArray<monoid::Reverse<monoid::Composite<mint>>>\
     \ seg(v); \u306E\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_{r-1}(...f_l(x))\n *\n\
     \ * @tparam M \u3082\u3068\u306E\u30E2\u30CE\u30A4\u30C9\n */\ntemplate <typename\
     \ M>\nstruct Reverse {\n    using S = typename M::S;\n    M m;\n    constexpr\
@@ -360,23 +360,23 @@ data:
     \ constexpr S e() const { return m.e(); }\n};\n\n}  // namespace monoid\n\n/**\n\
     \ * @brief \u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u3068\u5358\u4F4D\u5143\
     \u304B\u3089\u5B9F\u884C\u6642\u306B\u4F5C\u308B\u30E2\u30CE\u30A4\u30C9\n * \u30E9\
-    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: SegTree seg(v, Monoid([](int\
-    \ a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T \u8981\u7D20\u306E\
-    \u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\
-    \u306E\u578B\n */\ntemplate <typename T, typename Op>\nstruct Monoid {\n    using\
-    \ S = T;\n    Op op_object;\n    S identity;\n    Monoid() = default;\n    constexpr\
-    \ Monoid(Op op, const S& e) : op_object(std::move(op)), identity(e) {}\n    constexpr\
-    \ S op(const S& a, const S& b) const { return op_object(a, b); }\n    constexpr\
-    \ S e() const { return identity; }\n};\ntemplate <typename Op, typename T>\nMonoid(Op,\
-    \ T) -> Monoid<T, Op>;\n#line 2 \"src/utility/traits.hpp\"\n\n/**\n * @file traits.hpp\n\
-    \ * @brief \u578B\u7279\u6027\n */\n\n#line 9 \"src/utility/traits.hpp\"\n#include\
-    \ <functional>\n#include <iterator>\n#include <set>\n#line 14 \"src/utility/traits.hpp\"\
-    \n\n#if __cplusplus >= 202002L\n#include <concepts>\n#include <ranges>\n#endif\n\
-    \nnamespace internal_traits {\nusing std::begin, std::end;\n\n#if __cplusplus\
-    \ >= 202002L\ntemplate <class T>\n    struct is_range_impl : std::bool_constant\
-    \ < requires(T& t) {\n    begin(t);\n    end(t);\n}>{};\n#else\ntemplate <class\
-    \ T, class = void>\nstruct is_range_impl : std::false_type {};\ntemplate <class\
-    \ T>\nstruct is_range_impl<T, std::void_t<decltype(begin(std::declval<T&>()),\
+    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldableArray seg(v,\
+    \ Monoid([](int a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T\
+    \ \u8981\u7D20\u306E\u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\
+    \u30B8\u30A7\u30AF\u30C8\u306E\u578B\n */\ntemplate <typename T, typename Op>\n\
+    struct Monoid {\n    using S = T;\n    Op op_object;\n    S identity;\n    Monoid()\
+    \ = default;\n    constexpr Monoid(Op op, const S& e) : op_object(std::move(op)),\
+    \ identity(e) {}\n    constexpr S op(const S& a, const S& b) const { return op_object(a,\
+    \ b); }\n    constexpr S e() const { return identity; }\n};\ntemplate <typename\
+    \ Op, typename T>\nMonoid(Op, T) -> Monoid<T, Op>;\n#line 2 \"src/utility/traits.hpp\"\
+    \n\n/**\n * @file traits.hpp\n * @brief \u578B\u7279\u6027\n */\n\n#line 9 \"\
+    src/utility/traits.hpp\"\n#include <functional>\n#include <iterator>\n#include\
+    \ <set>\n#line 14 \"src/utility/traits.hpp\"\n\n#if __cplusplus >= 202002L\n#include\
+    \ <concepts>\n#include <ranges>\n#endif\n\nnamespace internal_traits {\nusing\
+    \ std::begin, std::end;\n\n#if __cplusplus >= 202002L\ntemplate <class T>\n  \
+    \  struct is_range_impl : std::bool_constant < requires(T& t) {\n    begin(t);\n\
+    \    end(t);\n}>{};\n#else\ntemplate <class T, class = void>\nstruct is_range_impl\
+    \ : std::false_type {};\ntemplate <class T>\nstruct is_range_impl<T, std::void_t<decltype(begin(std::declval<T&>()),\
     \ end(std::declval<T&>()))>> : std::true_type {};\n#endif\n\n// \u30B5\u30A4\u30BA\
     \u4ED8\u304D\u7BC4\u56F2\u304B\u3089\u8981\u7D20\u3092\u76F4\u63A5\u69CB\u7BC9\
     \u3059\u308B\u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\u3067\u5171\u6709\u3059\
@@ -467,28 +467,28 @@ data:
     \ {};\n}  // namespace internal_traits\ntemplate <class T>\nstruct is_sorted_container\
     \ : internal_traits::is_sorted_container_impl<T>::type {};\ntemplate <class T>\n\
     inline constexpr bool is_sorted_container_v = is_sorted_container<T>::value;\n\
-    #line 18 \"src/data_structures/persistent-segtree.hpp\"\n\n/**\n * @brief \u6C38\
-    \u7D9A\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\n *\n * \u66F4\u65B0\u3059\u308B\u3068\
-    \u65B0\u3057\u3044\u7248\u3092\u8FD4\u3057\u3001\u5143\u306E\u7248\u306F\u5909\
-    \u308F\u3089\u306A\u3044\u3002\u540C\u3058\u6728\u304B\u3089\u4F5C\u3063\u305F\
-    \u7248\u306F\u30CE\u30FC\u30C9\u3092\u5171\u6709\u3059\u308B\n * \u4F8B:\n * PersistentSegTree<monoid::Sum<long\
-    \ long>> s0(n);\n * auto s1 = s0.set(3, 10);  // s0 \u306F\u305D\u306E\u307E\u307E\
-    \n * s1.prod(0, 5);            // 10\n *\n * @tparam M \u30E2\u30CE\u30A4\u30C9\
-    \ (algebra/monoid.hpp)\n */\ntemplate <typename M>\nclass PersistentSegTree {\n\
-    \   public:\n    using S = typename M::S;\n\n   private:\n    // \u3059\u3079\u3066\
-    \u306E\u7248\u306E\u30CE\u30FC\u30C9\u3092\u6301\u3064\u3002\u30CE\u30FC\u30C9\
-    \u306F\u524A\u9664\u3057\u306A\u3044\n    struct Pool {\n        M m;\n      \
-    \  std::vector<S> val;\n        std::vector<int> left, right;  // \u8449\u3067\
-    \u306F -1\n        explicit Pool(M m) : m(std::move(m)) {}\n        int make_leaf(const\
-    \ S& x) {\n            val.push_back(x);\n            left.push_back(-1);\n  \
-    \          right.push_back(-1);\n            return static_cast<int>(val.size())\
-    \ - 1;\n        }\n        int make_node(int l, int r) {\n            val.push_back(m.op(val[l],\
-    \ val[r]));\n            left.push_back(l);\n            right.push_back(r);\n\
-    \            return static_cast<int>(val.size()) - 1;\n        }\n    };\n\n \
-    \   std::shared_ptr<Pool> pool;\n    long long n, sz;\n    int root;\n\n    S\
-    \ op(const S& a, const S& b) const { return pool->m.op(a, b); }\n    S e() const\
-    \ { return pool->m.e(); }\n\n    PersistentSegTree(std::shared_ptr<Pool> pool,\
-    \ long long n, long long sz, int root) : pool(std::move(pool)), n(n), sz(sz),\
+    #line 18 \"src/data_structures/persistent-foldable-array.hpp\"\n\n/**\n * @brief\
+    \ \u6C38\u7D9A\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\n *\n * \u66F4\u65B0\u3059\u308B\
+    \u3068\u65B0\u3057\u3044\u7248\u3092\u8FD4\u3057\u3001\u5143\u306E\u7248\u306F\
+    \u5909\u308F\u3089\u306A\u3044\u3002\u540C\u3058\u6728\u304B\u3089\u4F5C\u3063\
+    \u305F\u7248\u306F\u30CE\u30FC\u30C9\u3092\u5171\u6709\u3059\u308B\n * \u4F8B\
+    :\n * PersistentFoldableArray<monoid::Sum<long long>> s0(n);\n * auto s1 = s0.set(3,\
+    \ 10);  // s0 \u306F\u305D\u306E\u307E\u307E\n * s1.prod(0, 5);            //\
+    \ 10\n *\n * @tparam M \u30E2\u30CE\u30A4\u30C9 (algebra/monoid.hpp)\n */\ntemplate\
+    \ <typename M>\nclass PersistentFoldableArray {\n   public:\n    using S = typename\
+    \ M::S;\n\n   private:\n    // \u3059\u3079\u3066\u306E\u7248\u306E\u30CE\u30FC\
+    \u30C9\u3092\u6301\u3064\u3002\u30CE\u30FC\u30C9\u306F\u524A\u9664\u3057\u306A\
+    \u3044\n    struct Pool {\n        M m;\n        std::vector<S> val;\n       \
+    \ std::vector<int> left, right;  // \u8449\u3067\u306F -1\n        explicit Pool(M\
+    \ m) : m(std::move(m)) {}\n        int make_leaf(const S& x) {\n            val.push_back(x);\n\
+    \            left.push_back(-1);\n            right.push_back(-1);\n         \
+    \   return static_cast<int>(val.size()) - 1;\n        }\n        int make_node(int\
+    \ l, int r) {\n            val.push_back(m.op(val[l], val[r]));\n            left.push_back(l);\n\
+    \            right.push_back(r);\n            return static_cast<int>(val.size())\
+    \ - 1;\n        }\n    };\n\n    std::shared_ptr<Pool> pool;\n    long long n,\
+    \ sz;\n    int root;\n\n    S op(const S& a, const S& b) const { return pool->m.op(a,\
+    \ b); }\n    S e() const { return pool->m.e(); }\n\n    PersistentFoldableArray(std::shared_ptr<Pool>\
+    \ pool, long long n, long long sz, int root) : pool(std::move(pool)), n(n), sz(sz),\
     \ root(root) {}\n\n    void init_size() {\n        sz = 1;\n        while (sz\
     \ < n) sz <<= 1;\n    }\n    template <class It>\n    int build(It& it, long long\
     \ a, long long b) {\n        if (b - a == 1) {\n            if (a >= n) return\
@@ -536,64 +536,66 @@ data:
     \u5143\u306E\u90E8\u5206\u6728\u306F\u5171\u6709\u3059\u308B\u306E\u3067\u3001\
     n \u304C\u5927\u304D\u304F\u3066\u3082 O(log n) \u3067\u4F5C\u308C\u308B\n   \
     \  *\n     * @param n \u8981\u7D20\u6570\n     * @param m \u30E2\u30CE\u30A4\u30C9\
-    \n     */\n    explicit PersistentSegTree(long long n = 0, M m = M()) : pool(std::make_shared<Pool>(std::move(m))),\
-    \ n(n) {\n        assert(0 <= n);\n        init_size();\n        root = pool->make_leaf(e());\n\
-    \        for (long long w = 1; w < sz; w <<= 1) root = pool->make_node(root, root);\n\
-    \    }\n    /**\n     * @brief \u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\n  \
-    \   *\n     * @param v \u521D\u671F\u306E\u8981\u7D20\n     * @param m \u30E2\u30CE\
-    \u30A4\u30C9\n     */\n#if __cplusplus >= 202002L\n    template <class R = std::initializer_list<S>>\n\
+    \n     */\n    explicit PersistentFoldableArray(long long n = 0, M m = M()) :\
+    \ pool(std::make_shared<Pool>(std::move(m))), n(n) {\n        assert(0 <= n);\n\
+    \        init_size();\n        root = pool->make_leaf(e());\n        for (long\
+    \ long w = 1; w < sz; w <<= 1) root = pool->make_node(root, root);\n    }\n  \
+    \  /**\n     * @brief \u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\n     *\n   \
+    \  * @param v \u521D\u671F\u306E\u8981\u7D20\n     * @param m \u30E2\u30CE\u30A4\
+    \u30C9\n     */\n#if __cplusplus >= 202002L\n    template <class R = std::initializer_list<S>>\n\
     \        requires internal_traits::sized_constructible_range<R, S>\n#else\n  \
     \  template <class R = std::initializer_list<S>, ENABLE_IF_T(internal_traits::is_sized_constructible_range<R,\
-    \ S>::value)>\n#endif\n    explicit PersistentSegTree(R&& v, M m = M()) : pool(std::make_shared<Pool>(std::move(m))),\
-    \ n(internal_traits::range_size(v)) {\n        init_size();\n        auto it =\
-    \ internal_traits::range_begin(v);\n        root = build(it, 0, sz);\n    }\n\n\
-    \    /**\n     * @brief \u8981\u7D20\u6570\u3092\u8FD4\u3059\n     */\n    long\
-    \ long size() const { return n; }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\
-    \u308C\u305F\u8981\u7D20\u306E\u5024\u3092\u8FD4\u3059\n     *\n     * @param\
-    \ k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n     * @return S \u5024\n     */\n \
-    \   S get(long long k) const {\n        assert(0 <= k && k < n);\n        int\
-    \ t = root;\n        long long a = 0, b = sz;\n        while (b - a > 1) {\n \
-    \           long long mid = (a + b) / 2;\n            if (k < mid) {\n       \
-    \         t = pool->left[t];\n                b = mid;\n            } else {\n\
-    \                t = pool->right[t];\n                a = mid;\n            }\n\
-    \        }\n        return pool->val[t];\n    }\n    /**\n     * @brief \u6307\
-    \u5B9A\u3055\u308C\u305F\u8981\u7D20\u306E\u5024\u3092\u8FD4\u3059\n     *\n \
-    \    * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n     * @return S \u5024\n\
-    \     */\n    S operator[](long long k) const { return get(k); }\n\n    /**\n\
-    \     * @brief \u5185\u5BB9\u3092\u51FA\u529B\u3059\u308B\n     *\n     * @tparam\
-    \ CharT \u51FA\u529B\u30B9\u30C8\u30EA\u30FC\u30E0\u306E\u6587\u5B57\u578B\n \
-    \    * @tparam Traits \u51FA\u529B\u30B9\u30C8\u30EA\u30FC\u30E0\u306E\u6587\u5B57\
-    \u578B\u7279\u6027\n     * @param os \u51FA\u529B\u30B9\u30C8\u30EA\u30FC\u30E0\
-    \n     * @param rhs \u6C38\u7D9A\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\n     * @return\
-    \ std::basic_ostream<CharT, Traits>& \u51FA\u529B\u30B9\u30C8\u30EA\u30FC\u30E0\
-    \n     */\n    template <class CharT, class Traits>\n    friend std::basic_ostream<CharT,\
-    \ Traits>& operator<<(std::basic_ostream<CharT, Traits>& os, const PersistentSegTree&\
-    \ rhs) {\n        for (long long i = 0; i < rhs.n; i++) {\n            if (i !=\
-    \ 0) os << CharT(' ');\n            os << rhs[i];\n        }\n        return os;\n\
-    \    }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u306E\
-    \u5024\u3092x\u306B\u3057\u305F\u65B0\u3057\u3044\u7248\u3092\u8FD4\u3059\n  \
-    \   *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n     * @param x \u65B0\
-    \u3057\u3044\u5024\n     * @return PersistentSegTree \u65B0\u3057\u3044\u7248\
-    \ (\u81EA\u8EAB\u306F\u5909\u308F\u3089\u306A\u3044)\n     */\n    PersistentSegTree\
-    \ set(long long k, const S& x) const {\n        assert(0 <= k && k < n);\n   \
-    \     return PersistentSegTree(pool, n, sz, set_rec(root, 0, sz, k, x));\n   \
-    \ }\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u306E\u5024\
-    \u306Bx\u3092\u4F5C\u7528\u3055\u305B\u305F\u65B0\u3057\u3044\u7248\u3092\u8FD4\
-    \u3059\n     *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n     * @param\
-    \ x \u4F5C\u7528\u7D20\n     * @return PersistentSegTree \u65B0\u3057\u3044\u7248\
-    \ (\u81EA\u8EAB\u306F\u5909\u308F\u3089\u306A\u3044)\n     */\n    PersistentSegTree\
-    \ apply(long long k, const S& x) const { return set(k, op(get(k), x)); }\n\n \
-    \   /**\n     * @brief [l, r)\u306E\u533A\u9593\u3092\u5225\u306E\u7248\u306E\u5024\
-    \u306B\u3057\u305F\u65B0\u3057\u3044\u7248\u3092\u8FD4\u3059\n     *\n     * @param\
-    \ other \u5199\u3059\u5143\u306E\u7248 (\u81EA\u8EAB\u3068\u540C\u3058\u6728\u304B\
-    \u3089\u4F5C\u3063\u305F\u3082\u306E)\n     * @param l \u534A\u958B\u533A\u9593\
-    \u306E\u958B\u59CB\n     * @param r \u534A\u958B\u533A\u9593\u306E\u7D42\u7AEF\
-    \ 0<=l<=r<=n\n     * @return PersistentSegTree \u65B0\u3057\u3044\u7248 (\u81EA\
-    \u8EAB\u3082 other \u3082\u5909\u308F\u3089\u306A\u3044)\n     */\n    PersistentSegTree\
-    \ copy(const PersistentSegTree& other, long long l, long long r) const {\n   \
-    \     assert(pool == other.pool);\n        assert(0 <= l && l <= r && r <= n);\n\
-    \        if (l == r) return *this;\n        return PersistentSegTree(pool, n,\
-    \ sz, copy_rec(root, other.root, 0, sz, l, r));\n    }\n\n    /**\n     * @brief\
+    \ S>::value)>\n#endif\n    explicit PersistentFoldableArray(R&& v, M m = M())\
+    \ : pool(std::make_shared<Pool>(std::move(m))), n(internal_traits::range_size(v))\
+    \ {\n        init_size();\n        auto it = internal_traits::range_begin(v);\n\
+    \        root = build(it, 0, sz);\n    }\n\n    /**\n     * @brief \u8981\u7D20\
+    \u6570\u3092\u8FD4\u3059\n     */\n    long long size() const { return n; }\n\n\
+    \    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u306E\u5024\
+    \u3092\u8FD4\u3059\n     *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\
+    \n     * @return S \u5024\n     */\n    S get(long long k) const {\n        assert(0\
+    \ <= k && k < n);\n        int t = root;\n        long long a = 0, b = sz;\n \
+    \       while (b - a > 1) {\n            long long mid = (a + b) / 2;\n      \
+    \      if (k < mid) {\n                t = pool->left[t];\n                b =\
+    \ mid;\n            } else {\n                t = pool->right[t];\n          \
+    \      a = mid;\n            }\n        }\n        return pool->val[t];\n    }\n\
+    \    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u306E\u5024\
+    \u3092\u8FD4\u3059\n     *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\
+    \n     * @return S \u5024\n     */\n    S operator[](long long k) const { return\
+    \ get(k); }\n\n    /**\n     * @brief \u5185\u5BB9\u3092\u51FA\u529B\u3059\u308B\
+    \n     *\n     * @tparam CharT \u51FA\u529B\u30B9\u30C8\u30EA\u30FC\u30E0\u306E\
+    \u6587\u5B57\u578B\n     * @tparam Traits \u51FA\u529B\u30B9\u30C8\u30EA\u30FC\
+    \u30E0\u306E\u6587\u5B57\u578B\u7279\u6027\n     * @param os \u51FA\u529B\u30B9\
+    \u30C8\u30EA\u30FC\u30E0\n     * @param rhs \u6C38\u7D9A\u30BB\u30B0\u30E1\u30F3\
+    \u30C8\u6728\n     * @return std::basic_ostream<CharT, Traits>& \u51FA\u529B\u30B9\
+    \u30C8\u30EA\u30FC\u30E0\n     */\n    template <class CharT, class Traits>\n\
+    \    friend std::basic_ostream<CharT, Traits>& operator<<(std::basic_ostream<CharT,\
+    \ Traits>& os, const PersistentFoldableArray& rhs) {\n        for (long long i\
+    \ = 0; i < rhs.n; i++) {\n            if (i != 0) os << CharT(' ');\n        \
+    \    os << rhs[i];\n        }\n        return os;\n    }\n\n    /**\n     * @brief\
+    \ \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u306E\u5024\u3092x\u306B\u3057\u305F\
+    \u65B0\u3057\u3044\u7248\u3092\u8FD4\u3059\n     *\n     * @param k \u30A4\u30F3\
+    \u30C7\u30C3\u30AF\u30B9\n     * @param x \u65B0\u3057\u3044\u5024\n     * @return\
+    \ PersistentFoldableArray \u65B0\u3057\u3044\u7248 (\u81EA\u8EAB\u306F\u5909\u308F\
+    \u3089\u306A\u3044)\n     */\n    PersistentFoldableArray set(long long k, const\
+    \ S& x) const {\n        assert(0 <= k && k < n);\n        return PersistentFoldableArray(pool,\
+    \ n, sz, set_rec(root, 0, sz, k, x));\n    }\n    /**\n     * @brief \u6307\u5B9A\
+    \u3055\u308C\u305F\u8981\u7D20\u306E\u5024\u306Bx\u3092\u4F5C\u7528\u3055\u305B\
+    \u305F\u65B0\u3057\u3044\u7248\u3092\u8FD4\u3059\n     *\n     * @param k \u30A4\
+    \u30F3\u30C7\u30C3\u30AF\u30B9\n     * @param x \u4F5C\u7528\u7D20\n     * @return\
+    \ PersistentFoldableArray \u65B0\u3057\u3044\u7248 (\u81EA\u8EAB\u306F\u5909\u308F\
+    \u3089\u306A\u3044)\n     */\n    PersistentFoldableArray apply(long long k, const\
+    \ S& x) const { return set(k, op(get(k), x)); }\n\n    /**\n     * @brief [l,\
+    \ r)\u306E\u533A\u9593\u3092\u5225\u306E\u7248\u306E\u5024\u306B\u3057\u305F\u65B0\
+    \u3057\u3044\u7248\u3092\u8FD4\u3059\n     *\n     * @param other \u5199\u3059\
+    \u5143\u306E\u7248 (\u81EA\u8EAB\u3068\u540C\u3058\u6728\u304B\u3089\u4F5C\u3063\
+    \u305F\u3082\u306E)\n     * @param l \u534A\u958B\u533A\u9593\u306E\u958B\u59CB\
+    \n     * @param r \u534A\u958B\u533A\u9593\u306E\u7D42\u7AEF 0<=l<=r<=n\n    \
+    \ * @return PersistentFoldableArray \u65B0\u3057\u3044\u7248 (\u81EA\u8EAB\u3082\
+    \ other \u3082\u5909\u308F\u3089\u306A\u3044)\n     */\n    PersistentFoldableArray\
+    \ copy(const PersistentFoldableArray& other, long long l, long long r) const {\n\
+    \        assert(pool == other.pool);\n        assert(0 <= l && l <= r && r <=\
+    \ n);\n        if (l == r) return *this;\n        return PersistentFoldableArray(pool,\
+    \ n, sz, copy_rec(root, other.root, 0, sz, l, r));\n    }\n\n    /**\n     * @brief\
     \ [l, r)\u306E\u533A\u9593\u306E\u7DCF\u7A4D\u3092\u8FD4\u3059\n     *\n     *\
     \ @param l \u534A\u958B\u533A\u9593\u306E\u958B\u59CB\n     * @param r \u534A\u958B\
     \u533A\u9593\u306E\u7D42\u7AEF 0<=l<=r<=n\n     * @return S \u7DCF\u7A4D\n   \
@@ -622,10 +624,10 @@ data:
     \     * @brief \u3059\u3079\u3066\u306E\u8981\u7D20\u3092\u4E26\u3079\u305F\u5217\
     \u3092\u8FD4\u3059\n     */\n    std::vector<S> to_vector() const {\n        std::vector<S>\
     \ res(n);\n        for (long long i = 0; i < n; i++) res[i] = get(i);\n      \
-    \  return res;\n    }\n};\n\ntemplate <typename M>\nPersistentSegTree(long long,\
-    \ M) -> PersistentSegTree<M>;\ntemplate <class R, typename M>\nPersistentSegTree(R&&,\
-    \ M) -> PersistentSegTree<M>;\ntemplate <typename M>\nPersistentSegTree(std::initializer_list<typename\
-    \ M::S>, M) -> PersistentSegTree<M>;\n#line 9 \"test/yosupo/data_structure/rectangle-sum.4.test.cpp\"\
+    \  return res;\n    }\n};\n\ntemplate <typename M>\nPersistentFoldableArray(long\
+    \ long, M) -> PersistentFoldableArray<M>;\ntemplate <class R, typename M>\nPersistentFoldableArray(R&&,\
+    \ M) -> PersistentFoldableArray<M>;\ntemplate <typename M>\nPersistentFoldableArray(std::initializer_list<typename\
+    \ M::S>, M) -> PersistentFoldableArray<M>;\n#line 9 \"test/yosupo/data_structure/rectangle-sum.4.test.cpp\"\
     \n\nint main() {\n    int N, Q;\n    std::cin >> N >> Q;\n    std::vector<std::array<int,\
     \ 3>> XYW(N);\n    for (auto& [X, Y, W] : XYW) {\n        std::cin >> X >> Y >>\
     \ W;\n    }\n    std::sort(XYW.begin(), XYW.end());\n    std::vector<int> xs(N),\
@@ -634,8 +636,8 @@ data:
     \ ys.end()), ys.end());\n    auto y_index = [&](int y) { return static_cast<int>(std::lower_bound(ys.begin(),\
     \ ys.end(), y) - ys.begin()); };\n    // seg[i] \u306F x \u5EA7\u6A19\u306E\u5C0F\
     \u3055\u3044\u65B9\u304B\u3089 i \u500B\u306E\u70B9\u3092\u3001y \u5EA7\u6A19\u306E\
-    \u4F4D\u7F6E\u306B\u8DB3\u3057\u305F\u7248\n    std::vector<PersistentSegTree<monoid::Sum<long\
-    \ long>>> seg(N + 1);\n    seg[0] = PersistentSegTree<monoid::Sum<long long>>(ys.size());\n\
+    \u4F4D\u7F6E\u306B\u8DB3\u3057\u305F\u7248\n    std::vector<PersistentFoldableArray<monoid::Sum<long\
+    \ long>>> seg(N + 1);\n    seg[0] = PersistentFoldableArray<monoid::Sum<long long>>(ys.size());\n\
     \    for (int i = 0; i < N; i++) {\n        seg[i + 1] = seg[i].apply(y_index(XYW[i][1]),\
     \ XYW[i][2]);\n    }\n    while (Q--) {\n        int L, D, R, U;\n        std::cin\
     \ >> L >> D >> R >> U;\n        int l = std::lower_bound(xs.begin(), xs.end(),\
@@ -644,17 +646,17 @@ data:
     \ << seg[r].prod(d, u) - seg[l].prod(d, u) << '\\n';\n    }\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/rectangle_sum\"\n\n#include\
     \ <algorithm>\n#include <array>\n#include <iostream>\n#include <vector>\n\n#include\
-    \ \"../../../src/data_structures/persistent-segtree.hpp\"\n\nint main() {\n  \
-    \  int N, Q;\n    std::cin >> N >> Q;\n    std::vector<std::array<int, 3>> XYW(N);\n\
-    \    for (auto& [X, Y, W] : XYW) {\n        std::cin >> X >> Y >> W;\n    }\n\
-    \    std::sort(XYW.begin(), XYW.end());\n    std::vector<int> xs(N), ys(N);\n\
+    \ \"../../../src/data_structures/persistent-foldable-array.hpp\"\n\nint main()\
+    \ {\n    int N, Q;\n    std::cin >> N >> Q;\n    std::vector<std::array<int, 3>>\
+    \ XYW(N);\n    for (auto& [X, Y, W] : XYW) {\n        std::cin >> X >> Y >> W;\n\
+    \    }\n    std::sort(XYW.begin(), XYW.end());\n    std::vector<int> xs(N), ys(N);\n\
     \    for (int i = 0; i < N; i++) {\n        xs[i] = XYW[i][0];\n        ys[i]\
     \ = XYW[i][1];\n    }\n    std::sort(ys.begin(), ys.end());\n    ys.erase(std::unique(ys.begin(),\
     \ ys.end()), ys.end());\n    auto y_index = [&](int y) { return static_cast<int>(std::lower_bound(ys.begin(),\
     \ ys.end(), y) - ys.begin()); };\n    // seg[i] \u306F x \u5EA7\u6A19\u306E\u5C0F\
     \u3055\u3044\u65B9\u304B\u3089 i \u500B\u306E\u70B9\u3092\u3001y \u5EA7\u6A19\u306E\
-    \u4F4D\u7F6E\u306B\u8DB3\u3057\u305F\u7248\n    std::vector<PersistentSegTree<monoid::Sum<long\
-    \ long>>> seg(N + 1);\n    seg[0] = PersistentSegTree<monoid::Sum<long long>>(ys.size());\n\
+    \u4F4D\u7F6E\u306B\u8DB3\u3057\u305F\u7248\n    std::vector<PersistentFoldableArray<monoid::Sum<long\
+    \ long>>> seg(N + 1);\n    seg[0] = PersistentFoldableArray<monoid::Sum<long long>>(ys.size());\n\
     \    for (int i = 0; i < N; i++) {\n        seg[i + 1] = seg[i].apply(y_index(XYW[i][1]),\
     \ XYW[i][2]);\n    }\n    while (Q--) {\n        int L, D, R, U;\n        std::cin\
     \ >> L >> D >> R >> U;\n        int l = std::lower_bound(xs.begin(), xs.end(),\
@@ -662,13 +664,13 @@ data:
     \ - xs.begin();\n        int d = y_index(D), u = y_index(U);\n        std::cout\
     \ << seg[r].prod(d, u) - seg[l].prod(d, u) << '\\n';\n    }\n}\n"
   dependsOn:
-  - src/data_structures/persistent-segtree.hpp
+  - src/data_structures/persistent-foldable-array.hpp
   - src/algebra/monoid.hpp
   - src/utility/traits.hpp
   isVerificationFile: true
   path: test/yosupo/data_structure/rectangle-sum.4.test.cpp
   requiredBy: []
-  timestamp: '2026-11-16 21:26:45+09:00'
+  timestamp: '2026-12-22 13:49:10+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/yosupo/data_structure/rectangle-sum.4.test.cpp

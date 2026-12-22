@@ -252,5 +252,5 @@ auto a2 = a0.copy(a1, 2, 5);  // [2, 5) を a1 の値にした版
 
 ## 関連
 
-- 区間の積も必要なら [永続セグメント木](persistent-segtree.hpp)
+- 区間の積も必要なら [永続セグメント木](persistent-foldable-array.hpp)
 - これを使った [永続UnionFind](persistent-unionfind.hpp)

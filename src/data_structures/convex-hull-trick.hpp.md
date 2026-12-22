@@ -366,8 +366,8 @@ data:
   verifiedWith:
   - test/unittest/data_structures/convex-hull-trick.test.cpp
   - test/yosupo/data_structure/line-add-get-min.1.test.cpp
-  - test/yosupo/data_structure/line-add-get-min.2.test.cpp
   - test/yosupo/data_structure/segment-add-get-min.test.cpp
+  - test/yosupo/data_structure/line-add-get-min.2.test.cpp
 documentation_of: src/data_structures/convex-hull-trick.hpp
 layout: document
 title: Convex Hull Trick
@@ -420,5 +420,5 @@ $W = hi - lo$ です。頂点は、直線 1 本につき 1 個以下、線分 1 
 
 ## 関連
 
-- 直線ではなく値の区間最小値なら [セグメント木](segtree.hpp)
+- 直線ではなく値の区間最小値なら [セグメント木](foldable-array.hpp)
 - 遷移の最適な位置が単調な DP や Alien DP は [Monge 性を使う DP の高速化](../dp/monge.hpp)

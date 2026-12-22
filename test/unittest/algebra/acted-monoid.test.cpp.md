@@ -11,7 +11,7 @@ data:
     path: src/data_structures/imos.hpp
     title: "imos\u6CD5\u3067\u533A\u9593\u4F5C\u7528\u30011\u70B9\u53D6\u5F97"
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/lazy-segtree.hpp
+    path: src/data_structures/lazy-foldable-array.hpp
     title: "\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
   - icon: ':heavy_check_mark:'
     path: src/math/modint.hpp
@@ -33,12 +33,12 @@ data:
   bundledCode: "#line 1 \"test/unittest/algebra/acted-monoid.test.cpp\"\n#define PROBLEM\
     \ \"https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A\"\n\n//\
     \ acted-monoid.hpp \u306E\u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\
-    \u3092 LazySegTree \u306B\u4E57\u305B\u3066\u3001\u611A\u76F4\u306A\u5B9F\u88C5\
-    \u3068\u30E9\u30F3\u30C0\u30E0\u306B\u6BD4\u8F03\u3059\u308B\n// LazySegTree \u306E\
-    \ get / set / seg[k] / 1 \u70B9\u306E apply / size / os << seg \u3082\u78BA\u304B\
-    \u3081\u308B\n// \u554F\u984C\u306E\u5165\u529B\u306F\u4F7F\u308F\u305A\u3001\u3059\
-    \u3079\u3066\u4E00\u81F4\u3057\u305F\u3089 Hello World \u3092\u51FA\u529B\u3059\
-    \u308B\n\n#line 2 \"src/algebra/acted-monoid.hpp\"\n\n/**\n * @file acted-monoid.hpp\n\
+    \u3092 LazyFoldableArray \u306B\u4E57\u305B\u3066\u3001\u611A\u76F4\u306A\u5B9F\
+    \u88C5\u3068\u30E9\u30F3\u30C0\u30E0\u306B\u6BD4\u8F03\u3059\u308B\n// LazyFoldableArray\
+    \ \u306E get / set / seg[k] / 1 \u70B9\u306E apply / size / os << seg \u3082\u78BA\
+    \u304B\u3081\u308B\n// \u554F\u984C\u306E\u5165\u529B\u306F\u4F7F\u308F\u305A\u3001\
+    \u3059\u3079\u3066\u4E00\u81F4\u3057\u305F\u3089 Hello World \u3092\u51FA\u529B\
+    \u3059\u308B\n\n#line 2 \"src/algebra/acted-monoid.hpp\"\n\n/**\n * @file acted-monoid.hpp\n\
     \ * @brief \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\u306E\u5B9A\u7FA9\
     \n *\n * \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\u306F\u30E2\u30CE\
     \u30A4\u30C9 (algebra/monoid.hpp) \u306E\u30E1\u30F3\u30D0\u306B\u52A0\u3048\u3066\
@@ -192,14 +192,14 @@ data:
     \u9069\u7528\u3059\u308B)\u3002\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_l(...f_{r-1}(x))\
     \ \u3092\u8868\u3059\n * \u5DE6\u304B\u3089\u9806\u306B\u9069\u7528\u3057\u305F\
     \u3044\u5834\u5408\u306F monoid::Reverse<monoid::Mapping<N>> \u3092\u4F7F\u3046\
-    \n * \u4F8B: SegTree<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n * swap(i,\
-    \ j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\u3092\u4F5C\
-    \u308C\u308B\n *\n * @tparam N \u5199\u50CF\u306E\u5B9A\u7FA9\u57DF\u30FB\u5024\
-    \u57DF\u306E\u5927\u304D\u3055\n */\ntemplate <std::size_t N>\nstruct Mapping\
-    \ {\n    using S = std::array<int, N>;\n    static constexpr S op(const S& f,\
-    \ const S& g) {\n        S h{};\n        for (std::size_t x = 0; x < N; x++) h[x]\
-    \ = f[g[x]];\n        return h;\n    }\n    static constexpr S e() {\n       \
-    \ S h{};\n        for (std::size_t x = 0; x < N; x++) h[x] = static_cast<int>(x);\n\
+    \n * \u4F8B: FoldableArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n\
+    \ * swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
+    \u3092\u4F5C\u308C\u308B\n *\n * @tparam N \u5199\u50CF\u306E\u5B9A\u7FA9\u57DF\
+    \u30FB\u5024\u57DF\u306E\u5927\u304D\u3055\n */\ntemplate <std::size_t N>\nstruct\
+    \ Mapping {\n    using S = std::array<int, N>;\n    static constexpr S op(const\
+    \ S& f, const S& g) {\n        S h{};\n        for (std::size_t x = 0; x < N;\
+    \ x++) h[x] = f[g[x]];\n        return h;\n    }\n    static constexpr S e() {\n\
+    \        S h{};\n        for (std::size_t x = 0; x < N; x++) h[x] = static_cast<int>(x);\n\
     \        return h;\n    }\n    // i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u3001\
     \u307B\u304B\u306F\u52D5\u304B\u3055\u306A\u3044\u5199\u50CF (\u4E92\u63DB)\n\
     \    static constexpr S swap(long long i, long long j) {\n        S h = e();\n\
@@ -381,7 +381,7 @@ data:
     \ + b.sum),\n                 std::max({a.best, b.best, a.suffix + b.prefix}));\n\
     \    }\n    static constexpr S e() { return S(); }\n};\n\n/**\n * @brief \u7A4D\
     \u306E\u9806\u5E8F\u3092\u9006\u306B\u3057\u305F\u30E2\u30CE\u30A4\u30C9 op(a,\
-    \ b) = M::op(b, a)\n *\n * \u4F8B: SegTree<monoid::Reverse<monoid::Composite<mint>>>\
+    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldableArray<monoid::Reverse<monoid::Composite<mint>>>\
     \ seg(v); \u306E\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_{r-1}(...f_l(x))\n *\n\
     \ * @tparam M \u3082\u3068\u306E\u30E2\u30CE\u30A4\u30C9\n */\ntemplate <typename\
     \ M>\nstruct Reverse {\n    using S = typename M::S;\n    M m;\n    constexpr\
@@ -390,18 +390,18 @@ data:
     \ constexpr S e() const { return m.e(); }\n};\n\n}  // namespace monoid\n\n/**\n\
     \ * @brief \u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u3068\u5358\u4F4D\u5143\
     \u304B\u3089\u5B9F\u884C\u6642\u306B\u4F5C\u308B\u30E2\u30CE\u30A4\u30C9\n * \u30E9\
-    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: SegTree seg(v, Monoid([](int\
-    \ a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T \u8981\u7D20\u306E\
-    \u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\
-    \u306E\u578B\n */\ntemplate <typename T, typename Op>\nstruct Monoid {\n    using\
-    \ S = T;\n    Op op_object;\n    S identity;\n    Monoid() = default;\n    constexpr\
-    \ Monoid(Op op, const S& e) : op_object(std::move(op)), identity(e) {}\n    constexpr\
-    \ S op(const S& a, const S& b) const { return op_object(a, b); }\n    constexpr\
-    \ S e() const { return identity; }\n};\ntemplate <typename Op, typename T>\nMonoid(Op,\
-    \ T) -> Monoid<T, Op>;\n#line 29 \"src/algebra/acted-monoid.hpp\"\n\n#if __cplusplus\
-    \ < 202002L\nnamespace internal_acted_monoid {\ntemplate <typename A, typename\
-    \ = void>\nstruct has_mapping_lr : std::false_type {};\ntemplate <typename A>\n\
-    struct has_mapping_lr<A, std::void_t<decltype(std::declval<const A&>().mapping(std::declval<const\
+    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldableArray seg(v,\
+    \ Monoid([](int a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T\
+    \ \u8981\u7D20\u306E\u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\
+    \u30B8\u30A7\u30AF\u30C8\u306E\u578B\n */\ntemplate <typename T, typename Op>\n\
+    struct Monoid {\n    using S = T;\n    Op op_object;\n    S identity;\n    Monoid()\
+    \ = default;\n    constexpr Monoid(Op op, const S& e) : op_object(std::move(op)),\
+    \ identity(e) {}\n    constexpr S op(const S& a, const S& b) const { return op_object(a,\
+    \ b); }\n    constexpr S e() const { return identity; }\n};\ntemplate <typename\
+    \ Op, typename T>\nMonoid(Op, T) -> Monoid<T, Op>;\n#line 29 \"src/algebra/acted-monoid.hpp\"\
+    \n\n#if __cplusplus < 202002L\nnamespace internal_acted_monoid {\ntemplate <typename\
+    \ A, typename = void>\nstruct has_mapping_lr : std::false_type {};\ntemplate <typename\
+    \ A>\nstruct has_mapping_lr<A, std::void_t<decltype(std::declval<const A&>().mapping(std::declval<const\
     \ typename A::F&>(), std::declval<const typename A::S&>(), 0, 0))>> : std::true_type\
     \ {};\ntemplate <typename A, typename = void>\nstruct has_mapping_sz : std::false_type\
     \ {};\ntemplate <typename A>\nstruct has_mapping_sz<A, std::void_t<decltype(std::declval<const\
@@ -897,32 +897,33 @@ data:
     \ data[k];\n    }\n};\n\ntemplate <typename A>\nImos(long long, A) -> Imos<A>;\n\
     template <typename A>\nImos(long long, typename A::S, A) -> Imos<A>;\ntemplate\
     \ <class R, typename A>\nImos(R&&, A) -> Imos<A>;\ntemplate <typename A>\nImos(std::initializer_list<typename\
-    \ A::S>, A) -> Imos<A>;\n#line 2 \"src/data_structures/lazy-segtree.hpp\"\n\n\
-    /**\n * @file lazy-segtree.hpp\n * @brief \u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\
-    \u30E1\u30F3\u30C8\u6728\n */\n\n#line 15 \"src/data_structures/lazy-segtree.hpp\"\
-    \n\n#line 18 \"src/data_structures/lazy-segtree.hpp\"\n\n/**\n * @brief \u9045\
-    \u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\n *\n * \u4F8B:\n * LazySegTree<acted_monoid::AffineSum<mint>>\
-    \ seg(v);\n *\n * @tparam A \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\
-    \ (algebra/acted-monoid.hpp)\n */\ntemplate <typename A>\nclass LazySegTree {\n\
-    \   public:\n    using S = typename A::S;\n    using F = typename A::F;\n\n  \
-    \ private:\n    A a;\n    S op(const S& x, const S& y) const { return a.op(x,\
-    \ y); }\n    S e() const { return a.e(); }\n    S mapping(const F& f, const S&\
-    \ x, long long l, long long r) const { return acted_monoid::apply_mapping(a, f,\
-    \ x, l, r); }\n    F composition(const F& f, const F& g) const { return a.composition(f,\
-    \ g); }\n    F id() const { return a.id(); }\n\n    long long n, sz;\n    int\
-    \ height;\n    std::vector<S> data;\n    std::vector<F> lazy;\n\n    void update(long\
-    \ long k) { data[k] = op(data[2 * k], data[2 * k + 1]); }\n    void apply_node(long\
-    \ long k, int h, const F& f) {\n        // \u672B\u5C3E\u306E\u8981\u7D20\u6570\
-    \u3092 2 \u3079\u304D\u306B\u305D\u308D\u3048\u308B\u305F\u3081\u306E\u4F59\u308A\
-    \u306E\u90E8\u5206\u306F\u533A\u9593\u306B\u542B\u3081\u306A\u3044\n        long\
-    \ long l = std::min((k << h) & (sz - 1), n);\n        long long r = std::min(((k\
-    \ << h) & (sz - 1)) + (1LL << h), n);\n        data[k] = mapping(f, data[k], l,\
-    \ r);\n        if (k < sz) lazy[k] = composition(f, lazy[k]);\n    }\n    void\
-    \ push(long long k, int h) {\n        apply_node(2 * k, h - 1, lazy[k]);\n   \
-    \     apply_node(2 * k + 1, h - 1, lazy[k]);\n        lazy[k] = id();\n    }\n\
-    \n    class LazySegTreeReference {\n        LazySegTree& segtree;\n        long\
-    \ long k;\n\n       public:\n        LazySegTreeReference(LazySegTree& segtree,\
-    \ long long k) : segtree(segtree), k(k) {}\n        LazySegTreeReference& operator=(const\
+    \ A::S>, A) -> Imos<A>;\n#line 2 \"src/data_structures/lazy-foldable-array.hpp\"\
+    \n\n/**\n * @file lazy-foldable-array.hpp\n * @brief \u9045\u5EF6\u4F1D\u642C\u30BB\
+    \u30B0\u30E1\u30F3\u30C8\u6728\n */\n\n#line 15 \"src/data_structures/lazy-foldable-array.hpp\"\
+    \n\n#line 18 \"src/data_structures/lazy-foldable-array.hpp\"\n\n/**\n * @brief\
+    \ \u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\n *\n * \u4F8B\
+    :\n * LazyFoldableArray<acted_monoid::AffineSum<mint>> seg(v);\n *\n * @tparam\
+    \ A \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9 (algebra/acted-monoid.hpp)\n\
+    \ */\ntemplate <typename A>\nclass LazyFoldableArray {\n   public:\n    using\
+    \ S = typename A::S;\n    using F = typename A::F;\n\n   private:\n    A a;\n\
+    \    S op(const S& x, const S& y) const { return a.op(x, y); }\n    S e() const\
+    \ { return a.e(); }\n    S mapping(const F& f, const S& x, long long l, long long\
+    \ r) const { return acted_monoid::apply_mapping(a, f, x, l, r); }\n    F composition(const\
+    \ F& f, const F& g) const { return a.composition(f, g); }\n    F id() const {\
+    \ return a.id(); }\n\n    long long n, sz;\n    int height;\n    std::vector<S>\
+    \ data;\n    std::vector<F> lazy;\n\n    void update(long long k) { data[k] =\
+    \ op(data[2 * k], data[2 * k + 1]); }\n    void apply_node(long long k, int h,\
+    \ const F& f) {\n        // \u672B\u5C3E\u306E\u8981\u7D20\u6570\u3092 2 \u3079\
+    \u304D\u306B\u305D\u308D\u3048\u308B\u305F\u3081\u306E\u4F59\u308A\u306E\u90E8\
+    \u5206\u306F\u533A\u9593\u306B\u542B\u3081\u306A\u3044\n        long long l =\
+    \ std::min((k << h) & (sz - 1), n);\n        long long r = std::min(((k << h)\
+    \ & (sz - 1)) + (1LL << h), n);\n        data[k] = mapping(f, data[k], l, r);\n\
+    \        if (k < sz) lazy[k] = composition(f, lazy[k]);\n    }\n    void push(long\
+    \ long k, int h) {\n        apply_node(2 * k, h - 1, lazy[k]);\n        apply_node(2\
+    \ * k + 1, h - 1, lazy[k]);\n        lazy[k] = id();\n    }\n\n    class LazyFoldableArrayReference\
+    \ {\n        LazyFoldableArray& segtree;\n        long long k;\n\n       public:\n\
+    \        LazyFoldableArrayReference(LazyFoldableArray& segtree, long long k) :\
+    \ segtree(segtree), k(k) {}\n        LazyFoldableArrayReference& operator=(const\
     \ S& x) {\n            segtree.set(k, x);\n            return *this;\n       \
     \ }\n        operator S() { return segtree.get(k); }\n    };\n\n    void construct_data()\
     \ {\n        sz = 1;\n        height = 0;\n        while (sz < n) {\n        \
@@ -930,14 +931,14 @@ data:
     \ e());\n        lazy.assign(sz * 2, id());\n    }\n\n   public:\n    /**\n  \
     \   * @brief \u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\n     *\n     * @param\
     \ n \u8981\u7D20\u6570\n     * @param a \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\
-    \u30A4\u30C9\n     */\n    explicit LazySegTree(long long n = 0, A a = A()) :\
-    \ a(std::move(a)), n(n) {\n        construct_data();\n    }\n    /**\n     * @brief\
-    \ \u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\n     *\n     * @param v \u521D\u671F\
-    \u306E\u8981\u7D20\n     * @param a \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\
-    \u30A4\u30C9\n     */\n#if __cplusplus >= 202002L\n    template <class R = std::initializer_list<S>>\n\
-    \        requires internal_traits::sized_constructible_range<R, S>\n#else\n  \
-    \  template <class R = std::initializer_list<S>, ENABLE_IF_T(internal_traits::is_sized_constructible_range<R,\
-    \ S>::value)>\n#endif\n    explicit LazySegTree(R&& v, A a = A()) : LazySegTree(internal_traits::range_size(v),\
+    \u30A4\u30C9\n     */\n    explicit LazyFoldableArray(long long n = 0, A a = A())\
+    \ : a(std::move(a)), n(n) {\n        construct_data();\n    }\n    /**\n     *\
+    \ @brief \u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\n     *\n     * @param v \u521D\
+    \u671F\u306E\u8981\u7D20\n     * @param a \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\
+    \u30CE\u30A4\u30C9\n     */\n#if __cplusplus >= 202002L\n    template <class R\
+    \ = std::initializer_list<S>>\n        requires internal_traits::sized_constructible_range<R,\
+    \ S>\n#else\n    template <class R = std::initializer_list<S>, ENABLE_IF_T(internal_traits::is_sized_constructible_range<R,\
+    \ S>::value)>\n#endif\n    explicit LazyFoldableArray(R&& v, A a = A()) : LazyFoldableArray(internal_traits::range_size(v),\
     \ std::move(a)) {\n        long long k = sz;\n        for (auto&& x : v) data[k++]\
     \ = S(std::forward<decltype(x)>(x));\n        for (long long i = sz - 1; i > 0;\
     \ i--) update(i);\n    }\n\n    /**\n     * @brief \u8981\u7D20\u6570\u3092\u8FD4\
@@ -948,20 +949,20 @@ data:
     \        k += sz;\n        for (int h = height; h > 0; h--) {\n            push(k\
     \ >> h, h);\n        }\n        return data[k];\n    }\n    /**\n     * @brief\
     \ \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u3078\u306E\u53C2\u7167\u3092\u8FD4\
-    \u3059\n     *\n     * @param k\n     * @return SegTreeReference \u8981\u7D20\u3078\
-    \u306E\u53C2\u7167 \u4EE3\u5165\u3055\u308C\u308B\u3068set()\u304C\u547C\u3070\
-    \u308C\u308B\n     */\n    LazySegTreeReference operator[](long long k) { return\
-    \ LazySegTreeReference(*this, k); }\n\n    /**\n     * @brief \u5185\u5BB9\u3092\
-    \u51FA\u529B\u3059\u308B\n     *\n     * @tparam CharT \u51FA\u529B\u30B9\u30C8\
-    \u30EA\u30FC\u30E0\u306E\u6587\u5B57\u578B\n     * @tparam Traits \u51FA\u529B\
-    \u30B9\u30C8\u30EA\u30FC\u30E0\u306E\u6587\u5B57\u578B\u7279\u6027\n     * @param\
-    \ os \u51FA\u529B\u30B9\u30C8\u30EA\u30FC\u30E0\n     * @param rhs \u30BB\u30B0\
-    \u30E1\u30F3\u30C8\u6728\n     * @return std::basic_ostream<CharT, Traits>& \u51FA\
-    \u529B\u30B9\u30C8\u30EA\u30FC\u30E0\n     */\n    template <class CharT, class\
-    \ Traits>\n    friend std::basic_ostream<CharT, Traits>& operator<<(std::basic_ostream<CharT,\
-    \ Traits>& os, LazySegTree& rhs) {\n        for (long long i = 0; i < rhs.n; i++)\
-    \ {\n            if (i != 0) os << CharT(' ');\n            os << rhs[i];\n  \
-    \      }\n        return os;\n    }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\
+    \u3059\n     *\n     * @param k\n     * @return FoldableArrayReference \u8981\u7D20\
+    \u3078\u306E\u53C2\u7167 \u4EE3\u5165\u3055\u308C\u308B\u3068set()\u304C\u547C\
+    \u3070\u308C\u308B\n     */\n    LazyFoldableArrayReference operator[](long long\
+    \ k) { return LazyFoldableArrayReference(*this, k); }\n\n    /**\n     * @brief\
+    \ \u5185\u5BB9\u3092\u51FA\u529B\u3059\u308B\n     *\n     * @tparam CharT \u51FA\
+    \u529B\u30B9\u30C8\u30EA\u30FC\u30E0\u306E\u6587\u5B57\u578B\n     * @tparam Traits\
+    \ \u51FA\u529B\u30B9\u30C8\u30EA\u30FC\u30E0\u306E\u6587\u5B57\u578B\u7279\u6027\
+    \n     * @param os \u51FA\u529B\u30B9\u30C8\u30EA\u30FC\u30E0\n     * @param rhs\
+    \ \u30BB\u30B0\u30E1\u30F3\u30C8\u6728\n     * @return std::basic_ostream<CharT,\
+    \ Traits>& \u51FA\u529B\u30B9\u30C8\u30EA\u30FC\u30E0\n     */\n    template <class\
+    \ CharT, class Traits>\n    friend std::basic_ostream<CharT, Traits>& operator<<(std::basic_ostream<CharT,\
+    \ Traits>& os, LazyFoldableArray& rhs) {\n        for (long long i = 0; i < rhs.n;\
+    \ i++) {\n            if (i != 0) os << CharT(' ');\n            os << rhs[i];\n\
+    \        }\n        return os;\n    }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\
     \u308C\u305F\u8981\u7D20\u306E\u5024\u3092x\u306B\u66F4\u65B0\u3059\u308B\n  \
     \   *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n     * @param x \u65B0\
     \u3057\u3044\u5024\n     */\n    void set(long long k, const S& x) {\n       \
@@ -1036,27 +1037,27 @@ data:
     \ sum))) {\n                        sum = op(data[r], sum);\n                \
     \        r--;\n                    }\n                }\n                return\
     \ r + 1 - sz;\n            }\n            sum = op(data[r], sum);\n        } while\
-    \ ((r & -r) != r);\n        return 0;\n    }\n};\n\ntemplate <typename A>\nLazySegTree(long\
-    \ long, A) -> LazySegTree<A>;\ntemplate <class R, typename A>\nLazySegTree(R&&,\
-    \ A) -> LazySegTree<A>;\ntemplate <typename A>\nLazySegTree(std::initializer_list<typename\
-    \ A::S>, A) -> LazySegTree<A>;\n\n/**\n * @brief \u533A\u9593\u6700\u5C0F\u5024\
-    \u66F4\u65B0\u3001\u533A\u9593\u6700\u5C0F\u5024\n *\n * @tparam S \u578B\n */\n\
-    template <typename S>\nusing RChminMinQ = LazySegTree<acted_monoid::ChminMin<S>>;\n\
+    \ ((r & -r) != r);\n        return 0;\n    }\n};\n\ntemplate <typename A>\nLazyFoldableArray(long\
+    \ long, A) -> LazyFoldableArray<A>;\ntemplate <class R, typename A>\nLazyFoldableArray(R&&,\
+    \ A) -> LazyFoldableArray<A>;\ntemplate <typename A>\nLazyFoldableArray(std::initializer_list<typename\
+    \ A::S>, A) -> LazyFoldableArray<A>;\n\n/**\n * @brief \u533A\u9593\u6700\u5C0F\
+    \u5024\u66F4\u65B0\u3001\u533A\u9593\u6700\u5C0F\u5024\n *\n * @tparam S \u578B\
+    \n */\ntemplate <typename S>\nusing RChminMinQ = LazyFoldableArray<acted_monoid::ChminMin<S>>;\n\
     /**\n * @brief \u533A\u9593\u6700\u5927\u5024\u66F4\u65B0\u3001\u533A\u9593\u6700\
     \u5927\u5024\n *\n * @tparam S \u578B\n */\ntemplate <typename S>\nusing RChmaxMaxQ\
-    \ = LazySegTree<acted_monoid::ChmaxMax<S>>;\n/**\n * @brief \u533A\u9593\u52A0\
-    \u7B97\u3001\u533A\u9593\u6700\u5C0F\u5024\n *\n * @tparam S \u578B\n */\ntemplate\
-    \ <typename S>\nusing RAddMinQ = LazySegTree<acted_monoid::AddMin<S>>;\n/**\n\
-    \ * @brief \u533A\u9593\u52A0\u7B97\u3001\u533A\u9593\u6700\u5927\u5024\n *\n\
-    \ * @tparam S \u578B\n */\ntemplate <typename S>\nusing RAddMaxQ = LazySegTree<acted_monoid::AddMax<S>>;\n\
+    \ = LazyFoldableArray<acted_monoid::ChmaxMax<S>>;\n/**\n * @brief \u533A\u9593\
+    \u52A0\u7B97\u3001\u533A\u9593\u6700\u5C0F\u5024\n *\n * @tparam S \u578B\n */\n\
+    template <typename S>\nusing RAddMinQ = LazyFoldableArray<acted_monoid::AddMin<S>>;\n\
+    /**\n * @brief \u533A\u9593\u52A0\u7B97\u3001\u533A\u9593\u6700\u5927\u5024\n\
+    \ *\n * @tparam S \u578B\n */\ntemplate <typename S>\nusing RAddMaxQ = LazyFoldableArray<acted_monoid::AddMax<S>>;\n\
     /**\n * @brief \u533A\u9593\u52A0\u7B97\u3001\u533A\u9593\u548C\n *\n * @tparam\
-    \ S \u578B\n */\ntemplate <typename S>\nusing RAddSumQ = LazySegTree<acted_monoid::AddSum<S>>;\n\
+    \ S \u578B\n */\ntemplate <typename S>\nusing RAddSumQ = LazyFoldableArray<acted_monoid::AddSum<S>>;\n\
     /**\n * @brief \u533A\u9593\u5909\u66F4\u3001\u533A\u9593\u6700\u5C0F\u5024\n\
-    \ *\n * @tparam S \u578B\n */\ntemplate <typename S>\nusing RUpdateMinQ = LazySegTree<acted_monoid::UpdateMin<S>>;\n\
+    \ *\n * @tparam S \u578B\n */\ntemplate <typename S>\nusing RUpdateMinQ = LazyFoldableArray<acted_monoid::UpdateMin<S>>;\n\
     /**\n * @brief \u533A\u9593\u5909\u66F4\u3001\u533A\u9593\u6700\u5927\u5024\n\
-    \ *\n * @tparam S \u578B\n */\ntemplate <typename S>\nusing RUpdateMaxQ = LazySegTree<acted_monoid::UpdateMax<S>>;\n\
+    \ *\n * @tparam S \u578B\n */\ntemplate <typename S>\nusing RUpdateMaxQ = LazyFoldableArray<acted_monoid::UpdateMax<S>>;\n\
     /**\n * @brief \u533A\u9593\u5909\u66F4\u3001\u533A\u9593\u548C\n *\n * @tparam\
-    \ S \u578B\n */\ntemplate <typename S>\nusing RUpdateSumQ = LazySegTree<acted_monoid::UpdateSum<S>>;\n\
+    \ S \u578B\n */\ntemplate <typename S>\nusing RUpdateSumQ = LazyFoldableArray<acted_monoid::UpdateSum<S>>;\n\
     #line 2 \"src/math/modint.hpp\"\n\n/**\n * @file modint.hpp\n * @brief \u56DB\u5247\
     \u6F14\u7B97\u306B\u304A\u3044\u3066\u81EA\u52D5\u3067 mod \u3092\u53D6\u308B\u30AF\
     \u30E9\u30B9\n */\n\n#line 9 \"src/math/modint.hpp\"\n#include <cstdint>\n#line\
@@ -1302,11 +1303,11 @@ data:
     \    using S = typename A::S;\n    for (int rep = 0; rep < 200 && ok; rep++) {\n\
     \        int n = rng() % 20 + 1;\n        std::vector<V> a(n);\n        for (auto&\
     \ x : a) x = gen_v();\n        std::vector<S> init(n);\n        for (int i = 0;\
-    \ i < n; i++) init[i] = to_s(a[i], i);\n        LazySegTree<A> seg(init);\n  \
-    \      check(seg.size() == n, name);\n        for (int q = 0; q < 60 && ok; q++)\
-    \ {\n            int t = rng() % 6;\n            int l = rng() % (n + 1), r =\
-    \ rng() % (n + 1);\n            if (l > r) std::swap(l, r);\n            int k\
-    \ = rng() % n;\n            if (t == 0) {\n                auto f = gen_f();\n\
+    \ i < n; i++) init[i] = to_s(a[i], i);\n        LazyFoldableArray<A> seg(init);\n\
+    \        check(seg.size() == n, name);\n        for (int q = 0; q < 60 && ok;\
+    \ q++) {\n            int t = rng() % 6;\n            int l = rng() % (n + 1),\
+    \ r = rng() % (n + 1);\n            if (l > r) std::swap(l, r);\n            int\
+    \ k = rng() % n;\n            if (t == 0) {\n                auto f = gen_f();\n\
     \                seg.apply(l, r, f);\n                for (int i = l; i < r; i++)\
     \ a[i] = act(f, a[i]);\n            } else if (t == 1) {\n                auto\
     \ f = gen_f();\n                seg.apply(k, f);\n                a[k] = act(f,\
@@ -1389,7 +1390,7 @@ data:
     \ l, r), max_fold(a, l, r)}; },\n            clamp_add_act, [](const P& x, const\
     \ P& y) { return x == y; }, rng, \"ClampAddMinMax\");\n        // apply \u306B\
     \ {} \u3092\u542B\u3080\u6CE2\u62EC\u5F27\u3067\u4F5C\u7528\u7D20\u3092\u6E21\u305B\
-    \u308B\n        LazySegTree<acted_monoid::ClampAddMin<long long>> seg(std::vector<long\
+    \u308B\n        LazyFoldableArray<acted_monoid::ClampAddMin<long long>> seg(std::vector<long\
     \ long>{3, 1, 4, 1, 5});\n        seg.apply(0, 5, {{}, {}, 2});  // \u52A0\u7B97\
     \n        seg.apply(0, 5, {4, {}});      // chmax\n        seg.apply(1, 3, {{},\
     \ 5});      // chmin\n        check(seg.prod(0, 5) == 4 && seg.prod(2, 3) == 5\
@@ -1413,7 +1414,7 @@ data:
     \u3063\u3066\u3082\u4F4D\u7F6E\u304C\u6B63\u3057\u304F\u3001\u5358\u4F4D\u5143\
     \u306B\u306F\u52A0\u7B97\u3057\u306A\u3044\n    {\n        using A = acted_monoid::AddMinWith<long\
     \ long, int>;\n        using P = std::pair<long long, int>;\n        constexpr\
-    \ long long INF = std::numeric_limits<long long>::max();\n        LazySegTree<A>\
+    \ long long INF = std::numeric_limits<long long>::max();\n        LazyFoldableArray<A>\
     \ seg(std::vector<P>{{INF, 0}, {INF, 1}, {5, 2}});\n        check(seg.prod(0,\
     \ 0) == P(INF, -1) && seg.prod(3, 3) == P(INF, -1), \"AddMinWith \u7A7A\u533A\u9593\
     \");\n        check(seg.prod(0, 2) == P(INF, 0) && seg.prod(1, 2) == P(INF, 1)\
@@ -1469,55 +1470,56 @@ data:
     \u3059\u308B\n        check(A::mapping({1, 1, 2}, A::S{10, 20, 30}) == A::S{20,\
     \ 20, 30}, \"Rearrange \u4E0A\u66F8\u304D\");\n        check(A::mapping(A::id(),\
     \ A::S{10, 20, 30}) == A::S{10, 20, 30}, \"Rearrange::id\");\n    }\n\n    //\
-    \ LazySegTree \u306E\u51FA\u529B\n    {\n        LazySegTree<acted_monoid::AddMax<long\
+    \ LazyFoldableArray \u306E\u51FA\u529B\n    {\n        LazyFoldableArray<acted_monoid::AddMax<long\
     \ long>> seg(std::vector<long long>{3, 1, 4});\n        seg.apply(0, 2, 10);\n\
     \        std::ostringstream os;\n        os << seg;\n        check(os.str() ==\
-    \ \"13 11 4\", \"LazySegTree <<\");\n    }\n\n    if (ok) std::cout << \"Hello\
-    \ World\" << std::endl;\n}\n"
+    \ \"13 11 4\", \"LazyFoldableArray <<\");\n    }\n\n    if (ok) std::cout << \"\
+    Hello World\" << std::endl;\n}\n"
   code: "#define PROBLEM \"https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A\"\
     \n\n// acted-monoid.hpp \u306E\u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\
-    \u30C9\u3092 LazySegTree \u306B\u4E57\u305B\u3066\u3001\u611A\u76F4\u306A\u5B9F\
-    \u88C5\u3068\u30E9\u30F3\u30C0\u30E0\u306B\u6BD4\u8F03\u3059\u308B\n// LazySegTree\
+    \u30C9\u3092 LazyFoldableArray \u306B\u4E57\u305B\u3066\u3001\u611A\u76F4\u306A\
+    \u5B9F\u88C5\u3068\u30E9\u30F3\u30C0\u30E0\u306B\u6BD4\u8F03\u3059\u308B\n// LazyFoldableArray\
     \ \u306E get / set / seg[k] / 1 \u70B9\u306E apply / size / os << seg \u3082\u78BA\
     \u304B\u3081\u308B\n// \u554F\u984C\u306E\u5165\u529B\u306F\u4F7F\u308F\u305A\u3001\
     \u3059\u3079\u3066\u4E00\u81F4\u3057\u305F\u3089 Hello World \u3092\u51FA\u529B\
     \u3059\u308B\n\n#include \"../../../src/algebra/acted-monoid.hpp\"\n\n#include\
     \ <algorithm>\n#include <iostream>\n#include <limits>\n#include <optional>\n#include\
     \ <random>\n#include <sstream>\n#include <vector>\n\n#include \"../../../src/data_structures/imos.hpp\"\
-    \n#include \"../../../src/data_structures/lazy-segtree.hpp\"\n#include \"../../../src/math/modint.hpp\"\
-    \n\nusing mint = static_modint<998244353>;\n\nbool ok = true;\nvoid check(bool\
-    \ cond, const char* what) {\n    if (!cond && ok) std::cerr << \"failed: \" <<\
-    \ what << std::endl;\n    if (!cond) ok = false;\n}\n\n// value: \u5404\u8981\u7D20\
-    \u306E\u5024 (\u611A\u76F4\u306A\u8868\u73FE V) \u304B\u3089 S \u3092\u4F5C\u308B\
-    \n// fold: V \u306E\u533A\u9593 [l, r) \u304B\u3089\u671F\u5F85\u3055\u308C\u308B\
-    \ S \u3092\u8A08\u7B97\u3059\u308B\n// act: V \u306B\u4F5C\u7528\u7D20 F \u3092\
-    \u9069\u7528\u3059\u308B\n// eq: S \u3069\u3046\u3057\u306E\u6BD4\u8F03\ntemplate\
-    \ <typename A, typename V, typename GenV, typename GenF, typename ToS, typename\
-    \ Fold, typename Act, typename Eq>\nvoid test_lazy(GenV gen_v, GenF gen_f, ToS\
-    \ to_s, Fold fold, Act act, Eq eq, std::mt19937_64& rng, const char* name) {\n\
-    \    using S = typename A::S;\n    for (int rep = 0; rep < 200 && ok; rep++) {\n\
-    \        int n = rng() % 20 + 1;\n        std::vector<V> a(n);\n        for (auto&\
-    \ x : a) x = gen_v();\n        std::vector<S> init(n);\n        for (int i = 0;\
-    \ i < n; i++) init[i] = to_s(a[i], i);\n        LazySegTree<A> seg(init);\n  \
-    \      check(seg.size() == n, name);\n        for (int q = 0; q < 60 && ok; q++)\
-    \ {\n            int t = rng() % 6;\n            int l = rng() % (n + 1), r =\
-    \ rng() % (n + 1);\n            if (l > r) std::swap(l, r);\n            int k\
-    \ = rng() % n;\n            if (t == 0) {\n                auto f = gen_f();\n\
-    \                seg.apply(l, r, f);\n                for (int i = l; i < r; i++)\
-    \ a[i] = act(f, a[i]);\n            } else if (t == 1) {\n                auto\
-    \ f = gen_f();\n                seg.apply(k, f);\n                a[k] = act(f,\
-    \ a[k]);\n            } else if (t == 2) {\n                V x = gen_v();\n \
-    \               if (rng() % 2)\n                    seg.set(k, to_s(x, k));\n\
-    \                else\n                    seg[k] = to_s(x, k);\n            \
-    \    a[k] = x;\n            } else if (t == 3) {\n                check(eq(seg.get(k),\
-    \ fold(a, k, k + 1)), name);\n                S s = seg[k];\n                check(eq(s,\
-    \ fold(a, k, k + 1)), name);\n            } else {\n                check(eq(seg.prod(l,\
-    \ r), fold(a, l, r)), name);\n            }\n        }\n        check(eq(seg.all_prod(),\
-    \ fold(a, 0, n)), name);\n    }\n}\n\nint main() {\n    std::mt19937_64 rng(314);\n\
-    \    auto small = [&] { return static_cast<long long>(rng() % 21) - 10; };\n\n\
-    \    // MulSum: \u533A\u9593\u4E57\u7B97\u30FB\u533A\u9593\u548C\n    test_lazy<acted_monoid::MulSum<mint>,\
-    \ mint>(\n        [&] { return mint(rng() % 1000); }, [&] { return mint(rng()\
-    \ % 999 + 1); },\n        [](mint x, int) { return x; },\n        [](const std::vector<mint>&\
+    \n#include \"../../../src/data_structures/lazy-foldable-array.hpp\"\n#include\
+    \ \"../../../src/math/modint.hpp\"\n\nusing mint = static_modint<998244353>;\n\
+    \nbool ok = true;\nvoid check(bool cond, const char* what) {\n    if (!cond &&\
+    \ ok) std::cerr << \"failed: \" << what << std::endl;\n    if (!cond) ok = false;\n\
+    }\n\n// value: \u5404\u8981\u7D20\u306E\u5024 (\u611A\u76F4\u306A\u8868\u73FE\
+    \ V) \u304B\u3089 S \u3092\u4F5C\u308B\n// fold: V \u306E\u533A\u9593 [l, r) \u304B\
+    \u3089\u671F\u5F85\u3055\u308C\u308B S \u3092\u8A08\u7B97\u3059\u308B\n// act:\
+    \ V \u306B\u4F5C\u7528\u7D20 F \u3092\u9069\u7528\u3059\u308B\n// eq: S \u3069\
+    \u3046\u3057\u306E\u6BD4\u8F03\ntemplate <typename A, typename V, typename GenV,\
+    \ typename GenF, typename ToS, typename Fold, typename Act, typename Eq>\nvoid\
+    \ test_lazy(GenV gen_v, GenF gen_f, ToS to_s, Fold fold, Act act, Eq eq, std::mt19937_64&\
+    \ rng, const char* name) {\n    using S = typename A::S;\n    for (int rep = 0;\
+    \ rep < 200 && ok; rep++) {\n        int n = rng() % 20 + 1;\n        std::vector<V>\
+    \ a(n);\n        for (auto& x : a) x = gen_v();\n        std::vector<S> init(n);\n\
+    \        for (int i = 0; i < n; i++) init[i] = to_s(a[i], i);\n        LazyFoldableArray<A>\
+    \ seg(init);\n        check(seg.size() == n, name);\n        for (int q = 0; q\
+    \ < 60 && ok; q++) {\n            int t = rng() % 6;\n            int l = rng()\
+    \ % (n + 1), r = rng() % (n + 1);\n            if (l > r) std::swap(l, r);\n \
+    \           int k = rng() % n;\n            if (t == 0) {\n                auto\
+    \ f = gen_f();\n                seg.apply(l, r, f);\n                for (int\
+    \ i = l; i < r; i++) a[i] = act(f, a[i]);\n            } else if (t == 1) {\n\
+    \                auto f = gen_f();\n                seg.apply(k, f);\n       \
+    \         a[k] = act(f, a[k]);\n            } else if (t == 2) {\n           \
+    \     V x = gen_v();\n                if (rng() % 2)\n                    seg.set(k,\
+    \ to_s(x, k));\n                else\n                    seg[k] = to_s(x, k);\n\
+    \                a[k] = x;\n            } else if (t == 3) {\n               \
+    \ check(eq(seg.get(k), fold(a, k, k + 1)), name);\n                S s = seg[k];\n\
+    \                check(eq(s, fold(a, k, k + 1)), name);\n            } else {\n\
+    \                check(eq(seg.prod(l, r), fold(a, l, r)), name);\n           \
+    \ }\n        }\n        check(eq(seg.all_prod(), fold(a, 0, n)), name);\n    }\n\
+    }\n\nint main() {\n    std::mt19937_64 rng(314);\n    auto small = [&] { return\
+    \ static_cast<long long>(rng() % 21) - 10; };\n\n    // MulSum: \u533A\u9593\u4E57\
+    \u7B97\u30FB\u533A\u9593\u548C\n    test_lazy<acted_monoid::MulSum<mint>, mint>(\n\
+    \        [&] { return mint(rng() % 1000); }, [&] { return mint(rng() % 999 + 1);\
+    \ },\n        [](mint x, int) { return x; },\n        [](const std::vector<mint>&\
     \ a, int l, int r) { mint s = 0; for (int i = l; i < r; i++) s += a[i]; return\
     \ s; },\n        [](mint f, mint x) { return f * x; },\n        [](mint x, mint\
     \ y) { return x == y; }, rng, \"MulSum\");\n\n    // MulSum \u306E inv: Imos (\u4F5C\
@@ -1585,7 +1587,7 @@ data:
     \ l, r), max_fold(a, l, r)}; },\n            clamp_add_act, [](const P& x, const\
     \ P& y) { return x == y; }, rng, \"ClampAddMinMax\");\n        // apply \u306B\
     \ {} \u3092\u542B\u3080\u6CE2\u62EC\u5F27\u3067\u4F5C\u7528\u7D20\u3092\u6E21\u305B\
-    \u308B\n        LazySegTree<acted_monoid::ClampAddMin<long long>> seg(std::vector<long\
+    \u308B\n        LazyFoldableArray<acted_monoid::ClampAddMin<long long>> seg(std::vector<long\
     \ long>{3, 1, 4, 1, 5});\n        seg.apply(0, 5, {{}, {}, 2});  // \u52A0\u7B97\
     \n        seg.apply(0, 5, {4, {}});      // chmax\n        seg.apply(1, 3, {{},\
     \ 5});      // chmin\n        check(seg.prod(0, 5) == 4 && seg.prod(2, 3) == 5\
@@ -1609,7 +1611,7 @@ data:
     \u3063\u3066\u3082\u4F4D\u7F6E\u304C\u6B63\u3057\u304F\u3001\u5358\u4F4D\u5143\
     \u306B\u306F\u52A0\u7B97\u3057\u306A\u3044\n    {\n        using A = acted_monoid::AddMinWith<long\
     \ long, int>;\n        using P = std::pair<long long, int>;\n        constexpr\
-    \ long long INF = std::numeric_limits<long long>::max();\n        LazySegTree<A>\
+    \ long long INF = std::numeric_limits<long long>::max();\n        LazyFoldableArray<A>\
     \ seg(std::vector<P>{{INF, 0}, {INF, 1}, {5, 2}});\n        check(seg.prod(0,\
     \ 0) == P(INF, -1) && seg.prod(3, 3) == P(INF, -1), \"AddMinWith \u7A7A\u533A\u9593\
     \");\n        check(seg.prod(0, 2) == P(INF, 0) && seg.prod(1, 2) == P(INF, 1)\
@@ -1665,22 +1667,22 @@ data:
     \u3059\u308B\n        check(A::mapping({1, 1, 2}, A::S{10, 20, 30}) == A::S{20,\
     \ 20, 30}, \"Rearrange \u4E0A\u66F8\u304D\");\n        check(A::mapping(A::id(),\
     \ A::S{10, 20, 30}) == A::S{10, 20, 30}, \"Rearrange::id\");\n    }\n\n    //\
-    \ LazySegTree \u306E\u51FA\u529B\n    {\n        LazySegTree<acted_monoid::AddMax<long\
+    \ LazyFoldableArray \u306E\u51FA\u529B\n    {\n        LazyFoldableArray<acted_monoid::AddMax<long\
     \ long>> seg(std::vector<long long>{3, 1, 4});\n        seg.apply(0, 2, 10);\n\
     \        std::ostringstream os;\n        os << seg;\n        check(os.str() ==\
-    \ \"13 11 4\", \"LazySegTree <<\");\n    }\n\n    if (ok) std::cout << \"Hello\
-    \ World\" << std::endl;\n}\n"
+    \ \"13 11 4\", \"LazyFoldableArray <<\");\n    }\n\n    if (ok) std::cout << \"\
+    Hello World\" << std::endl;\n}\n"
   dependsOn:
   - src/algebra/acted-monoid.hpp
   - src/algebra/monoid.hpp
   - src/data_structures/imos.hpp
   - src/utility/traits.hpp
-  - src/data_structures/lazy-segtree.hpp
+  - src/data_structures/lazy-foldable-array.hpp
   - src/math/modint.hpp
   isVerificationFile: true
   path: test/unittest/algebra/acted-monoid.test.cpp
   requiredBy: []
-  timestamp: '2026-11-17 00:43:04+09:00'
+  timestamp: '2026-12-22 13:49:10+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/unittest/algebra/acted-monoid.test.cpp

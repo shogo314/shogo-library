@@ -221,8 +221,8 @@ data:
   timestamp: '2026-11-15 09:59:26+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/algebra/monoid.test.cpp
   - test/unittest/data_structures/priority_counter.test.cpp
+  - test/unittest/algebra/monoid.test.cpp
 documentation_of: src/data_structures/priority_counter.hpp
 layout: document
 title: "\u4E0A\u4F4D K \u500B\u306E\u5024\u3068\u305D\u306E\u500B\u6570"
@@ -265,5 +265,5 @@ auto c = a + b;                        // c[0] は {3, 2}
 
 ## 関連
 
-- セグメント木に乗せて区間の上位 K 個を求めるなら [セグメント木](segtree.hpp)
+- セグメント木に乗せて区間の上位 K 個を求めるなら [セグメント木](foldable-array.hpp)
 - すべての値の個数を数えるなら [Counter](counter.hpp)

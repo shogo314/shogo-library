@@ -3,7 +3,7 @@
 #include <iostream>
 #include <vector>
 
-#include "../../../src/data_structures/lazy-segtree.hpp"
+#include "../../../src/data_structures/lazy-foldable-array.hpp"
 
 // 区間加算・区間最小値とその位置 (AddMinWith) で解く。最小値だけを出力する
 int main() {
@@ -12,7 +12,7 @@ int main() {
     using A = acted_monoid::AddMinWith<long long>;
     std::vector<A::S> init(n);
     for (int i = 0; i < n; i++) init[i] = {0, i};
-    LazySegTree<A> seg(init);
+    LazyFoldableArray<A> seg(init);
     while (q--) {
         int op;
         std::cin >> op;

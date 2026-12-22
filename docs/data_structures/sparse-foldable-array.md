@@ -1,12 +1,12 @@
 ---
 title: 動的セグメント木
-documentation_of: //src/data_structures/dynamic-segtree.hpp
+documentation_of: //src/data_structures/sparse-foldable-array.hpp
 ---
 
 要素数が大きくても使えるセグメント木です。最初はすべて単位元で、更新したところのノードだけを作ります。添字は `long long` で、要素数が $10^{18}$ でも使えます。座標圧縮ができない (クエリがオンラインで来る) ときに使います。
 
 ```cpp
-DynamicSegTree<monoid::Sum<long long>> seg(1000000000000000000);
+SparseFoldableArray<monoid::Sum<long long>> seg(1000000000000000000);
 seg.set(123456789012, 5);
 seg[3] = 2;
 seg.prod(0, 1000000000000000000);   // 7
@@ -21,7 +21,7 @@ $N$ を要素数とします。ノードは `set` 1 回につき $O(\log N)$ 個
 
 | 関数 | 説明 | 計算量 |
 |---|---|---|
-| `DynamicSegTree(n, m = M())` | 要素数 `n` (`long long`)、すべて単位元で初期化 | $O(1)$ |
+| `SparseFoldableArray(n, m = M())` | 要素数 `n` (`long long`)、すべて単位元で初期化 | $O(1)$ |
 | `size()` | 要素数 (`long long`) | $O(1)$ |
 | `get(k)` / `seg[k]` | `k` 番目の値 | $O(\log N)$ |
 | `set(k, x)` / `seg[k] = x` | `k` 番目を `x` に更新 | $O(\log N)$ |
@@ -33,6 +33,6 @@ $N$ を要素数とします。ノードは `set` 1 回につき $O(\log N)$ 個
 
 ## 関連
 
-- 要素数が小さいなら [セグメント木](segtree.hpp) の方が速い
-- 区間作用が必要なら [動的遅延伝搬セグメント木](dynamic-lazy-segtree.hpp)
-- 過去の版も使うなら [永続セグメント木](persistent-segtree.hpp)
+- 要素数が小さいなら [セグメント木](foldable-array.hpp) の方が速い
+- 区間作用が必要なら [動的遅延伝搬セグメント木](sparse-lazy-foldable-array.hpp)
+- 過去の版も使うなら [永続セグメント木](persistent-foldable-array.hpp)

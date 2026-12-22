@@ -1,7 +1,7 @@
 #pragma once
 
 /**
- * @file persistent-segtree.hpp
+ * @file persistent-foldable-array.hpp
  * @brief 永続セグメント木
  */
 
@@ -21,14 +21,14 @@
  *
  * 更新すると新しい版を返し、元の版は変わらない。同じ木から作った版はノードを共有する
  * 例:
- * PersistentSegTree<monoid::Sum<long long>> s0(n);
+ * PersistentFoldableArray<monoid::Sum<long long>> s0(n);
  * auto s1 = s0.set(3, 10);  // s0 はそのまま
  * s1.prod(0, 5);            // 10
  *
  * @tparam M モノイド (algebra/monoid.hpp)
  */
 template <typename M>
-class PersistentSegTree {
+class PersistentFoldableArray {
    public:
     using S = typename M::S;
 
@@ -60,7 +60,7 @@ class PersistentSegTree {
     S op(const S& a, const S& b) const { return pool->m.op(a, b); }
     S e() const { return pool->m.e(); }
 
-    PersistentSegTree(std::shared_ptr<Pool> pool, long long n, long long sz, int root) : pool(std::move(pool)), n(n), sz(sz), root(root) {}
+    PersistentFoldableArray(std::shared_ptr<Pool> pool, long long n, long long sz, int root) : pool(std::move(pool)), n(n), sz(sz), root(root) {}
 
     void init_size() {
         sz = 1;
@@ -148,7 +148,7 @@ class PersistentSegTree {
      * @param n 要素数
      * @param m モノイド
      */
-    explicit PersistentSegTree(long long n = 0, M m = M()) : pool(std::make_shared<Pool>(std::move(m))), n(n) {
+    explicit PersistentFoldableArray(long long n = 0, M m = M()) : pool(std::make_shared<Pool>(std::move(m))), n(n) {
         assert(0 <= n);
         init_size();
         root = pool->make_leaf(e());
@@ -166,7 +166,7 @@ class PersistentSegTree {
 #else
     template <class R = std::initializer_list<S>, ENABLE_IF_T(internal_traits::is_sized_constructible_range<R, S>::value)>
 #endif
-    explicit PersistentSegTree(R&& v, M m = M()) : pool(std::make_shared<Pool>(std::move(m))), n(internal_traits::range_size(v)) {
+    explicit PersistentFoldableArray(R&& v, M m = M()) : pool(std::make_shared<Pool>(std::move(m))), n(internal_traits::range_size(v)) {
         init_size();
         auto it = internal_traits::range_begin(v);
         root = build(it, 0, sz);
@@ -217,7 +217,7 @@ class PersistentSegTree {
      * @return std::basic_ostream<CharT, Traits>& 出力ストリーム
      */
     template <class CharT, class Traits>
-    friend std::basic_ostream<CharT, Traits>& operator<<(std::basic_ostream<CharT, Traits>& os, const PersistentSegTree& rhs) {
+    friend std::basic_ostream<CharT, Traits>& operator<<(std::basic_ostream<CharT, Traits>& os, const PersistentFoldableArray& rhs) {
         for (long long i = 0; i < rhs.n; i++) {
             if (i != 0) os << CharT(' ');
             os << rhs[i];
@@ -230,20 +230,20 @@ class PersistentSegTree {
      *
      * @param k インデックス
      * @param x 新しい値
-     * @return PersistentSegTree 新しい版 (自身は変わらない)
+     * @return PersistentFoldableArray 新しい版 (自身は変わらない)
      */
-    PersistentSegTree set(long long k, const S& x) const {
+    PersistentFoldableArray set(long long k, const S& x) const {
         assert(0 <= k && k < n);
-        return PersistentSegTree(pool, n, sz, set_rec(root, 0, sz, k, x));
+        return PersistentFoldableArray(pool, n, sz, set_rec(root, 0, sz, k, x));
     }
     /**
      * @brief 指定された要素の値にxを作用させた新しい版を返す
      *
      * @param k インデックス
      * @param x 作用素
-     * @return PersistentSegTree 新しい版 (自身は変わらない)
+     * @return PersistentFoldableArray 新しい版 (自身は変わらない)
      */
-    PersistentSegTree apply(long long k, const S& x) const { return set(k, op(get(k), x)); }
+    PersistentFoldableArray apply(long long k, const S& x) const { return set(k, op(get(k), x)); }
 
     /**
      * @brief [l, r)の区間を別の版の値にした新しい版を返す
@@ -251,13 +251,13 @@ class PersistentSegTree {
      * @param other 写す元の版 (自身と同じ木から作ったもの)
      * @param l 半開区間の開始
      * @param r 半開区間の終端 0<=l<=r<=n
-     * @return PersistentSegTree 新しい版 (自身も other も変わらない)
+     * @return PersistentFoldableArray 新しい版 (自身も other も変わらない)
      */
-    PersistentSegTree copy(const PersistentSegTree& other, long long l, long long r) const {
+    PersistentFoldableArray copy(const PersistentFoldableArray& other, long long l, long long r) const {
         assert(pool == other.pool);
         assert(0 <= l && l <= r && r <= n);
         if (l == r) return *this;
-        return PersistentSegTree(pool, n, sz, copy_rec(root, other.root, 0, sz, l, r));
+        return PersistentFoldableArray(pool, n, sz, copy_rec(root, other.root, 0, sz, l, r));
     }
 
     /**
@@ -325,8 +325,8 @@ class PersistentSegTree {
 };
 
 template <typename M>
-PersistentSegTree(long long, M) -> PersistentSegTree<M>;
+PersistentFoldableArray(long long, M) -> PersistentFoldableArray<M>;
 template <class R, typename M>
-PersistentSegTree(R&&, M) -> PersistentSegTree<M>;
+PersistentFoldableArray(R&&, M) -> PersistentFoldableArray<M>;
 template <typename M>
-PersistentSegTree(std::initializer_list<typename M::S>, M) -> PersistentSegTree<M>;
+PersistentFoldableArray(std::initializer_list<typename M::S>, M) -> PersistentFoldableArray<M>;

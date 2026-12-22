@@ -2,12 +2,12 @@
 
 #include <iostream>
 
-#include "../../../src/data_structures/lazy-segtree.hpp"
+#include "../../../src/data_structures/lazy-foldable-array.hpp"
 
 int main(void) {
     int n, q;
     std::cin >> n >> q;
-    LazySegTree<acted_monoid::AddMin<int>> seg(std::vector<int>(n, 0));
+    LazyFoldableArray<acted_monoid::AddMin<int>> seg(std::vector<int>(n, 0));
     while (q--) {
         int op;
         std::cin >> op;

@@ -5,7 +5,7 @@
 #include <iostream>
 #include <vector>
 
-#include "../../../src/data_structures/lazy-segtree.hpp"
+#include "../../../src/data_structures/lazy-foldable-array.hpp"
 #include "../../../src/geometry/rectangle.hpp"
 
 // x 方向に走査し、y 方向の各区間が何枚の長方形に覆われているかを持つ
@@ -27,7 +27,7 @@ int main() {
     using A = acted_monoid::AddMinCount<int, long long>;
     std::vector<A::S> init(m);
     for (int i = 0; i < m; i++) init[i] = {0, ys[i + 1] - ys[i]};
-    LazySegTree<A> seg(init);
+    LazyFoldableArray<A> seg(init);
     const long long total = ys.back() - ys.front();
 
     // (x, 加える値, y の区間 [lo, hi))

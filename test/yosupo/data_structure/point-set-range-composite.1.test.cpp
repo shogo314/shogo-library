@@ -2,7 +2,7 @@
 
 #include <iostream>
 
-#include "../../../src/data_structures/segtree.hpp"
+#include "../../../src/data_structures/foldable-array.hpp"
 #include "../../../src/math/modint.hpp"
 
 int main(void) {
@@ -12,7 +12,7 @@ int main(void) {
     std::vector<S> v(n);
     for (int i = 0; i < n; i++) std::cin >> v[i];
     // Composite は f∘g なので、左から順に適用するには積の順序を逆にする
-    SegTree<monoid::Reverse<monoid::Composite<modint998244353>>> seg(v);
+    FoldableArray<monoid::Reverse<monoid::Composite<modint998244353>>> seg(v);
     while (q--) {
         int op;
         std::cin >> op;

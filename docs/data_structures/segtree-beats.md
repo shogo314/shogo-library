@@ -3,7 +3,7 @@ title: Segment Tree Beats
 documentation_of: //src/data_structures/segtree-beats.hpp
 ---
 
-区間 chmin/chmax などを扱う Segment Tree Beats です。[遅延伝搬セグメント木](lazy-segtree.hpp) と同じ形の作用素付きモノイド ([algebra/acted-monoid.hpp](../algebra/acted-monoid.hpp)) を受け取りますが、`mapping` は `std::pair<bool, S>` (作用に失敗したか, 作用後の値) を返します。失敗を返したノードは、子に作用を伝搬してから値を計算し直します。
+区間 chmin/chmax などを扱う Segment Tree Beats です。[遅延伝搬セグメント木](lazy-foldable-array.hpp) と同じ形の作用素付きモノイド ([algebra/acted-monoid.hpp](../algebra/acted-monoid.hpp)) を受け取りますが、`mapping` は `std::pair<bool, S>` (作用に失敗したか, 作用後の値) を返します。失敗を返したノードは、子に作用を伝搬してから値を計算し直します。
 
 区間 chmin・chmax・加算・代入と区間和・最大値・最小値は、[Beats 用の作用素付きモノイド](../algebra/beats-acted-monoid.hpp) と下の別名がそのまま使えます。
 
@@ -85,5 +85,5 @@ seg.prod(0, 4).sum;   // 13
 
 ## 関連
 
-- 作用が常に成功する場合は [遅延伝搬セグメント木](lazy-segtree.hpp)
+- 作用が常に成功する場合は [遅延伝搬セグメント木](lazy-foldable-array.hpp)
 - よく使う作用素付きモノイドは [Beats 用の作用素付きモノイド](../algebra/beats-acted-monoid.hpp)

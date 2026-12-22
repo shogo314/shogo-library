@@ -2,13 +2,13 @@
 
 #include <iostream>
 
-#include "../../../src/data_structures/dynamic-lazy-segtree.hpp"
+#include "../../../src/data_structures/sparse-lazy-foldable-array.hpp"
 #include "../../../src/math/modint.hpp"
 
 int main() {
     int n, q;
     std::cin >> n >> q;
-    DynamicLazySegTree<acted_monoid::AffineSum<modint998244353>> seg(n);
+    SparseLazyFoldableArray<acted_monoid::AffineSum<modint998244353>> seg(n);
     while (q--) {
         int t, l, r;
         std::cin >> t >> l >> r;

@@ -74,4 +74,4 @@ auto mx = sliding_window_max(a, 3);  // {7, 7, 8, 8, 8}
 
 ## 関連
 
-- 区間が自由に動くなら [Sparse Table](sparse-table.hpp) や [セグメント木](segtree.hpp)
+- 区間が自由に動くなら [Sparse Table](sparse-table.hpp) や [セグメント木](foldable-array.hpp)

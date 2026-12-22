@@ -2,12 +2,12 @@
 
 #include <iostream>
 
-#include "../../../src/data_structures/segtree.hpp"
+#include "../../../src/data_structures/foldable-array.hpp"
 
 int main(void) {
     int n, q;
     std::cin >> n >> q;
-    SegTree<monoid::Min<int>> seg(n);
+    FoldableArray<monoid::Min<int>> seg(n);
     while (q--) {
         int com, x, y;
         std::cin >> com >> x >> y;

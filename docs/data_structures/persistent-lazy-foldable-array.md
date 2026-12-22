@@ -1,12 +1,12 @@
 ---
 title: 永続遅延伝搬セグメント木
-documentation_of: //src/data_structures/persistent-lazy-segtree.hpp
+documentation_of: //src/data_structures/persistent-lazy-foldable-array.hpp
 ---
 
 過去の版を残したまま、区間作用・区間積を行える遅延伝搬セグメント木です。作用素付きモノイド ([algebra/acted-monoid.hpp](../algebra/acted-monoid.hpp)) を渡して使います。更新は元の版を変えずに新しい版を返し、新しく作るノードは $O(\log n)$ 個です。版のコピーは $O(1)$ です。
 
 ```cpp
-PersistentLazySegTree<acted_monoid::AffineSum<mint>> s0(v);
+PersistentLazyFoldableArray<acted_monoid::AffineSum<mint>> s0(v);
 auto s1 = s0.apply(l, r, Affine<mint>{b, c});   // s0 はそのまま
 s1.prod(l, r);
 
@@ -14,8 +14,8 @@ s1.prod(l, r);
 auto s2 = s1.copy(s0, l2, r2);
 
 // 版を配列に並べる (クエリ i の後の版を seg[i + 1] に置く)
-std::vector<PersistentLazySegTree<acted_monoid::AffineSum<mint>>> seg(q + 1);
-seg[0] = PersistentLazySegTree<acted_monoid::AffineSum<mint>>(v);
+std::vector<PersistentLazyFoldableArray<acted_monoid::AffineSum<mint>>> seg(q + 1);
+seg[0] = PersistentLazyFoldableArray<acted_monoid::AffineSum<mint>>(v);
 seg[i + 1] = seg[k + 1].copy(seg[s + 1], l, r);
 ```
 
@@ -31,8 +31,8 @@ seg[i + 1] = seg[k + 1].copy(seg[s + 1], l, r);
 
 | 関数 | 説明 | 計算量 |
 |---|---|---|
-| `PersistentLazySegTree(n, a = A())` | 要素数 `n`、すべて単位元で初期化 (単位元の部分木を共有する) | $O(\log n)$ |
-| `PersistentLazySegTree(v, a = A())` | `v` で初期化 | $O(n)$ |
+| `PersistentLazyFoldableArray(n, a = A())` | 要素数 `n`、すべて単位元で初期化 (単位元の部分木を共有する) | $O(\log n)$ |
+| `PersistentLazyFoldableArray(v, a = A())` | `v` で初期化 | $O(n)$ |
 | `size()` | 要素数 | $O(1)$ |
 | `get(k)` / `seg[k]` | `k` 番目の値 | $O(\log n)$ |
 | `set(k, x)` | `k` 番目を `x` にした新しい版を返す | $O(\log n)$ |
@@ -48,5 +48,5 @@ seg[i + 1] = seg[k + 1].copy(seg[s + 1], l, r);
 
 ## 関連
 
-- 過去の版が要らないなら [遅延伝搬セグメント木](lazy-segtree.hpp)
-- 1点更新だけなら [永続セグメント木](persistent-segtree.hpp)
+- 過去の版が要らないなら [遅延伝搬セグメント木](lazy-foldable-array.hpp)
+- 1点更新だけなら [永続セグメント木](persistent-foldable-array.hpp)

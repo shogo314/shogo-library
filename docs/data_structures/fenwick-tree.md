@@ -3,7 +3,7 @@ title: Fenwick Tree (Binary Indexed Tree)
 documentation_of: //src/data_structures/fenwick-tree.hpp
 ---
 
-1 点への作用と区間積を $O(\log n)$ で行うデータ構造です。[セグメント木](segtree.hpp) よりできることは少ないですが、コードが短く定数倍が軽いです。可換な [群](../algebra/group.hpp) を渡して使います。
+1 点への作用と区間積を $O(\log n)$ で行うデータ構造です。[セグメント木](foldable-array.hpp) よりできることは少ないですが、コードが短く定数倍が軽いです。可換な [群](../algebra/group.hpp) を渡して使います。
 
 ```cpp
 FenwickTree<group::Sum<long long>> ft(n);   // すべて 0
@@ -42,4 +42,4 @@ FenwickTree ft(v, Group([](int a, int b) { return a ^ b; }, 0, [](int a) { retur
 
 ## 関連
 
-- 区間への作用や非可換な演算が必要なら [セグメント木](segtree.hpp)、[遅延伝搬セグメント木](lazy-segtree.hpp)
+- 区間への作用や非可換な演算が必要なら [セグメント木](foldable-array.hpp)、[遅延伝搬セグメント木](lazy-foldable-array.hpp)

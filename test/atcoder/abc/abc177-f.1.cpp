@@ -4,7 +4,7 @@
 #include <iostream>
 #include <limits>
 
-#include "../../../src/data_structures/lazy-segtree.hpp"
+#include "../../../src/data_structures/lazy-foldable-array.hpp"
 
 // 区間 [l, r) の i 番目の要素を f + i にする
 struct UpdateAddIndexMin : monoid::Min<int> {
@@ -19,7 +19,7 @@ struct UpdateAddIndexMin : monoid::Min<int> {
 int main(void) {
     int h, w;
     std::cin >> h >> w;
-    LazySegTree<UpdateAddIndexMin> seg(std::vector<int>(w, 0));
+    LazyFoldableArray<UpdateAddIndexMin> seg(std::vector<int>(w, 0));
     for (int i = 0; i < h; i++) {
         int a, b;
         std::cin >> a >> b;

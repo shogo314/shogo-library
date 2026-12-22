@@ -5,6 +5,8 @@
 
 ドキュメント: <https://shogo314.com/shogo-library/>
 
+[配列と動的列の命名規則](.verify-helper/docs/index.md#配列と動的列の命名)
+
 ## ディレクトリ構成
 
 ライブラリ本体は `src/` 以下にあります。
@@ -14,7 +16,7 @@
 | `src/base/` | コンテスト用テンプレート (型の別名、マクロ、入出力、`chmin` などの汎用関数)。`all` で一括 include。提出サイズを抑えるため最小限にしている |
 | `src/utility/` | コンテナ・`vector` 用の関数、二分探索、座標圧縮、ビット演算、転倒数・部分配列和、型特性、`range`、`repr` (出力をそのままコンストラクタに使える文字列化)。必要なものだけ include する |
 | `src/algebra/` | モノイド・群・作用素付きモノイドの定義 |
-| `src/data_structures/` | セグメント木各種 (モノイドを渡して使う)、Fenwick Tree、Sparse Table・Disjoint Sparse Table、Union-Find (履歴の巻き戻しにも対応)、マージソートツリー、Li Chao Tree (x 座標を先読みしない動的版も)、双対セグメント木、Sliding Window Aggregation (キューと両端キュー、スライド最小値)、削除可能な優先度付きキュー、動的セグメント木 (要素数が大きいもの)、Wavelet Matrix、Cartesian 木、区間の最頻値、区間の最長増加部分列、区間ソートのできるセグメント木、FastSet (64 分木による整数の集合)、平衡二分木 (RBST: 列への挿入・削除・区間反転・split/merge)、永続データ構造 (セグメント木・遅延伝搬セグメント木・配列・Union-Find・スタック・キュー) など |
+| `src/data_structures/` | セグメント木各種 (モノイドを渡して使う)、Fenwick Tree、Sparse Table・Disjoint Sparse Table、Union-Find (履歴の巻き戻しにも対応)、マージソートツリー、Li Chao Tree (x 座標を先読みしない動的版も)、双対セグメント木、Sliding Window Aggregation (キューと両端キュー、スライド最小値)、削除可能な優先度付きキュー、動的セグメント木 (要素数が大きいもの)、Wavelet Matrix、Cartesian 木、区間の最頻値、区間の最長増加部分列、区間ソートのできるセグメント木、FastSet (64 分木による整数の集合)、区間集約付き動的列 (挿入・削除・区間反転・split/merge)、永続データ構造 (セグメント木・遅延伝搬セグメント木・配列・Union-Find・スタック・キュー) など |
 | `src/graph/` | グラフ (最短路、全点対間最短路)、文字列盤面のグリッドグラフ、木 (直径、根付き木の同型判定)、全方位木 DP、Functional Graph、強連結成分分解、閉路の検出と復元、最小全域木、彩色数、最大独立集合、三角形の列挙、補グラフの連結成分、lowlink (関節点・橋・二重辺連結成分・二重頂点連結成分・Block-Cut Tree)、2-SAT、最大流、最小費用流、二部マッチング、燃やす埋める (Project Selection)、HL 分解、重心分解、Auxiliary Tree (虚树)、支配木、割当問題 (ハンガリアン法) |
 | `src/math/` | modint、mod 演算 (冪乗・逆元・離散対数・平方根)、畳み込み、行列 (連立一次方程式・ランク・特性多項式・任意 mod の行列式)、F2 の行列 (mod 2 の連立一次方程式・逆行列・積)、形式的冪級数 (疎なものの演算も・合成と逆関数・Half-GCD による gcd と多項式を法とする逆元)、線形漸化式 (Bostan-Mori・Berlekamp-Massey)、ラグランジュ補間、Σ r^i f(i)、多点評価・多項式補間 (等比数列の点での chirp-z も)・標本点のずらし、多項式の根、組み合わせ、q 二項係数、分割数・ベルヌーイ数・スターリング数・ベル数・大きい n の階乗、中国剰余定理、素数 (素数判定・素因数分解・篩・原始根・mod p の k 乗根・テトレーション)、素数の個数・素数の和 (Lucy DP)・乗法的関数の和 (min_25 篩)、無限大を持つ整数 (`infint`)、floor sum、商の列挙、有理数、約数・倍数のゼータ変換とメビウス変換 (GCD・LCM 畳み込み)、ビット演算の畳み込み (AND・OR・XOR・部分集合畳み込み、集合冪級数の exp と log)、XOR 基底、ガウス整数と二平方和、Stern–Brocot 木と連分数 (区間で最も単純な分数・最良近似・分母に上限がある分数での二分探索) |
 | `src/string/` | Z-algorithm、KMP、Manacher、Lyndon 分解、ワイルドカードつきのパターンマッチング、Suffix Array と LCP 配列、ローリングハッシュ、Trie、Aho-Corasick、Suffix Automaton、回文木 (Eertree) |
@@ -29,7 +31,7 @@
 `src/` を include パスに追加して、必要なヘッダを include します。
 
 ```cpp
-#include "data_structures/segtree.hpp"
+#include "data_structures/foldable-array.hpp"
 #include "math/modint.hpp"
 ```
 
@@ -40,12 +42,12 @@ C++17 以上の GNU 拡張つき (`-std=gnu++17` など。AtCoder の GCC と同
 データ構造には `algebra/` のモノイドを渡します。ラムダ式から作ることもできます。
 
 ```cpp
-SegTree<monoid::Max<int>> seg(n);
-SegTree seg2(v, Monoid([](int a, int b) { return a + b; }, 0));
-LazySegTree<acted_monoid::AffineSum<mint>> lseg(v);
+FoldableArray<monoid::Max<int>> seg(n);
+FoldableArray seg2(v, Monoid([](int a, int b) { return a + b; }, 0));
+LazyFoldableArray<acted_monoid::AffineSum<mint>> lseg(v);
 ```
 
-よく使うものには `RMinQ<S>` (= `SegTree<monoid::Min<S>>`) や `RAddMinQ<S>` (= `LazySegTree<acted_monoid::AddMin<S>>`) などの別名があります。
+よく使うものには `RMinQ<S>` (= `FoldableArray<monoid::Min<S>>`) や `RAddMinQ<S>` (= `LazyFoldableArray<acted_monoid::AddMin<S>>`) などの別名があります。
 
 ```sh
 g++ -std=gnu++17 -I /path/to/shogo-library/src main.cpp

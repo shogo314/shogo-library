@@ -3,7 +3,7 @@
 #include <iostream>
 #include <vector>
 
-#include "../../../src/data_structures/lazy-segtree.hpp"
+#include "../../../src/data_structures/lazy-foldable-array.hpp"
 
 int main() {
     std::ios::sync_with_stdio(false);
@@ -12,7 +12,7 @@ int main() {
     std::cin >> n >> q;
     std::vector<long long> a(n);
     for (auto& x : a) std::cin >> x;
-    LazySegTree<acted_monoid::AddMin<long long>> seg(a);
+    LazyFoldableArray<acted_monoid::AddMin<long long>> seg(a);
     while (q--) {
         int t, l, r;
         std::cin >> t >> l >> r;

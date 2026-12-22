@@ -1,7 +1,7 @@
 #define PROBLEM "https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A"
 
-// acted-monoid.hpp の作用素付きモノイドを LazySegTree に乗せて、愚直な実装とランダムに比較する
-// LazySegTree の get / set / seg[k] / 1 点の apply / size / os << seg も確かめる
+// acted-monoid.hpp の作用素付きモノイドを LazyFoldableArray に乗せて、愚直な実装とランダムに比較する
+// LazyFoldableArray の get / set / seg[k] / 1 点の apply / size / os << seg も確かめる
 // 問題の入力は使わず、すべて一致したら Hello World を出力する
 
 #include "../../../src/algebra/acted-monoid.hpp"
@@ -15,7 +15,7 @@
 #include <vector>
 
 #include "../../../src/data_structures/imos.hpp"
-#include "../../../src/data_structures/lazy-segtree.hpp"
+#include "../../../src/data_structures/lazy-foldable-array.hpp"
 #include "../../../src/math/modint.hpp"
 
 using mint = static_modint<998244353>;
@@ -39,7 +39,7 @@ void test_lazy(GenV gen_v, GenF gen_f, ToS to_s, Fold fold, Act act, Eq eq, std:
         for (auto& x : a) x = gen_v();
         std::vector<S> init(n);
         for (int i = 0; i < n; i++) init[i] = to_s(a[i], i);
-        LazySegTree<A> seg(init);
+        LazyFoldableArray<A> seg(init);
         check(seg.size() == n, name);
         for (int q = 0; q < 60 && ok; q++) {
             int t = rng() % 6;
@@ -168,7 +168,7 @@ int main() {
             [&](const std::vector<long long>& a, int l, int r) { return P{min_fold(a, l, r), max_fold(a, l, r)}; },
             clamp_add_act, [](const P& x, const P& y) { return x == y; }, rng, "ClampAddMinMax");
         // apply に {} を含む波括弧で作用素を渡せる
-        LazySegTree<acted_monoid::ClampAddMin<long long>> seg(std::vector<long long>{3, 1, 4, 1, 5});
+        LazyFoldableArray<acted_monoid::ClampAddMin<long long>> seg(std::vector<long long>{3, 1, 4, 1, 5});
         seg.apply(0, 5, {{}, {}, 2});  // 加算
         seg.apply(0, 5, {4, {}});      // chmax
         seg.apply(1, 3, {{}, 5});      // chmin
@@ -197,7 +197,7 @@ int main() {
         using A = acted_monoid::AddMinWith<long long, int>;
         using P = std::pair<long long, int>;
         constexpr long long INF = std::numeric_limits<long long>::max();
-        LazySegTree<A> seg(std::vector<P>{{INF, 0}, {INF, 1}, {5, 2}});
+        LazyFoldableArray<A> seg(std::vector<P>{{INF, 0}, {INF, 1}, {5, 2}});
         check(seg.prod(0, 0) == P(INF, -1) && seg.prod(3, 3) == P(INF, -1), "AddMinWith 空区間");
         check(seg.prod(0, 2) == P(INF, 0) && seg.prod(1, 2) == P(INF, 1) && seg.all_prod() == P(5, 2), "AddMinWith 最大値の要素");
         seg.apply(2, 3, -3);
@@ -284,13 +284,13 @@ int main() {
         check(A::mapping(A::id(), A::S{10, 20, 30}) == A::S{10, 20, 30}, "Rearrange::id");
     }
 
-    // LazySegTree の出力
+    // LazyFoldableArray の出力
     {
-        LazySegTree<acted_monoid::AddMax<long long>> seg(std::vector<long long>{3, 1, 4});
+        LazyFoldableArray<acted_monoid::AddMax<long long>> seg(std::vector<long long>{3, 1, 4});
         seg.apply(0, 2, 10);
         std::ostringstream os;
         os << seg;
-        check(os.str() == "13 11 4", "LazySegTree <<");
+        check(os.str() == "13 11 4", "LazyFoldableArray <<");
     }
 
     if (ok) std::cout << "Hello World" << std::endl;

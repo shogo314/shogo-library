@@ -1,11 +1,11 @@
 #define PROBLEM "https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A"
 
-// PersistentLazySegTree を愚直な実装 (版ごとに配列を持つ) とランダムに比較する
+// PersistentLazyFoldableArray を愚直な実装 (版ごとに配列を持つ) とランダムに比較する
 // 古い版から更新しても、ほかの版が変わらないことを確かめる
 // 合成が可換でない作用 (アフィン変換) と、区間の位置を使う作用 (a_i に f * i を足す) を使う
 // 問題の入力は使わず、すべて一致したら Hello World を出力する
 
-#include "../../../src/data_structures/persistent-lazy-segtree.hpp"
+#include "../../../src/data_structures/persistent-lazy-foldable-array.hpp"
 
 #include <iostream>
 #include <random>
@@ -77,7 +77,7 @@ int main() {
     bool ok = true;
 
     // アフィン変換と区間和
-    using Seg = PersistentLazySegTree<acted_monoid::AffineSum<mint>>;
+    using Seg = PersistentLazyFoldableArray<acted_monoid::AffineSum<mint>>;
     for (int rep = 0; rep < 1500 && ok; rep++) {
         int n = rng() % 12 + 1;
         std::vector<mint> v(n);
@@ -103,7 +103,7 @@ int main() {
         int n = rng() % 12 + 1;
         std::vector<long long> v(n);
         for (auto& x : v) x = rng() % 10;
-        PersistentLazySegTree seg(v, am);
+        PersistentLazyFoldableArray seg(v, am);
         ok &= random_test(
             rng, n, seg, v, [&]() { return static_cast<long long>(rng() % 10); },
             [&]() { return static_cast<long long>(rng() % 5); },
@@ -115,7 +115,7 @@ int main() {
         int n = rng() % 12 + 1;
         std::vector<long long> v(n);
         for (auto& x : v) x = rng() % 5;
-        PersistentLazySegTree<acted_monoid::AddSum<long long>> seg(v);
+        PersistentLazyFoldableArray<acted_monoid::AddSum<long long>> seg(v);
         int l0 = rng() % (n + 1), r0 = rng() % (n + 1);
         if (l0 > r0) std::swap(l0, r0);
         long long f = rng() % 3;
@@ -144,7 +144,7 @@ int main() {
 
     // 要素数が大きくても単位元の木は O(log n) で作れる
     {
-        PersistentLazySegTree<acted_monoid::AddSum<long long>> big(1000000000);
+        PersistentLazyFoldableArray<acted_monoid::AddSum<long long>> big(1000000000);
         auto b1 = big.apply(0, 1000000000, 1);
         auto b2 = b1.copy(big, 10, 999999990);
         if (big.all_prod() != 0 || b1.all_prod() != 1000000000 || b2.all_prod() != 20 || b2.prod(5, 15) != 5) ok = false;

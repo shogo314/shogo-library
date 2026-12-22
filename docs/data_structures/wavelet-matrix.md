@@ -54,4 +54,4 @@ $n$ を要素数、$\sigma$ を値の種類数とします。
 
 - 列を更新したいなら [2次元セグメント木](segtree-2d.hpp) (更新する点を先読みする)
 - 区間内の値の範囲の積 (和以外の群) なら [マージソートツリー](merge-sort-tree.hpp) ($O(\log^2 n)$)
-- 過去の版を使う問題なら [永続セグメント木](persistent-segtree.hpp)
+- 過去の版を使う問題なら [永続セグメント木](persistent-foldable-array.hpp)

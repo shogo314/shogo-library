@@ -4,13 +4,13 @@
 #include <iostream>
 #include <limits>
 
-#include "../../../src/data_structures/lazy-segtree.hpp"
+#include "../../../src/data_structures/lazy-foldable-array.hpp"
 
 int main(void) {
     int h, w;
     std::cin >> h >> w;
     int id = std::numeric_limits<int>::max();
-    LazySegTree seg(std::vector<int>(w, 0), ActedMonoid([](int a, int b) { return std::min(a, b); }, id, [&](int f, int x, int l, int) { return f == id ? x : f + l; }, [&](int f, int g) { return f == id ? g : f; }, id));
+    LazyFoldableArray seg(std::vector<int>(w, 0), ActedMonoid([](int a, int b) { return std::min(a, b); }, id, [&](int f, int x, int l, int) { return f == id ? x : f + l; }, [&](int f, int g) { return f == id ? g : f; }, id));
     for (int i = 0; i < h; i++) {
         int a, b;
         std::cin >> a >> b;

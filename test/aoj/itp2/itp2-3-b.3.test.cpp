@@ -3,7 +3,7 @@
 #include <iostream>
 #include <vector>
 
-#include "../../../src/data_structures/segtree.hpp"
+#include "../../../src/data_structures/foldable-array.hpp"
 
 // 最小値・最大値とその位置を持つ。値は位置の要素と一致するはず
 int main() {
@@ -15,8 +15,8 @@ int main() {
     using MaxM = monoid::MaxWith<long long>;
     std::vector<MinM::S> init(n);
     for (int i = 0; i < n; i++) init[i] = {a[i], i};
-    SegTree<MinM> seg_min(init);
-    SegTree<MaxM> seg_max(init);
+    FoldableArray<MinM> seg_min(init);
+    FoldableArray<MaxM> seg_max(init);
     int q;
     std::cin >> q;
     while (q--) {

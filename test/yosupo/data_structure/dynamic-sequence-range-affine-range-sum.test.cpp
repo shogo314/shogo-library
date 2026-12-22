@@ -4,7 +4,7 @@
 #include <vector>
 
 #include "../../../src/algebra/acted-monoid.hpp"
-#include "../../../src/data_structures/rbst.hpp"
+#include "../../../src/data_structures/foldable-dynamic-sequence.hpp"
 #include "../../../src/math/modint.hpp"
 
 int main() {
@@ -15,7 +15,7 @@ int main() {
     std::cin >> n >> q;
     std::vector<mint> a(n);
     for (auto& x : a) std::cin >> x;
-    RBST<acted_monoid::AffineSum<mint>> t(a);
+    FoldableDynamicSequence<acted_monoid::AffineSum<mint>> t(a);
     while (q--) {
         int type;
         std::cin >> type;

@@ -1,11 +1,11 @@
 #define PROBLEM "https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A"
 
-// DynamicLazySegTree を愚直な実装とランダムに比較する
+// SparseLazyFoldableArray を愚直な実装とランダムに比較する
 // 合成が可換でない作用 (アフィン変換) と、区間の位置を使う作用 (a_i に f * i を足す) を使い、
 // 要素数が int に収まらないほど大きい場合も確かめる
 // 問題の入力は使わず、すべて一致したら Hello World を出力する
 
-#include "../../../src/data_structures/dynamic-lazy-segtree.hpp"
+#include "../../../src/data_structures/sparse-lazy-foldable-array.hpp"
 
 #include <algorithm>
 #include <array>
@@ -30,7 +30,7 @@ int main() {
     bool ok = true;
 
     // 要素数が小さい場合: アフィン変換と区間和を、すべての操作で愚直な配列と比べる
-    using Seg = DynamicLazySegTree<acted_monoid::AffineSum<mint>>;
+    using Seg = SparseLazyFoldableArray<acted_monoid::AffineSum<mint>>;
     for (int rep = 0; rep < 2000 && ok; rep++) {
         int n = rng() % 12 + 1;
         Seg seg;
@@ -102,7 +102,7 @@ int main() {
         [](mint f, mint g) { return f + g; }, mint(0));
     for (int rep = 0; rep < 300 && ok; rep++) {
         long long n = rep % 2 ? static_cast<long long>(rng() % 1000000000000000000ULL) + 1 : 1000000000000000000LL;
-        DynamicLazySegTree seg(n, am);
+        SparseLazyFoldableArray seg(n, am);
         std::vector<std::array<long long, 3>> ops;  // l, r, f
         auto naive_prod = [&](long long l, long long r) {
             mint s = 0;
@@ -137,7 +137,7 @@ int main() {
     // 要素数が大きい場合の max_right / min_left: 区間加算と区間和 (加える値は 0 以上なので和は単調)
     for (int rep = 0; rep < 300 && ok; rep++) {
         long long n = 1000000000000000000LL;
-        DynamicLazySegTree<acted_monoid::AddSum<long long>> seg(n);
+        SparseLazyFoldableArray<acted_monoid::AddSum<long long>> seg(n);
         // 区間に 1 を足すと和がすぐ大きくなるので、短い区間だけに足す
         std::vector<std::array<long long, 3>> ops;
         for (int t = 0; t < 10; t++) {
@@ -177,7 +177,7 @@ int main() {
 
     // 要素数 0
     {
-        DynamicLazySegTree<acted_monoid::AddSum<long long>> empty;
+        SparseLazyFoldableArray<acted_monoid::AddSum<long long>> empty;
         if (empty.size() != 0 || empty.prod(0, 0) != 0 || empty.all_prod() != 0) ok = false;
         if (empty.max_right(0, [](long long) { return true; }) != 0 || empty.min_left(0, [](long long) { return true; }) != 0) ok = false;
     }

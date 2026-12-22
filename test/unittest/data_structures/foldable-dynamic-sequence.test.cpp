@@ -1,10 +1,10 @@
 #define PROBLEM "https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A"
 
-// RBST を std::vector による愚直な実装とランダムな操作列で比べる
+// FoldableDynamicSequence を std::vector による愚直な実装とランダムな操作列で比べる
 // 積の順序が効く (可換でない) モノイドも乗せて、区間反転で逆順の積が正しく保たれるかを確かめる
 // 問題の入力は使わず、すべて一致したら Hello World を出力する
 
-#include "../../../src/data_structures/rbst.hpp"
+#include "../../../src/data_structures/foldable-dynamic-sequence.hpp"
 
 #include <algorithm>
 #include <iostream>
@@ -20,7 +20,7 @@
 using mint = static_modint<998244353>;
 
 // グローバル変数の木 (プログラムの終了時のデストラクタで、頂点の配列が先に破棄されていないことを確かめる)
-RBST<acted_monoid::AddSum<long long>> global_tree;
+FoldableDynamicSequence<acted_monoid::AddSum<long long>> global_tree;
 
 bool ok = true;
 void check(bool cond, const char* what) {
@@ -42,7 +42,7 @@ void test_random(GenS gen_s, GenF gen_f, Act act, std::mt19937_64& rng, const ch
         int n = rng() % 12;
         std::vector<S> a(n);
         for (auto& x : a) x = gen_s();
-        RBST<M> t(a);
+        FoldableDynamicSequence<M> t(a);
         for (int q = 0; q < 200 && ok; q++) {
             long long sz = a.size();
             long long l = rng() % (sz + 1), r = rng() % (sz + 1);
@@ -73,13 +73,13 @@ void test_random(GenS gen_s, GenF gen_f, Act act, std::mt19937_64& rng, const ch
                 t.reverse(l, r);
                 std::reverse(a.begin() + l, a.begin() + r);
             } else if (type == 5) {
-                if constexpr (RBST<M>::acted) {
+                if constexpr (FoldableDynamicSequence<M>::acted) {
                     auto f = gen_f();
                     t.apply(l, r, f);
                     for (long long i = l; i < r; i++) a[i] = act(f, a[i]);
                 }
             } else if (type == 6 && sz > 0) {
-                if constexpr (RBST<M>::acted) {
+                if constexpr (FoldableDynamicSequence<M>::acted) {
                     long long k = rng() % sz;
                     auto f = gen_f();
                     t.apply(k, f);
@@ -88,7 +88,7 @@ void test_random(GenS gen_s, GenF gen_f, Act act, std::mt19937_64& rng, const ch
             } else if (type == 7) {
                 // 切り取った後ろ側を操作してからつなげ直す
                 long long k = rng() % (sz + 1);
-                RBST<M> u = t.split(k);
+                FoldableDynamicSequence<M> u = t.split(k);
                 check(t.size() == k && u.size() == sz - k, name);
                 check(t.all_prod() == fold(a, 0, k) && u.all_prod() == fold(a, k, sz), name);
                 if (u.size() >= 2) {
@@ -99,7 +99,7 @@ void test_random(GenS gen_s, GenF gen_f, Act act, std::mt19937_64& rng, const ch
                 check(u.empty(), name);
             } else if (type == 8) {
                 // 複製を変えても元は変わらない
-                RBST<M> c = t;
+                FoldableDynamicSequence<M> c = t;
                 if (c.size() > 0) c.set(0, gen_s());
                 c.push_back(gen_s());
                 check(c.size() == sz + 1, name);
@@ -164,7 +164,7 @@ int main() {
         int n = rng() % 15;
         std::vector<long long> a(n);
         for (auto& x : a) x = rng() % 5;
-        RBST<acted_monoid::AddSum<long long>> t(a);
+        FoldableDynamicSequence<acted_monoid::AddSum<long long>> t(a);
         t.reverse(0, n);
         std::reverse(a.begin(), a.end());
         for (int q = 0; q < 30; q++) {
@@ -182,16 +182,16 @@ int main() {
 
     // 長さ n で作る、出力、大きい列での速さの目安
     {
-        RBST<monoid::Max<int>> t(3);
+        FoldableDynamicSequence<monoid::Max<int>> t(3);
         std::ostringstream os;
         os << t;
-        check(t.size() == 3 && t.get(1) == monoid::Max<int>::e(), "RBST(n)");
-        RBST<acted_monoid::AddSum<long long>> u(std::vector<long long>{1, 2, 3});
+        check(t.size() == 3 && t.get(1) == monoid::Max<int>::e(), "FoldableDynamicSequence(n)");
+        FoldableDynamicSequence<acted_monoid::AddSum<long long>> u(std::vector<long long>{1, 2, 3});
         u.reverse(0, 3);
         std::ostringstream os2;
         os2 << u;
         check(os2.str() == "3 2 1", "os <<");
-        RBST<acted_monoid::AddSum<long long>> big;
+        FoldableDynamicSequence<acted_monoid::AddSum<long long>> big;
         for (int i = 0; i < 200000; i++) big.insert(rng() % (big.size() + 1), i);
         for (int i = 0; i < 200000; i++) big.reverse(rng() % 1000, 100000 + rng() % 100000);
         check(big.all_prod() == 199999LL * 200000 / 2, "大きい列");

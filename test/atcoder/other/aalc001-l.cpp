@@ -4,7 +4,7 @@
 #include <iostream>
 #include <vector>
 
-#include "../../../src/data_structures/lazy-segtree.hpp"
+#include "../../../src/data_structures/lazy-foldable-array.hpp"
 
 int main(void) {
     int n, q;
@@ -20,7 +20,7 @@ int main(void) {
             init[i][j] = M::S(x);
         }
     }
-    LazySegTree<A> seg(init);
+    LazyFoldableArray<A> seg(init);
     while (q--) {
         int t;
         std::cin >> t;

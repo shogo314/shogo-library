@@ -3,7 +3,7 @@
 #include <iostream>
 #include <vector>
 
-#include "../../src/data_structures/segtree.hpp"
+#include "../../src/data_structures/foldable-array.hpp"
 
 // 左端 l を固定し、gcd が 1 になる最小の右端を max_right で求める
 int main() {

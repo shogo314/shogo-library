@@ -5,7 +5,7 @@ documentation_of: //src/data_structures/dual-segtree.hpp
 
 作用素付きモノイド ([algebra/acted-monoid.hpp](../algebra/acted-monoid.hpp)) を渡して使う双対セグメント木です。区間作用・1点取得を $O(\log n)$ で行います。
 
-[遅延伝搬セグメント木](lazy-segtree.hpp) と同じ作用素付きモノイドを使えますが、区間積は求めないので、値のモノイドの演算 (`op`、`e`) は使いません。作用素は可換でなくてもよく、区間 chmin や区間代入、アフィン変換も扱えます。
+[遅延伝搬セグメント木](lazy-foldable-array.hpp) と同じ作用素付きモノイドを使えますが、区間積は求めないので、値のモノイドの演算 (`op`、`e`) は使いません。作用素は可換でなくてもよく、区間 chmin や区間代入、アフィン変換も扱えます。
 
 ```cpp
 DualSegTree<acted_monoid::AffineSum<mint>> seg(v);
@@ -56,6 +56,6 @@ seg.apply(l, r, "abc");  // [l, r) を "abc" にする
 
 ## 関連
 
-- 区間積も必要なら [遅延伝搬セグメント木](lazy-segtree.hpp)
+- 区間積も必要なら [遅延伝搬セグメント木](lazy-foldable-array.hpp)
 - 2次元なら [2次元双対セグメント木](dual-segtree-2d.hpp)
 - 作用素が逆元を持ち、`get` の添字がおおむね増えていくなら [imos 法](imos.hpp) の方が速い

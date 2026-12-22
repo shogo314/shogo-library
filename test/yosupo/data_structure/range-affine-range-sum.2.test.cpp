@@ -2,7 +2,7 @@
 
 #include <iostream>
 
-#include "../../../src/data_structures/lazy-segtree.hpp"
+#include "../../../src/data_structures/lazy-foldable-array.hpp"
 #include "../../../src/math/modint.hpp"
 
 int main(void) {
@@ -14,7 +14,7 @@ int main(void) {
     struct Affine {
         MI a, b;
     };
-    LazySegTree seg(a, ActedMonoid(std::plus<MI>{}, MI(0), [](const Affine& f, MI x, int sz) { return f.a * x + f.b * MI(sz); }, [](const Affine& f, const Affine& g) { return Affine{f.a * g.a, f.a * g.b + f.b}; }, Affine{1, 0}));
+    LazyFoldableArray seg(a, ActedMonoid(std::plus<MI>{}, MI(0), [](const Affine& f, MI x, int sz) { return f.a * x + f.b * MI(sz); }, [](const Affine& f, const Affine& g) { return Affine{f.a * g.a, f.a * g.b + f.b}; }, Affine{1, 0}));
     while (q--) {
         int op;
         std::cin >> op;

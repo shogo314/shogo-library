@@ -7,7 +7,7 @@
 #include <vector>
 
 #include "../../../src/algebra/monoid.hpp"
-#include "../../../src/data_structures/segtree.hpp"
+#include "../../../src/data_structures/foldable-array.hpp"
 #include "../../../src/graph/heavy-light-decomposition.hpp"
 #include "../../../src/graph/tree.hpp"
 #include "../../../src/math/modint.hpp"
@@ -29,8 +29,8 @@ int main() {
     for (int v = 0; v < n; v++) init[hld.index(v)] = f[v];
     // forward は index の昇順に適用し、backward は降順に適用する
     // Composite の積は f∘g (右の関数を先に適用する) なので、降順に適用するのは Composite そのもの
-    SegTree<monoid::Reverse<monoid::Composite<mint>>> forward(init);
-    SegTree<monoid::Composite<mint>> backward(init);
+    FoldableArray<monoid::Reverse<monoid::Composite<mint>>> forward(init);
+    FoldableArray<monoid::Composite<mint>> backward(init);
     while (q--) {
         int t;
         std::cin >> t;

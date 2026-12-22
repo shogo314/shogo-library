@@ -28,4 +28,4 @@ auto f = functions.prod(l, r);  // 左からの順序を保って合成
 ## 関連
 
 - 冪等な演算に限定するなら [Sparse Table](sparse-table.hpp)
-- 値の更新が必要なら [セグメント木](segtree.hpp)
+- 値の更新が必要なら [セグメント木](foldable-array.hpp)

@@ -3,7 +3,7 @@
 #include <iostream>
 #include <vector>
 
-#include "../../src/data_structures/segtree.hpp"
+#include "../../src/data_structures/foldable-array.hpp"
 #include "../../src/graph/tree.hpp"
 
 int main() {
@@ -21,7 +21,7 @@ int main() {
     for (int i = 0; i < n; i++) pos[rooted.preorder()[i]] = i;
     std::vector<int> v(n);
     for (int i = 0; i < n; i++) v[pos[i]] = c[i];
-    SegTree<monoid::Xor<int>> seg(v);
+    FoldableArray<monoid::Xor<int>> seg(v);
     while (q--) {
         int t, x, y;
         std::cin >> t >> x >> y;

@@ -1,10 +1,10 @@
 #define PROBLEM "https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A"
 
-// DynamicSegTree を愚直な実装とランダムに比較する
+// SparseFoldableArray を愚直な実装とランダムに比較する
 // 可換でないモノイド (1次関数の合成) を使い、要素数が大きい場合も確かめる
 // 問題の入力は使わず、すべて一致したら Hello World を出力する
 
-#include "../../../src/data_structures/dynamic-segtree.hpp"
+#include "../../../src/data_structures/sparse-foldable-array.hpp"
 
 #include <iostream>
 #include <map>
@@ -25,8 +25,8 @@ int main() {
     // 要素数が小さい場合: すべての操作を愚直な配列と比べる
     for (int rep = 0; rep < 2000 && ok; rep++) {
         int n = rng() % 12 + 1;
-        DynamicSegTree<M> seg;
-        seg = DynamicSegTree<M>(n);
+        SparseFoldableArray<M> seg;
+        seg = SparseFoldableArray<M>(n);
         std::vector<S> v(n);
         auto naive_prod = [&](int l, int r) {
             S res;
@@ -87,7 +87,7 @@ int main() {
     // 要素数が大きい場合: 値を持つ位置だけを map で持って比べる (和のモノイド)
     for (int rep = 0; rep < 300 && ok; rep++) {
         long long n = rep % 2 ? static_cast<long long>(rng() % 1000000000000000000ULL) + 1 : 1000000000000000000LL;
-        DynamicSegTree seg(n, Monoid([](long long a, long long b) { return a + b; }, 0LL));
+        SparseFoldableArray seg(n, Monoid([](long long a, long long b) { return a + b; }, 0LL));
         std::map<long long, long long> v;
         auto random_pos = [&]() { return static_cast<long long>(rng() % n); };
         auto naive_prod = [&](long long l, long long r) {
@@ -139,7 +139,7 @@ int main() {
 
     // 要素数 0
     {
-        DynamicSegTree<monoid::Sum<int>> empty;
+        SparseFoldableArray<monoid::Sum<int>> empty;
         if (empty.size() != 0 || empty.prod(0, 0) != 0 || empty.all_prod() != 0) ok = false;
         if (empty.max_right(0, [](int) { return true; }) != 0 || empty.min_left(0, [](int) { return true; }) != 0) ok = false;
     }

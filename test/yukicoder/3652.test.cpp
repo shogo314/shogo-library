@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 
-#include "../../src/data_structures/segtree.hpp"
+#include "../../src/data_structures/foldable-array.hpp"
 
 int main() {
     std::ios::sync_with_stdio(false);
@@ -15,7 +15,7 @@ int main() {
     std::cin >> s;
     using S = monoid::Parenthesis::S;
     std::vector<S> v(s.begin(), s.end());
-    SegTree<monoid::Parenthesis> seg(v);
+    FoldableArray<monoid::Parenthesis> seg(v);
     while (q--) {
         int type, a, b;
         std::cin >> type >> a >> b;

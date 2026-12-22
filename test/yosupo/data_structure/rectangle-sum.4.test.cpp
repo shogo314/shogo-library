@@ -5,7 +5,7 @@
 #include <iostream>
 #include <vector>
 
-#include "../../../src/data_structures/persistent-segtree.hpp"
+#include "../../../src/data_structures/persistent-foldable-array.hpp"
 
 int main() {
     int N, Q;
@@ -24,8 +24,8 @@ int main() {
     ys.erase(std::unique(ys.begin(), ys.end()), ys.end());
     auto y_index = [&](int y) { return static_cast<int>(std::lower_bound(ys.begin(), ys.end(), y) - ys.begin()); };
     // seg[i] は x 座標の小さい方から i 個の点を、y 座標の位置に足した版
-    std::vector<PersistentSegTree<monoid::Sum<long long>>> seg(N + 1);
-    seg[0] = PersistentSegTree<monoid::Sum<long long>>(ys.size());
+    std::vector<PersistentFoldableArray<monoid::Sum<long long>>> seg(N + 1);
+    seg[0] = PersistentFoldableArray<monoid::Sum<long long>>(ys.size());
     for (int i = 0; i < N; i++) {
         seg[i + 1] = seg[i].apply(y_index(XYW[i][1]), XYW[i][2]);
     }

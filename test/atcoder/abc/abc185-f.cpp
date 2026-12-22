@@ -3,7 +3,7 @@
 
 #include <iostream>
 
-#include "../../../src/data_structures/segtree.hpp"
+#include "../../../src/data_structures/foldable-array.hpp"
 
 int main(void) {
     int N, Q;
@@ -12,7 +12,7 @@ int main(void) {
     for (int& a : A) {
         std::cin >> a;
     }
-    SegTree<monoid::Xor<int>> seg(A);
+    FoldableArray<monoid::Xor<int>> seg(A);
     while (Q--) {
         int T, X, Y;
         std::cin >> T >> X >> Y;

@@ -14,9 +14,9 @@
 #include <type_traits>
 #include <vector>
 
-#include "../../../src/data_structures/lazy-segtree.hpp"  // 別名がかぶらないこと
+#include "../../../src/data_structures/foldable-array.hpp"
+#include "../../../src/data_structures/lazy-foldable-array.hpp"  // 別名がかぶらないこと
 #include "../../../src/data_structures/segtree-beats.hpp"
-#include "../../../src/data_structures/segtree.hpp"
 #include "../../../src/geometry/vector.hpp"
 #include "../../../src/math/modint.hpp"
 

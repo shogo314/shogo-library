@@ -3,7 +3,7 @@
 #include <iostream>
 #include <utility>
 
-#include "../../../src/data_structures/lazy-segtree.hpp"
+#include "../../../src/data_structures/lazy-foldable-array.hpp"
 #include "../../../src/math/modint.hpp"
 
 int main(void) {
@@ -31,7 +31,7 @@ int main(void) {
             return {1, 0};
         };
     };
-    LazySegTree<RangeAffineRangeSum> seg(a);
+    LazyFoldableArray<RangeAffineRangeSum> seg(a);
     while (q--) {
         int op;
         std::cin >> op;

@@ -1,19 +1,19 @@
 ---
-title: 平衡二分木 (RBST)
-documentation_of: //src/data_structures/rbst.hpp
+title: 区間集約付き動的列
+documentation_of: //src/data_structures/foldable-dynamic-sequence.hpp
 ---
 
-位置で扱う列を、平衡二分木 (RBST、randomized binary search tree) で持ちます。セグメント木と違って、途中への挿入・削除、区間の反転、列の切り分けとつなぎ合わせ (split・merge) ができます。[モノイド](../algebra/monoid.hpp) か [作用素付きモノイド](../algebra/acted-monoid.hpp) を乗せて、区間積や区間作用も求められます。どの操作も期待 $O(\log n)$ です。
+位置で扱う列を、ランダム化二分探索木 (RBST) で持ちます。セグメント木と違って、途中への挿入・削除、区間の反転、列の切り分けとつなぎ合わせ (split・merge) ができます。[モノイド](../algebra/monoid.hpp) か [作用素付きモノイド](../algebra/acted-monoid.hpp) を乗せて、区間積や区間作用も求められます。どの操作も期待 $O(\log n)$ です。
 
 ```cpp
-RBST<acted_monoid::AffineSum<mint>> t(v);  // 区間アフィン変換・区間和
+FoldableDynamicSequence<acted_monoid::AffineSum<mint>> t(v);  // 区間アフィン変換・区間和
 t.insert(2, x);                            // 2 番目の前に x を挿入
 t.erase(0);                                // 0 番目を削除
 t.reverse(1, 4);                           // [1, 4) を反転
 t.apply(0, 3, Affine<mint>{b, c});         // [0, 3) の各値を b * x + c に
 mint s = t.prod(1, 3);                     // [1, 3) の和
 
-RBST<monoid::Max<long long>> u(w);  // 作用なし (区間作用以外は使える)
+FoldableDynamicSequence<monoid::Max<long long>> u(w);  // 作用なし (区間作用以外は使える)
 auto back = u.split(5);             // u は先頭 5 個、back は残り
 back.reverse(0, back.size());
 u.merge(std::move(back));           // 後ろ側を反転してつなぎ直す
@@ -28,7 +28,7 @@ u.merge(std::move(back));           // 後ろ側を反転してつなぎ直す
 
 ```cpp
 int a[] = {1, 2, 3};
-RBST t(a, monoid::Sum<long long>{});
+FoldableDynamicSequence t(a, monoid::Sum<long long>{});
 ```
 
 ## メンバ関数
@@ -37,9 +37,9 @@ RBST t(a, monoid::Sum<long long>{});
 
 | 関数 | 説明 | 計算量 |
 |---|---|---|
-| `RBST(m = M())` | 空の列 | $O(1)$ |
-| `RBST(n, m = M())` | 長さ `n` で、すべて単位元の列 | $O(n)$ |
-| `RBST(v, m = M())` | `std::vector` `v` の列 | $O(n)$ |
+| `FoldableDynamicSequence(m = M())` | 空の列 | $O(1)$ |
+| `FoldableDynamicSequence(n, m = M())` | 長さ `n` で、すべて単位元の列 | $O(n)$ |
+| `FoldableDynamicSequence(v, m = M())` | `std::vector` `v` の列 | $O(n)$ |
 | `size()` / `empty()` | 長さ / 空か | $O(1)$ |
 | `get(k)` / `t[k]` | `k` 番目の値 (`t[k] = x` で代入もできる) | 期待 $O(\log n)$ |
 | `set(k, x)` | `k` 番目の値を `x` にする | 期待 $O(\log n)$ |
@@ -62,5 +62,5 @@ RBST t(a, monoid::Sum<long long>{});
 
 ## 関連
 
-- 挿入・削除・反転が要らなければ [セグメント木](segtree.hpp) や [遅延伝搬セグメント木](lazy-segtree.hpp) のほうが速い
+- 挿入・削除・反転が要らなければ [セグメント木](foldable-array.hpp) や [遅延伝搬セグメント木](lazy-foldable-array.hpp) のほうが速い
 - 値の順に並べた集合で k 番目を求めるなら、座標圧縮して [Fenwick Tree](fenwick-tree.hpp) の二分探索を使う

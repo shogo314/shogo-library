@@ -2,7 +2,7 @@
 
 #include <iostream>
 
-#include "../../../src/data_structures/segtree.hpp"
+#include "../../../src/data_structures/foldable-array.hpp"
 #include "../../../src/graph/tree.hpp"
 
 int main(void) {
@@ -13,7 +13,7 @@ int main(void) {
     std::vector<int> par(n - 1);
     for (int i = 0; i < n - 1; i++) std::cin >> par[i];
     RootedTree tree(par, 0);
-    SegTree<monoid::Min<long long>> et_depth(tree.euler_tour().size());
+    FoldableArray<monoid::Min<long long>> et_depth(tree.euler_tour().size());
     std::vector<int> pre_idx(n);
     for (int i = 0; i < static_cast<int>(tree.euler_tour().size()); i++) {
         auto [u, cnt] = tree.euler_tour()[i];

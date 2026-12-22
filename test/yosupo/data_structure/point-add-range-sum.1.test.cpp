@@ -3,7 +3,7 @@
 #include <iostream>
 #include <vector>
 
-#include "../../../src/data_structures/lazy-segtree.hpp"
+#include "../../../src/data_structures/lazy-foldable-array.hpp"
 
 // 遅延伝搬セグメント木の 1 点への作用 apply(k, f) で点加算する
 int main() {
@@ -11,7 +11,7 @@ int main() {
     std::cin >> n >> q;
     std::vector<long long> a(n);
     for (auto& x : a) std::cin >> x;
-    LazySegTree<acted_monoid::AddSum<long long>> seg(a);
+    LazyFoldableArray<acted_monoid::AddSum<long long>> seg(a);
     while (q--) {
         int t;
         std::cin >> t;

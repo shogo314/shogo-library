@@ -4,7 +4,7 @@
 #include <iostream>
 #include <vector>
 
-#include "../../../src/data_structures/lazy-segtree.hpp"
+#include "../../../src/data_structures/lazy-foldable-array.hpp"
 #include "../../../src/math/modint.hpp"
 
 int main() {
@@ -19,7 +19,7 @@ int main() {
     for (auto& x : b) std::cin >> x;
     std::vector<A::S> values;
     for (long long i = 0; i < n; ++i) values.emplace_back(a[i], b[i]);
-    LazySegTree<A> seg(values);
+    LazyFoldableArray<A> seg(values);
     while (q--) {
         int type;
         long long l, r;

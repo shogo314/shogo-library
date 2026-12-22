@@ -24,4 +24,4 @@ x の小さい順に走査し、y 方向の各区間を何枚の長方形が覆�
 
 - 長方形の型と包含判定は [軸に平行な長方形](rectangle.hpp)
 - 長方形の重なりの枚数の最大値は [2 次元のいもす法](../data_structures/imos-2d.hpp)
-- 区間加算・区間最小値とその個数の遅延セグメント木でも同じことができる ([遅延伝搬セグメント木](../data_structures/lazy-segtree.hpp) と `acted_monoid::AddMinCount`)
+- 区間加算・区間最小値とその個数の遅延セグメント木でも同じことができる ([遅延伝搬セグメント木](../data_structures/lazy-foldable-array.hpp) と `acted_monoid::AddMinCount`)

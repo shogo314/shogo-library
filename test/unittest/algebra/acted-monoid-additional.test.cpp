@@ -7,8 +7,8 @@
 #include <vector>
 
 #include "../../../src/algebra/acted-monoid.hpp"
-#include "../../../src/data_structures/dynamic-lazy-segtree.hpp"
-#include "../../../src/data_structures/lazy-segtree.hpp"
+#include "../../../src/data_structures/lazy-foldable-array.hpp"
+#include "../../../src/data_structures/sparse-lazy-foldable-array.hpp"
 #include "../../../src/math/modint.hpp"
 
 std::mt19937_64 rng(314159);
@@ -23,8 +23,8 @@ void test_affine() {
         std::vector<T> a(n);
         std::vector<long long> integer(n);
         for (long long i = 0; i < n; ++i) a[i] = T(integer[i] = small());
-        LazySegTree<A> powers(a);
-        LazySegTree<M> extrema(integer);
+        LazyFoldableArray<A> powers(a);
+        LazyFoldableArray<M> extrema(integer);
         for (int step = 0; step < 120; ++step) {
             long long l = rng() % (n + 1), r = rng() % (n + 1);
             if (l > r) std::swap(l, r);
@@ -78,7 +78,7 @@ void test_gcd() {
         long long n = rng() % 30 + 1;
         std::vector<long long> a(n);
         for (auto& x : a) x = small();
-        LazySegTree<A> seg(a);
+        LazyFoldableArray<A> seg(a);
         for (int step = 0; step < 150; ++step) {
             long long l = rng() % (n + 1), r = rng() % (n + 1);
             if (l > r) std::swap(l, r);
@@ -116,7 +116,7 @@ void test_product() {
         long long n = rng() % 25;
         std::vector<std::array<T, 2>> a(n);
         for (auto& x : a) x = {T(small()), T(small())};
-        LazySegTree<A> seg(a);
+        LazyFoldableArray<A> seg(a);
         for (int step = 0; step < 150; ++step) {
             long long l = rng() % (n + 1), r = rng() % (n + 1);
             if (l > r) std::swap(l, r);
@@ -153,7 +153,7 @@ void test_polynomial() {
         long long n = rng() % 20 + 1;
         std::vector<T> a(n);
         for (auto& x : a) x = T(small());
-        LazySegTree<A> seg(a);
+        LazyFoldableArray<A> seg(a);
         for (int step = 0; step < 80; ++step) {
             long long l = rng() % (n + 1), r = rng() % (n + 1);
             if (l > r) std::swap(l, r);
@@ -197,7 +197,7 @@ void test_large_polynomial() {
         }
         assert(A::mapping(f, T(0), n - width, n) == expected);
     }
-    DynamicLazySegTree<A> seg(1000000000000LL);
+    SparseLazyFoldableArray<A> seg(1000000000000LL);
     seg.apply(0, 1000000000000LL, f);
     const long long l = 999999999990LL, r = 999999999999LL;
     assert(seg.prod(l, r) == A::mapping(f, T(0), l, r));

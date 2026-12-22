@@ -244,7 +244,7 @@ struct Lcm {
  * 要素 f は f[x] が x の行き先を表す std::array<int, N>。全単射でなくてよい
  * op(f, g) = f∘g (g を先に適用する)。区間 [l, r) の積は f_l(...f_{r-1}(x)) を表す
  * 左から順に適用したい場合は monoid::Reverse<monoid::Mapping<N>> を使う
- * 例: SegTree<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});
+ * 例: FoldableArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});
  * swap(i, j) で i と j を入れ替える写像を作れる
  *
  * @tparam N 写像の定義域・値域の大きさ
@@ -535,7 +535,7 @@ struct MaxSubarraySum {
 /**
  * @brief 積の順序を逆にしたモノイド op(a, b) = M::op(b, a)
  *
- * 例: SegTree<monoid::Reverse<monoid::Composite<mint>>> seg(v); の区間 [l, r) の積は f_{r-1}(...f_l(x))
+ * 例: FoldableArray<monoid::Reverse<monoid::Composite<mint>>> seg(v); の区間 [l, r) の積は f_{r-1}(...f_l(x))
  *
  * @tparam M もとのモノイド
  */
@@ -555,7 +555,7 @@ struct Reverse {
  * @brief 関数オブジェクトと単位元から実行時に作るモノイド
  * ラムダ式を使える
  *
- * 例: SegTree seg(v, Monoid([](int a, int b) { return std::max(a, b); }, -1));
+ * 例: FoldableArray seg(v, Monoid([](int a, int b) { return std::max(a, b); }, -1));
  *
  * @tparam T 要素の型
  * @tparam Op 積の関数オブジェクトの型

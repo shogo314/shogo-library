@@ -3,7 +3,7 @@
 
 #include <iostream>
 
-#include "../../../src/data_structures/segtree.hpp"
+#include "../../../src/data_structures/foldable-array.hpp"
 #include "../../../src/string/rolling-hash.hpp"
 
 RollingHash rh;
@@ -22,7 +22,7 @@ int main() {
     for (char c : S) {
         init.emplace_back(rh, c);
     }
-    SegTree<RHMonoid> seg(init);
+    FoldableArray<RHMonoid> seg(init);
     while (Q--) {
         int q;
         std::cin >> q;

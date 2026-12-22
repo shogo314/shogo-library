@@ -4,7 +4,7 @@
 #include <vector>
 
 #include "../../../src/algebra/monoid.hpp"
-#include "../../../src/data_structures/rbst.hpp"
+#include "../../../src/data_structures/foldable-dynamic-sequence.hpp"
 
 int main() {
     std::cin.tie(nullptr);
@@ -13,7 +13,7 @@ int main() {
     std::cin >> n >> q;
     std::vector<long long> a(n);
     for (auto& x : a) std::cin >> x;
-    RBST<monoid::Sum<long long>> t(a);
+    FoldableDynamicSequence<monoid::Sum<long long>> t(a);
     while (q--) {
         int type;
         long long l, r;

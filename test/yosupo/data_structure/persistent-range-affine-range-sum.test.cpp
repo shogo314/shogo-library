@@ -3,11 +3,11 @@
 #include <iostream>
 #include <vector>
 
-#include "../../../src/data_structures/persistent-lazy-segtree.hpp"
+#include "../../../src/data_structures/persistent-lazy-foldable-array.hpp"
 #include "../../../src/math/modint.hpp"
 
 using mint = modint998244353;
-using Seg = PersistentLazySegTree<acted_monoid::AffineSum<mint>>;
+using Seg = PersistentLazyFoldableArray<acted_monoid::AffineSum<mint>>;
 
 int main() {
     int n, q;

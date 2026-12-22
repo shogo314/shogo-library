@@ -146,7 +146,7 @@ class SegTreeBeats {
      * @brief 指定された要素への参照を返す
      *
      * @param k
-     * @return SegTreeReference 要素への参照 代入されるとset()が呼ばれる
+     * @return FoldableArrayReference 要素への参照 代入されるとset()が呼ばれる
      */
     SegTreeBeatsReference operator[](long long k) { return SegTreeBeatsReference(*this, k); }
 

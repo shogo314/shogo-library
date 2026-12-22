@@ -11,8 +11,8 @@
 #include <vector>
 
 #include "../../../src/algebra/group.hpp"
+#include "../../../src/data_structures/foldable-array.hpp"
 #include "../../../src/data_structures/potentialized-unionfind.hpp"
-#include "../../../src/data_structures/segtree.hpp"
 
 // std::array の == は C++17 では constexpr でないので、要素ごとに比べる
 template <std::size_t N>
@@ -44,7 +44,7 @@ std::array<int, N> random_mapping(std::mt19937& rng, bool bijective) {
     return f;
 }
 
-// SegTree<monoid::Mapping<N>> の区間積が、区間の写像を右から順に適用した結果と一致するか
+// FoldableArray<monoid::Mapping<N>> の区間積が、区間の写像を右から順に適用した結果と一致するか
 template <std::size_t N>
 bool check_segtree(std::mt19937& rng) {
     using S = std::array<int, N>;
@@ -52,7 +52,7 @@ bool check_segtree(std::mt19937& rng) {
         int n = rng() % 20 + 1;
         std::vector<S> a(n);
         for (auto& f : a) f = random_mapping<N>(rng, rng() % 2);
-        SegTree<monoid::Mapping<N>> seg(a);
+        FoldableArray<monoid::Mapping<N>> seg(a);
         for (int q = 0; q < 50; q++) {
             if (rng() % 2) {
                 int i = rng() % n;
@@ -120,7 +120,7 @@ int main() {
     ok = ok && check_permutation<5>(rng);
 
     // 例: (0, 2, 1) を区間に並べる。偶数個なら恒等写像、奇数個なら (0, 2, 1)
-    SegTree<monoid::Mapping<3>> seg(4);
+    FoldableArray<monoid::Mapping<3>> seg(4);
     for (int i = 0; i < 4; i++) seg.set(i, monoid::Mapping<3>::swap(1, 2));
     ok = ok && seg.prod(0, 4) == std::array<int, 3>{0, 1, 2};
     ok = ok && seg.prod(1, 4) == std::array<int, 3>{0, 2, 1};

@@ -3,7 +3,7 @@
 
 #include <iostream>
 
-#include "../../../src/data_structures/lazy-segtree.hpp"
+#include "../../../src/data_structures/lazy-foldable-array.hpp"
 #include "../../../src/math/modint.hpp"
 
 int main(void) {
@@ -17,7 +17,7 @@ int main(void) {
         std::cin >> x;
         a[i] = A::S(MI(x));
     }
-    LazySegTree<A> seg(a);
+    LazyFoldableArray<A> seg(a);
     while (q--) {
         int t, l, r;
         std::cin >> t >> l >> r;

@@ -2,7 +2,7 @@
 
 #include <iostream>
 
-#include "../../../src/data_structures/lazy-segtree.hpp"
+#include "../../../src/data_structures/lazy-foldable-array.hpp"
 #include "../../../src/math/modint.hpp"
 
 int main(void) {
@@ -11,7 +11,7 @@ int main(void) {
     using MI = modint998244353;
     std::vector<MI> a(n);
     for (int i = 0; i < n; i++) std::cin >> a[i];
-    LazySegTree<acted_monoid::AffineSum<MI>> seg(a);
+    LazyFoldableArray<acted_monoid::AffineSum<MI>> seg(a);
     while (q--) {
         int op;
         std::cin >> op;

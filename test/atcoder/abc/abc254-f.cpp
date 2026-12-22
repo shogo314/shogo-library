@@ -3,7 +3,7 @@
 
 #include <iostream>
 
-#include "../../../src/data_structures/segtree.hpp"
+#include "../../../src/data_structures/foldable-array.hpp"
 
 int main(void) {
     int N, Q;
@@ -21,7 +21,7 @@ int main(void) {
         dA.push_back(A[i + 1] - A[i]);
         dB.push_back(B[i + 1] - B[i]);
     }
-    SegTree<monoid::Gcd<int>> seg1(dA), seg2(dB);
+    FoldableArray<monoid::Gcd<int>> seg1(dA), seg2(dB);
     while (Q--) {
         int h1, h2, w1, w2;
         std::cin >> h1 >> h2 >> w1 >> w2;

@@ -8,9 +8,9 @@
 
 #include "../../../src/algebra/acted-monoid.hpp"
 #include "../../../src/data_structures/dual-segtree.hpp"
-#include "../../../src/data_structures/dynamic-lazy-segtree.hpp"
 #include "../../../src/data_structures/imos.hpp"
-#include "../../../src/data_structures/lazy-segtree.hpp"
+#include "../../../src/data_structures/lazy-foldable-array.hpp"
+#include "../../../src/data_structures/sparse-lazy-foldable-array.hpp"
 #include "../../../src/math/modint.hpp"
 
 template <typename T>
@@ -20,8 +20,8 @@ void test_random() {
     for (int rep = 0; rep < 80; ++rep) {
         long long n = rng() % 35 + 1;
         std::vector<T> values(n, T(0));
-        LazySegTree<A> seg(values);
-        DynamicLazySegTree<A> dynamic(n);
+        LazyFoldableArray<A> seg(values);
+        SparseLazyFoldableArray<A> dynamic(n);
         DualSegTree<A> dual(values);
         Imos<A> imos(values);
         for (int step = 0; step < 150; ++step) {
@@ -82,7 +82,7 @@ void test_mapping() {
         assert(A::mapping(f, T(0), lo, hi) == expected);
     }
     const long long n = 1000000000000LL;
-    DynamicLazySegTree<A> large(n);
+    SparseLazyFoldableArray<A> large(n);
     large.apply(n - 10, n, A::arithmetic_progression(n - 10, T(2), T(3)));
     assert(large.prod(n - 10, n) == T(155));
     assert(large.get(n - 1) == T(29));
@@ -97,7 +97,7 @@ int main() {
     test_mapping<__int128_t>();
     test_mapping<modint998244353>();
     test_mapping<static_modint<12>>();
-    LazySegTree<A> empty(0);
+    LazyFoldableArray<A> empty(0);
     empty.apply(0, 0, {3, 4});
     assert(empty.prod(0, 0) == 0);
     std::cout << "Hello World\n";

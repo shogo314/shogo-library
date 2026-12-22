@@ -48,6 +48,8 @@
 
 ## 関数と型の名前
 
+- 配列と動的列の型名は [ドキュメントの命名規則](.verify-helper/docs/index.md#配列と動的列の命名) に揃える。
+
 - 同じ意味の操作は同じ名前にする: 値の取得は `val()`、祖先への移動は `hop`、成分 (連結成分・UnionFind のグループなど) は `groups`。
 - 二分探索は、イテレータを返すなら `lower_bound`・`upper_bound`、添字を返すなら `bisect_left`・`bisect_right`。
 - 同じ系統の関数は対象を先に書き、エディタの補完で並ぶようにする (`subset_sum`・`subset_sum_max`・`subset_sum_count`、`knapsack`・`knapsack_bounded`・`knapsack_unbounded`)。`convex_hull`・`edit_distance` のように言葉として決まっている名前はそのまま。
@@ -72,7 +74,7 @@
 ## docs
 
 - docs の Markdown は Jekyll が Liquid として処理する。`{{` や `{%` を書くとサイトのビルドが落ちる (verify は通るので気づきにくい)。`{ {1, 1}, {1, 0} }` のように空白を入れ、書いたら `grep -rn '{{\|{%' docs` で確かめる。
-- 書式は `docs/data_structures/segtree.md` に揃える。front matter → 概要 1〜2 文 → 使用例 → 注意など → `## メンバ関数` (自由関数なら `## 関数`) の表 (| 関数 | 説明 | 計算量 |) → `## メンバ変数` (あれば) → 最後に `## 関連`。
+- 書式は `docs/data_structures/foldable-array.md` に揃える。front matter → 概要 1〜2 文 → 使用例 → 注意など → `## メンバ関数` (自由関数なら `## 関数`) の表 (| 関数 | 説明 | 計算量 |) → `## メンバ変数` (あれば) → 最後に `## 関連`。
 - 表のコードの中の `|` はエスケープしない (kramdown では `\|` がそのまま表示される)。
 
 ## 意図した仕様 (直さない)

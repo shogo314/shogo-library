@@ -3,7 +3,7 @@ title: HL 分解 (Heavy-Light Decomposition)
 documentation_of: //src/graph/heavy-light-decomposition.hpp
 ---
 
-木の頂点を一列に並べ替えて、どのパスも $O(\log n)$ 個の区間に、どの部分木も 1 つの区間になるようにします。頂点 `v` は列の `index(v)` 番目に対応します。[セグメント木](../data_structures/segtree.hpp)・[遅延伝搬セグメント木](../data_structures/lazy-segtree.hpp)・[Fenwick Tree](../data_structures/fenwick-tree.hpp) と組み合わせて、パスや部分木への更新とクエリを行います。前計算は $O(n)$ で、DFS は再帰を使いません。
+木の頂点を一列に並べ替えて、どのパスも $O(\log n)$ 個の区間に、どの部分木も 1 つの区間になるようにします。頂点 `v` は列の `index(v)` 番目に対応します。[セグメント木](../data_structures/foldable-array.hpp)・[遅延伝搬セグメント木](../data_structures/lazy-foldable-array.hpp)・[Fenwick Tree](../data_structures/fenwick-tree.hpp) と組み合わせて、パスや部分木への更新とクエリを行います。前計算は $O(n)$ で、DFS は再帰を使いません。
 
 ```cpp
 HeavyLightDecomposition hld(tree, root);  // tree は Tree<Cost>
@@ -35,8 +35,8 @@ std::vector<HeavyLightDecomposition::PathSegment> saved(segments.begin(), segmen
 1 次関数の合成のように交換法則が成り立たない演算では、向きを区別します。index の昇順に適用するセグメント木と、降順に適用するセグメント木の 2 本を用意します。`monoid::Composite` の積は $f \circ g$ ($g$ を先に適用) なので、昇順に適用する側は積の順序を逆にした `monoid::Reverse` を使います。
 
 ```cpp
-SegTree<monoid::Reverse<monoid::Composite<mint>>> forward(init);
-SegTree<monoid::Composite<mint>> backward(init);
+FoldableArray<monoid::Reverse<monoid::Composite<mint>>> forward(init);
+FoldableArray<monoid::Composite<mint>> backward(init);
 for (auto [l, r, reverse] : hld.path(u, v)) x = reverse ? backward.prod(l, r)(x) : forward.prod(l, r)(x);
 ```
 

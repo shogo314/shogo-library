@@ -3,7 +3,7 @@
 #include <iostream>
 #include <vector>
 
-#include "../../../src/data_structures/lazy-segtree.hpp"
+#include "../../../src/data_structures/lazy-foldable-array.hpp"
 #include "../../../src/math/modint.hpp"
 
 // 区間代入できる遅延伝搬セグメント木で、1 点の更新を set と seg[k] = x で行う
@@ -15,7 +15,7 @@ int main() {
     using S = Affine<MI>;
     std::vector<S> v(n);
     for (int i = 0; i < n; i++) std::cin >> v[n - 1 - i];
-    LazySegTree<acted_monoid::UpdateComposite<MI>> seg(v);
+    LazyFoldableArray<acted_monoid::UpdateComposite<MI>> seg(v);
     for (int i = 0; q--; i++) {
         int op;
         std::cin >> op;

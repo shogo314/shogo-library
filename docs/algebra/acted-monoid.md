@@ -3,7 +3,7 @@ title: 作用素付きモノイドの定義
 documentation_of: //src/algebra/acted-monoid.hpp
 ---
 
-[遅延伝搬セグメント木](../data_structures/lazy-segtree.hpp) などに渡す作用素付きモノイドです。
+[遅延伝搬セグメント木](../data_structures/lazy-foldable-array.hpp) などに渡す作用素付きモノイドです。
 
 作用素付きモノイドは、[モノイド](monoid.hpp) のメンバに加えて次のメンバを持つ型として表します。
 
@@ -14,7 +14,7 @@ documentation_of: //src/algebra/acted-monoid.hpp
 - `F inv(const F& f)`: 逆作用素 ([imos法](../data_structures/imos.hpp) で使う場合のみ)
 
 ```cpp
-LazySegTree<acted_monoid::AddMin<long long>> seg(v);  // 区間加算・区間最小値
+LazyFoldableArray<acted_monoid::AddMin<long long>> seg(v);  // 区間加算・区間最小値
 seg.apply(l, r, x);                                   // [l, r) に x を足す
 long long m = seg.prod(l, r);                         // [l, r) の最小値
 ```
@@ -58,7 +58,7 @@ long long m = seg.prod(l, r);                         // [l, r) の最小値
 `ClampMin`・`ClampMax`・`ClampMinMax` の作用素は、chmin (`{ {}, x}`)・chmax (`{x, {}}`)・代入 (`{x, x}`) をまとめて表せます。`ClampAddMin`・`ClampAddMax`・`ClampAddMinMax` の作用素は、さらに加算もまとめて表せます (書き方は [`ClampAdd<T>`](monoid.hpp))。どちらも単調非減少なので最小値・最大値にはそのまま作用しますが、区間和には作用しません。区間和が欲しい場合は [Beats 用の作用素付きモノイド](beats-acted-monoid.hpp) の `ChminChmaxAddSum` を使います。
 
 ```cpp
-LazySegTree<acted_monoid::ClampAddMin<long long>> seg(v);
+LazyFoldableArray<acted_monoid::ClampAddMin<long long>> seg(v);
 seg.apply(l, r, { {}, {}, x});  // [l, r) に x を足す
 seg.apply(l, r, { {}, x});      // chmin
 seg.apply(l, r, {x, {}});       // chmax
@@ -73,7 +73,7 @@ seg.apply(l, r, {x, x});        // 代入
 
 ```cpp
 using A = acted_monoid::LinearAddSum<>;
-LazySegTree<A> seg(std::vector<long long>(6, 0));
+LazyFoldableArray<A> seg(std::vector<long long>(6, 0));
 seg.apply(2, 5, A::arithmetic_progression(2, 3, 4));
 // a = {0, 0, 3, 7, 11, 0}
 long long sum = seg.prod(2, 5);  // 21
@@ -94,13 +94,13 @@ seg.apply(0, 6, {2, 3});        // 各位置 i に 2 + 3*i を加算
 | `id()` | 加算しない作用素 | $O(1)$ |
 | `inv(f)` | 加算を取り消す作用素 | $O(1)$ |
 
-遅延セグメント木での区間加算・区間和は $O(\log n)$ です。絶対位置を使うため、要素の挿入・削除・反転で位置が変わる RBST などにはそのまま渡せません。
+遅延セグメント木での区間加算・区間和は $O(\log n)$ です。絶対位置を使うため、要素の挿入・削除・反転で位置が変わる FoldableDynamicSequence などにはそのまま渡せません。
 
 ## アフィン変換と最小値・最大値 `AffineMinMax<T>`
 
 ```cpp
 using A = acted_monoid::AffineMinMax<>;
-LazySegTree<A> seg(std::vector<long long>{2, -3, 5});
+LazyFoldableArray<A> seg(std::vector<long long>{2, -3, 5});
 seg.apply(0, 3, {-2, 1});  // 各値 x を -2*x + 1 にする
 auto s = seg.prod(0, 3);   // s.min = -9, s.max = 7
 ```
@@ -121,7 +121,7 @@ auto s = seg.prod(0, 3);   // s.min = -9, s.max = 7
 
 ```cpp
 using A = acted_monoid::AffinePowerSum<modint998244353, 2>;
-LazySegTree<A> seg(std::vector<modint998244353>{1, 2, 3});
+LazyFoldableArray<A> seg(std::vector<modint998244353>{1, 2, 3});
 seg.apply(0, 3, {2, 1});   // {3, 5, 7}
 auto s = seg.prod(0, 3);   // s[0] = 3, s[1] = 15, s[2] = 83
 ```
@@ -143,7 +143,7 @@ auto s = seg.prod(0, 3);   // s[0] = 3, s[1] = 15, s[2] = 83
 
 ```cpp
 using A = acted_monoid::AddGcd<>;
-LazySegTree<A> seg(std::vector<long long>{6, 10, 14});
+LazyFoldableArray<A> seg(std::vector<long long>{6, 10, 14});
 seg.apply(0, 3, 2);
 long long g = seg.prod(0, 3).val();  // gcd(8, 12, 16) = 4
 ```
@@ -168,7 +168,7 @@ long long g = seg.prod(0, 3).val();  // gcd(8, 12, 16) = 4
 ```cpp
 using A = acted_monoid::AddProductSum<modint998244353>;
 std::vector<A::S> values = { {1, 4}, {2, 5}, {3, 6} };
-LazySegTree<A> seg(values);
+LazyFoldableArray<A> seg(values);
 seg.apply(0, 3, {2, 0});  // A 列だけに 2 を足す
 seg.apply(1, 3, {0, 3});  // B 列だけに 3 を足す
 auto s = seg.prod(0, 3);  // s.sum_a, s.sum_b, s.product_sum
@@ -192,7 +192,7 @@ auto s = seg.prod(0, 3);  // s.sum_a, s.sum_b, s.product_sum
 
 ```cpp
 using A = acted_monoid::PolynomialAddSum<modint998244353, 2>;
-LazySegTree<A> seg(std::vector<modint998244353>(5, 0));
+LazyFoldableArray<A> seg(std::vector<modint998244353>(5, 0));
 seg.apply(1, 4, {2, 3, 1});  // 位置 i に 2 + 3*i + i*i を足す
 auto sum = seg.prod(1, 4);    // 6 + 12 + 20 = 38
 ```
@@ -208,7 +208,7 @@ auto sum = seg.prod(1, 4);    // 6 + 12 + 20 = 38
 | `mapping(f, s, l, r)` | 多項式の区間和を `s` に加算 | $O((K+1)^2)$ 演算・gcd 計算 |
 | `composition(f, g)` / `id()` / `inv(f)` | 係数ごとの加算・0・符号反転 | $O(K+1)$ |
 
-gcd 計算を定数時間と数えると、遅延セグメント木の更新・取得は $O((K+1)^2\log n)$、領域は $O(n(K+1))$ です。次数 1 以下では、より軽い `LinearAddSum`・`AddSum` も使えます。位置を使うため、RBST の挿入・削除・反転と組み合わせてそのまま使うことはできません。
+gcd 計算を定数時間と数えると、遅延セグメント木の更新・取得は $O((K+1)^2\log n)$、領域は $O(n(K+1))$ です。次数 1 以下では、より軽い `LinearAddSum`・`AddSum` も使えます。位置を使うため、FoldableDynamicSequence の挿入・削除・反転と組み合わせてそのまま使うことはできません。
 
 ## 成分の並べ替え `Rearrange<M, N>`
 
@@ -221,7 +221,7 @@ gcd 計算を定数時間と数えると、遅延セグメント木の更新・�
 ```cpp
 // 区間の 0 と 1 を反転し、区間の 1 の個数を求める
 using A = acted_monoid::Rearrange<monoid::Sum<long long>, 2>;
-LazySegTree<A> seg(std::vector<A::S>(n, {1, 0}));  // {0 の個数, 1 の個数}
+LazyFoldableArray<A> seg(std::vector<A::S>(n, {1, 0}));  // {0 の個数, 1 の個数}
 seg.apply(l, r, A::swap(0, 1));                    // [l, r) を反転
 long long c = seg.prod(l, r)[1];                   // [l, r) の 1 の個数
 ```
@@ -233,5 +233,5 @@ long long c = seg.prod(l, r)[1];                   // [l, r) の 1 の個数
 ## 関連
 
 - 作用素を持たないものは [モノイド](monoid.hpp)
-- 作用素付きモノイドを渡して使うデータ構造は [遅延伝搬セグメント木](../data_structures/lazy-segtree.hpp)、[双対セグメント木](../data_structures/dual-segtree.hpp)、[imos法](../data_structures/imos.hpp)、[Segment Tree Beats](../data_structures/segtree-beats.hpp)
+- 作用素付きモノイドを渡して使うデータ構造は [遅延伝搬セグメント木](../data_structures/lazy-foldable-array.hpp)、[双対セグメント木](../data_structures/dual-segtree.hpp)、[imos法](../data_structures/imos.hpp)、[Segment Tree Beats](../data_structures/segtree-beats.hpp)
 - Segment Tree Beats に渡すもの (`mapping` が失敗を返せる) は [Beats 用の作用素付きモノイド](beats-acted-monoid.hpp)

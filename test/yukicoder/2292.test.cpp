@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <iostream>
 
-#include "../../src/data_structures/lazy-segtree.hpp"
+#include "../../src/data_structures/lazy-foldable-array.hpp"
 
 int main() {
     int n, q;
@@ -41,7 +41,7 @@ int main() {
     std::sort(x.begin(), x.end());
     x.erase(std::unique(x.begin(), x.end()), x.end());
     int m = x.size();
-    LazySegTree<acted_monoid::UpdateMin<int>> seg(std::vector<int>(m, 0));
+    LazyFoldableArray<acted_monoid::UpdateMin<int>> seg(std::vector<int>(m, 0));
     for (auto [t, u, v] : qs) {
         if (t == 1) {
             u = std::lower_bound(x.begin(), x.end(), u) - x.begin();

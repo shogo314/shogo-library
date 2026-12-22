@@ -2,7 +2,7 @@
 
 #include <iostream>
 
-#include "../../../src/data_structures/segtree.hpp"
+#include "../../../src/data_structures/foldable-array.hpp"
 #include "../../../src/math/modint.hpp"
 
 int main() {
@@ -20,7 +20,7 @@ int main() {
     };
     std::vector<std::pair<MI, MI>> v(n);
     for (int i = 0; i < n; i++) std::cin >> v[i].first >> v[i].second;
-    SegTree<RangeComposite> seg(v);
+    FoldableArray<RangeComposite> seg(v);
     while (q--) {
         int op;
         std::cin >> op;

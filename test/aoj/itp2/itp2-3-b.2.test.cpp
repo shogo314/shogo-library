@@ -3,7 +3,7 @@
 #include <iostream>
 #include <vector>
 
-#include "../../../src/data_structures/segtree.hpp"
+#include "../../../src/data_structures/foldable-array.hpp"
 
 // 最小値と最大値の組 {min, max} を 1 本のセグメント木で持つ
 int main() {
@@ -15,7 +15,7 @@ int main() {
         std::cin >> mn;
         mx = mn;
     }
-    SegTree<M> seg(a);
+    FoldableArray<M> seg(a);
     int q;
     std::cin >> q;
     while (q--) {

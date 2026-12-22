@@ -6,6 +6,7 @@
 
 #include "../../../src/data_structures/persistent-array.hpp"
 
+#include <cassert>
 #include <iostream>
 #include <random>
 #include <sstream>
@@ -13,7 +14,20 @@
 #include <utility>
 #include <vector>
 
+struct NoDefault {
+    explicit NoDefault(int x) : x(x) {}
+    NoDefault& operator=(const NoDefault&) = delete;
+    int x;
+};
+
 int main() {
+    const PersistentArray<NoDefault> empty;
+    assert(empty.to_vector().empty());
+    const PersistentArray a(std::vector<NoDefault>{NoDefault(1), NoDefault(2), NoDefault(3)});
+    const auto b = a.set(2, NoDefault(4));
+    const auto c = a.copy(b, 1, 3).to_vector();
+    assert(c[0].x == 1 && c[1].x == 2 && c[2].x == 4 && a[2].x == 3);
+
     std::mt19937 rng(314);
     bool ok = true;
     for (int rep = 0; rep < 3000 && ok; rep++) {

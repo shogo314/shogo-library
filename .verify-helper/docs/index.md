@@ -32,10 +32,10 @@ LazyFoldableArray<acted_monoid::AffineSum<mint>> lseg(v);
 
 表は命名規則を表します。現在は以下の型が使えます。
 
-- 固定長・密の区間集約には `FoldableArray` と `LazyFoldableArray`、固定長・疎の区間集約には `SparseFoldableArray` と `SparseLazyFoldableArray` があります。
+- 固定長・密の基本型は `Array` です。区間集約には `FoldableArray` と `LazyFoldableArray`、固定長・疎の区間集約には `SparseFoldableArray` と `SparseLazyFoldableArray` があります。
 - `PersistentArray`、`PersistentFoldableArray`、`PersistentLazyFoldableArray` は、配列からの構築と、初期値が同じ部分木を共有する初期化の両方に対応します。
 - `FoldableDynamicSequence` はモノイドを渡すと区間集約、作用素付きモノイドを渡すと区間集約と区間作用が使えます。
-- `PersistentDynamicSequence` は添字での取得・点更新、両端操作、`slice` と `concat` を提供します。
+- `PersistentDynamicSequence` は任意の位置での挿入・削除と、`slice`・`split`・`concat`・`reverse` に対応します。`PersistentFoldableDynamicSequence` は同じ列操作に加えて、区間集約と、作用素付きモノイドでの区間作用に対応します。
 
 ### 旧名からの移行
 

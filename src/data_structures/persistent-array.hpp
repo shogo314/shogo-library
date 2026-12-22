@@ -58,13 +58,23 @@ class PersistentArray {
         return pool->make_node(lc, rc);
     }
     int build(const std::vector<T>& v, long long a, int h) {
-        if (h == 0) return pool->make_leaf(a < n ? v[a] : T());
+        // 配列の範囲外を表す部分木はアクセスされない。
+        if (a >= n) return -1;
+        if (h == 0) return pool->make_leaf(v[a]);
         int l = build(v, a, h - 1);
         int r = build(v, a + (1LL << (h - 1)), h - 1);
         return pool->make_node(l, r);
     }
 
+    int leaf_at(long long k) const {
+        int t = root;
+        for (int h = height - 1; h >= 0; h--) t = pool->child[t][k >> h & 1];
+        return t;
+    }
+
    public:
+    PersistentArray() : pool(nullptr), n(0), height(0), root(-1) {}
+
     /**
      * @brief コンストラクタ
      *
@@ -73,7 +83,7 @@ class PersistentArray {
      * @param n 要素数
      * @param x 初期値
      */
-    explicit PersistentArray(long long n = 0, const T& x = T()) : pool(nullptr), n(n), height(0), root(-1) {
+    explicit PersistentArray(long long n, const T& x = T()) : pool(nullptr), n(n), height(0), root(-1) {
         assert(0 <= n);
         if (n == 0) return;
         pool = std::make_shared<Pool>();
@@ -106,9 +116,7 @@ class PersistentArray {
      */
     T get(long long k) const {
         assert(0 <= k && k < n);
-        int t = root;
-        for (int h = height - 1; h >= 0; h--) t = pool->child[t][k >> h & 1];
-        return pool->leaf[t];
+        return pool->leaf[leaf_at(k)];
     }
     /**
      * @brief 指定された要素の値を返す
@@ -178,8 +186,9 @@ class PersistentArray {
      * @brief すべての要素を並べた列を返す
      */
     std::vector<T> to_vector() const {
-        std::vector<T> res(n);
-        for (long long i = 0; i < n; i++) res[i] = get(i);
+        std::vector<T> res;
+        res.reserve(n);
+        for (long long i = 0; i < n; i++) res.push_back(pool->leaf[leaf_at(i)]);
         return res;
     }
 };

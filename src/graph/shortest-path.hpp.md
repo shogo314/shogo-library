@@ -459,12 +459,12 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/aoj/alds1/alds1-11-c.test.cpp
-  - test/aoj/grl/grl-1-c.2.test.cpp
   - test/aoj/grl/grl-1-b.test.cpp
-  - test/unittest/graph/shortest-path.test.cpp
-  - test/unittest/graph/tree.test.cpp
-  - test/unittest/graph/grid-graph.test.cpp
+  - test/aoj/grl/grl-1-c.2.test.cpp
   - test/unittest/graph/chinese-postman.test.cpp
+  - test/unittest/graph/tree.test.cpp
+  - test/unittest/graph/shortest-path.test.cpp
+  - test/unittest/graph/grid-graph.test.cpp
   - test/yosupo/graph/shortest-path.test.cpp
 documentation_of: src/graph/shortest-path.hpp
 layout: document

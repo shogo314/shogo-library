@@ -22,16 +22,14 @@ data:
     \ = default;\n    explicit Array(long long n) : data(checked_size(n)) {}\n   \
     \ Array(long long n, const T& x) : data(checked_size(n), x) {}\n    explicit Array(std::vector<T>\
     \ v) : data(std::move(v)) {}\n\n    Array(const Array&) = default;\n    Array&\
-    \ operator=(const Array& other) {\n        assert(size() == other.size());\n \
-    \       data = other.data;\n        return *this;\n    }\n\n    long long size()\
-    \ const { return static_cast<long long>(data.size()); }\n    bool empty() const\
-    \ { return data.empty(); }\n\n    typename std::vector<T>::reference operator[](long\
-    \ long k) {\n        assert(0 <= k && k < size());\n        return data[k];\n\
-    \    }\n    typename std::vector<T>::const_reference operator[](long long k) const\
-    \ {\n        assert(0 <= k && k < size());\n        return data[k];\n    }\n\n\
-    \    T get(long long k) const { return (*this)[k]; }\n    void set(long long k,\
-    \ const T& x) { (*this)[k] = x; }\n    std::vector<T> to_vector() const { return\
-    \ data; }\n};\n"
+    \ operator=(const Array&) = default;\n\n    long long size() const { return static_cast<long\
+    \ long>(data.size()); }\n    bool empty() const { return data.empty(); }\n\n \
+    \   typename std::vector<T>::reference operator[](long long k) {\n        assert(0\
+    \ <= k && k < size());\n        return data[k];\n    }\n    typename std::vector<T>::const_reference\
+    \ operator[](long long k) const {\n        assert(0 <= k && k < size());\n   \
+    \     return data[k];\n    }\n\n    T get(long long k) const { return (*this)[k];\
+    \ }\n    void set(long long k, const T& x) { (*this)[k] = x; }\n    std::vector<T>\
+    \ to_vector() const { return data; }\n};\n"
   code: "#pragma once\n\n/**\n * @file array.hpp\n * @brief \u56FA\u5B9A\u9577\u914D\
     \u5217\n */\n\n#include <cassert>\n#include <utility>\n#include <vector>\n\n/**\n\
     \ * @brief \u69CB\u7BC9\u6642\u306B\u9577\u3055\u3092\u6C7A\u3081\u308B\u56FA\u5B9A\
@@ -41,10 +39,9 @@ data:
     \  }\n\n   public:\n    Array() = default;\n    explicit Array(long long n) :\
     \ data(checked_size(n)) {}\n    Array(long long n, const T& x) : data(checked_size(n),\
     \ x) {}\n    explicit Array(std::vector<T> v) : data(std::move(v)) {}\n\n    Array(const\
-    \ Array&) = default;\n    Array& operator=(const Array& other) {\n        assert(size()\
-    \ == other.size());\n        data = other.data;\n        return *this;\n    }\n\
-    \n    long long size() const { return static_cast<long long>(data.size()); }\n\
-    \    bool empty() const { return data.empty(); }\n\n    typename std::vector<T>::reference\
+    \ Array&) = default;\n    Array& operator=(const Array&) = default;\n\n    long\
+    \ long size() const { return static_cast<long long>(data.size()); }\n    bool\
+    \ empty() const { return data.empty(); }\n\n    typename std::vector<T>::reference\
     \ operator[](long long k) {\n        assert(0 <= k && k < size());\n        return\
     \ data[k];\n    }\n    typename std::vector<T>::const_reference operator[](long\
     \ long k) const {\n        assert(0 <= k && k < size());\n        return data[k];\n\
@@ -55,7 +52,7 @@ data:
   isVerificationFile: false
   path: src/data_structures/array.hpp
   requiredBy: []
-  timestamp: '2026-12-22 23:29:09+09:00'
+  timestamp: '2026-12-23 22:47:29+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/unittest/data_structures/array.test.cpp
@@ -64,7 +61,7 @@ layout: document
 title: "\u56FA\u5B9A\u9577\u914D\u5217"
 ---
 
-構築時に長さを決める配列です。添字で要素を取得・更新でき、配列同士の代入は同じ長さの場合に行えます。
+構築時に長さを決める配列です。要素の追加・削除や長さだけを変更する操作はありません。別の配列を代入すると、要素と長さが代入元のものに置き換わります。
 
 ```cpp
 Array a(4, -1LL);
@@ -73,7 +70,7 @@ a[2] = 9;
 auto x = a.get(1);  // 5
 ```
 
-長さだけを指定する構築では要素を値初期化します。空の配列の構築、初期値を指定する構築、`std::vector<T>` からの構築には、要素のデフォルト構築は不要です。負の長さ、範囲外の添字、長さの異なる配列同士の代入は前提違反です。
+長さだけを指定する構築では要素を値初期化します。空の配列の構築、初期値を指定する構築、`std::vector<T>` からの構築には、要素のデフォルト構築は不要です。負の長さと範囲外の添字は前提違反です。
 
 ## メンバ関数
 
@@ -83,6 +80,7 @@ auto x = a.get(1);  // 5
 | `Array(n)` | 要素数 `n` の配列を値初期化 | $O(n)$ |
 | `Array(n, x)` | 要素数 `n` の配列を `x` で初期化 | $O(n)$ |
 | `Array(v)` | `std::vector<T>` の内容で構築 | $O(n)$（右辺値なら $O(1)$） |
+| `a = b` | `b` の要素と長さをコピー | $O(a.size() + b.size())$（代入前の長さ） |
 | `size()` | 要素数 | $O(1)$ |
 | `empty()` | 空か | $O(1)$ |
 | `get(k)` | `k` 番目の要素を値で取得 | $O(1)$ |

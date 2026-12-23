@@ -2250,6 +2250,8 @@ LazyFoldableArray<acted_monoid::AffineSum<mint>> lseg(v);
 | 固定長・疎 | `SparseArray` | `SparseFoldableArray` | `SparseLazyFoldableArray` |
 | 可変長・途中への挿入と削除が可能 | `DynamicSequence` | `FoldableDynamicSequence` | `LazyFoldableDynamicSequence` |
 
+固定長の `Array` 系には、要素の追加・削除や長さだけを変える操作はありません。異なる長さの配列を代入すると、配列全体が置き換わり、長さも代入元と同じになります。`Sparse`、`Foldable`、`LazyFoldable`、`Persistent` が付く型も同じです。
+
 `Sparse` は固定の添字範囲のうち、必要な部分だけを確保することを表します。`Foldable` は区間集約 `prod(l, r)`、`LazyFoldable` は区間集約と区間作用 `apply(l, r, f)` を表します。元の版を保持して更新できる型には先頭に `Persistent` を付けます。AVL 木などの実装方式は各型の説明に記載します。
 
 表は命名規則を表します。現在は以下の型が使えます。

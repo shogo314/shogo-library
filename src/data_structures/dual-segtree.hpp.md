@@ -1046,11 +1046,11 @@ data:
   timestamp: '2026-12-22 13:49:10+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/aoj/dsl/dsl-2-e.test.cpp
   - test/aoj/dsl/dsl-2-d.test.cpp
+  - test/aoj/dsl/dsl-2-e.test.cpp
+  - test/unittest/data_structures/dual-segtree.test.cpp
   - test/unittest/algebra/acted-monoid-linear-add-sum.test.cpp
   - test/unittest/algebra/monoid.test.cpp
-  - test/unittest/data_structures/dual-segtree.test.cpp
   - test/yosupo/data_structure/range-affine-point-get.2.test.cpp
 documentation_of: src/data_structures/dual-segtree.hpp
 layout: document

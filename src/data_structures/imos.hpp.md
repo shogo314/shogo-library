@@ -954,10 +954,10 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/aoj/dsl/dsl-5-a.test.cpp
+  - test/unittest/data_structures/imos.test.cpp
   - test/unittest/algebra/acted-monoid-linear-add-sum.test.cpp
   - test/unittest/algebra/monoid.test.cpp
   - test/unittest/algebra/acted-monoid.test.cpp
-  - test/unittest/data_structures/imos.test.cpp
 documentation_of: src/data_structures/imos.hpp
 layout: document
 title: "imos\u6CD5\u3067\u533A\u9593\u4F5C\u7528\u30011\u70B9\u53D6\u5F97"

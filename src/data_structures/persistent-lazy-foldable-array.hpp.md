@@ -1275,8 +1275,8 @@ data:
   timestamp: '2026-12-22 13:49:10+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/algebra/monoid.test.cpp
   - test/unittest/data_structures/persistent-lazy-foldable-array.test.cpp
+  - test/unittest/algebra/monoid.test.cpp
   - test/yosupo/data_structure/persistent-range-affine-range-sum.test.cpp
 documentation_of: src/data_structures/persistent-lazy-foldable-array.hpp
 layout: document

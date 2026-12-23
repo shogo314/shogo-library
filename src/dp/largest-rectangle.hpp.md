@@ -437,8 +437,8 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/aoj/dpl/dpl-3-b.test.cpp
-  - test/aoj/dpl/dpl-3-c.test.cpp
   - test/aoj/dpl/dpl-3-a.test.cpp
+  - test/aoj/dpl/dpl-3-c.test.cpp
   - test/unittest/dp/largest-rectangle.test.cpp
 documentation_of: src/dp/largest-rectangle.hpp
 layout: document

@@ -29,11 +29,7 @@ class Array {
     explicit Array(std::vector<T> v) : data(std::move(v)) {}
 
     Array(const Array&) = default;
-    Array& operator=(const Array& other) {
-        assert(size() == other.size());
-        data = other.data;
-        return *this;
-    }
+    Array& operator=(const Array&) = default;
 
     long long size() const { return static_cast<long long>(data.size()); }
     bool empty() const { return data.empty(); }

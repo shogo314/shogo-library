@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <iostream>
 
-#include "../../src/data_structures/lazy-foldable-array.hpp"
+#include "../../src/data_structures/act-fold-array.hpp"
 
 int main() {
     int n, q;
@@ -41,20 +41,20 @@ int main() {
     std::sort(x.begin(), x.end());
     x.erase(std::unique(x.begin(), x.end()), x.end());
     int m = x.size();
-    LazyFoldableArray<acted_monoid::UpdateMin<int>> seg(std::vector<int>(m, 0));
+    ActFoldArray<acted_monoid::UpdateMin<int>> seg(std::vector<int>(m, 0));
     for (auto [t, u, v] : qs) {
         if (t == 1) {
             u = std::lower_bound(x.begin(), x.end(), u) - x.begin();
             v = std::lower_bound(x.begin(), x.end(), v) - x.begin();
-            seg.apply(u, v, 1);
+            seg.act(u, v, 1);
         } else if (t == 2) {
             u = std::lower_bound(x.begin(), x.end(), u) - x.begin();
             v = std::lower_bound(x.begin(), x.end(), v) - x.begin();
-            seg.apply(u, v, 0);
+            seg.act(u, v, 0);
         } else if (t == 3) {
             u = std::lower_bound(x.begin(), x.end(), u) - x.begin();
             v = std::lower_bound(x.begin(), x.end(), v) - x.begin();
-            std::cout << (u == v ? 1 : seg.prod(u, v)) << "\n";
+            std::cout << (u == v ? 1 : seg.fold(u, v)) << "\n";
         } else {
             u = std::lower_bound(x.begin(), x.end(), u) - x.begin();
             int r = seg.max_right(u, [&](int x) { return x > 0; });

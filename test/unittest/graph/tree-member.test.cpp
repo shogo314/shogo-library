@@ -48,7 +48,7 @@ int main() {
         if (t[0][0].dst != 1 || t[0][0].cost != 5 || t[2][0].cost != 1 || t[3][0].cost != 7) ok = false;
         const Graph<long long>& g = t.graph();
         if (g.edge_count() != 3 || &g[1] != &t[1]) ok = false;
-        if (t.set_root(0).depth(3) != 12) ok = false;
+        if (t.rooted(0).depth(3) != 12) ok = false;
     }
 
     // read: n - 1 本の辺を 1-indexed・重み付きで読む
@@ -66,7 +66,7 @@ int main() {
             bool same = (es[i].src == expect[i][0] && es[i].dst == expect[i][1]) || (es[i].src == expect[i][1] && es[i].dst == expect[i][0]);
             if (!same || es[i].cost != expect[i][2]) ok = false;
         }
-        if (t.build_lca(0).dist(2, 3) != 50) ok = false;
+        if (t.binary_lifting(0).dist(2, 3) != 50) ok = false;
     }
     // read: 0-indexed・重みなし
     {

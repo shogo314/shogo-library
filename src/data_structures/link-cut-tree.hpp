@@ -20,9 +20,9 @@
  * 例:
  * LinkCutTree<monoid::Sum<long long>> lct(a);
  * lct.link(0, 1);
- * long long s = lct.prod(0, 1);
+ * long long s = lct.fold(0, 1);
  *
- * @tparam M モノイド (algebra/monoid.hpp)。可換でなくてもよい (prod は u から v の向きにたたむ)
+ * @tparam M モノイド (algebra/monoid.hpp)。可換でなくてもよい (fold は u から v の向きにたたむ)
  */
 template <typename M>
 class LinkCutTree {
@@ -198,13 +198,13 @@ class LinkCutTree {
     /**
      * @brief 頂点 v の値を op(get(v), x) にする
      */
-    void apply(long long v, const S& x) { set(v, op(t[v].val, x)); }
+    void act(long long v, const S& x) { set(v, op(t[v].val, x)); }
     /**
      * @brief u から v へのパス上の頂点 (端点を含む) の値を、u の側から順にたたんだもの。u と v は同じ木にあること
      *
      * u が根になる
      */
-    S prod(long long u, long long v) {
+    S fold(long long u, long long v) {
         assert(connected(u, v));
         evert(u);
         access(v);
@@ -219,7 +219,7 @@ class LinkCutTree {
  * 例:
  * SubtreeLinkCutTree<group::Sum<long long>> lct(a);
  * lct.link(0, 1);
- * long long s = lct.subtree_prod(1, 0);  // 0 を親としたときの 1 の部分木の和
+ * long long s = lct.subtree_fold(1, 0);  // 0 を親としたときの 1 の部分木の和
  *
  * @tparam G 可換な群 (algebra/group.hpp)
  */
@@ -371,11 +371,11 @@ class SubtreeLinkCutTree {
         update(v);
     }
     S get(long long v) const { return t[v].val; }
-    void apply(long long v, const S& x) { set(v, op(t[v].val, x)); }
+    void act(long long v, const S& x) { set(v, op(t[v].val, x)); }
     /**
      * @brief u から v へのパス上の頂点 (端点を含む) の値の和。u と v は同じ木にあること
      */
-    S prod(long long u, long long v) {
+    S fold(long long u, long long v) {
         assert(connected(u, v));
         evert(u);
         access(v);
@@ -386,7 +386,7 @@ class SubtreeLinkCutTree {
      *
      * p が根になる
      */
-    S subtree_prod(long long v, long long p) {
+    S subtree_fold(long long v, long long p) {
         assert(connected(v, p));
         evert(p);
         access(v);

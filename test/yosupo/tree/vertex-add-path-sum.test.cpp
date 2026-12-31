@@ -31,12 +31,12 @@ int main() {
             int p;
             long long x;
             std::cin >> p >> x;
-            ft.apply(hld.index(p), x);
+            ft.act(hld.index(p), x);
         } else {
             int u, v;
             std::cin >> u >> v;
             long long sum = 0;
-            for (auto [l, r, reverse] : hld.path(u, v)) sum += ft.prod(l, r);
+            for (auto [l, r, reverse] : hld.path(u, v)) sum += ft.fold(l, r);
             std::cout << sum << '\n';
         }
     }

@@ -3,7 +3,7 @@
 
 #include <iostream>
 
-#include "../../../src/data_structures/foldable-array.hpp"
+#include "../../../src/data_structures/fold-array.hpp"
 
 int main(void) {
     int N, Q;
@@ -21,13 +21,13 @@ int main(void) {
         dA.push_back(A[i + 1] - A[i]);
         dB.push_back(B[i + 1] - B[i]);
     }
-    FoldableArray<monoid::Gcd<int>> seg1(dA), seg2(dB);
+    FoldArray<monoid::Gcd<int>> seg1(dA), seg2(dB);
     while (Q--) {
         int h1, h2, w1, w2;
         std::cin >> h1 >> h2 >> w1 >> w2;
         int g = A[h1 - 1] + B[w1 - 1];
-        g = std::gcd(g, seg1.prod(h1 - 1, h2 - 1));
-        g = std::gcd(g, seg2.prod(w1 - 1, w2 - 1));
+        g = std::gcd(g, seg1.fold(h1 - 1, h2 - 1));
+        g = std::gcd(g, seg2.fold(w1 - 1, w2 - 1));
         std::cout << g << std::endl;
     }
 }

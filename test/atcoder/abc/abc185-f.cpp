@@ -3,7 +3,7 @@
 
 #include <iostream>
 
-#include "../../../src/data_structures/foldable-array.hpp"
+#include "../../../src/data_structures/fold-array.hpp"
 
 int main(void) {
     int N, Q;
@@ -12,15 +12,15 @@ int main(void) {
     for (int& a : A) {
         std::cin >> a;
     }
-    FoldableArray<monoid::Xor<int>> seg(A);
+    FoldArray<monoid::Xor<int>> seg(A);
     while (Q--) {
         int T, X, Y;
         std::cin >> T >> X >> Y;
         if (T == 1) {
-            seg.apply(X - 1, Y);
+            seg.act(X - 1, Y);
         } else {
             int ans;
-            ans = seg.prod(X - 1, Y);
+            ans = seg.fold(X - 1, Y);
             std::cout << ans << std::endl;
         }
     }

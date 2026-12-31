@@ -6,7 +6,7 @@
 #include <iostream>
 #include <vector>
 
-#include "../../../src/data_structures/lazy-foldable-array.hpp"
+#include "../../../src/data_structures/act-fold-array.hpp"
 
 int main(void) {
     int q;
@@ -25,13 +25,13 @@ int main(void) {
     using A = acted_monoid::Rearrange<monoid::Sum<long long>, 2>;
     std::vector<A::S> init;
     for (std::size_t i = 0; i + 1 < xs.size(); i++) init.push_back({xs[i + 1] - xs[i], 0});
-    LazyFoldableArray<A> seg(init);
+    ActFoldArray<A> seg(init);
     auto idx = [&](long long x) { return static_cast<int>(std::lower_bound(xs.begin(), xs.end(), x) - xs.begin()); };
     for (auto [t, l, r] : qs) {
         if (t == 1) {
-            seg.apply(idx(l), idx(r), A::swap(0, 1));
+            seg.act(idx(l), idx(r), A::swap(0, 1));
         } else {
-            std::cout << seg.prod(idx(l), idx(r))[1] << '\n';
+            std::cout << seg.fold(idx(l), idx(r))[1] << '\n';
         }
     }
 }

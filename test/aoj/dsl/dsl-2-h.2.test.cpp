@@ -3,7 +3,7 @@
 #include <iostream>
 #include <vector>
 
-#include "../../../src/data_structures/lazy-foldable-array.hpp"
+#include "../../../src/data_structures/act-fold-array.hpp"
 
 // 区間加算・区間最小値とその位置 (AddMinWith) で解く。最小値だけを出力する
 int main() {
@@ -12,7 +12,7 @@ int main() {
     using A = acted_monoid::AddMinWith<long long>;
     std::vector<A::S> init(n);
     for (int i = 0; i < n; i++) init[i] = {0, i};
-    LazyFoldableArray<A> seg(init);
+    ActFoldArray<A> seg(init);
     while (q--) {
         int op;
         std::cin >> op;
@@ -20,11 +20,11 @@ int main() {
             int s, t;
             long long x;
             std::cin >> s >> t >> x;
-            seg.apply(s, t + 1, x);
+            seg.act(s, t + 1, x);
         } else {
             int s, t;
             std::cin >> s >> t;
-            auto [v, i] = seg.prod(s, t + 1);
+            auto [v, i] = seg.fold(s, t + 1);
             if (!(s <= i && i <= t && seg.get(i).first == v)) return 1;
             std::cout << v << '\n';
         }

@@ -3,7 +3,7 @@
 #include <iostream>
 #include <vector>
 
-#include "../../../src/data_structures/foldable-array.hpp"
+#include "../../../src/data_structures/fold-array.hpp"
 
 int main() {
     int n;
@@ -18,9 +18,9 @@ int main() {
         int com, b, e;
         std::cin >> com >> b >> e;
         if (com == 0) {
-            std::cout << seg_min.prod(b, e) << '\n';
+            std::cout << seg_min.fold(b, e) << '\n';
         } else {
-            std::cout << seg_max.prod(b, e) << '\n';
+            std::cout << seg_max.fold(b, e) << '\n';
         }
     }
 }

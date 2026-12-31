@@ -7,7 +7,7 @@ documentation_of: //src/data_structures/sparse-table.hpp
 
 ```cpp
 SparseTable<monoid::Min<int>> st(a);
-int m = st.prod(l, r);  // min(a[l], ..., a[r-1])
+int m = st.fold(l, r);  // min(a[l], ..., a[r-1])
 ```
 
 使えるモノイドは `monoid::Min`、`Max`、`Gcd`、`And`、`Or`、`MinWith`、`MaxWith` などです。`Sum` や `MinCount` のように冪等でないものは、重なった区間を 2 回数えてしまうので使えません。
@@ -21,8 +21,8 @@ int m = st.prod(l, r);  // min(a[l], ..., a[r-1])
 | `SparseTable(v)` | 列 `v` から作る | $O(n \log n)$ |
 | `size()` | 要素数 | $O(1)$ |
 | `get(k)` | `v[k]` | $O(1)$ |
-| `prod(l, r)` | `v[l]` から `v[r-1]` までの積。`l = r` なら単位元 | $O(1)$ |
-| `all_prod()` | すべての要素の積 | $O(1)$ |
+| `fold(l, r)` | `v[l]` から `v[r-1]` までの積。`l = r` なら単位元 | $O(1)$ |
+| `fold()` | すべての要素の積 | $O(1)$ |
 
 ラムダ式から作ったモノイドも渡せます。
 
@@ -34,4 +34,4 @@ SparseTable st(v, Monoid([](int a, int b) { return std::max(a, b); }, 0));
 
 - 冪等でないモノイドの静的な区間積は [Disjoint Sparse Table](disjoint-sparse-table.hpp)
 
-- 値の変更が必要なら [セグメント木](foldable-array.hpp)
+- 値の変更が必要なら [セグメント木](fold-array.hpp)

@@ -20,10 +20,10 @@
  * 1 点への作用と区間積を O(log n) で行う
  * 例:
  * FenwickTree<group::Sum<long long>> ft(n);
- * ft.apply(i, x);  // a[i] += x
- * ft.prod(l, r);   // a[l] + ... + a[r-1]
+ * ft.act(i, x);  // a[i] += x
+ * ft.fold(l, r);   // a[l] + ... + a[r-1]
  *
- * @tparam G 可換な群 (algebra/group.hpp)。prefix_prod と max_right だけなら可換モノイドでもよい
+ * @tparam G 可換な群 (algebra/group.hpp)。prefix_fold と max_right だけなら可換モノイドでもよい
  */
 template <typename G>
 class FenwickTree {
@@ -68,14 +68,14 @@ class FenwickTree {
     /**
      * @brief a[k] を op(a[k], x) にする O(log n)
      */
-    void apply(long long k, const S& x) {
+    void act(long long k, const S& x) {
         assert(0 <= k && k < n);
         for (k++; k <= n; k += k & -k) data[k] = op(data[k], x);
     }
     /**
      * @brief a[0] から a[r-1] までの積 O(log n)
      */
-    S prefix_prod(long long r) const {
+    S prefix_fold(long long r) const {
         assert(0 <= r && r <= n);
         S res = e();
         for (; r > 0; r -= r & -r) res = op(data[r], res);
@@ -84,25 +84,25 @@ class FenwickTree {
     /**
      * @brief a[l] から a[r-1] までの積 O(log n)。逆元を使う
      */
-    S prod(long long l, long long r) const {
+    S fold(long long l, long long r) const {
         assert(0 <= l && l <= r && r <= n);
-        return op(inv(prefix_prod(l)), prefix_prod(r));
+        return op(inv(prefix_fold(l)), prefix_fold(r));
     }
-    S all_prod() const { return prefix_prod(n); }
+    S fold() const { return prefix_fold(n); }
     /**
      * @brief a[k] O(log n)。逆元を使う
      */
     S get(long long k) const {
         assert(0 <= k && k < n);
-        return prod(k, k + 1);
+        return fold(k, k + 1);
     }
     /**
      * @brief a[k] を x にする O(log n)。逆元を使う
      */
-    void set(long long k, const S& x) { apply(k, op(inv(get(k)), x)); }
+    void set(long long k, const S& x) { act(k, op(inv(get(k)), x)); }
 
     /**
-     * @brief f(prefix_prod(r)) = true となる最大の r を返す O(log n)
+     * @brief f(prefix_fold(r)) = true となる最大の r を返す O(log n)
      * f は単調 (ある r までは true でそれ以降は false) であること。f(e()) = true
      */
     template <typename F>

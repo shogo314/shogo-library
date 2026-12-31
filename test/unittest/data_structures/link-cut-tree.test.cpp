@@ -1,8 +1,8 @@
 #define PROBLEM "https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A"
 
 // link-cut-tree.hpp の LinkCutTree と SubtreeLinkCutTree を、森の隣接リストで愚直に求めたものとランダムに比べる
-// set と apply で値を変える。LinkCutTree は可換でないモノイド (1 次関数の合成) で prod の向きも確かめる
-// evert・link・cut・prod・subtree_prod で根が変わるので、愚直な側でも根を追いかけて lca・root と比べる
+// set と act で値を変える。LinkCutTree は可換でないモノイド (1 次関数の合成) で fold の向きも確かめる
+// evert・link・cut・fold・subtree_fold で根が変わるので、愚直な側でも根を追いかけて lca・root と比べる
 // 問題の入力は使わず、すべて一致したら Hello World を出力する
 
 #include "../../../src/data_structures/link-cut-tree.hpp"
@@ -112,7 +112,7 @@ int main() {
                     lct.set(u, g), st.set(u, x);
                 } else {
                     f[u] = monoid::Composite<mint>::op(f[u], g), a[u] += x;
-                    lct.apply(u, g), st.apply(u, x);
+                    lct.act(u, g), st.act(u, x);
                 }
                 if (lct.get(u) != f[u] || st.get(u) != a[u]) ok = false;
             } else if (type == 3) {
@@ -122,7 +122,7 @@ int main() {
                 Affine<mint> g;
                 long long s = 0;
                 for (int x : fo.path(u, v)) g = monoid::Composite<mint>::op(g, f[x]), s += a[x];
-                if (lct.prod(u, v) != g || st.prod(u, v) != s) ok = false;
+                if (lct.fold(u, v) != g || st.fold(u, v) != s) ok = false;
                 fo.evert(u);
             } else if (type == 4) {
                 if (!fo.connected(u, v)) continue;
@@ -135,7 +135,7 @@ int main() {
                 if (!fo.connected(u, v)) continue;
                 long long s = 0;
                 for (int x : fo.subtree(v, u)) s += a[x];
-                if (st.subtree_prod(v, u) != s) ok = false;
+                if (st.subtree_fold(v, u) != s) ok = false;
                 fo.evert(u);
                 // lct の根も st とそろえておく
                 lct.evert(u);

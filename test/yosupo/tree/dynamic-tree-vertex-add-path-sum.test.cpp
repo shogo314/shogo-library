@@ -31,11 +31,11 @@ int main() {
             int p;
             long long x;
             std::cin >> p >> x;
-            lct.apply(p, x);
+            lct.act(p, x);
         } else {
             int u, v;
             std::cin >> u >> v;
-            std::cout << lct.prod(u, v) << '\n';
+            std::cout << lct.fold(u, v) << '\n';
         }
     }
 }

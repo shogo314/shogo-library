@@ -19,13 +19,13 @@ int main() {
         long long l, r;
         std::cin >> type >> l >> r;
         if (type == 3) {
-            std::cout << static_cast<long long>(seg.prod(l, r)[1]) << '\n';
+            std::cout << static_cast<long long>(seg.fold(l, r)[1]) << '\n';
         } else {
             long long b;
             std::cin >> b;
-            if (type == 0) seg.apply(l, r, A::chmin(b));
-            if (type == 1) seg.apply(l, r, A::chmax(b));
-            if (type == 2) seg.apply(l, r, A::add(b));
+            if (type == 0) seg.act(l, r, A::chmin(b));
+            if (type == 1) seg.act(l, r, A::chmax(b));
+            if (type == 2) seg.act(l, r, A::add(b));
         }
     }
 }

@@ -11,7 +11,7 @@ int main(void) {
     std::cin >> n >> q;
     std::vector<int> par(n - 1);
     for (int i = 0; i < n - 1; i++) std::cin >> par[i];
-    DoublingClimbTree tree = RootedTree(par, 0).build_lca();
+    DoublingClimbTree tree = RootedTree(par, 0).binary_lifting();
     while (q--) {
         int u, v;
         std::cin >> u >> v;

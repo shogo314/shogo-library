@@ -3,7 +3,7 @@
 #include <iostream>
 #include <vector>
 
-#include "../../../src/data_structures/foldable-array.hpp"
+#include "../../../src/data_structures/fold-array.hpp"
 #include "../../../src/graph/tree.hpp"
 
 int main() {
@@ -29,9 +29,9 @@ int main() {
         if (t == 0) {
             long long x;
             std::cin >> x;
-            seg.apply(in[u], x);
+            seg.act(in[u], x);
         } else {
-            std::cout << seg.prod(in[u], in[u] + tree.subtree_size(u)) << '\n';
+            std::cout << seg.fold(in[u], in[u] + tree.subtree_size(u)) << '\n';
         }
     }
 }

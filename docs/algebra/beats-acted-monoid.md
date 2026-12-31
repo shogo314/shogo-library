@@ -8,9 +8,9 @@ documentation_of: //src/algebra/beats-acted-monoid.hpp
 ```cpp
 using A = beats_acted_monoid::ChminChmaxAddSum<long long>;
 SegTreeBeats<A> seg(a);  // a は std::vector<long long>
-seg.apply(l, r, A::chmin(x));   // [l, r) を min(a[i], x) に
-seg.apply(l, r, A::add(x));     // [l, r) に x を足す
-A::S s = seg.prod(l, r);
+seg.act(l, r, A::chmin(x));   // [l, r) を min(a[i], x) に
+seg.act(l, r, A::add(x));     // [l, r) に x を足す
+A::S s = seg.fold(l, r);
 s.sum; s.max1; s.min1;          // [l, r) の和、最大値、最小値
 ```
 
@@ -30,7 +30,7 @@ s.sum; s.max1; s.min1;          // [l, r) の和、最大値、最小値
 
 ## 区間 chmin `ChminSum<T>`・区間 chmax `ChmaxSum<T>`
 
-作用素は chmin (chmax) する値そのものです。`seg.apply(l, r, x)` で $[l, r)$ の各値を $\min(a_i, x)$ ($\max(a_i, x)$) にします。
+作用素は chmin (chmax) する値そのものです。`seg.act(l, r, x)` で $[l, r)$ の各値を $\min(a_i, x)$ ($\max(a_i, x)$) にします。
 
 要素 `S` は `S(x)` で値 `x` の 1 要素から作ります。`ChminSum` のメンバ `sum`、`max1` が区間和・最大値です。ほかに 2 番目の最大値 `max2`、最大値の個数 `max_cnt` を持ちます。`ChmaxSum` は同様に `sum`、`min1`、`min2`、`min_cnt` を持ちます。空の区間では `max1` が `numeric_limits<T>::lowest()`、`min1` が `numeric_limits<T>::max()` です。
 
@@ -57,9 +57,9 @@ s.sum; s.max1; s.min1;          // [l, r) の和、最大値、最小値
 ```cpp
 using A = beats_acted_monoid::ChminChmaxAddPowerSum<long long, 2, modint998244353>;
 SegTreeBeats<A> seg(a);  // a は std::vector<long long>
-seg.apply(l, r, A::chmin(10));
-seg.apply(l, r, A::add(3));
-auto s = seg.prod(l, r);
+seg.act(l, r, A::chmin(10));
+seg.act(l, r, A::add(3));
+auto s = seg.fold(l, r);
 auto count = s[0];  // 要素数を U で表した値
 auto sum = s[1];
 auto square_sum = s[2];
@@ -84,9 +84,9 @@ auto square_sum = s[2];
 ```cpp
 using A = beats_acted_monoid::BitwiseAndOrMinMax<>;
 SegTreeBeats<A> seg(a);
-seg.apply(l, r, A::bit_and(7));
-seg.apply(l, r, A::bit_or(8));
-auto s = seg.prod(l, r);
+seg.act(l, r, A::bit_and(7));
+seg.act(l, r, A::bit_or(8));
+auto s = seg.fold(l, r);
 // s.min, s.max, s.bit_and, s.bit_or, s.size
 ```
 
@@ -106,9 +106,9 @@ auto s = seg.prod(l, r);
 ```cpp
 using A = beats_acted_monoid::DivUpdateSum<>;
 SegTreeBeats<A> seg(a);
-seg.apply(l, r, A::div(3));     // a[i] <- floor(a[i] / 3)
-seg.apply(l, r, A::update(5));
-auto s = seg.prod(l, r);       // s.sum, s.min, s.max, s.size
+seg.act(l, r, A::div(3));     // a[i] <- floor(a[i] / 3)
+seg.act(l, r, A::update(5));
+auto s = seg.fold(l, r);       // s.sum, s.min, s.max, s.size
 ```
 
 `T` は bool 以外の整数型で、値は非負、除数は 1 以上です。区間の最小値と最大値の商が同じなら区間全体を一様な値にし、異なる場合は子に降ります。除数の合成で積が型の最大値を超える場合は 0 の代入にします。
@@ -129,9 +129,9 @@ auto s = seg.prod(l, r);       // s.sum, s.min, s.max, s.size
 ```cpp
 using A = beats_acted_monoid::GcdUpdateSum<>;
 SegTreeBeats<A> seg(a);
-seg.apply(l, r, A::gcd(12));    // a[i] <- gcd(a[i], 12)
-seg.apply(l, r, A::update(5));
-auto s = seg.prod(l, r);       // s.sum, s.min, s.max, s.size
+seg.act(l, r, A::gcd(12));    // a[i] <- gcd(a[i], 12)
+seg.act(l, r, A::update(5));
+auto s = seg.fold(l, r);       // s.sum, s.min, s.max, s.size
 ```
 
 `T` は bool 以外の整数型で、値・gcd の引数は非負です。`gcd(0)` は恒等作用です。集計の型 `U`、空区間の値、計算途中の値に関する条件は `DivUpdateSum` と同じです。

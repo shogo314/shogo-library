@@ -4,7 +4,7 @@
 #include <vector>
 
 #include "../../../src/algebra/acted-monoid.hpp"
-#include "../../../src/data_structures/foldable-dynamic-sequence.hpp"
+#include "../../../src/data_structures/fold-dynamic-sequence.hpp"
 #include "../../../src/math/modint.hpp"
 
 int main() {
@@ -15,7 +15,7 @@ int main() {
     std::cin >> n >> q;
     std::vector<mint> a(n);
     for (auto& x : a) std::cin >> x;
-    FoldableDynamicSequence<acted_monoid::AffineSum<mint>> t(a);
+    FoldDynamicSequence<acted_monoid::AffineSum<mint>> t(a);
     while (q--) {
         int type;
         std::cin >> type;
@@ -36,11 +36,11 @@ int main() {
             long long l, r;
             mint b, c;
             std::cin >> l >> r >> b >> c;
-            t.apply(l, r, Affine<mint>{b, c});
+            t.act(l, r, Affine<mint>{b, c});
         } else {
             long long l, r;
             std::cin >> l >> r;
-            std::cout << t.prod(l, r) << '\n';
+            std::cout << t.fold(l, r) << '\n';
         }
     }
 }

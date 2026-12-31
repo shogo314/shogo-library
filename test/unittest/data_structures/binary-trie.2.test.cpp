@@ -46,11 +46,11 @@ int main(void) {
                 if (std::find(A.begin(), A.end(), x) != A.end()) {
                     A.erase(std::find(A.begin(), A.end(), x));
                 }
-                BT.erase_one_element(x);
+                BT.erase_one(x);
                 break;
             case 3:
                 for (auto& a : A) a ^= x;
-                BT.apply_xor(x);
+                BT.xor_all(x);
                 break;
             case 4:
                 std::sort(A.begin(), A.end());
@@ -60,7 +60,7 @@ int main(void) {
             case 5:
                 if (x >= A.size()) break;
                 std::sort(A.begin(), A.end());
-                assert(A[x] == BT.nth_element(x));
+                assert(A[x] == BT.kth_smallest(x));
                 break;
             case 6:
                 assert(static_cast<int>(std::count(A.begin(), A.end(), x)) == BT.count(x));

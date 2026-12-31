@@ -3,7 +3,7 @@
 
 #include <iostream>
 
-#include "../../../src/data_structures/foldable-array.hpp"
+#include "../../../src/data_structures/fold-array.hpp"
 #include "../../../src/string/rolling-hash.hpp"
 
 RollingHash rh;
@@ -22,7 +22,7 @@ int main() {
     for (char c : S) {
         init.emplace_back(rh, c);
     }
-    FoldableArray<RHMonoid> seg(init);
+    FoldArray<RHMonoid> seg(init);
     while (Q--) {
         int q;
         std::cin >> q;
@@ -34,7 +34,7 @@ int main() {
         } else {
             int L, R;
             std::cin >> L >> R;
-            std::cout << (seg.prod(L - 1, R).is_palindrome() ? "Yes" : "No") << std::endl;
+            std::cout << (seg.fold(L - 1, R).is_palindrome() ? "Yes" : "No") << std::endl;
         }
     }
 }

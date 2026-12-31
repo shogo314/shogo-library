@@ -29,13 +29,13 @@ void test_power_sum() {
                 auto f = type == 0 ? A::chmin(b) : type == 1 ? A::chmax(b)
                                                : type == 2   ? A::add(b)
                                                              : A::update(b);
-                seg.apply(l, r, f);
+                seg.act(l, r, f);
                 for (int i = l; i < r; ++i) values[i] = f(values[i]);
             } else if (type == 4 && l < n) {
                 seg.set(l, typename A::S(b));
                 values[l] = b;
             } else {
-                auto s = seg.prod(l, r);
+                auto s = seg.fold(l, r);
                 std::array<U, K + 1> expected{};
                 long long lo = A::highest, hi = A::lowest;
                 for (int i = l; i < r; ++i) {
@@ -76,13 +76,13 @@ void test_bitwise() {
             T b = static_cast<T>(rng()) & A::mask;
             int type = rng() % 5;
             if (type < 2) {
-                seg.apply(l, r, type == 0 ? A::bit_and(b) : A::bit_or(b));
+                seg.act(l, r, type == 0 ? A::bit_and(b) : A::bit_or(b));
                 for (int i = l; i < r; ++i) values[i] = type == 0 ? values[i] & b : values[i] | b;
             } else if (type == 2 && l < n) {
                 seg.set(l, typename A::S(b));
                 values[l] = b;
             } else {
-                auto s = seg.prod(l, r);
+                auto s = seg.fold(l, r);
                 T lo = A::mask, hi = 0, ba = A::mask, bo = 0;
                 for (int i = l; i < r; ++i) {
                     lo = std::min(lo, values[i]);
@@ -109,24 +109,24 @@ void test_reducing() {
             long long b = rng() % 100000;
             int type = rng() % 6;
             if (type == 0) {
-                seg.apply(l, r, A::update(b));
+                seg.act(l, r, A::update(b));
                 for (int i = l; i < r; ++i) values[i] = b;
             } else if (type < 4) {
                 if constexpr (is_div) {
                     b = rng() % 20 + 1;
-                    seg.apply(l, r, A::div(b));
+                    seg.act(l, r, A::div(b));
                     for (int i = l; i < r; ++i) values[i] /= b;
                 } else {
                     // 0 と 1 も混ぜ、恒等作用・0 からの増加・多種類からの一様化を確かめる。
                     if (type == 1) b = rng() % 2;
-                    seg.apply(l, r, A::gcd(b));
+                    seg.act(l, r, A::gcd(b));
                     for (int i = l; i < r; ++i) values[i] = std::gcd(values[i], b);
                 }
             } else if (type == 4 && l < n) {
                 seg.set(l, typename A::S(b));
                 values[l] = b;
             } else {
-                auto s = seg.prod(l, r);
+                auto s = seg.fold(l, r);
                 long long sum = 0, lo = std::numeric_limits<long long>::max(), hi = 0;
                 for (int i = l; i < r; ++i) {
                     sum += values[i];
@@ -146,31 +146,31 @@ void test_limits() {
     using D = beats_acted_monoid::DivUpdateSum<long long, __int128_t>;
     // 除数の積が型の上限を越える合成と、0 の代入を区別する。
     SegTreeBeats<D> div(std::vector<long long>(8, m));
-    div.apply(0, 8, D::div(m));
-    div.apply(0, 8, D::div(2));
-    assert(div.prod(1, 7).sum == 0);
-    div.apply(0, 8, D::update(m));
-    div.apply(0, 8, D::div(1));
-    assert(div.prod(1, 7).sum == static_cast<__int128_t>(m) * 6);
+    div.act(0, 8, D::div(m));
+    div.act(0, 8, D::div(2));
+    assert(div.fold(1, 7).sum == 0);
+    div.act(0, 8, D::update(m));
+    div.act(0, 8, D::div(1));
+    assert(div.fold(1, 7).sum == static_cast<__int128_t>(m) * 6);
     using G = beats_acted_monoid::GcdUpdateSum<long long, __int128_t>;
     SegTreeBeats<G> gcd({G::S(m), G::S(m - 1), G::S(0)});
-    assert(gcd.prod(0, 2).lcm_overflow);
-    gcd.apply(0, 3, G::gcd(6));
+    assert(gcd.fold(0, 2).lcm_overflow);
+    gcd.act(0, 3, G::gcd(6));
     assert(gcd.get(0).sum == 1 && gcd.get(1).sum == 6 && gcd.get(2).sum == 6);
-    gcd.apply(0, 3, G::update(0));
-    gcd.apply(0, 3, G::gcd(m));
-    assert(gcd.prod(1, 3).sum == static_cast<__int128_t>(m) * 2);
+    gcd.act(0, 3, G::update(0));
+    gcd.act(0, 3, G::gcd(m));
+    assert(gcd.fold(1, 3).sum == static_cast<__int128_t>(m) * 2);
     using B = beats_acted_monoid::BitwiseAndOrMinMax<unsigned long long>;
     SegTreeBeats<B> bits({B::S(0), B::S(B::mask)});
-    bits.apply(0, 2, B::bit_or(B::mask));
+    bits.act(0, 2, B::bit_or(B::mask));
     assert(bits.get(0).min == B::mask);
-    bits.apply(0, 2, B::bit_and(0));
+    bits.act(0, 2, B::bit_and(0));
     assert(bits.get(1).max == 0);
     using P = beats_acted_monoid::ChminChmaxAddPowerSum<long long, 4, modint998244353>;
     SegTreeBeats<P> power({P::S(-1000000000LL), P::S(1000000000LL), P::S(3)});
-    power.apply(0, 3, P::update(-1000000000LL));
+    power.act(0, 3, P::update(-1000000000LL));
     modint998244353 v(-1000000000LL);
-    assert(power.prod(1, 3)[4] == v * v * v * v * modint998244353(2));
+    assert(power.fold(1, 3)[4] == v * v * v * v * modint998244353(2));
 }
 
 // 除数の積が型の上限を超える合成も、各更新を順に適用した値と比較する。

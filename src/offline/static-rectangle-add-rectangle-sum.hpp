@@ -76,13 +76,13 @@ class StaticRectangleAddRectangleSum {
                 const auto& [a, b, w] = events[j++];
                 const long long k = std::lower_bound(ys.begin(), ys.end(), b) - ys.begin();
                 // 角 (a, b) の寄与は w * (x-a) * (y-b)。座標の積も T で計算する。
-                c00.apply(k, w);
-                c10.apply(k, w * T(a));
-                c01.apply(k, w * T(b));
-                c11.apply(k, w * T(a) * T(b));
+                c00.act(k, w);
+                c10.act(k, w * T(a));
+                c01.act(k, w * T(b));
+                c11.act(k, w * T(a) * T(b));
             }
             const long long k = std::lower_bound(ys.begin(), ys.end(), y) - ys.begin();
-            T value = c00.prefix_prod(k) * T(x) * T(y) - c10.prefix_prod(k) * T(y) - c01.prefix_prod(k) * T(x) + c11.prefix_prod(k);
+            T value = c00.prefix_fold(k) * T(x) * T(y) - c10.prefix_fold(k) * T(y) - c01.prefix_fold(k) * T(x) + c11.prefix_fold(k);
             if (sign == 1)
                 result[index] += value;
             else

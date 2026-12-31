@@ -59,14 +59,14 @@ class DisjointSparseTable {
         assert(0 <= k && k < n);
         return values[k];
     }
-    S prod(long long l, long long r) const {
+    S fold(long long l, long long r) const {
         assert(0 <= l && l <= r && r <= n);
         if (l == r) return m.e();
         if (r - l == 1) return values[l];
         const int k = static_cast<int>(bit_width(l ^ (r - 1))) - 1;
         return m.op(table[k][l], table[k][r - 1]);
     }
-    S all_prod() const { return prod(0, n); }
+    S fold() const { return fold(0, n); }
 };
 
 template <class R, typename M>

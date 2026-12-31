@@ -3,7 +3,7 @@
 #include <iostream>
 #include <set>
 
-#include "../../src/data_structures/monoid-unionfind.hpp"
+#include "../../src/data_structures/fold-unionfind.hpp"
 
 using ll = long long;
 
@@ -26,15 +26,15 @@ int main() {
     for (long long i = 0; i < static_cast<long long>(v.size()); i++) {
         init.emplace_back(static_cast<int>(i));
     }
-    MonoidUnionFind<M> uf(init);
+    FoldUnionFind<M> uf(init);
     ll ans = 0;
     for (auto [A, B] : AB) {
         int k = std::lower_bound(v.begin(), v.end(), A) - v.begin();
-        auto p = uf.prod(k);
+        auto p = uf.fold(k);
         while (v[p.max + 1] <= B) {
             uf.merge(k, p.max + 1);
             k = p.max + 1;
-            p = uf.prod(k);
+            p = uf.fold(k);
         }
         if (f[p.min - 1]) {
             uf.merge(p.min - 1, p.min);
@@ -44,7 +44,7 @@ int main() {
         }
         f[p.min] = true;
         f[p.max] = true;
-        p = uf.prod(k);
+        p = uf.fold(k);
         if (ans < v[p.max] - v[p.min] + 1) {
             ans = v[p.max] - v[p.min] + 1;
         }

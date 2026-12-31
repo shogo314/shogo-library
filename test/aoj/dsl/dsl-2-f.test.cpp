@@ -2,12 +2,12 @@
 
 #include <iostream>
 
-#include "../../../src/data_structures/lazy-foldable-array.hpp"
+#include "../../../src/data_structures/act-fold-array.hpp"
 
 int main(void) {
     int n, q;
     std::cin >> n >> q;
-    LazyFoldableArray<acted_monoid::UpdateMin<int>> seg(n);
+    ActFoldArray<acted_monoid::UpdateMin<int>> seg(n);
     while (q--) {
         int op;
         std::cin >> op;
@@ -15,12 +15,12 @@ int main(void) {
             int s, t, x;
             std::cin >> s >> t >> x;
             t++;
-            seg.apply(s, t, x);
+            seg.act(s, t, x);
         } else {
             int s, t;
             std::cin >> s >> t;
             t++;
-            std::cout << seg.prod(s, t) << '\n';
+            std::cout << seg.fold(s, t) << '\n';
         }
     }
 }

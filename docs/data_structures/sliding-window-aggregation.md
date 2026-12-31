@@ -9,12 +9,12 @@ documentation_of: //src/data_structures/sliding-window-aggregation.hpp
 
 ```cpp
 // Composite の積は f∘g なので、先頭から順に適用するには Reverse で積の順序を逆にする
-SlidingWindowAggregation<monoid::Reverse<monoid::Composite<mint>>> swag;
+FoldQueue<monoid::Reverse<monoid::Composite<mint>>> swag;
 swag.push(Affine<mint>{2, 3});
 swag.push(Affine<mint>{1, 5});
-mint y = swag.prod()(x);  // 先頭から順に適用した結果 (2x + 3) + 5
+mint y = swag.fold()(x);  // 先頭から順に適用した結果 (2x + 3) + 5
 swag.pop();               // 先頭を削除
-SlidingWindowAggregation swag2(Monoid([](int a, int b) { return std::min(a, b); }, INF));  // ラムダ式から作る
+FoldQueue swag2(Monoid([](int a, int b) { return std::min(a, b); }, INF));  // ラムダ式から作る
 ```
 
 キューを 2 つのスタックで表し、前半のスタックには先頭側からの積を持たせます。前半が空のときに `pop` すると、後半をまとめて前半へ移します。
@@ -23,23 +23,23 @@ SlidingWindowAggregation swag2(Monoid([](int a, int b) { return std::min(a, b); 
 
 | 関数 | 説明 | 計算量 |
 |---|---|---|
-| `SlidingWindowAggregation<M>()` | 空のキュー | $O(1)$ |
+| `FoldQueue<M>()` | 空のキュー | $O(1)$ |
 | `push(x)` | 末尾に `x` を追加 | $O(1)$ |
 | `pop()` | 先頭を削除 | 償却 $O(1)$ |
 | `front()` | 先頭の要素 | $O(1)$ |
-| `prod()` | 先頭から末尾までの積 (空なら単位元) | $O(1)$ |
+| `fold()` | 先頭から末尾までの積 (空なら単位元) | $O(1)$ |
 | `size()`、`empty()` | 要素数、空か | $O(1)$ |
 | `clear()` | すべて削除 | $O(n)$ |
 
-## 両端キュー (DequeAggregation)
+## 両端キュー (FoldDeque)
 
 モノイドを乗せた両端キューです。先頭と末尾への追加・削除、全体の積の取得を償却 $O(1)$ で行います。
 
 ```cpp
-DequeAggregation<monoid::Reverse<monoid::Composite<mint>>> dq;
+FoldDeque<monoid::Reverse<monoid::Composite<mint>>> dq;
 dq.push_front(Affine<mint>{2, 3});
 dq.push_back(Affine<mint>{1, 5});
-mint y = dq.prod()(x);  // 先頭から順に適用した結果
+mint y = dq.fold()(x);  // 先頭から順に適用した結果
 dq.pop_back();
 ```
 
@@ -47,11 +47,11 @@ dq.pop_back();
 
 | 関数 | 説明 | 計算量 |
 |---|---|---|
-| `DequeAggregation<M>()` | 空の両端キュー | $O(1)$ |
+| `FoldDeque<M>()` | 空の両端キュー | $O(1)$ |
 | `push_front(x)`、`push_back(x)` | 先頭、末尾に `x` を追加 | $O(1)$ |
 | `pop_front()`、`pop_back()` | 先頭、末尾を削除 | 償却 $O(1)$ |
 | `front()`、`back()` | 先頭、末尾の要素 | $O(1)$ |
-| `prod()` | 先頭から末尾までの積 (空なら単位元) | $O(1)$ |
+| `fold()` | 先頭から末尾までの積 (空なら単位元) | $O(1)$ |
 | `size()`、`empty()` | 要素数、空か | $O(1)$ |
 | `clear()` | すべて削除 | $O(n)$ |
 
@@ -74,4 +74,4 @@ auto mx = sliding_window_max(a, 3);  // {7, 7, 8, 8, 8}
 
 ## 関連
 
-- 区間が自由に動くなら [Sparse Table](sparse-table.hpp) や [セグメント木](foldable-array.hpp)
+- 区間が自由に動くなら [Sparse Table](sparse-table.hpp) や [セグメント木](fold-array.hpp)

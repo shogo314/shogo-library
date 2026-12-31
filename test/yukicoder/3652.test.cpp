@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 
-#include "../../src/data_structures/foldable-array.hpp"
+#include "../../src/data_structures/fold-array.hpp"
 
 int main() {
     std::ios::sync_with_stdio(false);
@@ -15,7 +15,7 @@ int main() {
     std::cin >> s;
     using S = monoid::Parenthesis::S;
     std::vector<S> v(s.begin(), s.end());
-    FoldableArray<monoid::Parenthesis> seg(v);
+    FoldArray<monoid::Parenthesis> seg(v);
     while (q--) {
         int type, a, b;
         std::cin >> type >> a >> b;
@@ -23,7 +23,7 @@ int main() {
             seg.set(a - 1, S(b == 1 ? '(' : ')'));
         } else {
             // 対応の取れていない ')' と '(' 以外はすべて消せる
-            S p = seg.prod(a - 1, b);
+            S p = seg.fold(a - 1, b);
             std::cout << (b - a + 1) - (p.close + p.open) << '\n';
         }
     }

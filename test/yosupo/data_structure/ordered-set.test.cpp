@@ -27,7 +27,7 @@ int main() {
             if (static_cast<long long>(x) > s.size()) {
                 std::cout << -1 << '\n';
             } else {
-                std::cout << s.nth_element(x - 1) << '\n';
+                std::cout << s.kth_smallest(x - 1) << '\n';
             }
         } else if (t == 3) {
             std::cout << s.bisect_right(x) << '\n';
@@ -36,14 +36,14 @@ int main() {
             if (k == 0) {
                 std::cout << -1 << '\n';
             } else {
-                std::cout << s.nth_element(k - 1) << '\n';
+                std::cout << s.kth_smallest(k - 1) << '\n';
             }
         } else {
             long long k = s.bisect_left(x);
             if (k == s.size()) {
                 std::cout << -1 << '\n';
             } else {
-                std::cout << s.nth_element(k) << '\n';
+                std::cout << s.kth_smallest(k) << '\n';
             }
         }
     }

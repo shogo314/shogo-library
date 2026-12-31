@@ -1,6 +1,6 @@
 #define PROBLEM "https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A"
 
-// monoid.hpp / group.hpp のモノイド・群と FoldableArray の細かい機能を愚直な実装とランダムに比較する
+// monoid.hpp / group.hpp のモノイド・群と FoldArray の細かい機能を愚直な実装とランダムに比較する
 // 問題の入力は使わず、すべて一致したら Hello World を出力する
 
 #include "../../../src/algebra/monoid.hpp"
@@ -19,20 +19,20 @@
 #include <vector>
 
 #include "../../../src/algebra/group.hpp"
-#include "../../../src/data_structures/dual-segtree.hpp"
+#include "../../../src/data_structures/act-array.hpp"
+#include "../../../src/data_structures/act-fold-array.hpp"
 #include "../../../src/data_structures/fenwick-tree.hpp"
-#include "../../../src/data_structures/foldable-array.hpp"
-#include "../../../src/data_structures/foldable-dynamic-sequence.hpp"
+#include "../../../src/data_structures/fold-array.hpp"
+#include "../../../src/data_structures/fold-dynamic-sequence.hpp"
+#include "../../../src/data_structures/fold-unionfind.hpp"
 #include "../../../src/data_structures/imos.hpp"
-#include "../../../src/data_structures/lazy-foldable-array.hpp"
 #include "../../../src/data_structures/link-cut-tree.hpp"
-#include "../../../src/data_structures/monoid-unionfind.hpp"
-#include "../../../src/data_structures/persistent-foldable-array.hpp"
-#include "../../../src/data_structures/persistent-lazy-foldable-array.hpp"
+#include "../../../src/data_structures/persistent-act-fold-array.hpp"
+#include "../../../src/data_structures/persistent-fold-array.hpp"
 #include "../../../src/data_structures/potentialized-unionfind.hpp"
 #include "../../../src/data_structures/priority_counter.hpp"
 #include "../../../src/data_structures/segtree-beats.hpp"
-#include "../../../src/data_structures/sortable-segtree.hpp"
+#include "../../../src/data_structures/sortable-fold-array.hpp"
 #include "../../../src/data_structures/sparse-table.hpp"
 
 bool ok = true;
@@ -41,8 +41,8 @@ void check(bool cond, const char* what) {
     if (!cond) ok = false;
 }
 
-// FoldableArray<M> を、配列と演算 op で愚直に計算した結果とランダムな操作列で比べる
-// size・const な operator[]・all_prod・os << seg も確かめる
+// FoldArray<M> を、配列と演算 op で愚直に計算した結果とランダムな操作列で比べる
+// size・const な operator[]・fold・os << seg も確かめる
 template <typename M, typename Op, typename Gen>
 void test_segtree(Op op, typename M::S e, Gen gen, std::mt19937_64& rng, const char* name) {
     using S = typename M::S;
@@ -50,7 +50,7 @@ void test_segtree(Op op, typename M::S e, Gen gen, std::mt19937_64& rng, const c
         int n = rng() % 20 + 1;
         std::vector<S> a(n);
         for (auto& x : a) x = gen();
-        FoldableArray<M> seg(a);
+        FoldArray<M> seg(a);
         check(seg.size() == n, name);
         for (int q = 0; q < 50 && ok; q++) {
             int t = rng() % 3;
@@ -62,20 +62,20 @@ void test_segtree(Op op, typename M::S e, Gen gen, std::mt19937_64& rng, const c
             } else if (t == 1) {
                 int k = rng() % n;
                 S x = gen();
-                seg.apply(k, x);
+                seg.act(k, x);
                 a[k] = op(a[k], x);
             } else {
                 int l = rng() % (n + 1), r = rng() % (n + 1);
                 if (l > r) std::swap(l, r);
                 S expect = e;
                 for (int i = l; i < r; i++) expect = op(expect, a[i]);
-                check(seg.prod(l, r) == expect, name);
+                check(seg.fold(l, r) == expect, name);
             }
         }
         S all = e;
         for (int i = 0; i < n; i++) all = op(all, a[i]);
-        check(seg.all_prod() == all, name);
-        const FoldableArray<M>& cseg = seg;
+        check(seg.fold() == all, name);
+        const FoldArray<M>& cseg = seg;
         std::ostringstream os, expect;
         for (int i = 0; i < n; i++) {
             check(cseg[i] == a[i], name);
@@ -185,10 +185,10 @@ void test_converting_tree(M m) {
 
 template <class R>
 void test_segtree_range(R&& r) {
-    FoldableArray seg(std::forward<R>(r), ExplicitSum{});
-    check(seg.size() == 3 && seg.prod(0, 3).value == 1 && seg.prod(1, 3).value == -1, "FoldableArray sized range / CTAD");
+    FoldArray seg(std::forward<R>(r), ExplicitSum{});
+    check(seg.size() == 3 && seg.fold(0, 3).value == 1 && seg.fold(1, 3).value == -1, "FoldArray sized range / CTAD");
     seg.set(1, ExplicitSum::S(3));
-    check(seg.all_prod().value == 9, "FoldableArray sized range update");
+    check(seg.fold().value == 9, "FoldArray sized range update");
 }
 
 int main() {
@@ -198,7 +198,7 @@ int main() {
         static_assert(single.min == 7 && single.max == 7);
         static_assert(M::e() == M::S());
         std::vector<long long> values = {3, -5, 8, 8, 0};
-        FoldableArray<M> seg(values);
+        FoldArray<M> seg(values);
         for (long long l = 0; l <= 5; ++l) {
             for (long long r = l; r <= 5; ++r) {
                 long long mn = std::numeric_limits<long long>::max(), mx = std::numeric_limits<long long>::lowest();
@@ -206,10 +206,10 @@ int main() {
                     mn = std::min(mn, values[i]);
                     mx = std::max(mx, values[i]);
                 }
-                auto [actual_min, actual_max] = seg.prod(l, r);
+                auto [actual_min, actual_max] = seg.fold(l, r);
                 check(actual_min == mn && actual_max == mx, "MinMax members and structured binding");
-                check(seg.prod(l, r) == M::S(mn, mx), "MinMax equality");
-                check(M::op(M::e(), seg.prod(l, r)) == seg.prod(l, r) && M::op(seg.prod(l, r), M::e()) == seg.prod(l, r), "MinMax identity");
+                check(seg.fold(l, r) == M::S(mn, mx), "MinMax equality");
+                check(M::op(M::e(), seg.fold(l, r)) == seg.fold(l, r) && M::op(seg.fold(l, r), M::e()) == seg.fold(l, r), "MinMax identity");
             }
         }
         check(!(M::S(1) != M::S(1)) && M::S(1) != M::S(2), "MinMax inequality");
@@ -225,38 +225,38 @@ int main() {
         test_segtree_range(b);
         test_segtree_range(std::list<int>{2, -5, 4});
         test_segtree_range(std::deque<int>{2, -5, 4});
-        FoldableArray<ExplicitSum> empty(std::array<int, 0>{});
-        check(empty.size() == 0 && empty.all_prod().value == 0, "FoldableArray empty range");
-        FoldableArray braces({ExplicitSum::S(2), ExplicitSum::S(-5), ExplicitSum::S(4)}, ExplicitSum{});
-        check(braces.all_prod().value == 1, "FoldableArray initializer list / CTAD");
-        FoldableArray<ExplicitSum> original(a);
+        FoldArray<ExplicitSum> empty(std::array<int, 0>{});
+        check(empty.size() == 0 && empty.fold().value == 0, "FoldArray empty range");
+        FoldArray braces({ExplicitSum::S(2), ExplicitSum::S(-5), ExplicitSum::S(4)}, ExplicitSum{});
+        check(braces.fold().value == 1, "FoldArray initializer list / CTAD");
+        FoldArray<ExplicitSum> original(a);
         auto copied = original;
         auto moved = std::move(copied);
-        check(moved.all_prod().value == 1 && original.all_prod().value == 1, "FoldableArray copy / move");
-        FoldableArray sized(3LL, ExplicitSum{});
-        check(sized.size() == 3 && sized.all_prod().value == 0, "FoldableArray size / CTAD");
-        static_assert(!std::is_constructible_v<FoldableArray<ExplicitSum>, std::forward_list<int>&>);
-        static_assert(!std::is_constructible_v<FoldableArray<ExplicitSum>, std::array<std::string, 3>&>);
+        check(moved.fold().value == 1 && original.fold().value == 1, "FoldArray copy / move");
+        FoldArray sized(3LL, ExplicitSum{});
+        check(sized.size() == 3 && sized.fold().value == 0, "FoldArray size / CTAD");
+        static_assert(!std::is_constructible_v<FoldArray<ExplicitSum>, std::forward_list<int>&>);
+        static_assert(!std::is_constructible_v<FoldArray<ExplicitSum>, std::array<std::string, 3>&>);
 #if __cplusplus >= 202002L
         test_segtree_range(std::views::all(a));
         test_segtree_range(std::views::iota(0, 3) | std::views::transform([&](int i) { return a[i]; }));
-        FoldableArray view(a | std::views::take(2), ExplicitSum{});
-        check(view.size() == 2 && view.all_prod().value == -3, "FoldableArray partial view");
+        FoldArray view(a | std::views::take(2), ExplicitSum{});
+        check(view.size() == 2 && view.fold().value == -3, "FoldArray partial view");
 #endif
     }
 
-    test_converting_tree<FoldableArray>(ExplicitSum{});
-    test_converting_tree<FoldableDynamicSequence>(ExplicitSum{});
-    test_converting_tree<FoldableDynamicSequence>(ExplicitAddSum{});
+    test_converting_tree<FoldArray>(ExplicitSum{});
+    test_converting_tree<FoldDynamicSequence>(ExplicitSum{});
+    test_converting_tree<FoldDynamicSequence>(ExplicitAddSum{});
     test_converting_tree<FenwickTree>(ExplicitGroup{});
     test_converting_tree<SparseTable>(ExplicitMin{});
     test_converting_tree<LinkCutTree>(ExplicitSum{});
     test_converting_tree<SubtreeLinkCutTree>(ExplicitGroup{});
     {
         auto verify = [](auto&& r) {
-            MonoidUnionFind uf(std::forward<decltype(r)>(r), ExplicitSum{});
+            FoldUnionFind uf(std::forward<decltype(r)>(r), ExplicitSum{});
             uf.merge(0, 1);
-            check(uf.prod(0).value == -3 && uf.prod(2).value == 4, "MonoidUnionFind sized range / CTAD");
+            check(uf.fold(0).value == -3 && uf.fold(2).value == 4, "FoldUnionFind sized range / CTAD");
         };
         int raw[] = {2, -5, 4};
         verify(raw);
@@ -264,63 +264,63 @@ int main() {
         verify(SizedInputRange{});
         std::vector<ExplicitSum::S> owned{ExplicitSum::S(7)};
         const auto* ptr = owned.data();
-        MonoidUnionFind moved(std::move(owned), ExplicitSum{});
-        check(&moved.prod(0) == ptr, "MonoidUnionFind moves vector storage");
+        FoldUnionFind moved(std::move(owned), ExplicitSum{});
+        check(&moved.fold(0) == ptr, "FoldUnionFind moves vector storage");
         Imos from_range(SizedInputRange{}, ExplicitAddSum{});
-        from_range.apply(0, 2, 3);
+        from_range.act(0, 2, 3);
         check(from_range.get(0).value == 5 && from_range.get(1).value == -2 && from_range.get(2).value == 4,
               "Imos sized input range / CTAD");
         Imos from_list(std::list<int>{2, -5, 4}, ExplicitAddSum{});
         check(from_list.get(1).value == -5, "Imos list");
         Imos<ExplicitAddSum> empty_range(std::array<int, 0>{});
         static_assert(!std::is_constructible_v<Imos<ExplicitAddSum>, std::forward_list<int>&>);
-        static_assert(!std::is_constructible_v<MonoidUnionFind<ExplicitSum>, const std::vector<std::string>&>);
-        MonoidUnionFind uf(std::vector<int>{2, -5, 4}, ExplicitSum{});
+        static_assert(!std::is_constructible_v<FoldUnionFind<ExplicitSum>, const std::vector<std::string>&>);
+        FoldUnionFind uf(std::vector<int>{2, -5, 4}, ExplicitSum{});
         uf.merge(0, 1);
-        check(uf.prod(0).value == -3 && uf.prod(2).value == 4, "MonoidUnionFind conversion / CTAD");
-        MonoidUnionFind<ExplicitSum> empty(std::vector<int>{});
-        check(empty.groups().empty(), "MonoidUnionFind conversion empty");
+        check(uf.fold(0).value == -3 && uf.fold(2).value == 4, "FoldUnionFind conversion / CTAD");
+        FoldUnionFind<ExplicitSum> empty(std::vector<int>{});
+        check(empty.groups().empty(), "FoldUnionFind conversion empty");
         Imos imos(std::vector<int>{2, -5, 4}, ExplicitAddSum{});
-        imos.apply(0, 2, 3);
+        imos.act(0, 2, 3);
         check(imos.get(0).value == 5 && imos.get(1).value == -2 && imos.get(2).value == 4, "Imos conversion / CTAD");
         Imos<ExplicitAddSum> empty_imos(std::vector<int>{});
         static_assert(!std::is_constructible_v<Imos<ExplicitAddSum>, const std::vector<std::string>&>);
     }
 
-    test_converting_tree<LazyFoldableArray>(ExplicitAddSum{});
-    test_converting_tree<DualSegTree>(ExplicitAddSum{});
-    test_converting_tree<PersistentFoldableArray>(ExplicitSum{});
-    test_converting_tree<PersistentLazyFoldableArray>(ExplicitAddSum{});
+    test_converting_tree<ActFoldArray>(ExplicitAddSum{});
+    test_converting_tree<ActArray>(ExplicitAddSum{});
+    test_converting_tree<PersistentFoldArray>(ExplicitSum{});
+    test_converting_tree<PersistentActFoldArray>(ExplicitAddSum{});
     test_converting_tree<SegTreeBeats>(ExplicitBeats{});
     {
         auto verify = [](auto&& keys, auto&& values) {
-            SortableSegTree tree(std::forward<decltype(keys)>(keys), std::forward<decltype(values)>(values), 3, ExplicitSum{});
+            SortableFoldArray tree(std::forward<decltype(keys)>(keys), std::forward<decltype(values)>(values), 3, ExplicitSum{});
             tree.sort(0, 3);
-            check(tree.prod(0, 1).value == -5 && tree.prod(0, 3).value == 1, "SortableSegTree sized ranges / sort / CTAD");
+            check(tree.fold(0, 1).value == -5 && tree.fold(0, 3).value == 1, "SortableFoldArray sized ranges / sort / CTAD");
         };
         int keys[] = {2, 0, 1};
         verify(keys, std::list<int>{2, -5, 4});
         verify(std::list<int>{2, 0, 1}, SizedInputRange{});
-        SortableSegTree braces({2, 0, 1}, {ExplicitSum::S(2), ExplicitSum::S(-5), ExplicitSum::S(4)}, 3, ExplicitSum{});
-        check(braces.prod(0, 3).value == 1, "SortableSegTree initializer lists / CTAD");
-        SortableSegTree sorted(std::vector<long long>{2, 0, 1}, std::vector<int>{2, -5, 4}, 3, ExplicitSum{});
+        SortableFoldArray braces({2, 0, 1}, {ExplicitSum::S(2), ExplicitSum::S(-5), ExplicitSum::S(4)}, 3, ExplicitSum{});
+        check(braces.fold(0, 3).value == 1, "SortableFoldArray initializer lists / CTAD");
+        SortableFoldArray sorted(std::vector<long long>{2, 0, 1}, std::vector<int>{2, -5, 4}, 3, ExplicitSum{});
         sorted.sort(0, 3);
-        check(sorted.prod(0, 1).value == -5 && sorted.prod(0, 3).value == 1, "SortableSegTree conversion / CTAD / sort");
-        SortableSegTree<ExplicitSum> empty(std::vector<long long>{}, std::vector<int>{}, 1);
-        check(empty.size() == 0, "SortableSegTree conversion empty");
+        check(sorted.fold(0, 1).value == -5 && sorted.fold(0, 3).value == 1, "SortableFoldArray conversion / CTAD / sort");
+        SortableFoldArray<ExplicitSum> empty(std::vector<long long>{}, std::vector<int>{}, 1);
+        check(empty.size() == 0, "SortableFoldArray conversion empty");
     }
 
     {
-        static_assert(std::is_constructible_v<FoldableArray<ExplicitSum>, const std::vector<int>&>);
-        static_assert(!std::is_constructible_v<FoldableArray<ExplicitSum>, const std::vector<std::string>&>);
-        FoldableArray seg(std::vector<int>{2, -5, 4}, ExplicitSum{});
-        check(seg.prod(0, 3).value == 1 && seg.prod(1, 3).value == -1, "FoldableArray explicit conversion / CTAD");
-        FoldableArray<ExplicitSum> empty(std::vector<int>{});
-        check(empty.size() == 0 && empty.all_prod().value == 0, "FoldableArray conversion empty");
-        FoldableArray<monoid::Sum<long long>> ordinary({1, 2, 3});
-        check(ordinary.all_prod() == 6, "FoldableArray initializer list");
-        FoldableArray<monoid::Sum<long long>> widened(std::vector<int>{1, 2, 3});
-        check(widened.all_prod() == 6, "FoldableArray arithmetic conversion");
+        static_assert(std::is_constructible_v<FoldArray<ExplicitSum>, const std::vector<int>&>);
+        static_assert(!std::is_constructible_v<FoldArray<ExplicitSum>, const std::vector<std::string>&>);
+        FoldArray seg(std::vector<int>{2, -5, 4}, ExplicitSum{});
+        check(seg.fold(0, 3).value == 1 && seg.fold(1, 3).value == -1, "FoldArray explicit conversion / CTAD");
+        FoldArray<ExplicitSum> empty(std::vector<int>{});
+        check(empty.size() == 0 && empty.fold().value == 0, "FoldArray conversion empty");
+        FoldArray<monoid::Sum<long long>> ordinary({1, 2, 3});
+        check(ordinary.fold() == 6, "FoldArray initializer list");
+        FoldArray<monoid::Sum<long long>> widened(std::vector<int>{1, 2, 3});
+        check(widened.fold() == 6, "FoldArray arithmetic conversion");
     }
 
     {
@@ -328,15 +328,15 @@ int main() {
         using M = monoid::Sum<PC>;
         static_assert(M::e().size() == 0);
         static_assert(group::Sum<long long>::e() == 0);
-        FoldableArray<M> empty(3);
-        check(empty.all_prod().size() == 0, "Sum<PriorityCounter> 初期値は空");
-        FoldableArray<M> seg(std::vector<int>{-5, -5, -2});
+        FoldArray<M> empty(3);
+        check(empty.fold().size() == 0, "Sum<PriorityCounter> 初期値は空");
+        FoldArray<M> seg(std::vector<int>{-5, -5, -2});
         const std::vector<int> values = {-5, -5, -2};
         for (long long l = 0; l <= 3; l++) {
             for (long long r = l; r <= 3; r++) {
                 PC expect;
                 for (long long i = l; i < r; i++) expect.inc(values[i]);
-                const auto actual = seg.prod(l, r);
+                const auto actual = seg.fold(l, r);
                 check(actual.size() == expect.size(), "Sum<PriorityCounter> 種類数");
                 for (long long i = 0; i < 3; i++) {
                     check(actual[i].second == expect[i].second, "Sum<PriorityCounter> 個数");
@@ -360,7 +360,7 @@ int main() {
         int n = rng() % 16 + 1;
         std::string s(n, '(');
         for (char& c : s) c = rng() % 2 ? '(' : ')';
-        FoldableArray<monoid::Parenthesis> seg(s);
+        FoldArray<monoid::Parenthesis> seg(s);
         for (int l = 0; l <= n; l++) {
             for (int r = l; r <= n; r++) {
                 int depth = 0, min_depth = 0;
@@ -368,7 +368,7 @@ int main() {
                     depth += s[i] == '(' ? 1 : -1;
                     min_depth = std::min(min_depth, depth);
                 }
-                auto p = seg.prod(l, r);
+                auto p = seg.fold(l, r);
                 check(p.is_valid() == (depth == 0 && min_depth == 0), "Parenthesis::is_valid");
                 check(p.close == -min_depth && p.open == depth - min_depth, "Parenthesis::op");
             }
@@ -437,7 +437,7 @@ int main() {
                 check(d(x) == b(a(x)), "Reverse<ClampComposite> op");
             }
         }
-        // FoldableArray に乗せて、区間の関数を右から順に適用した結果と比べる
+        // FoldArray に乗せて、区間の関数を右から順に適用した結果と比べる
         test_segtree<monoid::ClampComposite<long long>>(
             [](const Clamp<long long>& a, const Clamp<long long>& b) { return monoid::ClampComposite<long long>::op(a, b); },
             Clamp<long long>{}, gen_clamp, rng, "ClampComposite");
@@ -485,7 +485,7 @@ int main() {
                 check(d(x) == b(a(x)), "Reverse<ClampAddComposite> op");
             }
         }
-        // FoldableArray に乗せる (加算が積み重なってもあふれない範囲で)
+        // FoldArray に乗せる (加算が積み重なってもあふれない範囲で)
         test_segtree<monoid::ClampAddComposite<long long>>(
             [](const ClampAdd<long long>& a, const ClampAdd<long long>& b) { return monoid::ClampAddComposite<long long>::op(a, b); },
             ClampAdd<long long>{}, gen_clamp_add, rng, "ClampAddComposite");
@@ -520,13 +520,13 @@ int main() {
         int n = rng() % 12 + 1;
         std::vector<long long> a(n);
         for (auto& x : a) x = static_cast<long long>(rng() % 21) - 10;
-        FoldableArray<monoid::PrefixSumMax<long long>> pmax(a);
-        FoldableArray<monoid::PrefixSumMin<long long>> pmin(a);
+        FoldArray<monoid::PrefixSumMax<long long>> pmax(a);
+        FoldArray<monoid::PrefixSumMin<long long>> pmin(a);
         using PM = monoid::PrefixSumMinMax<>;
-        FoldableArray<PM> pminmax(a);
-        FoldableArray<monoid::SuffixSumMax<long long>> smax(a);
-        FoldableArray<monoid::SuffixSumMin<long long>> smin(a);
-        FoldableArray<monoid::MaxSubarraySum<long long>> msub(a);
+        FoldArray<PM> pminmax(a);
+        FoldArray<monoid::SuffixSumMax<long long>> smax(a);
+        FoldArray<monoid::SuffixSumMin<long long>> smin(a);
+        FoldArray<monoid::MaxSubarraySum<long long>> msub(a);
         for (int q = 0; q < 10 && ok; q++) {
             int k = rng() % n;
             a[k] = static_cast<long long>(rng() % 21) - 10;
@@ -549,17 +549,17 @@ int main() {
                         s += a[i];
                         suf_max = std::max(suf_max, s), suf_min = std::min(suf_min, s);
                     }
-                    check(pmax.prod(l, r) == monoid::PrefixSumMax<long long>::S(sum, pre_max), "PrefixSumMax");
-                    check(pmin.prod(l, r) == monoid::PrefixSumMin<long long>::S(sum, pre_min), "PrefixSumMin");
-                    check(pminmax.prod(l, r) == PM::S(sum, pre_min, pre_max), "PrefixSumMinMax");
-                    check(PM::op(PM::e(), pminmax.prod(l, r)) == pminmax.prod(l, r) &&
-                              PM::op(pminmax.prod(l, r), PM::e()) == pminmax.prod(l, r),
+                    check(pmax.fold(l, r) == monoid::PrefixSumMax<long long>::S(sum, pre_max), "PrefixSumMax");
+                    check(pmin.fold(l, r) == monoid::PrefixSumMin<long long>::S(sum, pre_min), "PrefixSumMin");
+                    check(pminmax.fold(l, r) == PM::S(sum, pre_min, pre_max), "PrefixSumMinMax");
+                    check(PM::op(PM::e(), pminmax.fold(l, r)) == pminmax.fold(l, r) &&
+                              PM::op(pminmax.fold(l, r), PM::e()) == pminmax.fold(l, r),
                           "PrefixSumMinMax identity");
                     int m = (l + r) / 2;
-                    check(PM::op(pminmax.prod(l, m), pminmax.prod(m, r)) == pminmax.prod(l, r), "PrefixSumMinMax concatenate");
-                    check(smax.prod(l, r) == monoid::SuffixSumMax<long long>::S(sum, suf_max), "SuffixSumMax");
-                    check(smin.prod(l, r) == monoid::SuffixSumMin<long long>::S(sum, suf_min), "SuffixSumMin");
-                    check(msub.prod(l, r) == monoid::MaxSubarraySum<long long>::S(sum, pre_max, suf_max, best), "MaxSubarraySum");
+                    check(PM::op(pminmax.fold(l, m), pminmax.fold(m, r)) == pminmax.fold(l, r), "PrefixSumMinMax concatenate");
+                    check(smax.fold(l, r) == monoid::SuffixSumMax<long long>::S(sum, suf_max), "SuffixSumMax");
+                    check(smin.fold(l, r) == monoid::SuffixSumMin<long long>::S(sum, suf_min), "SuffixSumMin");
+                    check(msub.fold(l, r) == monoid::MaxSubarraySum<long long>::S(sum, pre_max, suf_max, best), "MaxSubarraySum");
                 }
             }
             // max_right: l から始めて和が初めて正になる位置
@@ -591,8 +591,8 @@ int main() {
             for (auto& x : a) x = rng() % 3 == 0 ? (rng() % 2 ? INF : NINF) : static_cast<long long>(rng() % 5);
             std::vector<std::pair<long long, long long>> init(n);
             for (int i = 0; i < n; i++) init[i] = {a[i], i};
-            FoldableArray<Mn> mn(init);
-            FoldableArray<Mx> mx(init);
+            FoldArray<Mn> mn(init);
+            FoldArray<Mx> mx(init);
             for (int q = 0; q < 30; q++) {
                 int l = rng() % (n + 1), r = rng() % (n + 1);
                 if (l > r) std::swap(l, r);
@@ -601,8 +601,8 @@ int main() {
                     if (emn.second == -1 || a[i] < emn.first) emn = {a[i], i};
                     if (emx.second == -1 || a[i] > emx.first) emx = {a[i], i};
                 }
-                check(mn.prod(l, r) == emn, "MinWith prod");
-                check(mx.prod(l, r) == emx, "MaxWith prod");
+                check(mn.fold(l, r) == emn, "MinWith fold");
+                check(mx.fold(l, r) == emx, "MaxWith fold");
             }
         }
     }

@@ -3,7 +3,7 @@
 #include <iostream>
 #include <utility>
 
-#include "../../../src/data_structures/lazy-foldable-array.hpp"
+#include "../../../src/data_structures/act-fold-array.hpp"
 #include "../../../src/math/modint.hpp"
 
 int main(void) {
@@ -31,7 +31,7 @@ int main(void) {
             return {1, 0};
         };
     };
-    LazyFoldableArray<RangeAffineRangeSum> seg(a);
+    ActFoldArray<RangeAffineRangeSum> seg(a);
     while (q--) {
         int op;
         std::cin >> op;
@@ -39,11 +39,11 @@ int main(void) {
             int l, r;
             MI b, c;
             std::cin >> l >> r >> b >> c;
-            seg.apply(l, r, {b, c});
+            seg.act(l, r, {b, c});
         } else {
             int l, r;
             std::cin >> l >> r;
-            std::cout << seg.prod(l, r) << '\n';
+            std::cout << seg.fold(l, r) << '\n';
         }
     }
 }

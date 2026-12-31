@@ -46,6 +46,6 @@ auto [left, right] = d6.split(1);     // [4], [7, 2]
 
 ## 関連
 
-- 区間集約・区間作用が必要なら [区間集約付き永続動的列](persistent-foldable-dynamic-sequence.hpp)
+- 区間集約・区間作用が必要なら [区間集約付き永続動的列](persistent-fold-dynamic-sequence.hpp)
 - [永続キュー](persistent-queue.hpp)
 - [永続配列](persistent-array.hpp)

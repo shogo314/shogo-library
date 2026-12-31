@@ -18,13 +18,13 @@ int main(void) {
         int op, l, r;
         std::cin >> op >> l >> r;
         if (op == 3) {
-            std::cout << seg.prod(l, r).sum << '\n';
+            std::cout << seg.fold(l, r).sum << '\n';
             continue;
         }
         long long b;
         std::cin >> b;
-        if (op == 0) seg.apply(l, r, A::chmin(b));
-        if (op == 1) seg.apply(l, r, A::chmax(b));
-        if (op == 2) seg.apply(l, r, A::add(b));
+        if (op == 0) seg.act(l, r, A::chmin(b));
+        if (op == 1) seg.act(l, r, A::chmax(b));
+        if (op == 2) seg.act(l, r, A::add(b));
     }
 }

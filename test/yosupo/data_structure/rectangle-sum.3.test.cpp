@@ -9,7 +9,7 @@
 #include <vector>
 
 #include "../../../src/algebra/monoid.hpp"
-#include "../../../src/data_structures/foldable-array.hpp"
+#include "../../../src/data_structures/fold-array.hpp"
 #include "../../../src/utility/compress.hpp"
 
 int main() {
@@ -33,7 +33,7 @@ int main() {
     std::vector<int> order(n);
     for (int i = 0; i < n; i++) order[i] = i;
     std::sort(order.begin(), order.end(), [&](int a, int b) { return x[a] < x[b]; });
-    FoldableArray<monoid::Sum<long long>> seg(cy.size());
+    FoldArray<monoid::Sum<long long>> seg(cy.size());
     std::vector<long long> ans(q);
     int p = 0;
     for (auto [ex, sign, lo, hi, i] : events) {
@@ -43,7 +43,7 @@ int main() {
             seg.set(k, seg.get(k) + w[order[p]]);
             p++;
         }
-        ans[i] += sign * seg.prod(lo, hi);
+        ans[i] += sign * seg.fold(lo, hi);
     }
     for (int i = 0; i < q; i++) std::cout << ans[i] << '\n';
 }

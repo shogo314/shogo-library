@@ -4,7 +4,7 @@
 #include <utility>
 #include <vector>
 
-#include "../../../src/data_structures/segtree-2d.hpp"
+#include "../../../src/data_structures/fold-point-set-2d.hpp"
 
 int main() {
     std::cin.tie(nullptr);
@@ -46,12 +46,12 @@ int main() {
     RSumQ2D<long long> seg(points);
     for (const auto& c : qs) {
         if (c.type == 0) {
-            seg.apply(c.rect.left, c.rect.bottom, c.w);
-            seg.apply(c.rect.right, c.rect.bottom, -c.w);
-            seg.apply(c.rect.left, c.rect.top, -c.w);
-            seg.apply(c.rect.right, c.rect.top, c.w);
+            seg.act(c.rect.left, c.rect.bottom, c.w);
+            seg.act(c.rect.right, c.rect.bottom, -c.w);
+            seg.act(c.rect.left, c.rect.top, -c.w);
+            seg.act(c.rect.right, c.rect.top, c.w);
         } else {
-            std::cout << seg.prod(Rectangle(0LL, 0LL, c.x + 1, c.y + 1)) << '\n';
+            std::cout << seg.fold(Rectangle(0LL, 0LL, c.x + 1, c.y + 1)) << '\n';
         }
     }
 }

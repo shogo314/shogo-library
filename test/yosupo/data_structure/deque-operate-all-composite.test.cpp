@@ -13,7 +13,7 @@ int main() {
     int q;
     std::cin >> q;
     // Composite は f∘g なので、先頭から順に適用するには積の順序を逆にする
-    DequeAggregation<monoid::Reverse<monoid::Composite<mint>>> dq;
+    FoldDeque<monoid::Reverse<monoid::Composite<mint>>> dq;
     while (q--) {
         int t;
         std::cin >> t;
@@ -32,7 +32,7 @@ int main() {
         } else {
             mint x;
             std::cin >> x;
-            std::cout << dq.prod()(x) << '\n';
+            std::cout << dq.fold()(x) << '\n';
         }
     }
 }

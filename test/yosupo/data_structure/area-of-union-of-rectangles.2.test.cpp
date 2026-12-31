@@ -5,7 +5,7 @@
 #include <iostream>
 #include <vector>
 
-#include "../../../src/data_structures/lazy-foldable-array.hpp"
+#include "../../../src/data_structures/act-fold-array.hpp"
 #include "../../../src/geometry/rectangle.hpp"
 
 // x 方向に走査し、y 方向の各区間が何枚の長方形に覆われているかを持つ
@@ -28,7 +28,7 @@ int main() {
     using A = acted_monoid::AddMaxCount<int, long long>;
     std::vector<A::S> init(m);
     for (int i = 0; i < m; i++) init[i] = {0, ys[i + 1] - ys[i]};
-    LazyFoldableArray<A> seg(init);
+    ActFoldArray<A> seg(init);
     const long long total = ys.back() - ys.front();
 
     // (x, 加える値, y の区間 [lo, hi))
@@ -44,9 +44,9 @@ int main() {
     long long ans = 0;
     for (int i = 0; i < static_cast<int>(events.size()); i++) {
         auto [x, v, lo, hi] = events[i];
-        seg.apply(static_cast<int>(lo), static_cast<int>(hi), static_cast<int>(v));
+        seg.act(static_cast<int>(lo), static_cast<int>(hi), static_cast<int>(v));
         if (i + 1 < static_cast<int>(events.size())) {
-            auto [mx, cnt] = seg.all_prod();
+            auto [mx, cnt] = seg.fold();
             long long covered = total - (mx == 0 ? cnt : 0);
             ans += covered * (events[i + 1][0] - x);
         }

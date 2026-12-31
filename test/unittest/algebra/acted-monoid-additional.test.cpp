@@ -7,8 +7,8 @@
 #include <vector>
 
 #include "../../../src/algebra/acted-monoid.hpp"
-#include "../../../src/data_structures/lazy-foldable-array.hpp"
-#include "../../../src/data_structures/sparse-lazy-foldable-array.hpp"
+#include "../../../src/data_structures/act-fold-array.hpp"
+#include "../../../src/data_structures/sparse-act-fold-array.hpp"
 #include "../../../src/math/modint.hpp"
 
 std::mt19937_64 rng(314159);
@@ -23,22 +23,22 @@ void test_affine() {
         std::vector<T> a(n);
         std::vector<long long> integer(n);
         for (long long i = 0; i < n; ++i) a[i] = T(integer[i] = small());
-        LazyFoldableArray<A> powers(a);
-        LazyFoldableArray<M> extrema(integer);
+        ActFoldArray<A> powers(a);
+        ActFoldArray<M> extrema(integer);
         for (int step = 0; step < 120; ++step) {
             long long l = rng() % (n + 1), r = rng() % (n + 1);
             if (l > r) std::swap(l, r);
             if (rng() % 3) {
                 // -1, 0, 1 の倍率で符号反転・代入・加算を混ぜ、整数版もあふれないようにする。
                 long long mul = static_cast<long long>(rng() % 3) - 1, add = small();
-                powers.apply(l, r, {T(mul), T(add)});
-                extrema.apply(l, r, {mul, add});
+                powers.act(l, r, {T(mul), T(add)});
+                extrema.act(l, r, {mul, add});
                 for (long long i = l; i < r; ++i) {
                     a[i] = T(mul) * a[i] + T(add);
                     integer[i] = mul * integer[i] + add;
                 }
             } else {
-                auto s = powers.prod(l, r);
+                auto s = powers.fold(l, r);
                 std::array<T, K + 1> expected{};
                 long long lo = std::numeric_limits<long long>::max(), hi = std::numeric_limits<long long>::lowest();
                 for (long long i = l; i < r; ++i) {
@@ -51,7 +51,7 @@ void test_affine() {
                     hi = std::max(hi, integer[i]);
                 }
                 for (long long k = 0; k <= K; ++k) assert(s[k] == expected[k]);
-                assert(extrema.prod(l, r) == typename M::S(lo, hi));
+                assert(extrema.fold(l, r) == typename M::S(lo, hi));
             }
         }
     }
@@ -78,26 +78,26 @@ void test_gcd() {
         long long n = rng() % 30 + 1;
         std::vector<long long> a(n);
         for (auto& x : a) x = small();
-        LazyFoldableArray<A> seg(a);
+        ActFoldArray<A> seg(a);
         for (int step = 0; step < 150; ++step) {
             long long l = rng() % (n + 1), r = rng() % (n + 1);
             if (l > r) std::swap(l, r);
             long long v = small();
             if (step % 3 == 0) {
-                seg.apply(l, r, v);
+                seg.act(l, r, v);
                 for (long long i = l; i < r; ++i) a[i] += v;
             } else if (step % 3 == 1) {
                 long long i = rng() % n;
                 seg.set(i, A::S(v));
                 a[i] = v;
             } else {
-                auto s = seg.prod(l, r);
+                auto s = seg.fold(l, r);
                 long long expected = 0;
                 for (long long i = l; i < r; ++i) expected = std::gcd(expected, a[i]);
                 assert(s.val() == expected && s.size == r - l);
                 if (l < r) assert(s.first == a[l] && s.last == a[r - 1]);
                 long long m = (l + r) / 2;
-                auto joined = A::op(seg.prod(l, m), seg.prod(m, r));
+                auto joined = A::op(seg.fold(l, m), seg.fold(m, r));
                 assert(joined.val() == expected && joined.first == s.first && joined.last == s.last);
             }
         }
@@ -116,13 +116,13 @@ void test_product() {
         long long n = rng() % 25;
         std::vector<std::array<T, 2>> a(n);
         for (auto& x : a) x = {T(small()), T(small())};
-        LazyFoldableArray<A> seg(a);
+        ActFoldArray<A> seg(a);
         for (int step = 0; step < 150; ++step) {
             long long l = rng() % (n + 1), r = rng() % (n + 1);
             if (l > r) std::swap(l, r);
             typename A::F f{T(small()), T(small())};
             if (rng() % 2) {
-                seg.apply(l, r, f);
+                seg.act(l, r, f);
                 for (long long i = l; i < r; ++i)
                     for (int j = 0; j < 2; ++j) a[i][j] += f[j];
             } else {
@@ -132,7 +132,7 @@ void test_product() {
                     sb += a[i][1];
                     sp += a[i][0] * a[i][1];
                 }
-                auto s = seg.prod(l, r);
+                auto s = seg.fold(l, r);
                 assert(s.sum_a == sa && s.sum_b == sb && s.product_sum == sp);
             }
         }
@@ -153,14 +153,14 @@ void test_polynomial() {
         long long n = rng() % 20 + 1;
         std::vector<T> a(n);
         for (auto& x : a) x = T(small());
-        LazyFoldableArray<A> seg(a);
+        ActFoldArray<A> seg(a);
         for (int step = 0; step < 80; ++step) {
             long long l = rng() % (n + 1), r = rng() % (n + 1);
             if (l > r) std::swap(l, r);
             typename A::F f{};
             for (auto& x : f) x = T(small());
             if (rng() % 2) {
-                seg.apply(l, r, f);
+                seg.act(l, r, f);
                 for (long long i = l; i < r; ++i) {
                     T v(0);
                     for (long long k = K; k >= 0; --k) v = v * T(i) + f[k];
@@ -169,7 +169,7 @@ void test_polynomial() {
             } else {
                 T expected(0);
                 for (long long i = l; i < r; ++i) expected += a[i];
-                assert(seg.prod(l, r) == expected);
+                assert(seg.fold(l, r) == expected);
             }
         }
     }
@@ -197,10 +197,10 @@ void test_large_polynomial() {
         }
         assert(A::mapping(f, T(0), n - width, n) == expected);
     }
-    SparseLazyFoldableArray<A> seg(1000000000000LL);
-    seg.apply(0, 1000000000000LL, f);
+    SparseActFoldArray<A> seg(1000000000000LL);
+    seg.act(0, 1000000000000LL, f);
     const long long l = 999999999990LL, r = 999999999999LL;
-    assert(seg.prod(l, r) == A::mapping(f, T(0), l, r));
+    assert(seg.fold(l, r) == A::mapping(f, T(0), l, r));
 }
 
 int main() {

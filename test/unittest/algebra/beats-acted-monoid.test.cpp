@@ -43,10 +43,10 @@ void test_one_side(std::mt19937_64& rng) {
             if (l > r) std::swap(l, r);
             if (rng() % 2) {
                 long long b = gen();
-                seg.apply(l, r, b);
+                seg.act(l, r, b);
                 for (int i = l; i < r; i++) a[i] = is_min ? std::min(a[i], b) : std::max(a[i], b);
             } else {
-                auto s = seg.prod(l, r);
+                auto s = seg.fold(l, r);
                 long long sum = 0;
                 for (int i = l; i < r; i++) sum += a[i];
                 check(s.sum == sum, name);
@@ -81,19 +81,19 @@ void test_chmin_chmax_add_sum(std::mt19937_64& rng) {
             if (l > r) std::swap(l, r);
             long long b = gen();
             if (t == 0) {
-                seg.apply(l, r, A::chmin(b));
+                seg.act(l, r, A::chmin(b));
                 for (int i = l; i < r; i++) a[i] = std::min(a[i], b);
             } else if (t == 1) {
-                seg.apply(l, r, A::chmax(b));
+                seg.act(l, r, A::chmax(b));
                 for (int i = l; i < r; i++) a[i] = std::max(a[i], b);
             } else if (t == 2) {
-                seg.apply(l, r, A::add(b));
+                seg.act(l, r, A::add(b));
                 for (int i = l; i < r; i++) a[i] += b;
             } else if (t == 3) {
-                seg.apply(l, r, A::update(b));
+                seg.act(l, r, A::update(b));
                 for (int i = l; i < r; i++) a[i] = b;
             } else {
-                A::S s = seg.prod(l, r);
+                A::S s = seg.fold(l, r);
                 long long sum = 0, mx = std::numeric_limits<long long>::lowest(), mn = std::numeric_limits<long long>::max();
                 for (int i = l; i < r; i++) sum += a[i], mx = std::max(mx, a[i]), mn = std::min(mn, a[i]);
                 check(s.sum == sum, "ChminChmaxAddSum sum");

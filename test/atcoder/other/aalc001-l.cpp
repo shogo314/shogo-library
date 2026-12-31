@@ -4,7 +4,7 @@
 #include <iostream>
 #include <vector>
 
-#include "../../../src/data_structures/lazy-foldable-array.hpp"
+#include "../../../src/data_structures/act-fold-array.hpp"
 
 int main(void) {
     int n, q;
@@ -20,7 +20,7 @@ int main(void) {
             init[i][j] = M::S(x);
         }
     }
-    LazyFoldableArray<A> seg(init);
+    ActFoldArray<A> seg(init);
     while (q--) {
         int t;
         std::cin >> t;
@@ -28,9 +28,9 @@ int main(void) {
             int l, r;
             std::cin >> l >> r;
             l--;
-            if (t == 1) seg.apply(l, r, A::swap(0, 1));
-            if (t == 2) seg.apply(l, r, A::swap(1, 2));
-            if (t == 3) seg.apply(l, r, A::swap(2, 0));
+            if (t == 1) seg.act(l, r, A::swap(0, 1));
+            if (t == 2) seg.act(l, r, A::swap(1, 2));
+            if (t == 3) seg.act(l, r, A::swap(2, 0));
         } else {
             int i;
             std::cin >> i;

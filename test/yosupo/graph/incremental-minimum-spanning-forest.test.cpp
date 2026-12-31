@@ -33,7 +33,7 @@ int main() {
             removed = i;
         } else if (lct.connected(u, v)) {
             // u と v を結ぶパス上の最も重い辺より軽ければ入れ替える
-            auto [mw, j] = lct.prod(u, v);
+            auto [mw, j] = lct.fold(u, v);
             if (mw < w) {
                 removed = i;
             } else {

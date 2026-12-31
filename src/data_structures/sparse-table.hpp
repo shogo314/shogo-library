@@ -20,7 +20,7 @@
  * 静的な列の区間積を、前計算 O(n log n)、クエリ O(1) で求める
  * 例:
  * SparseTable<monoid::Min<int>> st(v);
- * st.prod(l, r);  // min(v[l], ..., v[r-1])
+ * st.fold(l, r);  // min(v[l], ..., v[r-1])
  *
  * @tparam M 冪等なモノイド (op(x, x) = x となるもの。monoid::Min、Max、Gcd、And、Or など)
  */
@@ -70,13 +70,13 @@ class SparseTable {
     /**
      * @brief v[l] から v[r-1] までの積 O(1)。l = r なら単位元
      */
-    S prod(long long l, long long r) const {
+    S fold(long long l, long long r) const {
         assert(0 <= l && l <= r && r <= n);
         if (l == r) return e();
         int k = lg[r - l];
         return op(table[k][l], table[k][r - (1LL << k)]);
     }
-    S all_prod() const { return prod(0, n); }
+    S fold() const { return fold(0, n); }
 };
 
 template <class R, typename M>

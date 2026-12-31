@@ -32,5 +32,5 @@ auto x = a.get(1);  // 5
 
 ## 関連
 
-- 区間集約が必要なら [区間集約付き配列](foldable-array.hpp)
+- 区間集約が必要なら [区間集約付き配列](fold-array.hpp)
 - 元の版を保持するなら [永続配列](persistent-array.hpp)

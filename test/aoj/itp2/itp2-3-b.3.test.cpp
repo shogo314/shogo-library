@@ -3,7 +3,7 @@
 #include <iostream>
 #include <vector>
 
-#include "../../../src/data_structures/foldable-array.hpp"
+#include "../../../src/data_structures/fold-array.hpp"
 
 // 最小値・最大値とその位置を持つ。値は位置の要素と一致するはず
 int main() {
@@ -15,14 +15,14 @@ int main() {
     using MaxM = monoid::MaxWith<long long>;
     std::vector<MinM::S> init(n);
     for (int i = 0; i < n; i++) init[i] = {a[i], i};
-    FoldableArray<MinM> seg_min(init);
-    FoldableArray<MaxM> seg_max(init);
+    FoldArray<MinM> seg_min(init);
+    FoldArray<MaxM> seg_max(init);
     int q;
     std::cin >> q;
     while (q--) {
         int com, b, e;
         std::cin >> com >> b >> e;
-        auto [v, i] = (com == 0 ? seg_min.prod(b, e) : seg_max.prod(b, e));
+        auto [v, i] = (com == 0 ? seg_min.fold(b, e) : seg_max.fold(b, e));
         if (!(b <= i && i < e && a[i] == v)) return 1;
         std::cout << v << '\n';
     }

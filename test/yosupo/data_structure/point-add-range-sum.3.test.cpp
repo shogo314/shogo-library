@@ -23,11 +23,11 @@ int main() {
             int p;
             long long x;
             std::cin >> p >> x;
-            ft.apply(p, x);
+            ft.act(p, x);
         } else {
             int l, r;
             std::cin >> l >> r;
-            std::cout << ft.prod(l, r) << '\n';
+            std::cout << ft.fold(l, r) << '\n';
         }
     }
 }

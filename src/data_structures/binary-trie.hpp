@@ -133,7 +133,7 @@ class BinaryTrie {
      * @brief 集合からnを一つだけ削除 (O(d))
      * @note 存在しない要素を指定したとき、何も起こらない
      */
-    void erase_one_element(T n) {
+    void erase_one(T n) {
         if (count(n) == 0)
             return;
         NodePtr cur_ptr = root_ptr;
@@ -154,7 +154,7 @@ class BinaryTrie {
      * @brief 昇順でn番目の要素を探索 (O(d))
      * @note nがtrie木のサイズ以上な場合、assert
      */
-    T nth_element(long long n) const {
+    T kth_smallest(long long n) const {
         assert(0 <= n && n < size());
         T ret = 0;
         NodePtr cur_ptr = root_ptr;
@@ -213,7 +213,7 @@ class BinaryTrie {
     /**
      * @brief 集合のすべての要素にxorを作用
      */
-    void apply_xor(T n) {
+    void xor_all(T n) {
         if constexpr (d < std::numeric_limits<T>::digits) assert((n >> d) == 0);
         root_ptr->xval ^= n;
     }

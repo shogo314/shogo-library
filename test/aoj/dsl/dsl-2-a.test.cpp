@@ -2,18 +2,18 @@
 
 #include <iostream>
 
-#include "../../../src/data_structures/foldable-array.hpp"
+#include "../../../src/data_structures/fold-array.hpp"
 
 int main(void) {
     int n, q;
     std::cin >> n >> q;
-    FoldableArray<monoid::Min<int>> seg(n);
+    FoldArray<monoid::Min<int>> seg(n);
     while (q--) {
         int com, x, y;
         std::cin >> com >> x >> y;
         if (com == 0)
             seg.set(x, y);
         else
-            std::cout << seg.prod(x, y + 1) << '\n';
+            std::cout << seg.fold(x, y + 1) << '\n';
     }
 }

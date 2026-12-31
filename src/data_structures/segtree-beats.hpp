@@ -51,7 +51,7 @@ class SegTreeBeats {
         data[k] = op(data[2 * k], data[2 * k + 1]);
         fail[k] = false;
     }
-    void apply_node(long long k, int h, const F& f) {
+    void act_node(long long k, int h, const F& f) {
         // 末尾の要素数を 2 べきにそろえるための余りの部分は区間に含めない
         long long l = std::min((k << h) & (sz - 1), n);
         long long r = std::min(((k << h) & (sz - 1)) + (1LL << h), n);
@@ -65,8 +65,8 @@ class SegTreeBeats {
         }
     }
     void push(long long k, int h) {
-        apply_node(2 * k, h - 1, lazy[k]);
-        apply_node(2 * k + 1, h - 1, lazy[k]);
+        act_node(2 * k, h - 1, lazy[k]);
+        act_node(2 * k + 1, h - 1, lazy[k]);
         lazy[k] = id();
     }
 
@@ -146,7 +146,7 @@ class SegTreeBeats {
      * @brief 指定された要素への参照を返す
      *
      * @param k
-     * @return FoldableArrayReference 要素への参照 代入されるとset()が呼ばれる
+     * @return FoldArrayReference 要素への参照 代入されるとset()が呼ばれる
      */
     SegTreeBeatsReference operator[](long long k) { return SegTreeBeatsReference(*this, k); }
 
@@ -191,7 +191,7 @@ class SegTreeBeats {
      * @param r 半開区間の終端
      * @return S 総積
      */
-    S prod(long long l, long long r) {
+    S fold(long long l, long long r) {
         assert(0 <= l && l <= r && r <= n);
         l += sz;
         r += sz;
@@ -199,21 +199,21 @@ class SegTreeBeats {
             if (((l >> h) << h) != l) push(l >> h, h);
             if (((r >> h) << h) != r) push(r >> h, h);
         }
-        S left_prod = e(), right_prod = e();
+        S left_fold = e(), right_fold = e();
         while (l < r) {
-            if (l & 1) left_prod = op(left_prod, data[l++]);
-            if (r & 1) right_prod = op(data[--r], right_prod);
+            if (l & 1) left_fold = op(left_fold, data[l++]);
+            if (r & 1) right_fold = op(data[--r], right_fold);
             l >>= 1;
             r >>= 1;
         }
-        return op(left_prod, right_prod);
+        return op(left_fold, right_fold);
     }
     /**
      * @brief すべての要素の総積を返す
      *
      * @return S 総積
      */
-    S all_prod() const { return data[1]; }
+    S fold() const { return data[1]; }
 
     /**
      * @brief 指定された要素の値にxを作用させる
@@ -221,7 +221,7 @@ class SegTreeBeats {
      * @param k インデックス
      * @param x 作用素
      */
-    void apply(long long k, const F& f) {
+    void act(long long k, const F& f) {
         assert(0 <= k && k < n);
         k += sz;
         for (int h = height; h > 0; h--) {
@@ -237,7 +237,7 @@ class SegTreeBeats {
      * @param r 半開区間の終端
      * @param f 作用素
      */
-    void apply(long long l, long long r, const F& f) {
+    void act(long long l, long long r, const F& f) {
         assert(0 <= l && l <= r && r <= n);
         if (l == r) return;
         l += sz;
@@ -250,8 +250,8 @@ class SegTreeBeats {
             long long l2 = l, r2 = r;
             int h = 0;
             while (l < r) {
-                if (l & 1) apply_node(l++, h, f);
-                if (r & 1) apply_node(--r, h, f);
+                if (l & 1) act_node(l++, h, f);
+                if (r & 1) act_node(--r, h, f);
                 l >>= 1;
                 r >>= 1;
                 h++;
@@ -266,8 +266,8 @@ class SegTreeBeats {
     }
 
     /**
-     * @brief (r = l or g(prod([l, r))) = true) and (r = n or g(prod([l, r+1))) = false)となるrを返す
-     * gが単調なら、g(prod([l, r))) = trueとなる最大のr
+     * @brief (r = l or g(fold([l, r))) = true) and (r = n or g(fold([l, r+1))) = false)となるrを返す
+     * gが単調なら、g(fold([l, r))) = trueとなる最大のr
      *
      * @tparam G
      * @param l 半開区間の開始
@@ -311,8 +311,8 @@ class SegTreeBeats {
         return l - sz;
     }
     /**
-     * @brief (l = 0 or g(prod([l, r))) = true) and (l = r or g(prod([l-1, r))) = false)となるlを返す
-     * gが単調なら、g(prod([l, r))) = trueとなる最小のl
+     * @brief (l = 0 or g(fold([l, r))) = true) and (l = r or g(fold([l-1, r))) = false)となるlを返す
+     * gが単調なら、g(fold([l, r))) = trueとなる最小のl
      *
      * @tparam G
      * @param r 半開区間の終端

@@ -24,7 +24,7 @@
  * 前計算 O(n)。DFS は再帰を使わない
  * 例:
  * HeavyLightDecomposition hld(tree, root);  // tree は Tree<Cost>
- * for (auto [l, r, reverse] : hld.path(u, v)) sum += seg.prod(l, r);
+ * for (auto [l, r, reverse] : hld.path(u, v)) sum += seg.fold(l, r);
  * auto [l, r] = hld.subtree(v);  // 部分木は区間 [l, r)
  */
 class HeavyLightDecomposition {

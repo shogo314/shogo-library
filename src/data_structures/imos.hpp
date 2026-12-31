@@ -71,7 +71,7 @@ class Imos {
      * @param k インデックス
      * @param f 作用素
      */
-    void apply(long long k, const F& f) {
+    void act(long long k, const F& f) {
         assert(0 <= k && k < _n);
         data[k] = mapping(f, data[k], k);
     }
@@ -81,7 +81,7 @@ class Imos {
      * @param r 半開区間の終端 0<=l<=r<=n
      * @param f 作用素
      */
-    void apply(long long l, long long r, const F& f) {
+    void act(long long l, long long r, const F& f) {
         assert(0 <= l && l <= r && r <= _n);
         if (l < _n) lazy[l] = composition(lazy[l], f);
         if (r < _n) lazy[r] = composition(lazy[r], inv(f));

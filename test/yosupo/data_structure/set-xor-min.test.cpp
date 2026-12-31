@@ -21,9 +21,9 @@ int main(void) {
                 A.erase(x);
                 break;
             case 2:
-                A.apply_xor(x);
-                std::cout << A.nth_element(0) << std::endl;
-                A.apply_xor(x);
+                A.xor_all(x);
+                std::cout << A.kth_smallest(0) << std::endl;
+                A.xor_all(x);
                 break;
         }
     }

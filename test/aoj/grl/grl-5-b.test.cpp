@@ -9,7 +9,7 @@ int main(void) {
     std::cin >> n;
     Tree<int> tree(n);
     tree.read(0, true);
-    RootedTree<int> rooted_tree = tree.set_root(0);
+    RootedTree<int> rooted_tree = tree.rooted(0);
     std::vector<int> dp(n);
     std::vector<int> ans(n);
     for (int i = 0; i < n; i++) {

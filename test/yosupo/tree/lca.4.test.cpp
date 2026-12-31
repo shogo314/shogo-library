@@ -14,7 +14,7 @@ int main() {
     for (auto& p : par) std::cin >> p;
     const RootedTree<int> rooted(par, 0);
     // const な RootedTree からコピーして作る 2 通り
-    DoublingClimbTree<int> t1 = rooted.build_lca();
+    DoublingClimbTree<int> t1 = rooted.binary_lifting();
     DoublingClimbTree<int> t2(rooted);
     while (q--) {
         int u, v;

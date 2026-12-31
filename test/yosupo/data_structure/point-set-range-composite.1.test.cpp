@@ -2,7 +2,7 @@
 
 #include <iostream>
 
-#include "../../../src/data_structures/foldable-array.hpp"
+#include "../../../src/data_structures/fold-array.hpp"
 #include "../../../src/math/modint.hpp"
 
 int main(void) {
@@ -12,7 +12,7 @@ int main(void) {
     std::vector<S> v(n);
     for (int i = 0; i < n; i++) std::cin >> v[i];
     // Composite は f∘g なので、左から順に適用するには積の順序を逆にする
-    FoldableArray<monoid::Reverse<monoid::Composite<modint998244353>>> seg(v);
+    FoldArray<monoid::Reverse<monoid::Composite<modint998244353>>> seg(v);
     while (q--) {
         int op;
         std::cin >> op;
@@ -25,7 +25,7 @@ int main(void) {
             int l, r;
             modint998244353 x;
             std::cin >> l >> r >> x;
-            S f = seg.prod(l, r);
+            S f = seg.fold(l, r);
             std::cout << f(x) << '\n';
         }
     }

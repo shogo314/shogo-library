@@ -3,7 +3,7 @@
 
 #include <iostream>
 
-#include "../../../src/data_structures/foldable-array.hpp"
+#include "../../../src/data_structures/fold-array.hpp"
 
 int main() {
     int n, q;
@@ -14,10 +14,10 @@ int main() {
         std::cin >> l >> r;
         lr[i] = {l, r};
     }
-    FoldableArray seg(lr, Monoid([](const std::pair<int, int>& a, const std::pair<int, int>& b) {
-                          return std::pair<int, int>(std::max(a.first, b.first), std::min(a.second, b.second));
-                      },
-                                 std::pair<int, int>(0, 1e9)));
+    FoldArray seg(lr, Monoid([](const std::pair<int, int>& a, const std::pair<int, int>& b) {
+                      return std::pair<int, int>(std::max(a.first, b.first), std::min(a.second, b.second));
+                  },
+                             std::pair<int, int>(0, 1e9)));
     while (q--) {
         int a, b;
         std::cin >> a >> b;

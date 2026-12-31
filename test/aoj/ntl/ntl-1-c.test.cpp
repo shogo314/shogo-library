@@ -3,13 +3,13 @@
 #include <iostream>
 #include <vector>
 
-#include "../../../src/data_structures/foldable-array.hpp"
+#include "../../../src/data_structures/fold-array.hpp"
 
 int main() {
     int n;
     std::cin >> n;
     std::vector<long long> a(n);
     for (auto& x : a) std::cin >> x;
-    FoldableArray<monoid::Lcm<long long>> seg(a);
-    std::cout << seg.all_prod() << '\n';
+    FoldArray<monoid::Lcm<long long>> seg(a);
+    std::cout << seg.fold() << '\n';
 }

@@ -7,8 +7,8 @@ documentation_of: //src/data_structures/imos.hpp
 
 ```cpp
 Imos<acted_monoid::AddSum<long long>> imos(5);
-imos.apply(1, 4, 10);
-imos.apply(2, 5, 1);
+imos.act(1, 4, 10);
+imos.act(2, 5, 1);
 imos.get(2);  // 11
 Imos imos2(5, acted_monoid::AddSum<long long>());  // 作用素付きモノイドの値から型を推論する
 ```
@@ -26,14 +26,14 @@ Imos imos2(5, acted_monoid::AddSum<long long>());  // 作用素付きモノイ�
 | `Imos(n, a = A())` | 要素数 `n`、各要素は `S()` で初期化 | $O(n)$ |
 | `Imos(n, value, a = A())` | 要素数 `n`、各要素は `value` | $O(n)$ |
 | `Imos(v, a = A())` | `v` で初期化 | $O(n)$ |
-| `apply(k, f)` | `k` 番目に `f` を作用 | $O(1)$ |
-| `apply(l, r, f)` | 区間 $[l, r)$ に `f` を作用 | $O(1)$ |
+| `act(k, f)` | `k` 番目に `f` を作用 | $O(1)$ |
+| `act(l, r, f)` | 区間 $[l, r)$ に `f` を作用 | $O(1)$ |
 | `get(k)` | `k` 番目の値 | 下を参照 |
 
 `get(k)` は、まだ反映していない作用を左から `k` 番目まで反映します。`get` の添字が増えていく間は全体で $O(n)$ です。区間作用で左端 `l` より右がすでに反映済みだった場合は、次の `get` で `l` から反映し直すので、最悪 $O(n)$ かかります。
 
 ## 関連
 
-- 区間取得も必要なら [遅延伝搬セグメント木](lazy-foldable-array.hpp)
-- 作用素が逆元を持たない (区間 chmin、区間代入など) ときは [双対セグメント木](dual-segtree.hpp)
+- 区間取得も必要なら [遅延伝搬セグメント木](act-fold-array.hpp)
+- 作用素が逆元を持たない (区間 chmin、区間代入など) ときは [双対セグメント木](act-array.hpp)
 - 2 次元は [2 次元のいもす法](imos-2d.hpp)

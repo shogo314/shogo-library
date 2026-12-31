@@ -17,6 +17,6 @@ int main() {
     while (q--) {
         int l, r;
         std::cin >> l >> r;
-        std::cout << st.prod(l, r) << '\n';
+        std::cout << st.fold(l, r) << '\n';
     }
 }

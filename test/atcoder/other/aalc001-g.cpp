@@ -3,7 +3,7 @@
 
 #include <iostream>
 
-#include "../../../src/data_structures/lazy-foldable-array.hpp"
+#include "../../../src/data_structures/act-fold-array.hpp"
 #include "../../../src/math/modint.hpp"
 
 int main(void) {
@@ -17,7 +17,7 @@ int main(void) {
         std::cin >> x;
         a[i] = A::S(MI(x));
     }
-    LazyFoldableArray<A> seg(a);
+    ActFoldArray<A> seg(a);
     while (q--) {
         int t, l, r;
         std::cin >> t >> l >> r;
@@ -25,11 +25,11 @@ int main(void) {
         if (t == 1) {
             long long x;
             std::cin >> x;
-            seg.apply(l, r, MI(x));
+            seg.act(l, r, MI(x));
         } else {
             int k;
             std::cin >> k;
-            std::cout << seg.prod(l, r)[k] << '\n';
+            std::cout << seg.fold(l, r)[k] << '\n';
         }
     }
 }

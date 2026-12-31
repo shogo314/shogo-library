@@ -140,21 +140,21 @@ int main(void) {
             int l, r;
             long long b;
             std::cin >> l >> r >> b;
-            seg.apply(l, r, Clamp{-inf, b, 0});
+            seg.act(l, r, Clamp{-inf, b, 0});
         } else if (op == 1) {
             int l, r;
             long long b;
             std::cin >> l >> r >> b;
-            seg.apply(l, r, Clamp{b, inf, 0});
+            seg.act(l, r, Clamp{b, inf, 0});
         } else if (op == 2) {
             int l, r;
             long long b;
             std::cin >> l >> r >> b;
-            seg.apply(l, r, Clamp{-inf, inf, b});
+            seg.act(l, r, Clamp{-inf, inf, b});
         } else {
             int l, r;
             std::cin >> l >> r;
-            std::cout << seg.prod(l, r).sum << std::endl;
+            std::cout << seg.fold(l, r).sum << std::endl;
         }
     }
 }

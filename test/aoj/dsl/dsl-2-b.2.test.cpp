@@ -15,9 +15,9 @@ int main() {
         int com, x, y;
         std::cin >> com >> x >> y;
         if (com == 0) {
-            ft.apply(x - 1, y);
+            ft.act(x - 1, y);
         } else {
-            std::cout << ft.prod(x - 1, y) << '\n';
+            std::cout << ft.fold(x - 1, y) << '\n';
         }
     }
 }

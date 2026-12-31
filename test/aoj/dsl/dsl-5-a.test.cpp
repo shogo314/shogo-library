@@ -13,7 +13,7 @@ int main() {
     for (int i = 0; i < n; i++) {
         int l, r;
         std::cin >> l >> r;
-        imos.apply(l, r, 1);
+        imos.act(l, r, 1);
     }
     int ans = 0;
     for (int i = 0; i < t; i++) chmax(ans, imos.get(i));

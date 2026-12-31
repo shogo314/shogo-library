@@ -1,6 +1,6 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/dynamic_tree_vertex_set_path_composite"
 
-// 可換でないモノイドで LinkCutTree::prod の向きを確かめる
+// 可換でないモノイドで LinkCutTree::fold の向きを確かめる
 
 #include <iostream>
 #include <vector>
@@ -42,7 +42,7 @@ int main() {
             int u, v;
             mint x;
             std::cin >> u >> v >> x;
-            std::cout << lct.prod(u, v)(x) << '\n';
+            std::cout << lct.fold(u, v)(x) << '\n';
         }
     }
 }

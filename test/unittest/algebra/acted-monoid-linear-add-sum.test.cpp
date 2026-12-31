@@ -7,10 +7,10 @@
 #include <vector>
 
 #include "../../../src/algebra/acted-monoid.hpp"
-#include "../../../src/data_structures/dual-segtree.hpp"
+#include "../../../src/data_structures/act-array.hpp"
+#include "../../../src/data_structures/act-fold-array.hpp"
 #include "../../../src/data_structures/imos.hpp"
-#include "../../../src/data_structures/lazy-foldable-array.hpp"
-#include "../../../src/data_structures/sparse-lazy-foldable-array.hpp"
+#include "../../../src/data_structures/sparse-act-fold-array.hpp"
 #include "../../../src/math/modint.hpp"
 
 template <typename T>
@@ -20,9 +20,9 @@ void test_random() {
     for (int rep = 0; rep < 80; ++rep) {
         long long n = rng() % 35 + 1;
         std::vector<T> values(n, T(0));
-        LazyFoldableArray<A> seg(values);
-        SparseLazyFoldableArray<A> dynamic(n);
-        DualSegTree<A> dual(values);
+        ActFoldArray<A> seg(values);
+        SparseActFoldArray<A> dynamic(n);
+        ActArray<A> dual(values);
         Imos<A> imos(values);
         for (int step = 0; step < 150; ++step) {
             long long l = rng() % (n + 1), r = rng() % (n + 1);
@@ -31,16 +31,16 @@ void test_random() {
             T diff(static_cast<long long>(rng() % 11) - 5);
             auto f = A::arithmetic_progression(l, first, diff);
             if (step % 3 != 0) {
-                seg.apply(l, r, f);
-                dynamic.apply(l, r, f);
-                dual.apply(l, r, f);
-                imos.apply(l, r, f);
+                seg.act(l, r, f);
+                dynamic.act(l, r, f);
+                dual.act(l, r, f);
+                imos.act(l, r, f);
                 for (long long i = l; i < r; ++i) values[i] += first + diff * T(i - l);
             } else {
                 T sum(0);
                 for (long long i = l; i < r; ++i) sum += values[i];
-                assert(seg.prod(l, r) == sum);
-                assert(dynamic.prod(l, r) == sum);
+                assert(seg.fold(l, r) == sum);
+                assert(dynamic.fold(l, r) == sum);
             }
             if (l < n) {
                 assert(seg.get(l) == values[l]);
@@ -82,9 +82,9 @@ void test_mapping() {
         assert(A::mapping(f, T(0), lo, hi) == expected);
     }
     const long long n = 1000000000000LL;
-    SparseLazyFoldableArray<A> large(n);
-    large.apply(n - 10, n, A::arithmetic_progression(n - 10, T(2), T(3)));
-    assert(large.prod(n - 10, n) == T(155));
+    SparseActFoldArray<A> large(n);
+    large.act(n - 10, n, A::arithmetic_progression(n - 10, T(2), T(3)));
+    assert(large.fold(n - 10, n) == T(155));
     assert(large.get(n - 1) == T(29));
 }
 
@@ -97,8 +97,8 @@ int main() {
     test_mapping<__int128_t>();
     test_mapping<modint998244353>();
     test_mapping<static_modint<12>>();
-    LazyFoldableArray<A> empty(0);
-    empty.apply(0, 0, {3, 4});
-    assert(empty.prod(0, 0) == 0);
+    ActFoldArray<A> empty(0);
+    empty.act(0, 0, {3, 4});
+    assert(empty.fold(0, 0) == 0);
     std::cout << "Hello World\n";
 }

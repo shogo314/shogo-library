@@ -3,7 +3,7 @@ title: モノイドの定義
 documentation_of: //src/algebra/monoid.hpp
 ---
 
-[セグメント木](../data_structures/foldable-array.hpp) などに渡すモノイドです。
+[セグメント木](../data_structures/fold-array.hpp) などに渡すモノイドです。
 
 モノイドは次のメンバを持つ型として表します。`op`、`e` は static でも非 static でもかまいません。
 
@@ -12,8 +12,8 @@ documentation_of: //src/algebra/monoid.hpp
 - `S e()`: 単位元
 
 ```cpp
-FoldableArray<monoid::Max<int>> seg(n);                                // 区間最大値
-FoldableArray seg2(v, Monoid([](int a, int b) { return a + b; }, 0));  // ラムダ式から作る
+FoldArray<monoid::Max<int>> seg(n);                                // 区間最大値
+FoldArray seg2(v, Monoid([](int a, int b) { return a + b; }, 0));  // ラムダ式から作る
 ```
 
 ## 一覧 (`namespace monoid`)
@@ -59,19 +59,19 @@ FoldableArray seg2(v, Monoid([](int a, int b) { return a + b; }, 0));  // ラム
 
 ```cpp
 using M = monoid::PrefixSumMax<long long>;
-FoldableArray<M> seg(a);
-long long m = seg.prod(l, r).max;  // max(0, a[l], a[l] + a[l+1], ..., a[l] + ... + a[r-1])
+FoldArray<M> seg(a);
+long long m = seg.fold(l, r).max;  // max(0, a[l], a[l] + a[l+1], ..., a[l] + ... + a[r-1])
 // l から足していって和が初めて正になる位置 (なければ n)
 long long j = seg.max_right(l, [](const M::S& s) { return s.max <= 0; });
 
 using PM = monoid::PrefixSumMinMax<>;
-FoldableArray<PM> both(a);
-auto [sum, mn, mx] = both.prod(l, r);  // 区間の和、累積和の最小値・最大値
+FoldArray<PM> both(a);
+auto [sum, mn, mx] = both.fold(l, r);  // 区間の和、累積和の最小値・最大値
 both.set(i, x);
 
-FoldableArray<monoid::MaxSubarraySum<long long>> seg2(n);
+FoldArray<monoid::MaxSubarraySum<long long>> seg2(n);
 seg2.set(i, x);
-long long best = seg2.prod(l, r).best;  // [l, r) の部分配列の和の最大値 (空なら 0)
+long long best = seg2.fold(l, r).best;  // [l, r) の部分配列の和の最大値 (空なら 0)
 ```
 
 空の部分配列を許さない最大値が欲しい場合は、区間の最大値 (`Max<T>`) が負かどうかで場合分けします。
@@ -81,9 +81,9 @@ long long best = seg2.prod(l, r).best;  // [l, r) の部分配列の和の最大
 `S(x)` で 1 要素、`S(min, max)` で最小値と最大値を指定して構築します。`S()` は空区間の単位元です。結果は `.min`・`.max` で参照でき、構造化束縛も使えます。
 
 ```cpp
-FoldableArray<monoid::MinMax<>> seg(std::vector<long long>{3, 1, 4});
-auto s = seg.prod(0, 3);  // s.min = 1, s.max = 4
-auto [mn, mx] = seg.prod(0, 3);
+FoldArray<monoid::MinMax<>> seg(std::vector<long long>{3, 1, 4});
+auto s = seg.fold(0, 3);  // s.min = 1, s.max = 4
+auto [mn, mx] = seg.fold(0, 3);
 ```
 
 ## 1次関数 `Affine<T>`
@@ -113,7 +113,7 @@ std::cout << f;         // "a b" を出力
 
 ## clamp する関数 `Clamp<T>`
 
-`ClampComposite` の要素や、[作用素付きモノイド](acted-monoid.hpp) の `ClampMin`・`ClampMax`・`ClampMinMax` の作用素に使う、$f(x) = \min(\max(x, \mathit{lb}), \mathit{ub})$ の型です。$\mathit{lb} \le \mathit{ub}$ でなければなりません。`lb`・`ub` に `{}` (`std::nullopt`) を渡すと、下限・上限なし (型の最小値・最大値) になります。chmax だけなら `{x, {}}`、chmin だけなら `{ {}, x}`、代入なら `{x, x}` と書けます。1 つの値からは作れません (`seg.apply(l, r, x)` のような書き間違いが黙って通らないようにするため)。
+`ClampComposite` の要素や、[作用素付きモノイド](acted-monoid.hpp) の `ClampMin`・`ClampMax`・`ClampMinMax` の作用素に使う、$f(x) = \min(\max(x, \mathit{lb}), \mathit{ub})$ の型です。$\mathit{lb} \le \mathit{ub}$ でなければなりません。`lb`・`ub` に `{}` (`std::nullopt`) を渡すと、下限・上限なし (型の最小値・最大値) になります。chmax だけなら `{x, {}}`、chmin だけなら `{ {}, x}`、代入なら `{x, x}` と書けます。1 つの値からは作れません (`seg.act(l, r, x)` のような書き間違いが黙って通らないようにするため)。
 
 clamp の合成はまた clamp になります ($\mathrm{clamp}(\mathrm{clamp}(x, a, b), c, d) = \mathrm{clamp}(x, \mathrm{clamp}(a, c, d), \mathrm{clamp}(b, c, d))$)。
 
@@ -123,9 +123,9 @@ long long y = f(x);         // x を [0, 10] に収めた値
 std::cin >> f;              // "lb ub" を読む
 std::cout << f;             // "lb ub" を出力
 
-FoldableArray<monoid::ClampComposite<long long>> seg(n);  // 各要素は恒等写像
+FoldArray<monoid::ClampComposite<long long>> seg(n);  // 各要素は恒等写像
 seg.set(i, {lb, ub});
-long long z = seg.prod(l, r)(x);                    // x に区間 [l, r) の clamp を右から順に適用した値
+long long z = seg.fold(l, r)(x);                    // x に区間 [l, r) の clamp を右から順に適用した値
 ```
 
 ### メンバ関数
@@ -182,9 +182,9 @@ std::cout << f;                   // "lb ub add" を出力
 要素 `f` は、`f[x]` が `x` の行き先を表す `std::array<int, N>` です。置換に限らず、どんな写像でもかまいません (変換モノイド)。`op(f, g)` は $f \circ g$、つまり `g` を適用してから `f` を適用した写像で、区間 $[l, r)$ の積は $f_l \circ \dots \circ f_{r-1}$、つまり区間の写像を右から順に適用した結果になります。左から順に適用したい場合は `monoid::Reverse<monoid::Mapping<N>>` を使います。
 
 ```cpp
-FoldableArray<monoid::Mapping<3>> seg(n);  // 各要素は恒等写像 (0, 1, 2)
+FoldArray<monoid::Mapping<3>> seg(n);  // 各要素は恒等写像 (0, 1, 2)
 seg.set(i, {0, 2, 1});               // 1 と 2 を入れ替える
-int y = seg.prod(l, r)[x];           // x に区間 [l, r) の写像を右から順に適用した行き先
+int y = seg.fold(l, r)[x];           // x に区間 [l, r) の写像を右から順に適用した行き先
 ```
 
 `Mapping<N>::swap(i, j)` は、`i` と `j` を入れ替えてほかは動かさない写像 (互換) を返します。上の `{0, 2, 1}` は `monoid::Mapping<3>::swap(1, 2)` と書けます。`group::Permutation<N>::swap(i, j)` でも使えます。
@@ -198,8 +198,8 @@ int y = seg.prod(l, r)[x];           // x に区間 [l, r) の写像を右から
 $f_{r-1}(\dots f_l(x))$ のように左から順に適用したい場合は、積の順序を逆にした `Reverse<M>` を使います。
 
 ```cpp
-FoldableArray<monoid::Reverse<monoid::Composite<mint>>> seg(v);
-mint y = seg.prod(l, r)(x);  // f_{r-1}(...f_l(x))
+FoldArray<monoid::Reverse<monoid::Composite<mint>>> seg(v);
+mint y = seg.fold(l, r)(x);  // f_{r-1}(...f_l(x))
 ```
 
 ## ラムダ式から作る
@@ -207,7 +207,7 @@ mint y = seg.prod(l, r)(x);  // f_{r-1}(...f_l(x))
 `Monoid(op, e)` で、関数オブジェクトと単位元からモノイドを作れます。
 
 ```cpp
-FoldableArray seg(v, Monoid([](int a, int b) { return std::max(a, b); }, -1));
+FoldArray seg(v, Monoid([](int a, int b) { return std::max(a, b); }, -1));
 ```
 
 ## 関連

@@ -21,14 +21,14 @@ bool check(const std::vector<typename M::S>& a, const SparseTable<M>& st) {
     for (int l = 0; l <= n; l++) {
         typename M::S s = M::e();
         for (int r = l; r <= n; r++) {
-            if (!(st.prod(l, r) == s)) return false;
+            if (!(st.fold(l, r) == s)) return false;
             if (r < n) s = M::op(s, a[r]);
         }
     }
     for (int i = 0; i < n; i++) {
         if (!(st.get(i) == a[i])) return false;
     }
-    return st.all_prod() == st.prod(0, n);
+    return st.fold() == st.fold(0, n);
 }
 
 int main() {
@@ -51,7 +51,7 @@ int main() {
     // ラムダ式から作るモノイド
     std::vector<int> v = {5, 3, 8, 1, 9, 2};
     SparseTable st(v, Monoid([](int x, int y) { return std::max(x, y); }, 0));
-    ok = ok && st.prod(0, 3) == 8 && st.prod(3, 6) == 9 && st.prod(2, 2) == 0;
+    ok = ok && st.fold(0, 3) == 8 && st.fold(3, 6) == 9 && st.fold(2, 2) == 0;
     ok = ok && SparseTable<monoid::Min<int>>().size() == 0;
 
     if (ok)

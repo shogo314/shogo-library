@@ -3,11 +3,11 @@
 #include <iostream>
 #include <vector>
 
-#include "../../../src/data_structures/persistent-lazy-foldable-array.hpp"
+#include "../../../src/data_structures/persistent-act-fold-array.hpp"
 #include "../../../src/math/modint.hpp"
 
 using mint = modint998244353;
-using Seg = PersistentLazyFoldableArray<acted_monoid::AffineSum<mint>>;
+using Seg = PersistentActFoldArray<acted_monoid::AffineSum<mint>>;
 
 int main() {
     int n, q;
@@ -24,7 +24,7 @@ int main() {
             int l, r;
             mint b, c;
             std::cin >> l >> r >> b >> c;
-            seg[i + 1] = seg[k + 1].apply(l, r, Affine<mint>{b, c});
+            seg[i + 1] = seg[k + 1].act(l, r, Affine<mint>{b, c});
         } else if (t == 1) {
             int s, l, r;
             std::cin >> s >> l >> r;
@@ -32,7 +32,7 @@ int main() {
         } else {
             int l, r;
             std::cin >> l >> r;
-            std::cout << seg[k + 1].prod(l, r) << '\n';
+            std::cout << seg[k + 1].fold(l, r) << '\n';
         }
     }
 }

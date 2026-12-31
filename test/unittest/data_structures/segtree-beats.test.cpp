@@ -1,7 +1,7 @@
 #define PROBLEM "https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A"
 
 // SegTreeBeats を愚直な実装とランダムに比較する
-// 区間 chmin / chmax / 加算、1 点の apply / set / get / seg[k]、prod、all_prod、max_right、min_left、size、os << seg
+// 区間 chmin / chmax / 加算、1 点の act / set / get / seg[k]、fold、fold、max_right、min_left、size、os << seg
 // 問題の入力は使わず、すべて一致したら Hello World を出力する
 
 #include "../../../src/data_structures/segtree-beats.hpp"
@@ -166,11 +166,11 @@ int main() {
             int k = rng() % n;
             if (t == 0) {
                 ClampAddOp f = gen_f();
-                seg.apply(l, r, f);
+                seg.act(l, r, f);
                 for (int i = l; i < r; i++) a[i] = clamp_apply(f, a[i]);
             } else if (t == 1) {
                 ClampAddOp f = gen_f();
-                seg.apply(k, f);
+                seg.act(k, f);
                 a[k] = clamp_apply(f, a[k]);
             } else if (t == 2) {
                 long long x = small();
@@ -184,10 +184,10 @@ int main() {
                 Node x = seg[k];
                 check(x.sum == a[k] && x.max1 == a[k] && x.min1 == a[k], "seg[k]");
             } else if (t == 4) {
-                Node p = seg.prod(l, r);
+                Node p = seg.fold(l, r);
                 long long sum = 0, mx = -inf, mn = inf;
                 for (int i = l; i < r; i++) sum += a[i], mx = std::max(mx, a[i]), mn = std::min(mn, a[i]);
-                check(p.sum == sum && p.max1 == mx && p.min1 == mn, "prod");
+                check(p.sum == sum && p.max1 == mx && p.min1 == mn, "fold");
             } else if (t == 5) {
                 // 最大値が x 以下である最長の区間 [l, r)
                 long long x = small();
@@ -203,7 +203,7 @@ int main() {
             } else {
                 long long sum = 0;
                 for (long long x : a) sum += x;
-                check(seg.all_prod().sum == sum, "all_prod");
+                check(seg.fold().sum == sum, "fold");
             }
         }
         std::ostringstream os, expect;

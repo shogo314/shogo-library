@@ -9,8 +9,8 @@ documentation_of: //src/graph/tree.hpp
 Tree<long long> t(n);
 t.read(-1, true);                      // n-1 本の辺を読む (1-indexed、重み付き)
 
-RootedTree rt = t.set_root(0);         // 根付き木 (親・子・深さ・部分木サイズなど)
-DoublingClimbTree dt = t.build_lca(0); // LCA・k 個上の祖先・2頂点間距離
+RootedTree rt = t.rooted(0);                 // 根付き木 (親・子・深さ・部分木サイズなど)
+DoublingClimbTree dt = t.binary_lifting(0);  // LCA・k 個上の祖先・2頂点間距離
 ```
 
 ## どのクラスで何ができるか
@@ -32,8 +32,8 @@ DoublingClimbTree dt = t.build_lca(0); // LCA・k 個上の祖先・2頂点間�
 | `add_edge(u, v, w = 1)` | 辺を追加 | $O(1)$ |
 | `read(padding = -1, weighted = false)` | 標準入力から `n - 1` 本の辺を読む | $O(n)$ |
 | `graph()` | この木を `const Graph<Cost>&` として返す。`shortest_path_dijkstra` や [グラフに関する関数](graph_util.hpp) など、`Graph` を受け取る関数に渡すときに使う (`RootedTree`・`DoublingClimbTree` でも使える) | $O(1)$ |
-| `set_root(r)` | 根を `r` にした `RootedTree` を返す | $O(n)$ |
-| `build_lca(r)` | 根を `r` にした `DoublingClimbTree` を返す | $O(n \log n)$ |
+| `rooted(r)` | 根を `r` にした `RootedTree` を返す | $O(n)$ |
+| `binary_lifting(r)` | 根を `r` にした `DoublingClimbTree` を返す | $O(n \log n)$ |
 
 隣接リストは `tree[v]` で読み取り専用で参照し、辺は `add_edge`・`read` で追加します。木でなくなるので、`Graph` の `add_directed_edge` は使えません。
 
@@ -41,13 +41,13 @@ DoublingClimbTree dt = t.build_lca(0); // LCA・k 個上の祖先・2頂点間�
 
 `RootedTree` と `DoublingClimbTree` の隣接リストは `tree[v]` で読み取れます。構築後の辺の変更はできません。
 
-`Tree` の `set_root(r)` か、次のコンストラクタで作ります。
+`Tree` の `rooted(r)` か、次のコンストラクタで作ります。
 
 | 関数 | 説明 | 計算量 |
 |---|---|---|
 | `RootedTree(tree, r)` | 木 `tree` の根を `r` にする | $O(n)$ |
 | `RootedTree(par, padding = -1)` | 頂点 1, ..., n-1 の親のリスト `par` (`std::vector<long long>` か `std::vector<int>`) から、根が 0 の木を作る。頂点番号に `padding` を足す | $O(n)$ |
-| `build_lca()` | `DoublingClimbTree` に変換する | $O(n \log n)$ |
+| `binary_lifting()` | `DoublingClimbTree` に変換する | $O(n \log n)$ |
 | `root()` | 根の頂点番号 | $O(1)$ |
 | `parent_edge(v)` | 親へ向かう辺の const 参照。根では `dst == -1` | $O(1)$ |
 | `children(v)` | 子へ向かう辺のリストの const 参照 | $O(1)$ |
@@ -61,7 +61,7 @@ DoublingClimbTree dt = t.build_lca(0); // LCA・k 個上の祖先・2頂点間�
 
 ## `DoublingClimbTree<Cost = long long>` (ダブリング済み根付き木)
 
-`Tree` の `build_lca(r)`、`RootedTree` の `build_lca()`、またはコンストラクタ (`RootedTree` から、`Tree` と根から、親のリストから) で作ります。構築は $O(n \log n)$ です。
+`Tree` の `binary_lifting(r)`、`RootedTree` の `binary_lifting()`、またはコンストラクタ (`RootedTree` から、`Tree` と根から、親のリストから) で作ります。構築は $O(n \log n)$ です。
 
 | 関数 | 説明 | 計算量 |
 |---|---|---|

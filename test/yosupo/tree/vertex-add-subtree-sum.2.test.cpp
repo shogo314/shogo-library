@@ -34,12 +34,12 @@ int main() {
             int u;
             long long x;
             std::cin >> u >> x;
-            ft.apply(hld.index(u), x);
+            ft.act(hld.index(u), x);
         } else {
             int u;
             std::cin >> u;
             auto [l, r] = hld.subtree(u);
-            std::cout << ft.prod(l, r) << '\n';
+            std::cout << ft.fold(l, r) << '\n';
         }
     }
 }

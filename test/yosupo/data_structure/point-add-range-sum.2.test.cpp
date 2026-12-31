@@ -3,7 +3,7 @@
 #include <iostream>
 #include <vector>
 
-#include "../../../src/data_structures/foldable-array.hpp"
+#include "../../../src/data_structures/fold-array.hpp"
 
 // seg[p] での読み書きで点加算する
 int main() {
@@ -23,7 +23,7 @@ int main() {
         } else {
             int l, r;
             std::cin >> l >> r;
-            std::cout << seg.prod(l, r) << '\n';
+            std::cout << seg.fold(l, r) << '\n';
         }
     }
 }

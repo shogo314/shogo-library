@@ -1,7 +1,7 @@
 #define PROBLEM "https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A"
 
-// acted-monoid.hpp の作用素付きモノイドを LazyFoldableArray に乗せて、愚直な実装とランダムに比較する
-// LazyFoldableArray の get / set / seg[k] / 1 点の apply / size / os << seg も確かめる
+// acted-monoid.hpp の作用素付きモノイドを ActFoldArray に乗せて、愚直な実装とランダムに比較する
+// ActFoldArray の get / set / seg[k] / 1 点の act / size / os << seg も確かめる
 // 問題の入力は使わず、すべて一致したら Hello World を出力する
 
 #include "../../../src/algebra/acted-monoid.hpp"
@@ -14,8 +14,8 @@
 #include <sstream>
 #include <vector>
 
+#include "../../../src/data_structures/act-fold-array.hpp"
 #include "../../../src/data_structures/imos.hpp"
-#include "../../../src/data_structures/lazy-foldable-array.hpp"
 #include "../../../src/math/modint.hpp"
 
 using mint = static_modint<998244353>;
@@ -39,7 +39,7 @@ void test_lazy(GenV gen_v, GenF gen_f, ToS to_s, Fold fold, Act act, Eq eq, std:
         for (auto& x : a) x = gen_v();
         std::vector<S> init(n);
         for (int i = 0; i < n; i++) init[i] = to_s(a[i], i);
-        LazyFoldableArray<A> seg(init);
+        ActFoldArray<A> seg(init);
         check(seg.size() == n, name);
         for (int q = 0; q < 60 && ok; q++) {
             int t = rng() % 6;
@@ -48,11 +48,11 @@ void test_lazy(GenV gen_v, GenF gen_f, ToS to_s, Fold fold, Act act, Eq eq, std:
             int k = rng() % n;
             if (t == 0) {
                 auto f = gen_f();
-                seg.apply(l, r, f);
+                seg.act(l, r, f);
                 for (int i = l; i < r; i++) a[i] = act(f, a[i]);
             } else if (t == 1) {
                 auto f = gen_f();
-                seg.apply(k, f);
+                seg.act(k, f);
                 a[k] = act(f, a[k]);
             } else if (t == 2) {
                 V x = gen_v();
@@ -66,10 +66,10 @@ void test_lazy(GenV gen_v, GenF gen_f, ToS to_s, Fold fold, Act act, Eq eq, std:
                 S s = seg[k];
                 check(eq(s, fold(a, k, k + 1)), name);
             } else {
-                check(eq(seg.prod(l, r), fold(a, l, r)), name);
+                check(eq(seg.fold(l, r), fold(a, l, r)), name);
             }
         }
-        check(eq(seg.all_prod(), fold(a, 0, n)), name);
+        check(eq(seg.fold(), fold(a, 0, n)), name);
     }
 }
 
@@ -95,7 +95,7 @@ int main() {
             int l = rng() % (n + 1), r = rng() % (n + 1);
             if (l > r) std::swap(l, r);
             mint f = rng() % 999 + 1;
-            imos.apply(l, r, f);
+            imos.act(l, r, f);
             for (int i = l; i < r; i++) a[i] *= f;
         }
         for (int i = 0; i < n; i++) check(imos.get(i) == a[i], "MulSum::inv (Imos)");
@@ -167,12 +167,12 @@ int main() {
             small, gen_clamp_add, [](long long x, int) { return P{x, x}; },
             [&](const std::vector<long long>& a, int l, int r) { return P{min_fold(a, l, r), max_fold(a, l, r)}; },
             clamp_add_act, [](const P& x, const P& y) { return x == y; }, rng, "ClampAddMinMax");
-        // apply に {} を含む波括弧で作用素を渡せる
-        LazyFoldableArray<acted_monoid::ClampAddMin<long long>> seg(std::vector<long long>{3, 1, 4, 1, 5});
-        seg.apply(0, 5, {{}, {}, 2});  // 加算
-        seg.apply(0, 5, {4, {}});      // chmax
-        seg.apply(1, 3, {{}, 5});      // chmin
-        check(seg.prod(0, 5) == 4 && seg.prod(2, 3) == 5 && seg.get(4) == 7, "ClampAddMin {} の作用素");
+        // act に {} を含む波括弧で作用素を渡せる
+        ActFoldArray<acted_monoid::ClampAddMin<long long>> seg(std::vector<long long>{3, 1, 4, 1, 5});
+        seg.act(0, 5, {{}, {}, 2});  // 加算
+        seg.act(0, 5, {4, {}});      // chmax
+        seg.act(1, 3, {{}, 5});      // chmin
+        check(seg.fold(0, 5) == 4 && seg.fold(2, 3) == 5 && seg.get(4) == 7, "ClampAddMin {} の作用素");
     }
 
     // AddMaxWith: 区間加算・区間最大値とその位置 (同じ値なら左側)
@@ -197,12 +197,12 @@ int main() {
         using A = acted_monoid::AddMinWith<long long, int>;
         using P = std::pair<long long, int>;
         constexpr long long INF = std::numeric_limits<long long>::max();
-        LazyFoldableArray<A> seg(std::vector<P>{{INF, 0}, {INF, 1}, {5, 2}});
-        check(seg.prod(0, 0) == P(INF, -1) && seg.prod(3, 3) == P(INF, -1), "AddMinWith 空区間");
-        check(seg.prod(0, 2) == P(INF, 0) && seg.prod(1, 2) == P(INF, 1) && seg.all_prod() == P(5, 2), "AddMinWith 最大値の要素");
-        seg.apply(2, 3, -3);
-        seg.apply(0, 0, 100);
-        check(seg.prod(1, 3) == P(2, 2) && seg.prod(2, 2) == P(INF, -1), "AddMinWith 加算");
+        ActFoldArray<A> seg(std::vector<P>{{INF, 0}, {INF, 1}, {5, 2}});
+        check(seg.fold(0, 0) == P(INF, -1) && seg.fold(3, 3) == P(INF, -1), "AddMinWith 空区間");
+        check(seg.fold(0, 2) == P(INF, 0) && seg.fold(1, 2) == P(INF, 1) && seg.fold() == P(5, 2), "AddMinWith 最大値の要素");
+        seg.act(2, 3, -3);
+        seg.act(0, 0, 100);
+        check(seg.fold(1, 3) == P(2, 2) && seg.fold(2, 2) == P(INF, -1), "AddMinWith 加算");
     }
 
     // AddPowerSum: 区間加算・区間の 0 乗和から K 乗和
@@ -284,13 +284,13 @@ int main() {
         check(A::mapping(A::id(), A::S{10, 20, 30}) == A::S{10, 20, 30}, "Rearrange::id");
     }
 
-    // LazyFoldableArray の出力
+    // ActFoldArray の出力
     {
-        LazyFoldableArray<acted_monoid::AddMax<long long>> seg(std::vector<long long>{3, 1, 4});
-        seg.apply(0, 2, 10);
+        ActFoldArray<acted_monoid::AddMax<long long>> seg(std::vector<long long>{3, 1, 4});
+        seg.act(0, 2, 10);
         std::ostringstream os;
         os << seg;
-        check(os.str() == "13 11 4", "LazyFoldableArray <<");
+        check(os.str() == "13 11 4", "ActFoldArray <<");
     }
 
     if (ok) std::cout << "Hello World" << std::endl;

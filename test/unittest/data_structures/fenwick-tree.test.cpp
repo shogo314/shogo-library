@@ -18,10 +18,10 @@ int main() {
         int n = rng() % 30;
         std::vector<long long> a(n);
         for (auto& x : a) x = static_cast<long long>(rng() % 21) - 10;
-        // 配列から作る場合と、空から apply で作る場合
+        // 配列から作る場合と、空から act で作る場合
         FenwickTree<group::Sum<long long>> ft(a);
         FenwickTree<group::Sum<long long>> ft2(n);
-        for (int i = 0; i < n; i++) ft2.apply(i, a[i]);
+        for (int i = 0; i < n; i++) ft2.act(i, a[i]);
         ok = ok && ft.size() == n;
         for (int q = 0; q < 100; q++) {
             int t = rng() % 3;
@@ -29,8 +29,8 @@ int main() {
                 int i = rng() % n;
                 long long x = static_cast<long long>(rng() % 21) - 10;
                 a[i] += x;
-                ft.apply(i, x);
-                ft2.apply(i, x);
+                ft.act(i, x);
+                ft2.act(i, x);
             } else if (n > 0 && t == 1) {
                 int i = rng() % n;
                 long long x = static_cast<long long>(rng() % 21) - 10;
@@ -41,14 +41,14 @@ int main() {
             for (int l = 0; l <= n; l++) {
                 long long s = 0;
                 for (int r = l; r <= n; r++) {
-                    ok = ok && ft.prod(l, r) == s && ft2.prod(l, r) == s;
-                    if (l == 0) ok = ok && ft.prefix_prod(r) == s;
+                    ok = ok && ft.fold(l, r) == s && ft2.fold(l, r) == s;
+                    if (l == 0) ok = ok && ft.prefix_fold(r) == s;
                     if (r < n) s += a[r];
                 }
             }
             for (int i = 0; i < n; i++) ok = ok && ft.get(i) == a[i];
         }
-        ok = ok && ft.all_prod() == ft.prefix_prod(n);
+        ok = ok && ft.fold() == ft.prefix_fold(n);
     }
 
     // max_right: 非負の列で、和が k 以下になる最大の r
@@ -68,11 +68,11 @@ int main() {
     {
         std::vector<unsigned> a = {1, 2, 4, 8, 16};
         FenwickTree<group::Xor<unsigned>> ft(a);
-        ok = ok && ft.prod(1, 4) == 14u && ft.get(2) == 4u;
+        ok = ok && ft.fold(1, 4) == 14u && ft.get(2) == 4u;
         ft.set(2, 7);
-        ok = ok && ft.prod(1, 4) == 13u;
+        ok = ok && ft.fold(1, 4) == 13u;
         FenwickTree fg(std::vector<int>{3, 5, 6}, Group([](int x, int y) { return (x + y) % 7; }, 0, [](int x) { return (7 - x) % 7; }));
-        ok = ok && fg.prod(0, 3) == 0 && fg.prod(1, 3) == 4 && fg.get(2) == 6;
+        ok = ok && fg.fold(0, 3) == 0 && fg.fold(1, 3) == 4 && fg.get(2) == 6;
     }
 
     if (ok)

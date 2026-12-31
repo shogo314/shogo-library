@@ -3,15 +3,15 @@ title: Segment Tree Beats
 documentation_of: //src/data_structures/segtree-beats.hpp
 ---
 
-区間 chmin/chmax などを扱う Segment Tree Beats です。[遅延伝搬セグメント木](lazy-foldable-array.hpp) と同じ形の作用素付きモノイド ([algebra/acted-monoid.hpp](../algebra/acted-monoid.hpp)) を受け取りますが、`mapping` は `std::pair<bool, S>` (作用に失敗したか, 作用後の値) を返します。失敗を返したノードは、子に作用を伝搬してから値を計算し直します。
+区間 chmin/chmax などを扱う Segment Tree Beats です。[遅延伝搬セグメント木](act-fold-array.hpp) と同じ形の作用素付きモノイド ([algebra/acted-monoid.hpp](../algebra/acted-monoid.hpp)) を受け取りますが、`mapping` は `std::pair<bool, S>` (作用に失敗したか, 作用後の値) を返します。失敗を返したノードは、子に作用を伝搬してから値を計算し直します。
 
 区間 chmin・chmax・加算・代入と区間和・最大値・最小値は、[Beats 用の作用素付きモノイド](../algebra/beats-acted-monoid.hpp) と下の別名がそのまま使えます。
 
 ```cpp
 using A = beats_acted_monoid::ChminChmaxAddSum<long long>;
 RChminChmaxAddSumQ<long long> seg(a);  // a は std::vector<long long>
-seg.apply(l, r, A::chmin(x));  // 区間 chmin
-seg.prod(l, r).sum;            // 区間和
+seg.act(l, r, A::chmin(x));  // 区間 chmin
+seg.fold(l, r).sum;            // 区間和
 ```
 
 サイズを取得でき、各要素から `S` を構築できる範囲を直接渡せます。`std::vector`・`std::array`・`std::list`・組み込み配列などに対応します。C++20 ではサイズ付きの入力範囲 (`input_range` かつ `sized_range`) のビューも使えます。各要素を内部へ直接構築するので、`explicit` なコンストラクタにも対応します。初期化リストも使えます。
@@ -58,8 +58,8 @@ struct ChminSum {
 
 std::vector<Node> v = {5, 2, 8, 3};
 SegTreeBeats<ChminSum> seg(v);
-seg.apply(0, 4, 4);   // 区間 chmin
-seg.prod(0, 4).sum;   // 13
+seg.act(0, 4, 4);   // 区間 chmin
+seg.fold(0, 4).sum;   // 13
 ```
 
 `mapping` は `(f, x)`、`(f, x, sz)`、`(f, x, l, r)` のどの形でもかまいません。ラムダ式から作る場合は `ActedMonoid(op, e, mapping, composition, id)` を渡します。区間 chmin・chmax・加算・区間和を自分で定義する例は、テスト `test/yosupo/range-chmin-chmax-add-range-sum.1.test.cpp`、`.2.test.cpp` にあります。
@@ -75,15 +75,15 @@ seg.prod(0, 4).sum;   // 13
 | `size()` | 要素数 | $O(1)$ |
 | `get(k)` / `seg[k]` | `k` 番目の値 | 償却 $O(\log^2 n)$ ※ |
 | `set(k, x)` / `seg[k] = x` | `k` 番目を `x` に更新 | 償却 $O(\log^2 n)$ ※ |
-| `prod(l, r)` | 区間 $[l, r)$ の積 | 償却 $O(\log^2 n)$ ※ |
-| `all_prod()` | 全体の積 | $O(1)$ |
-| `apply(k, f)` | `k` 番目に `f` を作用 | 償却 $O(\log^2 n)$ ※ |
-| `apply(l, r, f)` | 区間 $[l, r)$ に `f` を作用 | 償却 $O(\log^2 n)$ ※ |
-| `max_right(l, g)` | `g(prod(l, r))` が真となる最大の `r` (`g` は単調) | 償却 $O(\log^2 n)$ ※ |
-| `min_left(r, g)` | `g(prod(l, r))` が真となる最小の `l` (`g` は単調) | 償却 $O(\log^2 n)$ ※ |
+| `fold(l, r)` | 区間 $[l, r)$ の積 | 償却 $O(\log^2 n)$ ※ |
+| `fold()` | 全体の積 | $O(1)$ |
+| `act(k, f)` | `k` 番目に `f` を作用 | 償却 $O(\log^2 n)$ ※ |
+| `act(l, r, f)` | 区間 $[l, r)$ に `f` を作用 | 償却 $O(\log^2 n)$ ※ |
+| `max_right(l, g)` | `g(fold(l, r))` が真となる最大の `r` (`g` は単調) | 償却 $O(\log^2 n)$ ※ |
+| `min_left(r, g)` | `g(fold(l, r))` が真となる最小の `l` (`g` は単調) | 償却 $O(\log^2 n)$ ※ |
 | `os << seg` | 全要素を空白区切りで出力 | 償却 $O(\log^2 n)$ ※ の $n$ 倍 |
 
 ## 関連
 
-- 作用が常に成功する場合は [遅延伝搬セグメント木](lazy-foldable-array.hpp)
+- 作用が常に成功する場合は [遅延伝搬セグメント木](act-fold-array.hpp)
 - よく使う作用素付きモノイドは [Beats 用の作用素付きモノイド](../algebra/beats-acted-monoid.hpp)

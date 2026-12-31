@@ -3,7 +3,7 @@
 #include <iostream>
 #include <vector>
 
-#include "../../../src/data_structures/dual-segtree.hpp"
+#include "../../../src/data_structures/act-array.hpp"
 #include "../../../src/math/modint.hpp"
 
 int main() {
@@ -14,7 +14,7 @@ int main() {
     using mint = modint998244353;
     std::vector<mint> a(n);
     for (auto& x : a) std::cin >> x;
-    DualSegTree<acted_monoid::AffineSum<mint>> seg(a);
+    ActArray<acted_monoid::AffineSum<mint>> seg(a);
     while (q--) {
         int t;
         std::cin >> t;
@@ -22,7 +22,7 @@ int main() {
             int l, r;
             mint b, c;
             std::cin >> l >> r >> b >> c;
-            seg.apply(l, r, Affine<mint>{b, c});
+            seg.act(l, r, Affine<mint>{b, c});
         } else {
             int i;
             std::cin >> i;

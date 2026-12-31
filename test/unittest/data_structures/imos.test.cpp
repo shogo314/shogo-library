@@ -41,12 +41,12 @@ int main() {
                 int l = rng() % (n + 1), r = rng() % (n + 1);
                 if (l > r) std::swap(l, r);
                 long long f = static_cast<long long>(rng() % 21) - 10;
-                imos.apply(l, r, f);
+                imos.act(l, r, f);
                 for (int i = l; i < r; i++) v[i] += f;
             } else if (op == 1) {
                 int k = rng() % n;
                 long long f = static_cast<long long>(rng() % 21) - 10;
-                imos.apply(k, f);
+                imos.act(k, f);
                 v[k] += f;
             } else {
                 int k = rng() % n;

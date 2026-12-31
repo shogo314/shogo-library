@@ -2,7 +2,7 @@
 
 #include <iostream>
 
-#include "../../../src/data_structures/lazy-foldable-array.hpp"
+#include "../../../src/data_structures/act-fold-array.hpp"
 #include "../../../src/math/modint.hpp"
 
 int main(void) {
@@ -14,7 +14,7 @@ int main(void) {
     struct Affine {
         MI a, b;
     };
-    LazyFoldableArray seg(a, ActedMonoid(std::plus<MI>{}, MI(0), [](const Affine& f, MI x, int sz) { return f.a * x + f.b * MI(sz); }, [](const Affine& f, const Affine& g) { return Affine{f.a * g.a, f.a * g.b + f.b}; }, Affine{1, 0}));
+    ActFoldArray seg(a, ActedMonoid(std::plus<MI>{}, MI(0), [](const Affine& f, MI x, int sz) { return f.a * x + f.b * MI(sz); }, [](const Affine& f, const Affine& g) { return Affine{f.a * g.a, f.a * g.b + f.b}; }, Affine{1, 0}));
     while (q--) {
         int op;
         std::cin >> op;
@@ -22,11 +22,11 @@ int main(void) {
             int l, r;
             MI b, c;
             std::cin >> l >> r >> b >> c;
-            seg.apply(l, r, Affine{b, c});
+            seg.act(l, r, Affine{b, c});
         } else {
             int l, r;
             std::cin >> l >> r;
-            std::cout << seg.prod(l, r) << '\n';
+            std::cout << seg.fold(l, r) << '\n';
         }
     }
 }

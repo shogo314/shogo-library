@@ -2,7 +2,7 @@
 
 #include <iostream>
 
-#include "../../../src/data_structures/foldable-array.hpp"
+#include "../../../src/data_structures/fold-array.hpp"
 #include "../../../src/graph/tree.hpp"
 
 int main(void) {
@@ -13,7 +13,7 @@ int main(void) {
     std::vector<int> par(n - 1);
     for (int i = 0; i < n - 1; i++) std::cin >> par[i];
     RootedTree tree(par, 0);
-    FoldableArray<monoid::Min<long long>> et_depth(tree.euler_tour().size());
+    FoldArray<monoid::Min<long long>> et_depth(tree.euler_tour().size());
     std::vector<int> pre_idx(n);
     for (int i = 0; i < static_cast<int>(tree.euler_tour().size()); i++) {
         auto [u, cnt] = tree.euler_tour()[i];
@@ -24,6 +24,6 @@ int main(void) {
         int u, v;
         std::cin >> u >> v;
         if (pre_idx[u] > pre_idx[v]) std::swap(u, v);
-        std::cout << et_depth.prod(pre_idx[u], pre_idx[v] + 1) % n << '\n';
+        std::cout << et_depth.fold(pre_idx[u], pre_idx[v] + 1) % n << '\n';
     }
 }

@@ -17,14 +17,14 @@ int main() {
     tr.read();
     std::vector<ll> a(n);
     for (int i = 0; i < n; i++) std::cin >> a[i];
-    auto rt = tr.set_root(0);
+    auto rt = tr.rooted(0);
     Tree<ll> tr_costed(n);
     for (int u = 0; u < n; u++) {
         for (int v : rt.children(u)) {
             tr_costed.add_edge(u, v, a[v]);
         }
     }
-    auto lcart = tr_costed.build_lca(0);
+    auto lcart = tr_costed.binary_lifting(0);
     std::vector<int> b(n - 1);
     std::vector<int> b_cnt(n);
     for (int i = 0; i < n - 1; i++) {

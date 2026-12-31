@@ -5,7 +5,7 @@
 #include <iostream>
 #include <vector>
 
-#include "../../../src/data_structures/persistent-foldable-array.hpp"
+#include "../../../src/data_structures/persistent-fold-array.hpp"
 
 int main() {
     int N, Q;
@@ -24,10 +24,10 @@ int main() {
     ys.erase(std::unique(ys.begin(), ys.end()), ys.end());
     auto y_index = [&](int y) { return static_cast<int>(std::lower_bound(ys.begin(), ys.end(), y) - ys.begin()); };
     // seg[i] は x 座標の小さい方から i 個の点を、y 座標の位置に足した版
-    std::vector<PersistentFoldableArray<monoid::Sum<long long>>> seg(N + 1);
-    seg[0] = PersistentFoldableArray<monoid::Sum<long long>>(ys.size());
+    std::vector<PersistentFoldArray<monoid::Sum<long long>>> seg(N + 1);
+    seg[0] = PersistentFoldArray<monoid::Sum<long long>>(ys.size());
     for (int i = 0; i < N; i++) {
-        seg[i + 1] = seg[i].apply(y_index(XYW[i][1]), XYW[i][2]);
+        seg[i + 1] = seg[i].act(y_index(XYW[i][1]), XYW[i][2]);
     }
     while (Q--) {
         int L, D, R, U;
@@ -35,6 +35,6 @@ int main() {
         int l = std::lower_bound(xs.begin(), xs.end(), L) - xs.begin();
         int r = std::lower_bound(xs.begin(), xs.end(), R) - xs.begin();
         int d = y_index(D), u = y_index(U);
-        std::cout << seg[r].prod(d, u) - seg[l].prod(d, u) << '\n';
+        std::cout << seg[r].fold(d, u) - seg[l].fold(d, u) << '\n';
     }
 }

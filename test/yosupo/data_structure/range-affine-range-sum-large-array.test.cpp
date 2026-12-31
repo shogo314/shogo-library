@@ -2,22 +2,22 @@
 
 #include <iostream>
 
-#include "../../../src/data_structures/sparse-lazy-foldable-array.hpp"
+#include "../../../src/data_structures/sparse-act-fold-array.hpp"
 #include "../../../src/math/modint.hpp"
 
 int main() {
     int n, q;
     std::cin >> n >> q;
-    SparseLazyFoldableArray<acted_monoid::AffineSum<modint998244353>> seg(n);
+    SparseActFoldArray<acted_monoid::AffineSum<modint998244353>> seg(n);
     while (q--) {
         int t, l, r;
         std::cin >> t >> l >> r;
         if (t == 0) {
             modint998244353 b, c;
             std::cin >> b >> c;
-            seg.apply(l, r, Affine<modint998244353>{b, c});
+            seg.act(l, r, Affine<modint998244353>{b, c});
         } else {
-            std::cout << seg.prod(l, r) << '\n';
+            std::cout << seg.fold(l, r) << '\n';
         }
     }
 }

@@ -46,12 +46,12 @@ long long axis_parallel_intersection_count(const std::vector<Segment<T>>& segmen
     long long res = 0;
     for (const auto& [y, type, x1, x2] : events) {
         if (type == 0) {
-            ft.apply(index(x1), 1);
+            ft.act(index(x1), 1);
         } else if (type == 2) {
-            ft.apply(index(x1), -1);
+            ft.act(index(x1), -1);
         } else {
             // x1 <= x <= x2 にある垂直な線分の個数
-            res += ft.prod(index(x1), std::upper_bound(xs.begin(), xs.end(), x2) - xs.begin());
+            res += ft.fold(index(x1), std::upper_bound(xs.begin(), xs.end(), x2) - xs.begin());
         }
     }
     return res;

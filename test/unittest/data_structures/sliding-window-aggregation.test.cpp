@@ -1,6 +1,6 @@
 #define PROBLEM "https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A"
 
-// SlidingWindowAggregation・DequeAggregation と sliding_window_min / max を愚直な実装とランダムに比較する
+// FoldQueue・FoldDeque と sliding_window_min / max を愚直な実装とランダムに比較する
 // 問題の入力は使わず、すべて一致したら Hello World を出力する
 
 #include "../../../src/data_structures/sliding-window-aggregation.hpp"
@@ -21,7 +21,7 @@ int main() {
     bool ok = true;
     // 可換でないモノイド (1次関数の合成)
     for (int rep = 0; rep < 500 && ok; rep++) {
-        SlidingWindowAggregation<monoid::Composite<mint>> swag;
+        FoldQueue<monoid::Composite<mint>> swag;
         std::deque<Affine<mint>> dq;
         for (int t = 0; t < 100; t++) {
             int op = rng() % 4;
@@ -38,13 +38,13 @@ int main() {
             }
             Affine<mint> expected = monoid::Composite<mint>::e();
             for (const auto& f : dq) expected = monoid::Composite<mint>::op(expected, f);
-            if (swag.size() != static_cast<int>(dq.size()) || swag.empty() != dq.empty() || swag.prod() != expected) ok = false;
+            if (swag.size() != static_cast<int>(dq.size()) || swag.empty() != dq.empty() || swag.fold() != expected) ok = false;
             if (!dq.empty() && swag.front() != dq.front()) ok = false;
         }
     }
-    // DequeAggregation: 両端への追加・削除を std::deque と比べる
+    // FoldDeque: 両端への追加・削除を std::deque と比べる
     for (int rep = 0; rep < 500 && ok; rep++) {
-        DequeAggregation<monoid::Composite<mint>> da;
+        FoldDeque<monoid::Composite<mint>> da;
         std::deque<Affine<mint>> dq;
         for (int t = 0; t < 200; t++) {
             int op = rng() % 9;
@@ -62,7 +62,7 @@ int main() {
             }
             Affine<mint> expected = monoid::Composite<mint>::e();
             for (const auto& g : dq) expected = monoid::Composite<mint>::op(expected, g);
-            if (da.size() != static_cast<int>(dq.size()) || da.empty() != dq.empty() || da.prod() != expected) ok = false;
+            if (da.size() != static_cast<int>(dq.size()) || da.empty() != dq.empty() || da.fold() != expected) ok = false;
             if (!dq.empty() && (da.front() != dq.front() || da.back() != dq.back())) ok = false;
         }
     }

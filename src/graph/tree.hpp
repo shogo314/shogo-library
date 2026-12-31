@@ -70,7 +70,7 @@ struct Tree : private Graph<Cost> {
      * @return RootedTree<Cost> 根付き木のオブジェクト
      */
     [[nodiscard]]
-    RootedTree<Cost> set_root(long long root) const& {
+    RootedTree<Cost> rooted(long long root) const& {
         return RootedTree<Cost>(*this, root);
     }
     /**
@@ -80,7 +80,7 @@ struct Tree : private Graph<Cost> {
      * @return RootedTree<Cost> 根付き木のオブジェクト
      */
     [[nodiscard]]
-    RootedTree<Cost> set_root(long long root) && {
+    RootedTree<Cost> rooted(long long root) && {
         return RootedTree<Cost>(std::move(*this), root);
     }
 
@@ -91,7 +91,7 @@ struct Tree : private Graph<Cost> {
      * @return DoublingClimbTree<Cost> ダブリング済み根付き木のオブジェクト
      */
     [[nodiscard]]
-    DoublingClimbTree<Cost> build_lca(long long root) const& {
+    DoublingClimbTree<Cost> binary_lifting(long long root) const& {
         RootedTree rooted_tree(*this, root);
         return DoublingClimbTree<Cost>(std::move(rooted_tree));
     }
@@ -102,7 +102,7 @@ struct Tree : private Graph<Cost> {
      * @return DoublingClimbTree<Cost> ダブリング済み根付き木のオブジェクト
      */
     [[nodiscard]]
-    DoublingClimbTree<Cost> build_lca(long long root) && {
+    DoublingClimbTree<Cost> binary_lifting(long long root) && {
         RootedTree rooted_tree(std::move(*this), root);
         return DoublingClimbTree<Cost>(std::move(rooted_tree));
     }
@@ -227,7 +227,7 @@ class RootedTree : private Tree<Cost> {
      * @return DoublingClimbTree<Cost> ダブリング済み根付き木のオブジェクト
      */
     [[nodiscard]]
-    DoublingClimbTree<Cost> build_lca() const& {
+    DoublingClimbTree<Cost> binary_lifting() const& {
         return DoublingClimbTree<Cost>(*this);
     }
 
@@ -237,7 +237,7 @@ class RootedTree : private Tree<Cost> {
      * @return DoublingClimbTree<Cost> ダブリング済み根付き木のオブジェクト
      */
     [[nodiscard]]
-    DoublingClimbTree<Cost> build_lca() && {
+    DoublingClimbTree<Cost> binary_lifting() && {
         return DoublingClimbTree<Cost>(std::move(*this));
     }
 

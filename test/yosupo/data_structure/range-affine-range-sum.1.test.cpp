@@ -2,7 +2,7 @@
 
 #include <iostream>
 
-#include "../../../src/data_structures/lazy-foldable-array.hpp"
+#include "../../../src/data_structures/act-fold-array.hpp"
 #include "../../../src/math/modint.hpp"
 
 int main(void) {
@@ -11,7 +11,7 @@ int main(void) {
     using MI = modint998244353;
     std::vector<MI> a(n);
     for (int i = 0; i < n; i++) std::cin >> a[i];
-    LazyFoldableArray<acted_monoid::AffineSum<MI>> seg(a);
+    ActFoldArray<acted_monoid::AffineSum<MI>> seg(a);
     while (q--) {
         int op;
         std::cin >> op;
@@ -19,11 +19,11 @@ int main(void) {
             int l, r;
             MI b, c;
             std::cin >> l >> r >> b >> c;
-            seg.apply(l, r, Affine<MI>{b, c});
+            seg.act(l, r, Affine<MI>{b, c});
         } else {
             int l, r;
             std::cin >> l >> r;
-            std::cout << seg.prod(l, r) << '\n';
+            std::cout << seg.fold(l, r) << '\n';
         }
     }
 }

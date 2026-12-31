@@ -2,14 +2,14 @@
 
 #include <iostream>
 
-#include "../../../src/data_structures/dual-segtree.hpp"
+#include "../../../src/data_structures/act-array.hpp"
 
 int main() {
     std::cin.tie(nullptr);
     std::ios::sync_with_stdio(false);
     int n, q;
     std::cin >> n >> q;
-    DualSegTree<acted_monoid::AddSum<long long>> seg(n);
+    ActArray<acted_monoid::AddSum<long long>> seg(n);
     while (q--) {
         int t;
         std::cin >> t;
@@ -17,7 +17,7 @@ int main() {
             int s, u;
             long long x;
             std::cin >> s >> u >> x;
-            seg.apply(s - 1, u, x);
+            seg.act(s - 1, u, x);
         } else {
             int i;
             std::cin >> i;

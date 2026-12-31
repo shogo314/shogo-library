@@ -16,7 +16,7 @@ int main() {
     {
         BinaryTrie<4, unsigned> original;
         original.insert(1), original.insert(3), original.insert(3);
-        original.apply_xor(7);  // 未伝搬の xor も含めてコピーする。
+        original.xor_all(7);  // 未伝搬の xor も含めてコピーする。
         auto copy = original;
         copy.insert(5);
         if (original.size() != 3 || original.count(5) != 0 || copy.size() != 4) ok = false;
@@ -35,12 +35,12 @@ int main() {
     {
         BinaryTrie<0> zero;
         zero.insert(0), zero.insert(0);
-        zero.apply_xor(0);
-        if (zero.size() != 2 || zero.count(0) != 2 || zero.count(1) != 0 || zero.nth_element(1) != 0 ||
+        zero.xor_all(0);
+        if (zero.size() != 2 || zero.count(0) != 2 || zero.count(1) != 0 || zero.kth_smallest(1) != 0 ||
             zero.bisect_left(0) != 0 || zero.bisect_right(0) != 2) ok = false;
         zero.erase(1);
         if (zero.size() != 2) ok = false;
-        zero.erase_one_element(0);
+        zero.erase_one(0);
         if (zero.size() != 1) ok = false;
         zero.erase(0);
         if (zero.size() != 0) ok = false;
@@ -62,7 +62,7 @@ int main() {
                 x_all = 0;
             } else if (op == 1) {
                 unsigned x = rng() % 16;
-                bt.apply_xor(x);
+                bt.xor_all(x);
                 x_all ^= x;
             } else if (op <= 6) {
                 unsigned x = rng() % 16;
@@ -71,13 +71,13 @@ int main() {
                 ms.insert(x ^ x_all);
             } else {
                 unsigned x = rng() % 16;
-                bt.erase_one_element(x);
+                bt.erase_one(x);
                 auto itr = ms.find(x ^ x_all);
                 if (itr != ms.end()) ms.erase(itr);
             }
             if (t % 10 == 0) {
                 auto copied = bt;
-                copied.apply_xor(3);
+                copied.xor_all(3);
                 copied.insert(11);
                 std::multiset<unsigned> expected;
                 for (unsigned x : ms) expected.insert(x ^ x_all ^ 3);

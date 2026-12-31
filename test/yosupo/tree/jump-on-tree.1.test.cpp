@@ -12,7 +12,7 @@ int main() {
     std::cin >> n >> q;
     Tree<int> tree(n);
     tree.read(0);
-    DoublingClimbTree<int> dt = std::move(tree).build_lca(0);
+    DoublingClimbTree<int> dt = std::move(tree).binary_lifting(0);
     while (q--) {
         int s, t, i;
         std::cin >> s >> t >> i;

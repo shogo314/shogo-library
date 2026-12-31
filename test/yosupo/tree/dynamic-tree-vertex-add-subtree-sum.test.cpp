@@ -31,11 +31,11 @@ int main() {
             int p;
             long long x;
             std::cin >> p >> x;
-            lct.apply(p, x);
+            lct.act(p, x);
         } else {
             int v, p;
             std::cin >> v >> p;
-            std::cout << lct.subtree_prod(v, p) << '\n';
+            std::cout << lct.subtree_fold(v, p) << '\n';
         }
     }
 }

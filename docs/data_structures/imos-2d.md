@@ -13,7 +13,7 @@ imos.build();
 int x = imos.get(2, 1);   // 2 (2 つの長方形が重なる)
 ```
 
-`add` は `build` の前に、`get` は `build` の後に呼びます (違えば assert で落ちます)。加算と取得を交互に行いたいなら、[2次元セグメント木](segtree-2d.hpp) などを使います。
+`add` は `build` の前に、`get` は `build` の後に呼びます (違えば assert で落ちます)。加算と取得を交互に行いたいなら、[2次元セグメント木](fold-point-set-2d.hpp) などを使います。
 
 `region` は [Grid](../utility/range.hpp) で渡し、行・列の `step` は 1 に限ります。範囲は表の内側で、始点は終点以下である必要があります。
 

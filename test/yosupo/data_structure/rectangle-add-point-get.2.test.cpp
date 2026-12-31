@@ -4,7 +4,7 @@
 #include <utility>
 #include <vector>
 
-#include "../../../src/data_structures/dual-segtree-2d.hpp"
+#include "../../../src/data_structures/act-point-set-2d.hpp"
 
 int main() {
     std::cin.tie(nullptr);
@@ -41,7 +41,7 @@ int main() {
     RAddQ2D<long long> seg(points);
     for (const auto& c : qs) {
         if (c.type == 0) {
-            seg.apply(c.rect, c.w);
+            seg.act(c.rect, c.w);
         } else {
             std::cout << seg.get(c.x, c.y) << '\n';
         }

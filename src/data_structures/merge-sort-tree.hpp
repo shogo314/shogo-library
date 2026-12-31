@@ -89,7 +89,7 @@ class MergeSortTree {
         }
     }
 
-    value_type prod_section(long long l, long long r, std::optional<key_type> a, std::optional<key_type> b) const {
+    value_type fold_section(long long l, long long r, std::optional<key_type> a, std::optional<key_type> b) const {
         value_type ret = cumulative_value[r - 1];
         if (b.has_value()) {
             long long i = std::lower_bound(key_data.begin() + l, key_data.begin() + r, b.value(), comp) - key_data.begin();
@@ -125,7 +125,7 @@ class MergeSortTree {
         this->initialize(value, key);
     }
     /**
-     * @param value prodで計算する対象
+     * @param value foldで計算する対象
      * @param key ソートする基準
      */
     MergeSortTree(const std::vector<value_type>& value, const std::vector<key_type>& key, G g = G()) : g(std::move(g)) {
@@ -141,7 +141,7 @@ class MergeSortTree {
      * @param a nulloptの場合は負の無限大
      * @param b nulloptの場合は正の無限大
      */
-    value_type prod(std::optional<long long> l_ = std::nullopt, std::optional<long long> r_ = std::nullopt, std::optional<key_type> a = std::nullopt, std::optional<key_type> b = std::nullopt) const {
+    value_type fold(std::optional<long long> l_ = std::nullopt, std::optional<long long> r_ = std::nullopt, std::optional<key_type> a = std::nullopt, std::optional<key_type> b = std::nullopt) const {
         long long l = l_.value_or(0), r = r_.value_or(n);
         assert(0 <= l && l <= r && r <= n);
         if (a.has_value() && b.has_value() && !comp(a.value(), b.value())) return e();
@@ -150,12 +150,12 @@ class MergeSortTree {
         long long t = 1;
         while (l < r) {
             if (l & t) {
-                ret = op(ret, prod_section(h * sz + l, h * sz + l + t, a, b));
+                ret = op(ret, fold_section(h * sz + l, h * sz + l + t, a, b));
                 l += t;
             }
             if (r & t) {
                 r -= t;
-                ret = op(ret, prod_section(h * sz + r, h * sz + r + t, a, b));
+                ret = op(ret, fold_section(h * sz + r, h * sz + r + t, a, b));
             }
             h--;
             t <<= 1;

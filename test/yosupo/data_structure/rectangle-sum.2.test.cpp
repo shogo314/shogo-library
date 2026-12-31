@@ -31,6 +31,6 @@ int main() {
         std::cin >> L >> D >> R >> U;
         int l = std::lower_bound(v.begin(), v.end(), L) - v.begin();
         int r = std::lower_bound(v.begin(), v.end(), R) - v.begin();
-        std::cout << mstree.prod(l, r, D, U) << '\n';
+        std::cout << mstree.fold(l, r, D, U) << '\n';
     }
 }

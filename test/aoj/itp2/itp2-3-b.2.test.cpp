@@ -3,7 +3,7 @@
 #include <iostream>
 #include <vector>
 
-#include "../../../src/data_structures/foldable-array.hpp"
+#include "../../../src/data_structures/fold-array.hpp"
 
 // 最小値と最大値の組 {min, max} を 1 本のセグメント木で持つ
 int main() {
@@ -15,13 +15,13 @@ int main() {
         std::cin >> mn;
         mx = mn;
     }
-    FoldableArray<M> seg(a);
+    FoldArray<M> seg(a);
     int q;
     std::cin >> q;
     while (q--) {
         int com, b, e;
         std::cin >> com >> b >> e;
-        auto [mn, mx] = seg.prod(b, e);
+        auto [mn, mx] = seg.fold(b, e);
         std::cout << (com == 0 ? mn : mx) << '\n';
     }
 }

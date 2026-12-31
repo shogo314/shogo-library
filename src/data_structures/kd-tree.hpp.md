@@ -461,4 +461,4 @@ long long k = kd.count(Rectangle(2LL, 0LL, 5LL, 5LL));   // 3
 ## 関連
 
 - 数えるだけなら、[Wavelet Matrix](wavelet-matrix.hpp) でも $O(\log n)$ で数えられる (x で並べ、y の値が範囲に入る個数を数える)
-- 点の追加や値の和もあるなら [2次元セグメント木](segtree-2d.hpp)
+- 点の追加や値の和もあるなら [2次元セグメント木](fold-point-set-2d.hpp)

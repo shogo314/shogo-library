@@ -136,9 +136,9 @@ data:
     \u30B9\u4E0A\u306E\u5024\u306E\u96C6\u7D04\u304C\u3067\u304D\u308B)\n *\n * \u5404\
     \u64CD\u4F5C\u306F\u306A\u3089\u3057 O(log n)\u3002\u5185\u90E8\u306E\u914D\u5217\
     \u306F int \u3067\u6301\u3064\n * \u4F8B:\n * LinkCutTree<monoid::Sum<long long>>\
-    \ lct(a);\n * lct.link(0, 1);\n * long long s = lct.prod(0, 1);\n *\n * @tparam\
+    \ lct(a);\n * lct.link(0, 1);\n * long long s = lct.fold(0, 1);\n *\n * @tparam\
     \ M \u30E2\u30CE\u30A4\u30C9 (algebra/monoid.hpp)\u3002\u53EF\u63DB\u3067\u306A\
-    \u304F\u3066\u3082\u3088\u3044 (prod \u306F u \u304B\u3089 v \u306E\u5411\u304D\
+    \u304F\u3066\u3082\u3088\u3044 (fold \u306F u \u304B\u3089 v \u306E\u5411\u304D\
     \u306B\u305F\u305F\u3080)\n */\ntemplate <typename M>\nclass LinkCutTree {\n \
     \   using S = typename M::S;\n    struct Node {\n        int l = -1, r = -1, p\
     \ = -1;\n        bool rev = false;\n        S val, sum, rsum;  // sum \u306F\u5DE6\
@@ -211,19 +211,19 @@ data:
     \        access(v);\n        t[v].val = x;\n        update(v);\n    }\n    /**\n\
     \     * @brief \u9802\u70B9 v \u306E\u5024\n     */\n    S get(long long v) const\
     \ { return t[v].val; }\n    /**\n     * @brief \u9802\u70B9 v \u306E\u5024\u3092\
-    \ op(get(v), x) \u306B\u3059\u308B\n     */\n    void apply(long long v, const\
-    \ S& x) { set(v, op(t[v].val, x)); }\n    /**\n     * @brief u \u304B\u3089 v\
-    \ \u3078\u306E\u30D1\u30B9\u4E0A\u306E\u9802\u70B9 (\u7AEF\u70B9\u3092\u542B\u3080\
-    ) \u306E\u5024\u3092\u3001u \u306E\u5074\u304B\u3089\u9806\u306B\u305F\u305F\u3093\
-    \u3060\u3082\u306E\u3002u \u3068 v \u306F\u540C\u3058\u6728\u306B\u3042\u308B\u3053\
-    \u3068\n     *\n     * u \u304C\u6839\u306B\u306A\u308B\n     */\n    S prod(long\
-    \ long u, long long v) {\n        assert(connected(u, v));\n        evert(u);\n\
-    \        access(v);\n        return t[v].sum;\n    }\n};\n\n/**\n * @brief \u90E8\
+    \ op(get(v), x) \u306B\u3059\u308B\n     */\n    void act(long long v, const S&\
+    \ x) { set(v, op(t[v].val, x)); }\n    /**\n     * @brief u \u304B\u3089 v \u3078\
+    \u306E\u30D1\u30B9\u4E0A\u306E\u9802\u70B9 (\u7AEF\u70B9\u3092\u542B\u3080) \u306E\
+    \u5024\u3092\u3001u \u306E\u5074\u304B\u3089\u9806\u306B\u305F\u305F\u3093\u3060\
+    \u3082\u306E\u3002u \u3068 v \u306F\u540C\u3058\u6728\u306B\u3042\u308B\u3053\u3068\
+    \n     *\n     * u \u304C\u6839\u306B\u306A\u308B\n     */\n    S fold(long long\
+    \ u, long long v) {\n        assert(connected(u, v));\n        evert(u);\n   \
+    \     access(v);\n        return t[v].sum;\n    }\n};\n\n/**\n * @brief \u90E8\
     \u5206\u6728\u306E\u5024\u306E\u96C6\u7D04\u3082\u3067\u304D\u308B Link-Cut Tree\n\
     \ *\n * \u30D1\u30B9\u306B\u542B\u307E\u308C\u306A\u3044\u5B50\u306E\u90E8\u5206\
     \u6728\u306E\u5024 (virtual) \u3092\u6301\u3064\u3002\u5404\u64CD\u4F5C\u306F\u306A\
     \u3089\u3057 O(log n)\n * \u4F8B:\n * SubtreeLinkCutTree<group::Sum<long long>>\
-    \ lct(a);\n * lct.link(0, 1);\n * long long s = lct.subtree_prod(1, 0);  // 0\
+    \ lct(a);\n * lct.link(0, 1);\n * long long s = lct.subtree_fold(1, 0);  // 0\
     \ \u3092\u89AA\u3068\u3057\u305F\u3068\u304D\u306E 1 \u306E\u90E8\u5206\u6728\u306E\
     \u548C\n *\n * @tparam G \u53EF\u63DB\u306A\u7FA4 (algebra/group.hpp)\n */\n\n\
     template <typename M>\nLinkCutTree(long long, M) -> LinkCutTree<M>;\ntemplate\
@@ -284,17 +284,17 @@ data:
     \ == root(v); }\n    long long lca(long long u, long long v) {\n        assert(connected(u,\
     \ v));\n        access(u);\n        return access(v);\n    }\n    void set(long\
     \ long v, const S& x) {\n        access(v);\n        t[v].val = x;\n        update(v);\n\
-    \    }\n    S get(long long v) const { return t[v].val; }\n    void apply(long\
-    \ long v, const S& x) { set(v, op(t[v].val, x)); }\n    /**\n     * @brief u \u304B\
+    \    }\n    S get(long long v) const { return t[v].val; }\n    void act(long long\
+    \ v, const S& x) { set(v, op(t[v].val, x)); }\n    /**\n     * @brief u \u304B\
     \u3089 v \u3078\u306E\u30D1\u30B9\u4E0A\u306E\u9802\u70B9 (\u7AEF\u70B9\u3092\u542B\
     \u3080) \u306E\u5024\u306E\u548C\u3002u \u3068 v \u306F\u540C\u3058\u6728\u306B\
-    \u3042\u308B\u3053\u3068\n     */\n    S prod(long long u, long long v) {\n  \
+    \u3042\u308B\u3053\u3068\n     */\n    S fold(long long u, long long v) {\n  \
     \      assert(connected(u, v));\n        evert(u);\n        access(v);\n     \
     \   return t[v].path;\n    }\n    /**\n     * @brief p \u3092\u6839\u3068\u3057\
     \u305F\u3068\u304D\u306E v \u306E\u90E8\u5206\u6728\u306E\u5024\u306E\u548C (p\
     \ == v \u306A\u3089\u6728\u5168\u4F53)\u3002v \u3068 p \u306F\u540C\u3058\u6728\
     \u306B\u3042\u308B\u3053\u3068\n     *\n     * p \u304C\u6839\u306B\u306A\u308B\
-    \n     */\n    S subtree_prod(long long v, long long p) {\n        assert(connected(v,\
+    \n     */\n    S subtree_fold(long long v, long long p) {\n        assert(connected(v,\
     \ p));\n        evert(p);\n        access(v);\n        return op(t[v].val, t[v].virt);\n\
     \    }\n};\n\ntemplate <typename G>\nSubtreeLinkCutTree(long long, G) -> SubtreeLinkCutTree<G>;\n\
     template <class R, typename G>\nSubtreeLinkCutTree(R&&, G) -> SubtreeLinkCutTree<G>;\n\
@@ -307,9 +307,9 @@ data:
     \u524A\u9664\u3068\u30D1\u30B9\u4E0A\u306E\u5024\u306E\u96C6\u7D04\u304C\u3067\
     \u304D\u308B)\n *\n * \u5404\u64CD\u4F5C\u306F\u306A\u3089\u3057 O(log n)\u3002\
     \u5185\u90E8\u306E\u914D\u5217\u306F int \u3067\u6301\u3064\n * \u4F8B:\n * LinkCutTree<monoid::Sum<long\
-    \ long>> lct(a);\n * lct.link(0, 1);\n * long long s = lct.prod(0, 1);\n *\n *\
+    \ long>> lct(a);\n * lct.link(0, 1);\n * long long s = lct.fold(0, 1);\n *\n *\
     \ @tparam M \u30E2\u30CE\u30A4\u30C9 (algebra/monoid.hpp)\u3002\u53EF\u63DB\u3067\
-    \u306A\u304F\u3066\u3082\u3088\u3044 (prod \u306F u \u304B\u3089 v \u306E\u5411\
+    \u306A\u304F\u3066\u3082\u3088\u3044 (fold \u306F u \u304B\u3089 v \u306E\u5411\
     \u304D\u306B\u305F\u305F\u3080)\n */\ntemplate <typename M>\nclass LinkCutTree\
     \ {\n    using S = typename M::S;\n    struct Node {\n        int l = -1, r =\
     \ -1, p = -1;\n        bool rev = false;\n        S val, sum, rsum;  // sum \u306F\
@@ -382,19 +382,19 @@ data:
     \        access(v);\n        t[v].val = x;\n        update(v);\n    }\n    /**\n\
     \     * @brief \u9802\u70B9 v \u306E\u5024\n     */\n    S get(long long v) const\
     \ { return t[v].val; }\n    /**\n     * @brief \u9802\u70B9 v \u306E\u5024\u3092\
-    \ op(get(v), x) \u306B\u3059\u308B\n     */\n    void apply(long long v, const\
-    \ S& x) { set(v, op(t[v].val, x)); }\n    /**\n     * @brief u \u304B\u3089 v\
-    \ \u3078\u306E\u30D1\u30B9\u4E0A\u306E\u9802\u70B9 (\u7AEF\u70B9\u3092\u542B\u3080\
-    ) \u306E\u5024\u3092\u3001u \u306E\u5074\u304B\u3089\u9806\u306B\u305F\u305F\u3093\
-    \u3060\u3082\u306E\u3002u \u3068 v \u306F\u540C\u3058\u6728\u306B\u3042\u308B\u3053\
-    \u3068\n     *\n     * u \u304C\u6839\u306B\u306A\u308B\n     */\n    S prod(long\
-    \ long u, long long v) {\n        assert(connected(u, v));\n        evert(u);\n\
-    \        access(v);\n        return t[v].sum;\n    }\n};\n\n/**\n * @brief \u90E8\
+    \ op(get(v), x) \u306B\u3059\u308B\n     */\n    void act(long long v, const S&\
+    \ x) { set(v, op(t[v].val, x)); }\n    /**\n     * @brief u \u304B\u3089 v \u3078\
+    \u306E\u30D1\u30B9\u4E0A\u306E\u9802\u70B9 (\u7AEF\u70B9\u3092\u542B\u3080) \u306E\
+    \u5024\u3092\u3001u \u306E\u5074\u304B\u3089\u9806\u306B\u305F\u305F\u3093\u3060\
+    \u3082\u306E\u3002u \u3068 v \u306F\u540C\u3058\u6728\u306B\u3042\u308B\u3053\u3068\
+    \n     *\n     * u \u304C\u6839\u306B\u306A\u308B\n     */\n    S fold(long long\
+    \ u, long long v) {\n        assert(connected(u, v));\n        evert(u);\n   \
+    \     access(v);\n        return t[v].sum;\n    }\n};\n\n/**\n * @brief \u90E8\
     \u5206\u6728\u306E\u5024\u306E\u96C6\u7D04\u3082\u3067\u304D\u308B Link-Cut Tree\n\
     \ *\n * \u30D1\u30B9\u306B\u542B\u307E\u308C\u306A\u3044\u5B50\u306E\u90E8\u5206\
     \u6728\u306E\u5024 (virtual) \u3092\u6301\u3064\u3002\u5404\u64CD\u4F5C\u306F\u306A\
     \u3089\u3057 O(log n)\n * \u4F8B:\n * SubtreeLinkCutTree<group::Sum<long long>>\
-    \ lct(a);\n * lct.link(0, 1);\n * long long s = lct.subtree_prod(1, 0);  // 0\
+    \ lct(a);\n * lct.link(0, 1);\n * long long s = lct.subtree_fold(1, 0);  // 0\
     \ \u3092\u89AA\u3068\u3057\u305F\u3068\u304D\u306E 1 \u306E\u90E8\u5206\u6728\u306E\
     \u548C\n *\n * @tparam G \u53EF\u63DB\u306A\u7FA4 (algebra/group.hpp)\n */\n\n\
     template <typename M>\nLinkCutTree(long long, M) -> LinkCutTree<M>;\ntemplate\
@@ -455,17 +455,17 @@ data:
     \ == root(v); }\n    long long lca(long long u, long long v) {\n        assert(connected(u,\
     \ v));\n        access(u);\n        return access(v);\n    }\n    void set(long\
     \ long v, const S& x) {\n        access(v);\n        t[v].val = x;\n        update(v);\n\
-    \    }\n    S get(long long v) const { return t[v].val; }\n    void apply(long\
-    \ long v, const S& x) { set(v, op(t[v].val, x)); }\n    /**\n     * @brief u \u304B\
+    \    }\n    S get(long long v) const { return t[v].val; }\n    void act(long long\
+    \ v, const S& x) { set(v, op(t[v].val, x)); }\n    /**\n     * @brief u \u304B\
     \u3089 v \u3078\u306E\u30D1\u30B9\u4E0A\u306E\u9802\u70B9 (\u7AEF\u70B9\u3092\u542B\
     \u3080) \u306E\u5024\u306E\u548C\u3002u \u3068 v \u306F\u540C\u3058\u6728\u306B\
-    \u3042\u308B\u3053\u3068\n     */\n    S prod(long long u, long long v) {\n  \
+    \u3042\u308B\u3053\u3068\n     */\n    S fold(long long u, long long v) {\n  \
     \      assert(connected(u, v));\n        evert(u);\n        access(v);\n     \
     \   return t[v].path;\n    }\n    /**\n     * @brief p \u3092\u6839\u3068\u3057\
     \u305F\u3068\u304D\u306E v \u306E\u90E8\u5206\u6728\u306E\u5024\u306E\u548C (p\
     \ == v \u306A\u3089\u6728\u5168\u4F53)\u3002v \u3068 p \u306F\u540C\u3058\u6728\
     \u306B\u3042\u308B\u3053\u3068\n     *\n     * p \u304C\u6839\u306B\u306A\u308B\
-    \n     */\n    S subtree_prod(long long v, long long p) {\n        assert(connected(v,\
+    \n     */\n    S subtree_fold(long long v, long long p) {\n        assert(connected(v,\
     \ p));\n        evert(p);\n        access(v);\n        return op(t[v].val, t[v].virt);\n\
     \    }\n};\n\ntemplate <typename G>\nSubtreeLinkCutTree(long long, G) -> SubtreeLinkCutTree<G>;\n\
     template <class R, typename G>\nSubtreeLinkCutTree(R&&, G) -> SubtreeLinkCutTree<G>;\n\
@@ -476,7 +476,7 @@ data:
   isVerificationFile: false
   path: src/data_structures/link-cut-tree.hpp
   requiredBy: []
-  timestamp: '2026-11-10 04:55:25+09:00'
+  timestamp: '2027-01-01 02:05:31+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/unittest/data_structures/link-cut-tree.test.cpp
@@ -496,25 +496,25 @@ title: Link-Cut Tree
 LinkCutTree<monoid::Sum<long long>> lct(a);       // 頂点 i の値が a[i]、辺なし
 lct.link(0, 1);
 lct.link(1, 2);
-long long s = lct.prod(0, 2);                     // a[0] + a[1] + a[2]
+long long s = lct.fold(0, 2);                     // a[0] + a[1] + a[2]
 lct.cut(0, 1);
 
 SubtreeLinkCutTree<group::Sum<long long>> st(a);
 st.link(0, 1);
-long long t = st.subtree_prod(1, 0);              // 0 を親としたときの 1 の部分木の和
+long long t = st.subtree_fold(1, 0);              // 0 を親としたときの 1 の部分木の和
 ```
 
-`LinkCutTree` のモノイドは可換でなくてもかまいません。`prod(u, v)` は `u` の側から順に `op` でたたみます。たとえば `monoid::Composite` なら $f_u \circ \cdots \circ f_v$ になるので、`u` の側から先に適用したいときは `monoid::Reverse<monoid::Composite<T>>` を使います。
+`LinkCutTree` のモノイドは可換でなくてもかまいません。`fold(u, v)` は `u` の側から順に `op` でたたみます。たとえば `monoid::Composite` なら $f_u \circ \cdots \circ f_v$ になるので、`u` の側から先に適用したいときは `monoid::Reverse<monoid::Composite<T>>` を使います。
 
 `SubtreeLinkCutTree` は、パスに含まれない子の部分木の値を足し引きして持つので、逆元のある可換な群が必要です。
 
-木の根は操作によって変わります。`evert(v)` で `v` を根にでき、`prod(u, v)` は `u` を、`subtree_prod(v, p)` は `p` を根にします。`lca(u, v)` はその時点の根についての最小共通祖先です。
+木の根は操作によって変わります。`evert(v)` で `v` を根にでき、`fold(u, v)` は `u` を、`subtree_fold(v, p)` は `p` を根にします。`lca(u, v)` はその時点の根についての最小共通祖先です。
 
 サイズを取得でき、各要素から `S` を構築できる範囲を直接渡せます。`std::vector`・`std::array`・`std::list`・組み込み配列などに対応します。C++20 ではサイズ付きの入力範囲 (`input_range` かつ `sized_range`) のビューも使えます。各要素を内部へ直接構築するので、`explicit` なコンストラクタにも対応します。初期化リストも使えます。
 
 ## メンバ関数
 
-`LinkCutTree` と `SubtreeLinkCutTree` に共通です (`subtree_prod` は `SubtreeLinkCutTree` だけ)。
+`LinkCutTree` と `SubtreeLinkCutTree` に共通です (`subtree_fold` は `SubtreeLinkCutTree` だけ)。
 
 | 関数 | 説明 | 計算量 |
 |---|---|---|
@@ -529,9 +529,9 @@ long long t = st.subtree_prod(1, 0);              // 0 を親としたときの 
 | `lca(u, v)` | 今の根についての `u` と `v` の最小共通祖先。同じ木にあること | ならし $O(\log n)$ |
 | `get(v)` | 頂点 `v` の値 | $O(1)$ |
 | `set(v, x)` | 頂点 `v` の値を `x` にする | ならし $O(\log n)$ |
-| `apply(v, x)` | 頂点 `v` の値を `op(get(v), x)` にする | ならし $O(\log n)$ |
-| `prod(u, v)` | `u` から `v` へのパス上の頂点 (端点を含む) の値を `u` の側から順にたたんだもの。同じ木にあること。`u` が根になる | ならし $O(\log n)$ |
-| `subtree_prod(v, p)` | `p` を根としたときの `v` の部分木の値の和 (`p == v` なら木全体)。同じ木にあること。`p` が根になる | ならし $O(\log n)$ |
+| `act(v, x)` | 頂点 `v` の値を `op(get(v), x)` にする | ならし $O(\log n)$ |
+| `fold(u, v)` | `u` から `v` へのパス上の頂点 (端点を含む) の値を `u` の側から順にたたんだもの。同じ木にあること。`u` が根になる | ならし $O(\log n)$ |
+| `subtree_fold(v, p)` | `p` を根としたときの `v` の部分木の値の和 (`p == v` なら木全体)。同じ木にあること。`p` が根になる | ならし $O(\log n)$ |
 
 ## 関連
 

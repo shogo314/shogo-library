@@ -7,8 +7,8 @@ data:
   _extendedRequiredBy: []
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/persistent-foldable-dynamic-sequence.test.cpp
-    title: test/unittest/data_structures/persistent-foldable-dynamic-sequence.test.cpp
+    path: test/unittest/data_structures/persistent-fold-dynamic-sequence.test.cpp
+    title: test/unittest/data_structures/persistent-fold-dynamic-sequence.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -221,7 +221,7 @@ data:
   timestamp: '2026-12-22 23:29:09+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/data_structures/persistent-foldable-dynamic-sequence.test.cpp
+  - test/unittest/data_structures/persistent-fold-dynamic-sequence.test.cpp
 documentation_of: src/data_structures/persistent-dynamic-sequence.hpp
 layout: document
 title: "\u6C38\u7D9A\u5217"
@@ -270,6 +270,6 @@ auto [left, right] = d6.split(1);     // [4], [7, 2]
 
 ## 関連
 
-- 区間集約・区間作用が必要なら [区間集約付き永続動的列](persistent-foldable-dynamic-sequence.hpp)
+- 区間集約・区間作用が必要なら [区間集約付き永続動的列](persistent-fold-dynamic-sequence.hpp)
 - [永続キュー](persistent-queue.hpp)
 - [永続配列](persistent-array.hpp)

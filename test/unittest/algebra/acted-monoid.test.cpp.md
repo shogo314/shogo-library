@@ -8,11 +8,11 @@ data:
     path: src/algebra/monoid.hpp
     title: "\u30E2\u30CE\u30A4\u30C9\u306E\u5B9A\u7FA9"
   - icon: ':heavy_check_mark:'
+    path: src/data_structures/act-fold-array.hpp
+    title: "\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
+  - icon: ':heavy_check_mark:'
     path: src/data_structures/imos.hpp
     title: "imos\u6CD5\u3067\u533A\u9593\u4F5C\u7528\u30011\u70B9\u53D6\u5F97"
-  - icon: ':heavy_check_mark:'
-    path: src/data_structures/lazy-foldable-array.hpp
-    title: "\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
   - icon: ':heavy_check_mark:'
     path: src/math/modint.hpp
     title: "\u56DB\u5247\u6F14\u7B97\u306B\u304A\u3044\u3066\u81EA\u52D5\u3067 mod\
@@ -33,9 +33,9 @@ data:
   bundledCode: "#line 1 \"test/unittest/algebra/acted-monoid.test.cpp\"\n#define PROBLEM\
     \ \"https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A\"\n\n//\
     \ acted-monoid.hpp \u306E\u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\
-    \u3092 LazyFoldableArray \u306B\u4E57\u305B\u3066\u3001\u611A\u76F4\u306A\u5B9F\
-    \u88C5\u3068\u30E9\u30F3\u30C0\u30E0\u306B\u6BD4\u8F03\u3059\u308B\n// LazyFoldableArray\
-    \ \u306E get / set / seg[k] / 1 \u70B9\u306E apply / size / os << seg \u3082\u78BA\
+    \u3092 ActFoldArray \u306B\u4E57\u305B\u3066\u3001\u611A\u76F4\u306A\u5B9F\u88C5\
+    \u3068\u30E9\u30F3\u30C0\u30E0\u306B\u6BD4\u8F03\u3059\u308B\n// ActFoldArray\
+    \ \u306E get / set / seg[k] / 1 \u70B9\u306E act / size / os << seg \u3082\u78BA\
     \u304B\u3081\u308B\n// \u554F\u984C\u306E\u5165\u529B\u306F\u4F7F\u308F\u305A\u3001\
     \u3059\u3079\u3066\u4E00\u81F4\u3057\u305F\u3089 Hello World \u3092\u51FA\u529B\
     \u3059\u308B\n\n#line 2 \"src/algebra/acted-monoid.hpp\"\n\n/**\n * @file acted-monoid.hpp\n\
@@ -192,8 +192,8 @@ data:
     \u9069\u7528\u3059\u308B)\u3002\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_l(...f_{r-1}(x))\
     \ \u3092\u8868\u3059\n * \u5DE6\u304B\u3089\u9806\u306B\u9069\u7528\u3057\u305F\
     \u3044\u5834\u5408\u306F monoid::Reverse<monoid::Mapping<N>> \u3092\u4F7F\u3046\
-    \n * \u4F8B: FoldableArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n\
-    \ * swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
+    \n * \u4F8B: FoldArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n *\
+    \ swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
     \u3092\u4F5C\u308C\u308B\n *\n * @tparam N \u5199\u50CF\u306E\u5B9A\u7FA9\u57DF\
     \u30FB\u5024\u57DF\u306E\u5927\u304D\u3055\n */\ntemplate <std::size_t N>\nstruct\
     \ Mapping {\n    using S = std::array<int, N>;\n    static constexpr S op(const\
@@ -381,7 +381,7 @@ data:
     \ + b.sum),\n                 std::max({a.best, b.best, a.suffix + b.prefix}));\n\
     \    }\n    static constexpr S e() { return S(); }\n};\n\n/**\n * @brief \u7A4D\
     \u306E\u9806\u5E8F\u3092\u9006\u306B\u3057\u305F\u30E2\u30CE\u30A4\u30C9 op(a,\
-    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldableArray<monoid::Reverse<monoid::Composite<mint>>>\
+    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldArray<monoid::Reverse<monoid::Composite<mint>>>\
     \ seg(v); \u306E\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_{r-1}(...f_l(x))\n *\n\
     \ * @tparam M \u3082\u3068\u306E\u30E2\u30CE\u30A4\u30C9\n */\ntemplate <typename\
     \ M>\nstruct Reverse {\n    using S = typename M::S;\n    M m;\n    constexpr\
@@ -390,18 +390,18 @@ data:
     \ constexpr S e() const { return m.e(); }\n};\n\n}  // namespace monoid\n\n/**\n\
     \ * @brief \u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u3068\u5358\u4F4D\u5143\
     \u304B\u3089\u5B9F\u884C\u6642\u306B\u4F5C\u308B\u30E2\u30CE\u30A4\u30C9\n * \u30E9\
-    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldableArray seg(v,\
-    \ Monoid([](int a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T\
-    \ \u8981\u7D20\u306E\u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\
-    \u30B8\u30A7\u30AF\u30C8\u306E\u578B\n */\ntemplate <typename T, typename Op>\n\
-    struct Monoid {\n    using S = T;\n    Op op_object;\n    S identity;\n    Monoid()\
-    \ = default;\n    constexpr Monoid(Op op, const S& e) : op_object(std::move(op)),\
-    \ identity(e) {}\n    constexpr S op(const S& a, const S& b) const { return op_object(a,\
-    \ b); }\n    constexpr S e() const { return identity; }\n};\ntemplate <typename\
-    \ Op, typename T>\nMonoid(Op, T) -> Monoid<T, Op>;\n#line 29 \"src/algebra/acted-monoid.hpp\"\
-    \n\n#if __cplusplus < 202002L\nnamespace internal_acted_monoid {\ntemplate <typename\
-    \ A, typename = void>\nstruct has_mapping_lr : std::false_type {};\ntemplate <typename\
-    \ A>\nstruct has_mapping_lr<A, std::void_t<decltype(std::declval<const A&>().mapping(std::declval<const\
+    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldArray seg(v, Monoid([](int\
+    \ a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T \u8981\u7D20\u306E\
+    \u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\
+    \u306E\u578B\n */\ntemplate <typename T, typename Op>\nstruct Monoid {\n    using\
+    \ S = T;\n    Op op_object;\n    S identity;\n    Monoid() = default;\n    constexpr\
+    \ Monoid(Op op, const S& e) : op_object(std::move(op)), identity(e) {}\n    constexpr\
+    \ S op(const S& a, const S& b) const { return op_object(a, b); }\n    constexpr\
+    \ S e() const { return identity; }\n};\ntemplate <typename Op, typename T>\nMonoid(Op,\
+    \ T) -> Monoid<T, Op>;\n#line 29 \"src/algebra/acted-monoid.hpp\"\n\n#if __cplusplus\
+    \ < 202002L\nnamespace internal_acted_monoid {\ntemplate <typename A, typename\
+    \ = void>\nstruct has_mapping_lr : std::false_type {};\ntemplate <typename A>\n\
+    struct has_mapping_lr<A, std::void_t<decltype(std::declval<const A&>().mapping(std::declval<const\
     \ typename A::F&>(), std::declval<const typename A::S&>(), 0, 0))>> : std::true_type\
     \ {};\ntemplate <typename A, typename = void>\nstruct has_mapping_sz : std::false_type\
     \ {};\ntemplate <typename A>\nstruct has_mapping_sz<A, std::void_t<decltype(std::declval<const\
@@ -746,24 +746,25 @@ data:
     \ T, Mapping, Composition, U) -> ActedMonoid<T, Op, U, Mapping, Composition>;\n\
     #line 8 \"test/unittest/algebra/acted-monoid.test.cpp\"\n\n#line 10 \"test/unittest/algebra/acted-monoid.test.cpp\"\
     \n#include <iostream>\n#line 13 \"test/unittest/algebra/acted-monoid.test.cpp\"\
-    \n#include <random>\n#include <sstream>\n#include <vector>\n\n#line 2 \"src/data_structures/imos.hpp\"\
-    \n\n/**\n * @file imos.hpp\n * @brief imos\u6CD5\u3067\u533A\u9593\u4F5C\u7528\
-    \u30011\u70B9\u53D6\u5F97\n */\n\n#line 9 \"src/data_structures/imos.hpp\"\n#include\
-    \ <initializer_list>\n#line 13 \"src/data_structures/imos.hpp\"\n\n#line 2 \"\
-    src/utility/traits.hpp\"\n\n/**\n * @file traits.hpp\n * @brief \u578B\u7279\u6027\
-    \n */\n\n#line 9 \"src/utility/traits.hpp\"\n#include <functional>\n#include <iterator>\n\
-    #include <set>\n#line 14 \"src/utility/traits.hpp\"\n\n#if __cplusplus >= 202002L\n\
-    #include <concepts>\n#include <ranges>\n#endif\n\nnamespace internal_traits {\n\
-    using std::begin, std::end;\n\n#if __cplusplus >= 202002L\ntemplate <class T>\n\
-    \    struct is_range_impl : std::bool_constant < requires(T& t) {\n    begin(t);\n\
-    \    end(t);\n}>{};\n#else\ntemplate <class T, class = void>\nstruct is_range_impl\
-    \ : std::false_type {};\ntemplate <class T>\nstruct is_range_impl<T, std::void_t<decltype(begin(std::declval<T&>()),\
-    \ end(std::declval<T&>()))>> : std::true_type {};\n#endif\n\n// \u30B5\u30A4\u30BA\
-    \u4ED8\u304D\u7BC4\u56F2\u304B\u3089\u8981\u7D20\u3092\u76F4\u63A5\u69CB\u7BC9\
-    \u3059\u308B\u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\u3067\u5171\u6709\u3059\
-    \u308B\u3002\n#if __cplusplus >= 202002L\ntemplate <class R, class S>\nconcept\
-    \ sized_constructible_range = std::ranges::input_range<R> && std::ranges::sized_range<R>\
-    \ &&\n                                    std::is_constructible_v<S, std::ranges::range_reference_t<R>>;\n\
+    \n#include <random>\n#include <sstream>\n#include <vector>\n\n#line 2 \"src/data_structures/act-fold-array.hpp\"\
+    \n\n/**\n * @file act-fold-array.hpp\n * @brief \u9045\u5EF6\u4F1D\u642C\u30BB\
+    \u30B0\u30E1\u30F3\u30C8\u6728\n */\n\n#line 10 \"src/data_structures/act-fold-array.hpp\"\
+    \n#include <initializer_list>\n#line 15 \"src/data_structures/act-fold-array.hpp\"\
+    \n\n#line 2 \"src/utility/traits.hpp\"\n\n/**\n * @file traits.hpp\n * @brief\
+    \ \u578B\u7279\u6027\n */\n\n#line 9 \"src/utility/traits.hpp\"\n#include <functional>\n\
+    #include <iterator>\n#include <set>\n#line 14 \"src/utility/traits.hpp\"\n\n#if\
+    \ __cplusplus >= 202002L\n#include <concepts>\n#include <ranges>\n#endif\n\nnamespace\
+    \ internal_traits {\nusing std::begin, std::end;\n\n#if __cplusplus >= 202002L\n\
+    template <class T>\n    struct is_range_impl : std::bool_constant < requires(T&\
+    \ t) {\n    begin(t);\n    end(t);\n}>{};\n#else\ntemplate <class T, class = void>\n\
+    struct is_range_impl : std::false_type {};\ntemplate <class T>\nstruct is_range_impl<T,\
+    \ std::void_t<decltype(begin(std::declval<T&>()), end(std::declval<T&>()))>> :\
+    \ std::true_type {};\n#endif\n\n// \u30B5\u30A4\u30BA\u4ED8\u304D\u7BC4\u56F2\u304B\
+    \u3089\u8981\u7D20\u3092\u76F4\u63A5\u69CB\u7BC9\u3059\u308B\u30B3\u30F3\u30B9\
+    \u30C8\u30E9\u30AF\u30BF\u3067\u5171\u6709\u3059\u308B\u3002\n#if __cplusplus\
+    \ >= 202002L\ntemplate <class R, class S>\nconcept sized_constructible_range =\
+    \ std::ranges::input_range<R> && std::ranges::sized_range<R> &&\n            \
+    \                        std::is_constructible_v<S, std::ranges::range_reference_t<R>>;\n\
     \ntemplate <class R>\nauto range_size(R& r) {\n    return std::ranges::size(r);\n\
     }\ntemplate <class R>\nauto range_begin(R& r) {\n    return std::ranges::begin(r);\n\
     }\ntemplate <class R>\nusing range_value_t = std::ranges::range_value_t<R>;\n\
@@ -848,17 +849,176 @@ data:
     \ {};\n}  // namespace internal_traits\ntemplate <class T>\nstruct is_sorted_container\
     \ : internal_traits::is_sorted_container_impl<T>::type {};\ntemplate <class T>\n\
     inline constexpr bool is_sorted_container_v = is_sorted_container<T>::value;\n\
-    #line 16 \"src/data_structures/imos.hpp\"\n\n/**\n * @brief imos\u6CD5\u3067\u533A\
-    \u9593\u4F5C\u7528\u30011\u70B9\u53D6\u5F97\u3059\u308B\u3002\n *\n * \u4F8B:\
-    \ Imos<acted_monoid::AddSum<long long>> imos(n);\n *\n * @tparam A \u4F5C\u7528\
-    \u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9 (algebra/acted-monoid.hpp)\n *    \
-    \       \u4F5C\u7528\u7D20\u306F\u30A2\u30FC\u30D9\u30EB\u7FA4(\u53EF\u63DB\u7FA4\
-    )\u3092\u306A\u3057\u3001inv \u3092\u6301\u3064\u5FC5\u8981\u304C\u3042\u308B\
-    \ \u5024\u306E\u30E2\u30CE\u30A4\u30C9\u306E\u6F14\u7B97\u306F\u4F7F\u308F\u306A\
-    \u3044\n */\ntemplate <typename A>\nclass Imos {\n   public:\n    using S = typename\
-    \ A::S;\n    using F = typename A::F;\n\n   private:\n    A a;\n    long long\
-    \ _n, t;\n    std::vector<S> data;\n    std::vector<F> lazy;\n\n    S mapping(const\
-    \ F& f, const S& x, long long k) const { return acted_monoid::apply_mapping(a,\
+    #line 18 \"src/data_structures/act-fold-array.hpp\"\n\n/**\n * @brief \u9045\u5EF6\
+    \u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\n *\n * \u4F8B:\n * ActFoldArray<acted_monoid::AffineSum<mint>>\
+    \ seg(v);\n *\n * @tparam A \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\
+    \ (algebra/acted-monoid.hpp)\n */\ntemplate <typename A>\nclass ActFoldArray {\n\
+    \   public:\n    using S = typename A::S;\n    using F = typename A::F;\n\n  \
+    \ private:\n    A a;\n    S op(const S& x, const S& y) const { return a.op(x,\
+    \ y); }\n    S e() const { return a.e(); }\n    S mapping(const F& f, const S&\
+    \ x, long long l, long long r) const { return acted_monoid::apply_mapping(a, f,\
+    \ x, l, r); }\n    F composition(const F& f, const F& g) const { return a.composition(f,\
+    \ g); }\n    F id() const { return a.id(); }\n\n    long long n, sz;\n    int\
+    \ height;\n    std::vector<S> data;\n    std::vector<F> lazy;\n\n    void update(long\
+    \ long k) { data[k] = op(data[2 * k], data[2 * k + 1]); }\n    void act_node(long\
+    \ long k, int h, const F& f) {\n        // \u672B\u5C3E\u306E\u8981\u7D20\u6570\
+    \u3092 2 \u3079\u304D\u306B\u305D\u308D\u3048\u308B\u305F\u3081\u306E\u4F59\u308A\
+    \u306E\u90E8\u5206\u306F\u533A\u9593\u306B\u542B\u3081\u306A\u3044\n        long\
+    \ long l = std::min((k << h) & (sz - 1), n);\n        long long r = std::min(((k\
+    \ << h) & (sz - 1)) + (1LL << h), n);\n        data[k] = mapping(f, data[k], l,\
+    \ r);\n        if (k < sz) lazy[k] = composition(f, lazy[k]);\n    }\n    void\
+    \ push(long long k, int h) {\n        act_node(2 * k, h - 1, lazy[k]);\n     \
+    \   act_node(2 * k + 1, h - 1, lazy[k]);\n        lazy[k] = id();\n    }\n\n \
+    \   class ActFoldArrayReference {\n        ActFoldArray& segtree;\n        long\
+    \ long k;\n\n       public:\n        ActFoldArrayReference(ActFoldArray& segtree,\
+    \ long long k) : segtree(segtree), k(k) {}\n        ActFoldArrayReference& operator=(const\
+    \ S& x) {\n            segtree.set(k, x);\n            return *this;\n       \
+    \ }\n        operator S() { return segtree.get(k); }\n    };\n\n    void construct_data()\
+    \ {\n        sz = 1;\n        height = 0;\n        while (sz < n) {\n        \
+    \    sz <<= 1;\n            height++;\n        }\n        data.assign(sz * 2,\
+    \ e());\n        lazy.assign(sz * 2, id());\n    }\n\n   public:\n    /**\n  \
+    \   * @brief \u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\n     *\n     * @param\
+    \ n \u8981\u7D20\u6570\n     * @param a \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\
+    \u30A4\u30C9\n     */\n    explicit ActFoldArray(long long n = 0, A a = A()) :\
+    \ a(std::move(a)), n(n) {\n        construct_data();\n    }\n    /**\n     * @brief\
+    \ \u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\n     *\n     * @param v \u521D\u671F\
+    \u306E\u8981\u7D20\n     * @param a \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\
+    \u30A4\u30C9\n     */\n#if __cplusplus >= 202002L\n    template <class R = std::initializer_list<S>>\n\
+    \        requires internal_traits::sized_constructible_range<R, S>\n#else\n  \
+    \  template <class R = std::initializer_list<S>, ENABLE_IF_T(internal_traits::is_sized_constructible_range<R,\
+    \ S>::value)>\n#endif\n    explicit ActFoldArray(R&& v, A a = A()) : ActFoldArray(internal_traits::range_size(v),\
+    \ std::move(a)) {\n        long long k = sz;\n        for (auto&& x : v) data[k++]\
+    \ = S(std::forward<decltype(x)>(x));\n        for (long long i = sz - 1; i > 0;\
+    \ i--) update(i);\n    }\n\n    /**\n     * @brief \u8981\u7D20\u6570\u3092\u8FD4\
+    \u3059\n     */\n    long long size() const { return n; }\n\n    /**\n     * @brief\
+    \ \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u306E\u5024\u3092\u8FD4\u3059\n \
+    \    *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n     * @return S\
+    \ \u5024\n     */\n    S get(long long k) {\n        assert(0 <= k && k < n);\n\
+    \        k += sz;\n        for (int h = height; h > 0; h--) {\n            push(k\
+    \ >> h, h);\n        }\n        return data[k];\n    }\n    /**\n     * @brief\
+    \ \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u3078\u306E\u53C2\u7167\u3092\u8FD4\
+    \u3059\n     *\n     * @param k\n     * @return FoldArrayReference \u8981\u7D20\
+    \u3078\u306E\u53C2\u7167 \u4EE3\u5165\u3055\u308C\u308B\u3068set()\u304C\u547C\
+    \u3070\u308C\u308B\n     */\n    ActFoldArrayReference operator[](long long k)\
+    \ { return ActFoldArrayReference(*this, k); }\n\n    /**\n     * @brief \u5185\
+    \u5BB9\u3092\u51FA\u529B\u3059\u308B\n     *\n     * @tparam CharT \u51FA\u529B\
+    \u30B9\u30C8\u30EA\u30FC\u30E0\u306E\u6587\u5B57\u578B\n     * @tparam Traits\
+    \ \u51FA\u529B\u30B9\u30C8\u30EA\u30FC\u30E0\u306E\u6587\u5B57\u578B\u7279\u6027\
+    \n     * @param os \u51FA\u529B\u30B9\u30C8\u30EA\u30FC\u30E0\n     * @param rhs\
+    \ \u30BB\u30B0\u30E1\u30F3\u30C8\u6728\n     * @return std::basic_ostream<CharT,\
+    \ Traits>& \u51FA\u529B\u30B9\u30C8\u30EA\u30FC\u30E0\n     */\n    template <class\
+    \ CharT, class Traits>\n    friend std::basic_ostream<CharT, Traits>& operator<<(std::basic_ostream<CharT,\
+    \ Traits>& os, ActFoldArray& rhs) {\n        for (long long i = 0; i < rhs.n;\
+    \ i++) {\n            if (i != 0) os << CharT(' ');\n            os << rhs[i];\n\
+    \        }\n        return os;\n    }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\
+    \u308C\u305F\u8981\u7D20\u306E\u5024\u3092x\u306B\u66F4\u65B0\u3059\u308B\n  \
+    \   *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n     * @param x \u65B0\
+    \u3057\u3044\u5024\n     */\n    void set(long long k, const S& x) {\n       \
+    \ assert(0 <= k && k < n);\n        k += sz;\n        for (int h = height; h >\
+    \ 0; h--) {\n            push(k >> h, h);\n        }\n        data[k] = x;\n \
+    \       while (k >>= 1) update(k);\n    }\n\n    /**\n     * @brief [l, r)\u306E\
+    \u533A\u9593\u306E\u7DCF\u7A4D\u3092\u8FD4\u3059\n     *\n     * @param l \u534A\
+    \u958B\u533A\u9593\u306E\u958B\u59CB\n     * @param r \u534A\u958B\u533A\u9593\
+    \u306E\u7D42\u7AEF 0<=l<=r<=n\n     * @return S \u7DCF\u7A4D\n     */\n    S fold(long\
+    \ long l, long long r) {\n        assert(0 <= l && l <= r && r <= n);\n      \
+    \  l += sz;\n        r += sz;\n        for (int h = height; h > 0; h--) {\n  \
+    \          if (((l >> h) << h) != l) push(l >> h, h);\n            if (((r >>\
+    \ h) << h) != r) push(r >> h, h);\n        }\n        S left_fold = e(), right_fold\
+    \ = e();\n        while (l < r) {\n            if (l & 1) left_fold = op(left_fold,\
+    \ data[l++]);\n            if (r & 1) right_fold = op(data[--r], right_fold);\n\
+    \            l >>= 1;\n            r >>= 1;\n        }\n        return op(left_fold,\
+    \ right_fold);\n    }\n    /**\n     * @brief \u3059\u3079\u3066\u306E\u8981\u7D20\
+    \u306E\u7DCF\u7A4D\u3092\u8FD4\u3059\n     *\n     * @return S \u7DCF\u7A4D\n\
+    \     */\n    S fold() const { return data[1]; }\n\n    /**\n     * @brief \u6307\
+    \u5B9A\u3055\u308C\u305F\u8981\u7D20\u306E\u5024\u306Bf\u3092\u4F5C\u7528\u3055\
+    \u305B\u308B\n     *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n \
+    \    * @param f \u4F5C\u7528\u7D20\n     */\n    void act(long long k, const F&\
+    \ f) {\n        assert(0 <= k && k < n);\n        k += sz;\n        for (int h\
+    \ = height; h > 0; h--) {\n            push(k >> h, h);\n        }\n        data[k]\
+    \ = mapping(f, data[k], k - sz, k - sz + 1);\n        while (k >>= 1) update(k);\n\
+    \    }\n    /**\n     * @brief [l, r)\u306E\u533A\u9593\u306E\u5024\u306Bx\u3092\
+    \u4F5C\u7528\u3055\u305B\u308B\n     *\n     * @param l \u534A\u958B\u533A\u9593\
+    \u306E\u958B\u59CB\n     * @param r \u534A\u958B\u533A\u9593\u306E\u7D42\u7AEF\
+    \ 0<=l<=r<=n\n     * @param f \u4F5C\u7528\u7D20\n     */\n    void act(long long\
+    \ l, long long r, const F& f) {\n        assert(0 <= l && l <= r && r <= n);\n\
+    \        if (l == r) return;\n        l += sz;\n        r += sz;\n        for\
+    \ (int h = height; h > 0; h--) {\n            if (((l >> h) << h) != l) push(l\
+    \ >> h, h);\n            if (((r >> h) << h) != r) push(r >> h, h);\n        }\n\
+    \        {\n            long long l2 = l, r2 = r;\n            int h = 0;\n  \
+    \          while (l < r) {\n                if (l & 1) act_node(l++, h, f);\n\
+    \                if (r & 1) act_node(--r, h, f);\n                l >>= 1;\n \
+    \               r >>= 1;\n                h++;\n            }\n            l =\
+    \ l2;\n            r = r2;\n        }\n        for (int h = 1; h <= height; h++)\
+    \ {\n            if (((l >> h) << h) != l) update(l >> h);\n            if (((r\
+    \ >> h) << h) != r) update((r - 1) >> h);\n        }\n    }\n\n    /**\n     *\
+    \ @brief (r = l or g(fold([l, r))) = true) and (r = n or g(fold([l, r+1))) = false)\u3068\
+    \u306A\u308Br\u3092\u8FD4\u3059\n     * g\u304C\u5358\u8ABF\u306A\u3089\u3001\
+    g(fold([l, r))) = true\u3068\u306A\u308B\u6700\u5927\u306Er\n     *\n     * @tparam\
+    \ G\n     * @param l \u534A\u958B\u533A\u9593\u306E\u958B\u59CB 0<=l<=n\n    \
+    \ * @param g \u5224\u5B9A\u95A2\u6570 g(e) = true\n     * @return long long\n\
+    \     */\n    template <typename G>\n    long long max_right(long long l, G g)\
+    \ {\n        assert(g(e()));\n        assert(0 <= l && l <= n);\n        if (l\
+    \ == n) return n;\n        l += sz;\n        for (int h = height; h > 0; h--)\
+    \ {\n            push(l >> h, h);\n        }\n        int h = 0;\n        while\
+    \ (l % 2 == 0) {\n            l >>= 1;\n            h++;\n        }\n        S\
+    \ sum = e();\n        while (g(op(sum, data[l]))) {\n            sum = op(sum,\
+    \ data[l]);\n            l++;\n            while (l % 2 == 0) {\n            \
+    \    l >>= 1;\n                h++;\n            }\n            if (l == 1) return\
+    \ n;\n        }\n        while (l < sz) {\n            push(l, h);\n         \
+    \   if (!g(op(sum, data[l * 2]))) {\n                l = l * 2;\n            }\
+    \ else {\n                sum = op(sum, data[l * 2]);\n                l = l *\
+    \ 2 + 1;\n            }\n            h--;\n        }\n        return l - sz;\n\
+    \    }\n    /**\n     * @brief (l = 0 or g(fold([l, r))) = true) and (l = r or\
+    \ g(fold([l-1, r))) = false)\u3068\u306A\u308Bl\u3092\u8FD4\u3059\n     * g\u304C\
+    \u5358\u8ABF\u306A\u3089\u3001g(fold([l, r))) = true\u3068\u306A\u308B\u6700\u5C0F\
+    \u306El\n     *\n     * @tparam G\n     * @param r \u534A\u958B\u533A\u9593\u306E\
+    \u7D42\u7AEF 0<=r<=n\n     * @param g \u5224\u5B9A\u95A2\u6570 g(e) = true\n \
+    \    * @return long long\n     */\n    template <typename G>\n    long long min_left(long\
+    \ long r, G g) {\n        assert(g(e()));\n        assert(0 <= r && r <= n);\n\
+    \        if (r == 0) return 0;\n        r += sz;\n        for (int h = height;\
+    \ h > 0; h--) {\n            push((r - 1) >> h, h);\n        }\n        int h\
+    \ = 0;\n        S sum = e();\n        do {\n            r--;\n            while\
+    \ (r > 1 && r % 2 == 1) {\n                r >>= 1;\n                h++;\n  \
+    \          }\n            if (!g(op(data[r], sum))) {\n                while (r\
+    \ < sz) {\n                    push(r, h);\n                    r = r * 2 + 1;\n\
+    \                    h--;\n                    if (g(op(data[r], sum))) {\n  \
+    \                      sum = op(data[r], sum);\n                        r--;\n\
+    \                    }\n                }\n                return r + 1 - sz;\n\
+    \            }\n            sum = op(data[r], sum);\n        } while ((r & -r)\
+    \ != r);\n        return 0;\n    }\n};\n\ntemplate <typename A>\nActFoldArray(long\
+    \ long, A) -> ActFoldArray<A>;\ntemplate <class R, typename A>\nActFoldArray(R&&,\
+    \ A) -> ActFoldArray<A>;\ntemplate <typename A>\nActFoldArray(std::initializer_list<typename\
+    \ A::S>, A) -> ActFoldArray<A>;\n\n/**\n * @brief \u533A\u9593\u6700\u5C0F\u5024\
+    \u66F4\u65B0\u3001\u533A\u9593\u6700\u5C0F\u5024\n *\n * @tparam S \u578B\n */\n\
+    template <typename S>\nusing RChminMinQ = ActFoldArray<acted_monoid::ChminMin<S>>;\n\
+    /**\n * @brief \u533A\u9593\u6700\u5927\u5024\u66F4\u65B0\u3001\u533A\u9593\u6700\
+    \u5927\u5024\n *\n * @tparam S \u578B\n */\ntemplate <typename S>\nusing RChmaxMaxQ\
+    \ = ActFoldArray<acted_monoid::ChmaxMax<S>>;\n/**\n * @brief \u533A\u9593\u52A0\
+    \u7B97\u3001\u533A\u9593\u6700\u5C0F\u5024\n *\n * @tparam S \u578B\n */\ntemplate\
+    \ <typename S>\nusing RAddMinQ = ActFoldArray<acted_monoid::AddMin<S>>;\n/**\n\
+    \ * @brief \u533A\u9593\u52A0\u7B97\u3001\u533A\u9593\u6700\u5927\u5024\n *\n\
+    \ * @tparam S \u578B\n */\ntemplate <typename S>\nusing RAddMaxQ = ActFoldArray<acted_monoid::AddMax<S>>;\n\
+    /**\n * @brief \u533A\u9593\u52A0\u7B97\u3001\u533A\u9593\u548C\n *\n * @tparam\
+    \ S \u578B\n */\ntemplate <typename S>\nusing RAddSumQ = ActFoldArray<acted_monoid::AddSum<S>>;\n\
+    /**\n * @brief \u533A\u9593\u5909\u66F4\u3001\u533A\u9593\u6700\u5C0F\u5024\n\
+    \ *\n * @tparam S \u578B\n */\ntemplate <typename S>\nusing RUpdateMinQ = ActFoldArray<acted_monoid::UpdateMin<S>>;\n\
+    /**\n * @brief \u533A\u9593\u5909\u66F4\u3001\u533A\u9593\u6700\u5927\u5024\n\
+    \ *\n * @tparam S \u578B\n */\ntemplate <typename S>\nusing RUpdateMaxQ = ActFoldArray<acted_monoid::UpdateMax<S>>;\n\
+    /**\n * @brief \u533A\u9593\u5909\u66F4\u3001\u533A\u9593\u548C\n *\n * @tparam\
+    \ S \u578B\n */\ntemplate <typename S>\nusing RUpdateSumQ = ActFoldArray<acted_monoid::UpdateSum<S>>;\n\
+    #line 2 \"src/data_structures/imos.hpp\"\n\n/**\n * @file imos.hpp\n * @brief\
+    \ imos\u6CD5\u3067\u533A\u9593\u4F5C\u7528\u30011\u70B9\u53D6\u5F97\n */\n\n#line\
+    \ 13 \"src/data_structures/imos.hpp\"\n\n#line 16 \"src/data_structures/imos.hpp\"\
+    \n\n/**\n * @brief imos\u6CD5\u3067\u533A\u9593\u4F5C\u7528\u30011\u70B9\u53D6\
+    \u5F97\u3059\u308B\u3002\n *\n * \u4F8B: Imos<acted_monoid::AddSum<long long>>\
+    \ imos(n);\n *\n * @tparam A \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\
+    \ (algebra/acted-monoid.hpp)\n *           \u4F5C\u7528\u7D20\u306F\u30A2\u30FC\
+    \u30D9\u30EB\u7FA4(\u53EF\u63DB\u7FA4)\u3092\u306A\u3057\u3001inv \u3092\u6301\
+    \u3064\u5FC5\u8981\u304C\u3042\u308B \u5024\u306E\u30E2\u30CE\u30A4\u30C9\u306E\
+    \u6F14\u7B97\u306F\u4F7F\u308F\u306A\u3044\n */\ntemplate <typename A>\nclass\
+    \ Imos {\n   public:\n    using S = typename A::S;\n    using F = typename A::F;\n\
+    \n   private:\n    A a;\n    long long _n, t;\n    std::vector<S> data;\n    std::vector<F>\
+    \ lazy;\n\n    S mapping(const F& f, const S& x, long long k) const { return acted_monoid::apply_mapping(a,\
     \ f, x, k, k + 1); }\n    F composition(const F& f, const F& g) const { return\
     \ a.composition(f, g); }\n    F id() const { return a.id(); }\n    F inv(const\
     \ F& f) const { return a.inv(f); }\n\n   public:\n    /**\n     * @param n \u8981\
@@ -879,218 +1039,57 @@ data:
     \      data.reserve(_n);\n        for (auto&& x : value) data.emplace_back(std::forward<decltype(x)>(x));\n\
     \    }\n\n    /**\n     * @brief 1\u70B9\u4F5C\u7528\n     * @param k \u30A4\u30F3\
     \u30C7\u30C3\u30AF\u30B9\n     * @param f \u4F5C\u7528\u7D20\n     */\n    void\
-    \ apply(long long k, const F& f) {\n        assert(0 <= k && k < _n);\n      \
-    \  data[k] = mapping(f, data[k], k);\n    }\n    /**\n     * @brief [l, r)\u306E\
-    \u533A\u9593\u306E\u5024\u306Bf\u3092\u4F5C\u7528\u3055\u305B\u308B\n     * @param\
-    \ l \u534A\u958B\u533A\u9593\u306E\u958B\u59CB\n     * @param r \u534A\u958B\u533A\
-    \u9593\u306E\u7D42\u7AEF 0<=l<=r<=n\n     * @param f \u4F5C\u7528\u7D20\n    \
-    \ */\n    void apply(long long l, long long r, const F& f) {\n        assert(0\
-    \ <= l && l <= r && r <= _n);\n        if (l < _n) lazy[l] = composition(lazy[l],\
-    \ f);\n        if (r < _n) lazy[r] = composition(lazy[r], inv(f));\n        if\
-    \ (t > l) t = l;\n    }\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\
-    \u8981\u7D20\u306E\u5024\u3092\u8FD4\u3059\n     * @param k \u30A4\u30F3\u30C7\
-    \u30C3\u30AF\u30B9\n     * @return const S& \u5024\n     */\n    const S& get(long\
-    \ long k) {\n        assert(0 <= k && k < _n);\n        while (t <= k) {\n   \
-    \         data[t] = mapping(lazy[t], data[t], t);\n            if (t + 1 < _n)\
-    \ {\n                lazy[t + 1] = composition(lazy[t], lazy[t + 1]);\n      \
-    \      }\n            lazy[t] = id();\n            t++;\n        }\n        return\
+    \ act(long long k, const F& f) {\n        assert(0 <= k && k < _n);\n        data[k]\
+    \ = mapping(f, data[k], k);\n    }\n    /**\n     * @brief [l, r)\u306E\u533A\u9593\
+    \u306E\u5024\u306Bf\u3092\u4F5C\u7528\u3055\u305B\u308B\n     * @param l \u534A\
+    \u958B\u533A\u9593\u306E\u958B\u59CB\n     * @param r \u534A\u958B\u533A\u9593\
+    \u306E\u7D42\u7AEF 0<=l<=r<=n\n     * @param f \u4F5C\u7528\u7D20\n     */\n \
+    \   void act(long long l, long long r, const F& f) {\n        assert(0 <= l &&\
+    \ l <= r && r <= _n);\n        if (l < _n) lazy[l] = composition(lazy[l], f);\n\
+    \        if (r < _n) lazy[r] = composition(lazy[r], inv(f));\n        if (t >\
+    \ l) t = l;\n    }\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\u8981\
+    \u7D20\u306E\u5024\u3092\u8FD4\u3059\n     * @param k \u30A4\u30F3\u30C7\u30C3\
+    \u30AF\u30B9\n     * @return const S& \u5024\n     */\n    const S& get(long long\
+    \ k) {\n        assert(0 <= k && k < _n);\n        while (t <= k) {\n        \
+    \    data[t] = mapping(lazy[t], data[t], t);\n            if (t + 1 < _n) {\n\
+    \                lazy[t + 1] = composition(lazy[t], lazy[t + 1]);\n          \
+    \  }\n            lazy[t] = id();\n            t++;\n        }\n        return\
     \ data[k];\n    }\n};\n\ntemplate <typename A>\nImos(long long, A) -> Imos<A>;\n\
     template <typename A>\nImos(long long, typename A::S, A) -> Imos<A>;\ntemplate\
     \ <class R, typename A>\nImos(R&&, A) -> Imos<A>;\ntemplate <typename A>\nImos(std::initializer_list<typename\
-    \ A::S>, A) -> Imos<A>;\n#line 2 \"src/data_structures/lazy-foldable-array.hpp\"\
-    \n\n/**\n * @file lazy-foldable-array.hpp\n * @brief \u9045\u5EF6\u4F1D\u642C\u30BB\
-    \u30B0\u30E1\u30F3\u30C8\u6728\n */\n\n#line 15 \"src/data_structures/lazy-foldable-array.hpp\"\
-    \n\n#line 18 \"src/data_structures/lazy-foldable-array.hpp\"\n\n/**\n * @brief\
-    \ \u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\n *\n * \u4F8B\
-    :\n * LazyFoldableArray<acted_monoid::AffineSum<mint>> seg(v);\n *\n * @tparam\
-    \ A \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9 (algebra/acted-monoid.hpp)\n\
-    \ */\ntemplate <typename A>\nclass LazyFoldableArray {\n   public:\n    using\
-    \ S = typename A::S;\n    using F = typename A::F;\n\n   private:\n    A a;\n\
-    \    S op(const S& x, const S& y) const { return a.op(x, y); }\n    S e() const\
-    \ { return a.e(); }\n    S mapping(const F& f, const S& x, long long l, long long\
-    \ r) const { return acted_monoid::apply_mapping(a, f, x, l, r); }\n    F composition(const\
-    \ F& f, const F& g) const { return a.composition(f, g); }\n    F id() const {\
-    \ return a.id(); }\n\n    long long n, sz;\n    int height;\n    std::vector<S>\
-    \ data;\n    std::vector<F> lazy;\n\n    void update(long long k) { data[k] =\
-    \ op(data[2 * k], data[2 * k + 1]); }\n    void apply_node(long long k, int h,\
-    \ const F& f) {\n        // \u672B\u5C3E\u306E\u8981\u7D20\u6570\u3092 2 \u3079\
-    \u304D\u306B\u305D\u308D\u3048\u308B\u305F\u3081\u306E\u4F59\u308A\u306E\u90E8\
-    \u5206\u306F\u533A\u9593\u306B\u542B\u3081\u306A\u3044\n        long long l =\
-    \ std::min((k << h) & (sz - 1), n);\n        long long r = std::min(((k << h)\
-    \ & (sz - 1)) + (1LL << h), n);\n        data[k] = mapping(f, data[k], l, r);\n\
-    \        if (k < sz) lazy[k] = composition(f, lazy[k]);\n    }\n    void push(long\
-    \ long k, int h) {\n        apply_node(2 * k, h - 1, lazy[k]);\n        apply_node(2\
-    \ * k + 1, h - 1, lazy[k]);\n        lazy[k] = id();\n    }\n\n    class LazyFoldableArrayReference\
-    \ {\n        LazyFoldableArray& segtree;\n        long long k;\n\n       public:\n\
-    \        LazyFoldableArrayReference(LazyFoldableArray& segtree, long long k) :\
-    \ segtree(segtree), k(k) {}\n        LazyFoldableArrayReference& operator=(const\
-    \ S& x) {\n            segtree.set(k, x);\n            return *this;\n       \
-    \ }\n        operator S() { return segtree.get(k); }\n    };\n\n    void construct_data()\
-    \ {\n        sz = 1;\n        height = 0;\n        while (sz < n) {\n        \
-    \    sz <<= 1;\n            height++;\n        }\n        data.assign(sz * 2,\
-    \ e());\n        lazy.assign(sz * 2, id());\n    }\n\n   public:\n    /**\n  \
-    \   * @brief \u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\n     *\n     * @param\
-    \ n \u8981\u7D20\u6570\n     * @param a \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\
-    \u30A4\u30C9\n     */\n    explicit LazyFoldableArray(long long n = 0, A a = A())\
-    \ : a(std::move(a)), n(n) {\n        construct_data();\n    }\n    /**\n     *\
-    \ @brief \u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\n     *\n     * @param v \u521D\
-    \u671F\u306E\u8981\u7D20\n     * @param a \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\
-    \u30CE\u30A4\u30C9\n     */\n#if __cplusplus >= 202002L\n    template <class R\
-    \ = std::initializer_list<S>>\n        requires internal_traits::sized_constructible_range<R,\
-    \ S>\n#else\n    template <class R = std::initializer_list<S>, ENABLE_IF_T(internal_traits::is_sized_constructible_range<R,\
-    \ S>::value)>\n#endif\n    explicit LazyFoldableArray(R&& v, A a = A()) : LazyFoldableArray(internal_traits::range_size(v),\
-    \ std::move(a)) {\n        long long k = sz;\n        for (auto&& x : v) data[k++]\
-    \ = S(std::forward<decltype(x)>(x));\n        for (long long i = sz - 1; i > 0;\
-    \ i--) update(i);\n    }\n\n    /**\n     * @brief \u8981\u7D20\u6570\u3092\u8FD4\
-    \u3059\n     */\n    long long size() const { return n; }\n\n    /**\n     * @brief\
-    \ \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u306E\u5024\u3092\u8FD4\u3059\n \
-    \    *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n     * @return S\
-    \ \u5024\n     */\n    S get(long long k) {\n        assert(0 <= k && k < n);\n\
-    \        k += sz;\n        for (int h = height; h > 0; h--) {\n            push(k\
-    \ >> h, h);\n        }\n        return data[k];\n    }\n    /**\n     * @brief\
-    \ \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u3078\u306E\u53C2\u7167\u3092\u8FD4\
-    \u3059\n     *\n     * @param k\n     * @return FoldableArrayReference \u8981\u7D20\
-    \u3078\u306E\u53C2\u7167 \u4EE3\u5165\u3055\u308C\u308B\u3068set()\u304C\u547C\
-    \u3070\u308C\u308B\n     */\n    LazyFoldableArrayReference operator[](long long\
-    \ k) { return LazyFoldableArrayReference(*this, k); }\n\n    /**\n     * @brief\
-    \ \u5185\u5BB9\u3092\u51FA\u529B\u3059\u308B\n     *\n     * @tparam CharT \u51FA\
-    \u529B\u30B9\u30C8\u30EA\u30FC\u30E0\u306E\u6587\u5B57\u578B\n     * @tparam Traits\
-    \ \u51FA\u529B\u30B9\u30C8\u30EA\u30FC\u30E0\u306E\u6587\u5B57\u578B\u7279\u6027\
-    \n     * @param os \u51FA\u529B\u30B9\u30C8\u30EA\u30FC\u30E0\n     * @param rhs\
-    \ \u30BB\u30B0\u30E1\u30F3\u30C8\u6728\n     * @return std::basic_ostream<CharT,\
-    \ Traits>& \u51FA\u529B\u30B9\u30C8\u30EA\u30FC\u30E0\n     */\n    template <class\
-    \ CharT, class Traits>\n    friend std::basic_ostream<CharT, Traits>& operator<<(std::basic_ostream<CharT,\
-    \ Traits>& os, LazyFoldableArray& rhs) {\n        for (long long i = 0; i < rhs.n;\
-    \ i++) {\n            if (i != 0) os << CharT(' ');\n            os << rhs[i];\n\
-    \        }\n        return os;\n    }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\
-    \u308C\u305F\u8981\u7D20\u306E\u5024\u3092x\u306B\u66F4\u65B0\u3059\u308B\n  \
-    \   *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n     * @param x \u65B0\
-    \u3057\u3044\u5024\n     */\n    void set(long long k, const S& x) {\n       \
-    \ assert(0 <= k && k < n);\n        k += sz;\n        for (int h = height; h >\
-    \ 0; h--) {\n            push(k >> h, h);\n        }\n        data[k] = x;\n \
-    \       while (k >>= 1) update(k);\n    }\n\n    /**\n     * @brief [l, r)\u306E\
-    \u533A\u9593\u306E\u7DCF\u7A4D\u3092\u8FD4\u3059\n     *\n     * @param l \u534A\
-    \u958B\u533A\u9593\u306E\u958B\u59CB\n     * @param r \u534A\u958B\u533A\u9593\
-    \u306E\u7D42\u7AEF 0<=l<=r<=n\n     * @return S \u7DCF\u7A4D\n     */\n    S prod(long\
-    \ long l, long long r) {\n        assert(0 <= l && l <= r && r <= n);\n      \
-    \  l += sz;\n        r += sz;\n        for (int h = height; h > 0; h--) {\n  \
-    \          if (((l >> h) << h) != l) push(l >> h, h);\n            if (((r >>\
-    \ h) << h) != r) push(r >> h, h);\n        }\n        S left_prod = e(), right_prod\
-    \ = e();\n        while (l < r) {\n            if (l & 1) left_prod = op(left_prod,\
-    \ data[l++]);\n            if (r & 1) right_prod = op(data[--r], right_prod);\n\
-    \            l >>= 1;\n            r >>= 1;\n        }\n        return op(left_prod,\
-    \ right_prod);\n    }\n    /**\n     * @brief \u3059\u3079\u3066\u306E\u8981\u7D20\
-    \u306E\u7DCF\u7A4D\u3092\u8FD4\u3059\n     *\n     * @return S \u7DCF\u7A4D\n\
-    \     */\n    S all_prod() const { return data[1]; }\n\n    /**\n     * @brief\
-    \ \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u306E\u5024\u306Bf\u3092\u4F5C\u7528\
-    \u3055\u305B\u308B\n     *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\
-    \n     * @param f \u4F5C\u7528\u7D20\n     */\n    void apply(long long k, const\
-    \ F& f) {\n        assert(0 <= k && k < n);\n        k += sz;\n        for (int\
-    \ h = height; h > 0; h--) {\n            push(k >> h, h);\n        }\n       \
-    \ data[k] = mapping(f, data[k], k - sz, k - sz + 1);\n        while (k >>= 1)\
-    \ update(k);\n    }\n    /**\n     * @brief [l, r)\u306E\u533A\u9593\u306E\u5024\
-    \u306Bx\u3092\u4F5C\u7528\u3055\u305B\u308B\n     *\n     * @param l \u534A\u958B\
-    \u533A\u9593\u306E\u958B\u59CB\n     * @param r \u534A\u958B\u533A\u9593\u306E\
-    \u7D42\u7AEF 0<=l<=r<=n\n     * @param f \u4F5C\u7528\u7D20\n     */\n    void\
-    \ apply(long long l, long long r, const F& f) {\n        assert(0 <= l && l <=\
-    \ r && r <= n);\n        if (l == r) return;\n        l += sz;\n        r += sz;\n\
-    \        for (int h = height; h > 0; h--) {\n            if (((l >> h) << h) !=\
-    \ l) push(l >> h, h);\n            if (((r >> h) << h) != r) push(r >> h, h);\n\
-    \        }\n        {\n            long long l2 = l, r2 = r;\n            int\
-    \ h = 0;\n            while (l < r) {\n                if (l & 1) apply_node(l++,\
-    \ h, f);\n                if (r & 1) apply_node(--r, h, f);\n                l\
-    \ >>= 1;\n                r >>= 1;\n                h++;\n            }\n    \
-    \        l = l2;\n            r = r2;\n        }\n        for (int h = 1; h <=\
-    \ height; h++) {\n            if (((l >> h) << h) != l) update(l >> h);\n    \
-    \        if (((r >> h) << h) != r) update((r - 1) >> h);\n        }\n    }\n\n\
-    \    /**\n     * @brief (r = l or g(prod([l, r))) = true) and (r = n or g(prod([l,\
-    \ r+1))) = false)\u3068\u306A\u308Br\u3092\u8FD4\u3059\n     * g\u304C\u5358\u8ABF\
-    \u306A\u3089\u3001g(prod([l, r))) = true\u3068\u306A\u308B\u6700\u5927\u306Er\n\
-    \     *\n     * @tparam G\n     * @param l \u534A\u958B\u533A\u9593\u306E\u958B\
-    \u59CB 0<=l<=n\n     * @param g \u5224\u5B9A\u95A2\u6570 g(e) = true\n     * @return\
-    \ long long\n     */\n    template <typename G>\n    long long max_right(long\
-    \ long l, G g) {\n        assert(g(e()));\n        assert(0 <= l && l <= n);\n\
-    \        if (l == n) return n;\n        l += sz;\n        for (int h = height;\
-    \ h > 0; h--) {\n            push(l >> h, h);\n        }\n        int h = 0;\n\
-    \        while (l % 2 == 0) {\n            l >>= 1;\n            h++;\n      \
-    \  }\n        S sum = e();\n        while (g(op(sum, data[l]))) {\n          \
-    \  sum = op(sum, data[l]);\n            l++;\n            while (l % 2 == 0) {\n\
-    \                l >>= 1;\n                h++;\n            }\n            if\
-    \ (l == 1) return n;\n        }\n        while (l < sz) {\n            push(l,\
-    \ h);\n            if (!g(op(sum, data[l * 2]))) {\n                l = l * 2;\n\
-    \            } else {\n                sum = op(sum, data[l * 2]);\n         \
-    \       l = l * 2 + 1;\n            }\n            h--;\n        }\n        return\
-    \ l - sz;\n    }\n    /**\n     * @brief (l = 0 or g(prod([l, r))) = true) and\
-    \ (l = r or g(prod([l-1, r))) = false)\u3068\u306A\u308Bl\u3092\u8FD4\u3059\n\
-    \     * g\u304C\u5358\u8ABF\u306A\u3089\u3001g(prod([l, r))) = true\u3068\u306A\
-    \u308B\u6700\u5C0F\u306El\n     *\n     * @tparam G\n     * @param r \u534A\u958B\
-    \u533A\u9593\u306E\u7D42\u7AEF 0<=r<=n\n     * @param g \u5224\u5B9A\u95A2\u6570\
-    \ g(e) = true\n     * @return long long\n     */\n    template <typename G>\n\
-    \    long long min_left(long long r, G g) {\n        assert(g(e()));\n       \
-    \ assert(0 <= r && r <= n);\n        if (r == 0) return 0;\n        r += sz;\n\
-    \        for (int h = height; h > 0; h--) {\n            push((r - 1) >> h, h);\n\
-    \        }\n        int h = 0;\n        S sum = e();\n        do {\n         \
-    \   r--;\n            while (r > 1 && r % 2 == 1) {\n                r >>= 1;\n\
-    \                h++;\n            }\n            if (!g(op(data[r], sum))) {\n\
-    \                while (r < sz) {\n                    push(r, h);\n         \
-    \           r = r * 2 + 1;\n                    h--;\n                    if (g(op(data[r],\
-    \ sum))) {\n                        sum = op(data[r], sum);\n                \
-    \        r--;\n                    }\n                }\n                return\
-    \ r + 1 - sz;\n            }\n            sum = op(data[r], sum);\n        } while\
-    \ ((r & -r) != r);\n        return 0;\n    }\n};\n\ntemplate <typename A>\nLazyFoldableArray(long\
-    \ long, A) -> LazyFoldableArray<A>;\ntemplate <class R, typename A>\nLazyFoldableArray(R&&,\
-    \ A) -> LazyFoldableArray<A>;\ntemplate <typename A>\nLazyFoldableArray(std::initializer_list<typename\
-    \ A::S>, A) -> LazyFoldableArray<A>;\n\n/**\n * @brief \u533A\u9593\u6700\u5C0F\
-    \u5024\u66F4\u65B0\u3001\u533A\u9593\u6700\u5C0F\u5024\n *\n * @tparam S \u578B\
-    \n */\ntemplate <typename S>\nusing RChminMinQ = LazyFoldableArray<acted_monoid::ChminMin<S>>;\n\
-    /**\n * @brief \u533A\u9593\u6700\u5927\u5024\u66F4\u65B0\u3001\u533A\u9593\u6700\
-    \u5927\u5024\n *\n * @tparam S \u578B\n */\ntemplate <typename S>\nusing RChmaxMaxQ\
-    \ = LazyFoldableArray<acted_monoid::ChmaxMax<S>>;\n/**\n * @brief \u533A\u9593\
-    \u52A0\u7B97\u3001\u533A\u9593\u6700\u5C0F\u5024\n *\n * @tparam S \u578B\n */\n\
-    template <typename S>\nusing RAddMinQ = LazyFoldableArray<acted_monoid::AddMin<S>>;\n\
-    /**\n * @brief \u533A\u9593\u52A0\u7B97\u3001\u533A\u9593\u6700\u5927\u5024\n\
-    \ *\n * @tparam S \u578B\n */\ntemplate <typename S>\nusing RAddMaxQ = LazyFoldableArray<acted_monoid::AddMax<S>>;\n\
-    /**\n * @brief \u533A\u9593\u52A0\u7B97\u3001\u533A\u9593\u548C\n *\n * @tparam\
-    \ S \u578B\n */\ntemplate <typename S>\nusing RAddSumQ = LazyFoldableArray<acted_monoid::AddSum<S>>;\n\
-    /**\n * @brief \u533A\u9593\u5909\u66F4\u3001\u533A\u9593\u6700\u5C0F\u5024\n\
-    \ *\n * @tparam S \u578B\n */\ntemplate <typename S>\nusing RUpdateMinQ = LazyFoldableArray<acted_monoid::UpdateMin<S>>;\n\
-    /**\n * @brief \u533A\u9593\u5909\u66F4\u3001\u533A\u9593\u6700\u5927\u5024\n\
-    \ *\n * @tparam S \u578B\n */\ntemplate <typename S>\nusing RUpdateMaxQ = LazyFoldableArray<acted_monoid::UpdateMax<S>>;\n\
-    /**\n * @brief \u533A\u9593\u5909\u66F4\u3001\u533A\u9593\u548C\n *\n * @tparam\
-    \ S \u578B\n */\ntemplate <typename S>\nusing RUpdateSumQ = LazyFoldableArray<acted_monoid::UpdateSum<S>>;\n\
-    #line 2 \"src/math/modint.hpp\"\n\n/**\n * @file modint.hpp\n * @brief \u56DB\u5247\
-    \u6F14\u7B97\u306B\u304A\u3044\u3066\u81EA\u52D5\u3067 mod \u3092\u53D6\u308B\u30AF\
-    \u30E9\u30B9\n */\n\n#line 9 \"src/math/modint.hpp\"\n#include <cstdint>\n#line\
-    \ 14 \"src/math/modint.hpp\"\n\n#line 16 \"src/math/modint.hpp\"\n\nnamespace\
-    \ internal_modint {\n// clang-format off\nstatic constexpr std::uint16_t prime32_bases[]\
-    \ {\n    15591,  2018,  166, 7429,  8064, 16045, 10503,  4399,  1949,  1295, 2776,\
-    \  3620,   560,  3128,  5212,  2657,\n     2300,  2021, 4652, 1471,  9336,  4018,\
-    \  2398, 20462, 10277,  8028, 2213,  6219,   620,  3763,  4852,  5012,\n     3185,\
-    \  1333, 6227, 5298,  1074,  2391,  5113,  7061,   803,  1269, 3875,   422,  \
-    \ 751,   580,  4729, 10239,\n      746,  2951,  556, 2206,  3778,   481,  1522,\
-    \  3476,   481,  2487, 3266,  5633,   488,  3373,  6441,  3344,\n       17, 15105,\
-    \ 1490, 4154,  2036,  1882,  1813,   467,  3307, 14042, 6371,   658,  1005,  \
-    \ 903,   737,  1887,\n     7447,  1888, 2848, 1784,  7559,  3400,   951, 13969,\
-    \  4304,   177,   41, 19875,  3110, 13221,  8726,   571,\n     7043,  6943, 1199,\
-    \  352,  6435,   165,  1169,  3315,   978,   233, 3003,  2562,  2994, 10587, 10030,\
-    \  2377,\n     1902,  5354, 4447, 1555,   263, 27027,  2283,   305,   669,  1912,\
-    \  601,  6186,   429,  1930, 14873,  1784,\n     1661,   524, 3577,  236,  2360,\
-    \  6146,  2850, 55637,  1753,  4178, 8466,   222,  2579,  2743,  2031,  2226,\n\
-    \     2276,   374, 2132,  813, 23788,  1610,  4422,  5159,  1725,  3597, 3366,\
-    \ 14336,   579,   165,  1375, 10018,\n    12616,  9816, 1371,  536,  1867, 10864,\
-    \   857,  2206,  5788,   434, 8085, 17618,   727,  3639,  1595,  4944,\n     2129,\
-    \  2029, 8195, 8344,  6232,  9183,  8126,  1870,  3296,  7455, 8947, 25017,  \
-    \ 541, 19115,   368,   566,\n     5674,   411,  522, 1027,  8215,  2050,  6544,\
-    \ 10049,   614,   774, 2333,  3007, 35201,  4706,  1152,  1785,\n     1028,  1540,\
-    \ 3743,  493,  4474,  2521, 26845,  8354,   864, 18915, 5465,  2447,    42,  4511,\
-    \  1660,   166,\n     1249,  6259, 2553,  304,   272,  7286,    73,  6554,   899,\
-    \  2816, 5197, 13330,  7054,  2818,  3199,   811,\n      922,   350, 7514, 4452,\
-    \  3449,  2663,  4708,   418,  1621,  1171, 3471,    88, 11345,   412,  1559,\
-    \   194,\n};\n// clang-format on\n\nstatic constexpr bool is_SPRP(std::uint32_t\
-    \ n, std::uint32_t a) noexcept {\n    std::uint32_t d = n - 1;\n    std::uint32_t\
-    \ s = 0;\n    while ((d & 1) == 0) {\n        ++s;\n        d >>= 1;\n    }\n\
-    \    std::uint64_t cur = 1;\n    std::uint64_t pw = d;\n    while (pw) {\n   \
-    \     if (pw & 1) cur = (cur * a) % n;\n        a = (static_cast<std::uint64_t>(a)\
+    \ A::S>, A) -> Imos<A>;\n#line 2 \"src/math/modint.hpp\"\n\n/**\n * @file modint.hpp\n\
+    \ * @brief \u56DB\u5247\u6F14\u7B97\u306B\u304A\u3044\u3066\u81EA\u52D5\u3067\
+    \ mod \u3092\u53D6\u308B\u30AF\u30E9\u30B9\n */\n\n#line 9 \"src/math/modint.hpp\"\
+    \n#include <cstdint>\n#line 14 \"src/math/modint.hpp\"\n\n#line 16 \"src/math/modint.hpp\"\
+    \n\nnamespace internal_modint {\n// clang-format off\nstatic constexpr std::uint16_t\
+    \ prime32_bases[] {\n    15591,  2018,  166, 7429,  8064, 16045, 10503,  4399,\
+    \  1949,  1295, 2776,  3620,   560,  3128,  5212,  2657,\n     2300,  2021, 4652,\
+    \ 1471,  9336,  4018,  2398, 20462, 10277,  8028, 2213,  6219,   620,  3763, \
+    \ 4852,  5012,\n     3185,  1333, 6227, 5298,  1074,  2391,  5113,  7061,   803,\
+    \  1269, 3875,   422,   751,   580,  4729, 10239,\n      746,  2951,  556, 2206,\
+    \  3778,   481,  1522,  3476,   481,  2487, 3266,  5633,   488,  3373,  6441,\
+    \  3344,\n       17, 15105, 1490, 4154,  2036,  1882,  1813,   467,  3307, 14042,\
+    \ 6371,   658,  1005,   903,   737,  1887,\n     7447,  1888, 2848, 1784,  7559,\
+    \  3400,   951, 13969,  4304,   177,   41, 19875,  3110, 13221,  8726,   571,\n\
+    \     7043,  6943, 1199,  352,  6435,   165,  1169,  3315,   978,   233, 3003,\
+    \  2562,  2994, 10587, 10030,  2377,\n     1902,  5354, 4447, 1555,   263, 27027,\
+    \  2283,   305,   669,  1912,  601,  6186,   429,  1930, 14873,  1784,\n     1661,\
+    \   524, 3577,  236,  2360,  6146,  2850, 55637,  1753,  4178, 8466,   222,  2579,\
+    \  2743,  2031,  2226,\n     2276,   374, 2132,  813, 23788,  1610,  4422,  5159,\
+    \  1725,  3597, 3366, 14336,   579,   165,  1375, 10018,\n    12616,  9816, 1371,\
+    \  536,  1867, 10864,   857,  2206,  5788,   434, 8085, 17618,   727,  3639, \
+    \ 1595,  4944,\n     2129,  2029, 8195, 8344,  6232,  9183,  8126,  1870,  3296,\
+    \  7455, 8947, 25017,   541, 19115,   368,   566,\n     5674,   411,  522, 1027,\
+    \  8215,  2050,  6544, 10049,   614,   774, 2333,  3007, 35201,  4706,  1152,\
+    \  1785,\n     1028,  1540, 3743,  493,  4474,  2521, 26845,  8354,   864, 18915,\
+    \ 5465,  2447,    42,  4511,  1660,   166,\n     1249,  6259, 2553,  304,   272,\
+    \  7286,    73,  6554,   899,  2816, 5197, 13330,  7054,  2818,  3199,   811,\n\
+    \      922,   350, 7514, 4452,  3449,  2663,  4708,   418,  1621,  1171, 3471,\
+    \    88, 11345,   412,  1559,   194,\n};\n// clang-format on\n\nstatic constexpr\
+    \ bool is_SPRP(std::uint32_t n, std::uint32_t a) noexcept {\n    std::uint32_t\
+    \ d = n - 1;\n    std::uint32_t s = 0;\n    while ((d & 1) == 0) {\n        ++s;\n\
+    \        d >>= 1;\n    }\n    std::uint64_t cur = 1;\n    std::uint64_t pw = d;\n\
+    \    while (pw) {\n        if (pw & 1) cur = (cur * a) % n;\n        a = (static_cast<std::uint64_t>(a)\
     \ * a) % n;\n        pw >>= 1;\n    }\n    if (cur == 1) return true;\n    for\
     \ (std::uint32_t r = 0; r < s; ++r) {\n        if (cur == n - 1) return true;\n\
     \        cur = (cur * cur) % n;\n    }\n    return false;\n}\n\n// 32\u30D3\u30C3\
@@ -1303,21 +1302,21 @@ data:
     \    using S = typename A::S;\n    for (int rep = 0; rep < 200 && ok; rep++) {\n\
     \        int n = rng() % 20 + 1;\n        std::vector<V> a(n);\n        for (auto&\
     \ x : a) x = gen_v();\n        std::vector<S> init(n);\n        for (int i = 0;\
-    \ i < n; i++) init[i] = to_s(a[i], i);\n        LazyFoldableArray<A> seg(init);\n\
-    \        check(seg.size() == n, name);\n        for (int q = 0; q < 60 && ok;\
-    \ q++) {\n            int t = rng() % 6;\n            int l = rng() % (n + 1),\
-    \ r = rng() % (n + 1);\n            if (l > r) std::swap(l, r);\n            int\
-    \ k = rng() % n;\n            if (t == 0) {\n                auto f = gen_f();\n\
-    \                seg.apply(l, r, f);\n                for (int i = l; i < r; i++)\
+    \ i < n; i++) init[i] = to_s(a[i], i);\n        ActFoldArray<A> seg(init);\n \
+    \       check(seg.size() == n, name);\n        for (int q = 0; q < 60 && ok; q++)\
+    \ {\n            int t = rng() % 6;\n            int l = rng() % (n + 1), r =\
+    \ rng() % (n + 1);\n            if (l > r) std::swap(l, r);\n            int k\
+    \ = rng() % n;\n            if (t == 0) {\n                auto f = gen_f();\n\
+    \                seg.act(l, r, f);\n                for (int i = l; i < r; i++)\
     \ a[i] = act(f, a[i]);\n            } else if (t == 1) {\n                auto\
-    \ f = gen_f();\n                seg.apply(k, f);\n                a[k] = act(f,\
+    \ f = gen_f();\n                seg.act(k, f);\n                a[k] = act(f,\
     \ a[k]);\n            } else if (t == 2) {\n                V x = gen_v();\n \
     \               if (rng() % 2)\n                    seg.set(k, to_s(x, k));\n\
     \                else\n                    seg[k] = to_s(x, k);\n            \
     \    a[k] = x;\n            } else if (t == 3) {\n                check(eq(seg.get(k),\
     \ fold(a, k, k + 1)), name);\n                S s = seg[k];\n                check(eq(s,\
-    \ fold(a, k, k + 1)), name);\n            } else {\n                check(eq(seg.prod(l,\
-    \ r), fold(a, l, r)), name);\n            }\n        }\n        check(eq(seg.all_prod(),\
+    \ fold(a, k, k + 1)), name);\n            } else {\n                check(eq(seg.fold(l,\
+    \ r), fold(a, l, r)), name);\n            }\n        }\n        check(eq(seg.fold(),\
     \ fold(a, 0, n)), name);\n    }\n}\n\nint main() {\n    std::mt19937_64 rng(314);\n\
     \    auto small = [&] { return static_cast<long long>(rng() % 21) - 10; };\n\n\
     \    // MulSum: \u533A\u9593\u4E57\u7B97\u30FB\u533A\u9593\u548C\n    test_lazy<acted_monoid::MulSum<mint>,\
@@ -1332,9 +1331,9 @@ data:
     \ a(n);\n        for (auto& x : a) x = rng() % 1000;\n        Imos<acted_monoid::MulSum<mint>>\
     \ imos(a);\n        for (int q = 0; q < 30; q++) {\n            int l = rng()\
     \ % (n + 1), r = rng() % (n + 1);\n            if (l > r) std::swap(l, r);\n \
-    \           mint f = rng() % 999 + 1;\n            imos.apply(l, r, f);\n    \
-    \        for (int i = l; i < r; i++) a[i] *= f;\n        }\n        for (int i\
-    \ = 0; i < n; i++) check(imos.get(i) == a[i], \"MulSum::inv (Imos)\");\n    }\n\
+    \           mint f = rng() % 999 + 1;\n            imos.act(l, r, f);\n      \
+    \      for (int i = l; i < r; i++) a[i] *= f;\n        }\n        for (int i =\
+    \ 0; i < n; i++) check(imos.get(i) == a[i], \"MulSum::inv (Imos)\");\n    }\n\
     \    check(acted_monoid::MulSum<mint>::inv(mint(3)) * mint(3) == mint(1), \"MulSum::inv\"\
     );\n\n    // AddMax: \u533A\u9593\u52A0\u7B97\u30FB\u533A\u9593\u6700\u5927\u5024\
     \n    auto max_fold = [](const std::vector<long long>& a, int l, int r) {\n  \
@@ -1388,81 +1387,81 @@ data:
     \      small, gen_clamp_add, [](long long x, int) { return P{x, x}; },\n     \
     \       [&](const std::vector<long long>& a, int l, int r) { return P{min_fold(a,\
     \ l, r), max_fold(a, l, r)}; },\n            clamp_add_act, [](const P& x, const\
-    \ P& y) { return x == y; }, rng, \"ClampAddMinMax\");\n        // apply \u306B\
-    \ {} \u3092\u542B\u3080\u6CE2\u62EC\u5F27\u3067\u4F5C\u7528\u7D20\u3092\u6E21\u305B\
-    \u308B\n        LazyFoldableArray<acted_monoid::ClampAddMin<long long>> seg(std::vector<long\
-    \ long>{3, 1, 4, 1, 5});\n        seg.apply(0, 5, {{}, {}, 2});  // \u52A0\u7B97\
-    \n        seg.apply(0, 5, {4, {}});      // chmax\n        seg.apply(1, 3, {{},\
-    \ 5});      // chmin\n        check(seg.prod(0, 5) == 4 && seg.prod(2, 3) == 5\
-    \ && seg.get(4) == 7, \"ClampAddMin {} \u306E\u4F5C\u7528\u7D20\");\n    }\n\n\
-    \    // AddMaxWith: \u533A\u9593\u52A0\u7B97\u30FB\u533A\u9593\u6700\u5927\u5024\
-    \u3068\u305D\u306E\u4F4D\u7F6E (\u540C\u3058\u5024\u306A\u3089\u5DE6\u5074)\n\
-    \    {\n        using P = std::pair<long long, int>;\n        // \u4F4D\u7F6E\u306F\
-    \u5024\u3068\u4E00\u7DD2\u306B\u4FDD\u6301\u3059\u308B\u306E\u3067\u3001\u611A\
-    \u76F4\u306A\u8868\u73FE\u3082 {\u5024, \u4F4D\u7F6E} \u306B\u3059\u308B\n   \
-    \     test_lazy<acted_monoid::AddMaxWith<long long>, P>(\n            [&] { return\
-    \ P(small(), -1); }, small,\n            [](P x, int i) { return P(x.first, i);\
-    \ },\n            [](const std::vector<P>& a, int l, int r) {\n              \
-    \  P best(std::numeric_limits<long long>::lowest(), -1);  // \u7A7A\u533A\u9593\
-    \u3067\u306F\u4F4D\u7F6E -1\n                for (int i = l; i < r; i++)\n   \
-    \                 if (a[i].first > best.first) best = P(a[i].first, i);\n    \
-    \            return best;\n            },\n            [](long long f, P x) {\
-    \ return P(x.first + f, x.second); },\n            [](P x, P y) { return x.first\
-    \ == y.first && x.second == y.second; },\n            rng, \"AddMaxWith\");\n\
-    \    }\n    // AddMinWith: \u7A7A\u533A\u9593\u306F {\u578B\u306E\u6700\u5927\u5024\
-    , -1}\u3002\u5024\u304C\u578B\u306E\u6700\u5927\u5024\u306E\u8981\u7D20\u304C\u3042\
-    \u3063\u3066\u3082\u4F4D\u7F6E\u304C\u6B63\u3057\u304F\u3001\u5358\u4F4D\u5143\
-    \u306B\u306F\u52A0\u7B97\u3057\u306A\u3044\n    {\n        using A = acted_monoid::AddMinWith<long\
-    \ long, int>;\n        using P = std::pair<long long, int>;\n        constexpr\
-    \ long long INF = std::numeric_limits<long long>::max();\n        LazyFoldableArray<A>\
-    \ seg(std::vector<P>{{INF, 0}, {INF, 1}, {5, 2}});\n        check(seg.prod(0,\
-    \ 0) == P(INF, -1) && seg.prod(3, 3) == P(INF, -1), \"AddMinWith \u7A7A\u533A\u9593\
-    \");\n        check(seg.prod(0, 2) == P(INF, 0) && seg.prod(1, 2) == P(INF, 1)\
-    \ && seg.all_prod() == P(5, 2), \"AddMinWith \u6700\u5927\u5024\u306E\u8981\u7D20\
-    \");\n        seg.apply(2, 3, -3);\n        seg.apply(0, 0, 100);\n        check(seg.prod(1,\
-    \ 3) == P(2, 2) && seg.prod(2, 2) == P(INF, -1), \"AddMinWith \u52A0\u7B97\");\n\
-    \    }\n\n    // AddPowerSum: \u533A\u9593\u52A0\u7B97\u30FB\u533A\u9593\u306E\
-    \ 0 \u4E57\u548C\u304B\u3089 K \u4E57\u548C\n    {\n        constexpr int K =\
-    \ 3;\n        using A = acted_monoid::AddPowerSum<mint, K>;\n        test_lazy<A,\
-    \ mint>(\n            [&] { return mint(rng() % 100); }, [&] { return mint(rng()\
-    \ % 100); },\n            [](mint x, int) { return A::S(x); },\n            [](const\
-    \ std::vector<mint>& a, int l, int r) {\n                // \u671F\u5F85\u5024\
-    \u306E i \u4E57\u548C\u3092\u611A\u76F4\u306B\u8A08\u7B97\u3057\u3066 S \u306B\
-    \u8A70\u3081\u308B\n                A::S s;\n                for (int i = l; i\
-    \ < r; i++) {\n                    mint p = 1;\n                    for (int j\
-    \ = 0; j <= K; j++) {\n                        s.val[j] += p;\n              \
-    \          p *= a[i];\n                    }\n                }\n            \
-    \    return s;\n            },\n            [](mint f, mint x) { return x + f;\
-    \ },\n            [](const A::S& x, const A::S& y) {\n                for (int\
-    \ i = 0; i <= K; i++)\n                    if (x[i] != y[i]) return false;\n \
-    \               return true;\n            },\n            rng, \"AddPowerSum\"\
-    );\n        // S(x) \u3068 operator[] \u3067 i \u4E57\u548C\u3092\u53D6\u308A\u51FA\
-    \u305B\u308B\n        A::S s = A::op(A::S(mint(2)), A::S(mint(3)));\n        check(s[0]\
-    \ == 2 && s[1] == 5 && s[2] == 13 && s[3] == 35, \"AddPowerSum::S\");\n      \
-    \  check(A::e()[0] == 0, \"AddPowerSum::e\");\n        check(A::id() == 0 && A::composition(2,\
-    \ 3) == 5, \"AddPowerSum::composition\");\n    }\n\n    // Rearrange: \u6210\u5206\
-    \u306E\u4E26\u3079\u66FF\u3048 (\u5168\u5358\u5C04\u3068\u306F\u9650\u3089\u306A\
-    \u3044\u5199\u50CF)\u30FB\u6210\u5206\u3054\u3068\u306E\u7A4D\n    auto test_rearrange\
-    \ = [&](auto m, auto n, const char* name) {\n        using M = decltype(m);\n\
-    \        constexpr std::size_t N = decltype(n)::value;\n        using A = acted_monoid::Rearrange<M,\
-    \ N>;\n        using V = typename A::S;\n        using F = typename A::F;\n  \
-    \      test_lazy<A, V>(\n            [&] {\n                V x;\n           \
-    \     for (auto& y : x) y = small();\n                return x;\n            },\n\
-    \            [&] {\n                F f;\n                for (auto& y : f) y\
-    \ = rng() % N;\n                return f;\n            },\n            [](V x,\
-    \ int) { return x; },\n            [](const std::vector<V>& a, int l, int r) {\n\
-    \                V s;\n                for (std::size_t j = 0; j < N; j++) {\n\
-    \                    s[j] = M::e();\n                    for (int i = l; i < r;\
-    \ i++) s[j] = M::op(s[j], a[i][j]);\n                }\n                return\
-    \ s;\n            },\n            [](F f, V x) {\n                V y;\n     \
-    \           for (std::size_t j = 0; j < N; j++) y[j] = x[f[j]];\n            \
-    \    return y;\n            },\n            [](const V& x, const V& y) { return\
-    \ x == y; }, rng, name);\n    };\n    test_rearrange(monoid::Sum<long long>(),\
-    \ std::integral_constant<std::size_t, 3>(), \"Rearrange<Sum, 3>\");\n    test_rearrange(monoid::Min<long\
-    \ long>(), std::integral_constant<std::size_t, 4>(), \"Rearrange<Min, 4>\");\n\
-    \    {\n        using A = acted_monoid::Rearrange<monoid::Sum<long long>, 3>;\n\
-    \        // swap(0, 1) \u306E\u5F8C\u306B swap(1, 2) \u3092\u9069\u7528\u3059\u308B\
-    \u3068\u3001\u6210\u5206 0 \u306B\u306F\u5143\u306E\u6210\u5206 1\u3001\u6210\u5206\
+    \ P& y) { return x == y; }, rng, \"ClampAddMinMax\");\n        // act \u306B {}\
+    \ \u3092\u542B\u3080\u6CE2\u62EC\u5F27\u3067\u4F5C\u7528\u7D20\u3092\u6E21\u305B\
+    \u308B\n        ActFoldArray<acted_monoid::ClampAddMin<long long>> seg(std::vector<long\
+    \ long>{3, 1, 4, 1, 5});\n        seg.act(0, 5, {{}, {}, 2});  // \u52A0\u7B97\
+    \n        seg.act(0, 5, {4, {}});      // chmax\n        seg.act(1, 3, {{}, 5});\
+    \      // chmin\n        check(seg.fold(0, 5) == 4 && seg.fold(2, 3) == 5 && seg.get(4)\
+    \ == 7, \"ClampAddMin {} \u306E\u4F5C\u7528\u7D20\");\n    }\n\n    // AddMaxWith:\
+    \ \u533A\u9593\u52A0\u7B97\u30FB\u533A\u9593\u6700\u5927\u5024\u3068\u305D\u306E\
+    \u4F4D\u7F6E (\u540C\u3058\u5024\u306A\u3089\u5DE6\u5074)\n    {\n        using\
+    \ P = std::pair<long long, int>;\n        // \u4F4D\u7F6E\u306F\u5024\u3068\u4E00\
+    \u7DD2\u306B\u4FDD\u6301\u3059\u308B\u306E\u3067\u3001\u611A\u76F4\u306A\u8868\
+    \u73FE\u3082 {\u5024, \u4F4D\u7F6E} \u306B\u3059\u308B\n        test_lazy<acted_monoid::AddMaxWith<long\
+    \ long>, P>(\n            [&] { return P(small(), -1); }, small,\n           \
+    \ [](P x, int i) { return P(x.first, i); },\n            [](const std::vector<P>&\
+    \ a, int l, int r) {\n                P best(std::numeric_limits<long long>::lowest(),\
+    \ -1);  // \u7A7A\u533A\u9593\u3067\u306F\u4F4D\u7F6E -1\n                for\
+    \ (int i = l; i < r; i++)\n                    if (a[i].first > best.first) best\
+    \ = P(a[i].first, i);\n                return best;\n            },\n        \
+    \    [](long long f, P x) { return P(x.first + f, x.second); },\n            [](P\
+    \ x, P y) { return x.first == y.first && x.second == y.second; },\n          \
+    \  rng, \"AddMaxWith\");\n    }\n    // AddMinWith: \u7A7A\u533A\u9593\u306F {\u578B\
+    \u306E\u6700\u5927\u5024, -1}\u3002\u5024\u304C\u578B\u306E\u6700\u5927\u5024\u306E\
+    \u8981\u7D20\u304C\u3042\u3063\u3066\u3082\u4F4D\u7F6E\u304C\u6B63\u3057\u304F\
+    \u3001\u5358\u4F4D\u5143\u306B\u306F\u52A0\u7B97\u3057\u306A\u3044\n    {\n  \
+    \      using A = acted_monoid::AddMinWith<long long, int>;\n        using P =\
+    \ std::pair<long long, int>;\n        constexpr long long INF = std::numeric_limits<long\
+    \ long>::max();\n        ActFoldArray<A> seg(std::vector<P>{{INF, 0}, {INF, 1},\
+    \ {5, 2}});\n        check(seg.fold(0, 0) == P(INF, -1) && seg.fold(3, 3) == P(INF,\
+    \ -1), \"AddMinWith \u7A7A\u533A\u9593\");\n        check(seg.fold(0, 2) == P(INF,\
+    \ 0) && seg.fold(1, 2) == P(INF, 1) && seg.fold() == P(5, 2), \"AddMinWith \u6700\
+    \u5927\u5024\u306E\u8981\u7D20\");\n        seg.act(2, 3, -3);\n        seg.act(0,\
+    \ 0, 100);\n        check(seg.fold(1, 3) == P(2, 2) && seg.fold(2, 2) == P(INF,\
+    \ -1), \"AddMinWith \u52A0\u7B97\");\n    }\n\n    // AddPowerSum: \u533A\u9593\
+    \u52A0\u7B97\u30FB\u533A\u9593\u306E 0 \u4E57\u548C\u304B\u3089 K \u4E57\u548C\
+    \n    {\n        constexpr int K = 3;\n        using A = acted_monoid::AddPowerSum<mint,\
+    \ K>;\n        test_lazy<A, mint>(\n            [&] { return mint(rng() % 100);\
+    \ }, [&] { return mint(rng() % 100); },\n            [](mint x, int) { return\
+    \ A::S(x); },\n            [](const std::vector<mint>& a, int l, int r) {\n  \
+    \              // \u671F\u5F85\u5024\u306E i \u4E57\u548C\u3092\u611A\u76F4\u306B\
+    \u8A08\u7B97\u3057\u3066 S \u306B\u8A70\u3081\u308B\n                A::S s;\n\
+    \                for (int i = l; i < r; i++) {\n                    mint p = 1;\n\
+    \                    for (int j = 0; j <= K; j++) {\n                        s.val[j]\
+    \ += p;\n                        p *= a[i];\n                    }\n         \
+    \       }\n                return s;\n            },\n            [](mint f, mint\
+    \ x) { return x + f; },\n            [](const A::S& x, const A::S& y) {\n    \
+    \            for (int i = 0; i <= K; i++)\n                    if (x[i] != y[i])\
+    \ return false;\n                return true;\n            },\n            rng,\
+    \ \"AddPowerSum\");\n        // S(x) \u3068 operator[] \u3067 i \u4E57\u548C\u3092\
+    \u53D6\u308A\u51FA\u305B\u308B\n        A::S s = A::op(A::S(mint(2)), A::S(mint(3)));\n\
+    \        check(s[0] == 2 && s[1] == 5 && s[2] == 13 && s[3] == 35, \"AddPowerSum::S\"\
+    );\n        check(A::e()[0] == 0, \"AddPowerSum::e\");\n        check(A::id()\
+    \ == 0 && A::composition(2, 3) == 5, \"AddPowerSum::composition\");\n    }\n\n\
+    \    // Rearrange: \u6210\u5206\u306E\u4E26\u3079\u66FF\u3048 (\u5168\u5358\u5C04\
+    \u3068\u306F\u9650\u3089\u306A\u3044\u5199\u50CF)\u30FB\u6210\u5206\u3054\u3068\
+    \u306E\u7A4D\n    auto test_rearrange = [&](auto m, auto n, const char* name)\
+    \ {\n        using M = decltype(m);\n        constexpr std::size_t N = decltype(n)::value;\n\
+    \        using A = acted_monoid::Rearrange<M, N>;\n        using V = typename\
+    \ A::S;\n        using F = typename A::F;\n        test_lazy<A, V>(\n        \
+    \    [&] {\n                V x;\n                for (auto& y : x) y = small();\n\
+    \                return x;\n            },\n            [&] {\n              \
+    \  F f;\n                for (auto& y : f) y = rng() % N;\n                return\
+    \ f;\n            },\n            [](V x, int) { return x; },\n            [](const\
+    \ std::vector<V>& a, int l, int r) {\n                V s;\n                for\
+    \ (std::size_t j = 0; j < N; j++) {\n                    s[j] = M::e();\n    \
+    \                for (int i = l; i < r; i++) s[j] = M::op(s[j], a[i][j]);\n  \
+    \              }\n                return s;\n            },\n            [](F\
+    \ f, V x) {\n                V y;\n                for (std::size_t j = 0; j <\
+    \ N; j++) y[j] = x[f[j]];\n                return y;\n            },\n       \
+    \     [](const V& x, const V& y) { return x == y; }, rng, name);\n    };\n   \
+    \ test_rearrange(monoid::Sum<long long>(), std::integral_constant<std::size_t,\
+    \ 3>(), \"Rearrange<Sum, 3>\");\n    test_rearrange(monoid::Min<long long>(),\
+    \ std::integral_constant<std::size_t, 4>(), \"Rearrange<Min, 4>\");\n    {\n \
+    \       using A = acted_monoid::Rearrange<monoid::Sum<long long>, 3>;\n      \
+    \  // swap(0, 1) \u306E\u5F8C\u306B swap(1, 2) \u3092\u9069\u7528\u3059\u308B\u3068\
+    \u3001\u6210\u5206 0 \u306B\u306F\u5143\u306E\u6210\u5206 1\u3001\u6210\u5206\
     \ 1 \u306B\u306F\u5143\u306E\u6210\u5206 2 \u304C\u6765\u308B\n        A::F f\
     \ = A::composition(A::swap(1, 2), A::swap(0, 1));\n        check(A::mapping(f,\
     \ A::S{10, 20, 30}) == A::S{20, 30, 10}, \"Rearrange::composition\");\n      \
@@ -1470,56 +1469,55 @@ data:
     \u3059\u308B\n        check(A::mapping({1, 1, 2}, A::S{10, 20, 30}) == A::S{20,\
     \ 20, 30}, \"Rearrange \u4E0A\u66F8\u304D\");\n        check(A::mapping(A::id(),\
     \ A::S{10, 20, 30}) == A::S{10, 20, 30}, \"Rearrange::id\");\n    }\n\n    //\
-    \ LazyFoldableArray \u306E\u51FA\u529B\n    {\n        LazyFoldableArray<acted_monoid::AddMax<long\
-    \ long>> seg(std::vector<long long>{3, 1, 4});\n        seg.apply(0, 2, 10);\n\
-    \        std::ostringstream os;\n        os << seg;\n        check(os.str() ==\
-    \ \"13 11 4\", \"LazyFoldableArray <<\");\n    }\n\n    if (ok) std::cout << \"\
-    Hello World\" << std::endl;\n}\n"
+    \ ActFoldArray \u306E\u51FA\u529B\n    {\n        ActFoldArray<acted_monoid::AddMax<long\
+    \ long>> seg(std::vector<long long>{3, 1, 4});\n        seg.act(0, 2, 10);\n \
+    \       std::ostringstream os;\n        os << seg;\n        check(os.str() ==\
+    \ \"13 11 4\", \"ActFoldArray <<\");\n    }\n\n    if (ok) std::cout << \"Hello\
+    \ World\" << std::endl;\n}\n"
   code: "#define PROBLEM \"https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A\"\
     \n\n// acted-monoid.hpp \u306E\u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\
-    \u30C9\u3092 LazyFoldableArray \u306B\u4E57\u305B\u3066\u3001\u611A\u76F4\u306A\
-    \u5B9F\u88C5\u3068\u30E9\u30F3\u30C0\u30E0\u306B\u6BD4\u8F03\u3059\u308B\n// LazyFoldableArray\
-    \ \u306E get / set / seg[k] / 1 \u70B9\u306E apply / size / os << seg \u3082\u78BA\
+    \u30C9\u3092 ActFoldArray \u306B\u4E57\u305B\u3066\u3001\u611A\u76F4\u306A\u5B9F\
+    \u88C5\u3068\u30E9\u30F3\u30C0\u30E0\u306B\u6BD4\u8F03\u3059\u308B\n// ActFoldArray\
+    \ \u306E get / set / seg[k] / 1 \u70B9\u306E act / size / os << seg \u3082\u78BA\
     \u304B\u3081\u308B\n// \u554F\u984C\u306E\u5165\u529B\u306F\u4F7F\u308F\u305A\u3001\
     \u3059\u3079\u3066\u4E00\u81F4\u3057\u305F\u3089 Hello World \u3092\u51FA\u529B\
     \u3059\u308B\n\n#include \"../../../src/algebra/acted-monoid.hpp\"\n\n#include\
     \ <algorithm>\n#include <iostream>\n#include <limits>\n#include <optional>\n#include\
-    \ <random>\n#include <sstream>\n#include <vector>\n\n#include \"../../../src/data_structures/imos.hpp\"\
-    \n#include \"../../../src/data_structures/lazy-foldable-array.hpp\"\n#include\
-    \ \"../../../src/math/modint.hpp\"\n\nusing mint = static_modint<998244353>;\n\
-    \nbool ok = true;\nvoid check(bool cond, const char* what) {\n    if (!cond &&\
-    \ ok) std::cerr << \"failed: \" << what << std::endl;\n    if (!cond) ok = false;\n\
-    }\n\n// value: \u5404\u8981\u7D20\u306E\u5024 (\u611A\u76F4\u306A\u8868\u73FE\
-    \ V) \u304B\u3089 S \u3092\u4F5C\u308B\n// fold: V \u306E\u533A\u9593 [l, r) \u304B\
-    \u3089\u671F\u5F85\u3055\u308C\u308B S \u3092\u8A08\u7B97\u3059\u308B\n// act:\
-    \ V \u306B\u4F5C\u7528\u7D20 F \u3092\u9069\u7528\u3059\u308B\n// eq: S \u3069\
-    \u3046\u3057\u306E\u6BD4\u8F03\ntemplate <typename A, typename V, typename GenV,\
-    \ typename GenF, typename ToS, typename Fold, typename Act, typename Eq>\nvoid\
-    \ test_lazy(GenV gen_v, GenF gen_f, ToS to_s, Fold fold, Act act, Eq eq, std::mt19937_64&\
-    \ rng, const char* name) {\n    using S = typename A::S;\n    for (int rep = 0;\
-    \ rep < 200 && ok; rep++) {\n        int n = rng() % 20 + 1;\n        std::vector<V>\
-    \ a(n);\n        for (auto& x : a) x = gen_v();\n        std::vector<S> init(n);\n\
-    \        for (int i = 0; i < n; i++) init[i] = to_s(a[i], i);\n        LazyFoldableArray<A>\
-    \ seg(init);\n        check(seg.size() == n, name);\n        for (int q = 0; q\
-    \ < 60 && ok; q++) {\n            int t = rng() % 6;\n            int l = rng()\
-    \ % (n + 1), r = rng() % (n + 1);\n            if (l > r) std::swap(l, r);\n \
-    \           int k = rng() % n;\n            if (t == 0) {\n                auto\
-    \ f = gen_f();\n                seg.apply(l, r, f);\n                for (int\
-    \ i = l; i < r; i++) a[i] = act(f, a[i]);\n            } else if (t == 1) {\n\
-    \                auto f = gen_f();\n                seg.apply(k, f);\n       \
-    \         a[k] = act(f, a[k]);\n            } else if (t == 2) {\n           \
-    \     V x = gen_v();\n                if (rng() % 2)\n                    seg.set(k,\
-    \ to_s(x, k));\n                else\n                    seg[k] = to_s(x, k);\n\
-    \                a[k] = x;\n            } else if (t == 3) {\n               \
-    \ check(eq(seg.get(k), fold(a, k, k + 1)), name);\n                S s = seg[k];\n\
-    \                check(eq(s, fold(a, k, k + 1)), name);\n            } else {\n\
-    \                check(eq(seg.prod(l, r), fold(a, l, r)), name);\n           \
-    \ }\n        }\n        check(eq(seg.all_prod(), fold(a, 0, n)), name);\n    }\n\
-    }\n\nint main() {\n    std::mt19937_64 rng(314);\n    auto small = [&] { return\
-    \ static_cast<long long>(rng() % 21) - 10; };\n\n    // MulSum: \u533A\u9593\u4E57\
-    \u7B97\u30FB\u533A\u9593\u548C\n    test_lazy<acted_monoid::MulSum<mint>, mint>(\n\
-    \        [&] { return mint(rng() % 1000); }, [&] { return mint(rng() % 999 + 1);\
-    \ },\n        [](mint x, int) { return x; },\n        [](const std::vector<mint>&\
+    \ <random>\n#include <sstream>\n#include <vector>\n\n#include \"../../../src/data_structures/act-fold-array.hpp\"\
+    \n#include \"../../../src/data_structures/imos.hpp\"\n#include \"../../../src/math/modint.hpp\"\
+    \n\nusing mint = static_modint<998244353>;\n\nbool ok = true;\nvoid check(bool\
+    \ cond, const char* what) {\n    if (!cond && ok) std::cerr << \"failed: \" <<\
+    \ what << std::endl;\n    if (!cond) ok = false;\n}\n\n// value: \u5404\u8981\u7D20\
+    \u306E\u5024 (\u611A\u76F4\u306A\u8868\u73FE V) \u304B\u3089 S \u3092\u4F5C\u308B\
+    \n// fold: V \u306E\u533A\u9593 [l, r) \u304B\u3089\u671F\u5F85\u3055\u308C\u308B\
+    \ S \u3092\u8A08\u7B97\u3059\u308B\n// act: V \u306B\u4F5C\u7528\u7D20 F \u3092\
+    \u9069\u7528\u3059\u308B\n// eq: S \u3069\u3046\u3057\u306E\u6BD4\u8F03\ntemplate\
+    \ <typename A, typename V, typename GenV, typename GenF, typename ToS, typename\
+    \ Fold, typename Act, typename Eq>\nvoid test_lazy(GenV gen_v, GenF gen_f, ToS\
+    \ to_s, Fold fold, Act act, Eq eq, std::mt19937_64& rng, const char* name) {\n\
+    \    using S = typename A::S;\n    for (int rep = 0; rep < 200 && ok; rep++) {\n\
+    \        int n = rng() % 20 + 1;\n        std::vector<V> a(n);\n        for (auto&\
+    \ x : a) x = gen_v();\n        std::vector<S> init(n);\n        for (int i = 0;\
+    \ i < n; i++) init[i] = to_s(a[i], i);\n        ActFoldArray<A> seg(init);\n \
+    \       check(seg.size() == n, name);\n        for (int q = 0; q < 60 && ok; q++)\
+    \ {\n            int t = rng() % 6;\n            int l = rng() % (n + 1), r =\
+    \ rng() % (n + 1);\n            if (l > r) std::swap(l, r);\n            int k\
+    \ = rng() % n;\n            if (t == 0) {\n                auto f = gen_f();\n\
+    \                seg.act(l, r, f);\n                for (int i = l; i < r; i++)\
+    \ a[i] = act(f, a[i]);\n            } else if (t == 1) {\n                auto\
+    \ f = gen_f();\n                seg.act(k, f);\n                a[k] = act(f,\
+    \ a[k]);\n            } else if (t == 2) {\n                V x = gen_v();\n \
+    \               if (rng() % 2)\n                    seg.set(k, to_s(x, k));\n\
+    \                else\n                    seg[k] = to_s(x, k);\n            \
+    \    a[k] = x;\n            } else if (t == 3) {\n                check(eq(seg.get(k),\
+    \ fold(a, k, k + 1)), name);\n                S s = seg[k];\n                check(eq(s,\
+    \ fold(a, k, k + 1)), name);\n            } else {\n                check(eq(seg.fold(l,\
+    \ r), fold(a, l, r)), name);\n            }\n        }\n        check(eq(seg.fold(),\
+    \ fold(a, 0, n)), name);\n    }\n}\n\nint main() {\n    std::mt19937_64 rng(314);\n\
+    \    auto small = [&] { return static_cast<long long>(rng() % 21) - 10; };\n\n\
+    \    // MulSum: \u533A\u9593\u4E57\u7B97\u30FB\u533A\u9593\u548C\n    test_lazy<acted_monoid::MulSum<mint>,\
+    \ mint>(\n        [&] { return mint(rng() % 1000); }, [&] { return mint(rng()\
+    \ % 999 + 1); },\n        [](mint x, int) { return x; },\n        [](const std::vector<mint>&\
     \ a, int l, int r) { mint s = 0; for (int i = l; i < r; i++) s += a[i]; return\
     \ s; },\n        [](mint f, mint x) { return f * x; },\n        [](mint x, mint\
     \ y) { return x == y; }, rng, \"MulSum\");\n\n    // MulSum \u306E inv: Imos (\u4F5C\
@@ -1529,9 +1527,9 @@ data:
     \ a(n);\n        for (auto& x : a) x = rng() % 1000;\n        Imos<acted_monoid::MulSum<mint>>\
     \ imos(a);\n        for (int q = 0; q < 30; q++) {\n            int l = rng()\
     \ % (n + 1), r = rng() % (n + 1);\n            if (l > r) std::swap(l, r);\n \
-    \           mint f = rng() % 999 + 1;\n            imos.apply(l, r, f);\n    \
-    \        for (int i = l; i < r; i++) a[i] *= f;\n        }\n        for (int i\
-    \ = 0; i < n; i++) check(imos.get(i) == a[i], \"MulSum::inv (Imos)\");\n    }\n\
+    \           mint f = rng() % 999 + 1;\n            imos.act(l, r, f);\n      \
+    \      for (int i = l; i < r; i++) a[i] *= f;\n        }\n        for (int i =\
+    \ 0; i < n; i++) check(imos.get(i) == a[i], \"MulSum::inv (Imos)\");\n    }\n\
     \    check(acted_monoid::MulSum<mint>::inv(mint(3)) * mint(3) == mint(1), \"MulSum::inv\"\
     );\n\n    // AddMax: \u533A\u9593\u52A0\u7B97\u30FB\u533A\u9593\u6700\u5927\u5024\
     \n    auto max_fold = [](const std::vector<long long>& a, int l, int r) {\n  \
@@ -1585,81 +1583,81 @@ data:
     \      small, gen_clamp_add, [](long long x, int) { return P{x, x}; },\n     \
     \       [&](const std::vector<long long>& a, int l, int r) { return P{min_fold(a,\
     \ l, r), max_fold(a, l, r)}; },\n            clamp_add_act, [](const P& x, const\
-    \ P& y) { return x == y; }, rng, \"ClampAddMinMax\");\n        // apply \u306B\
-    \ {} \u3092\u542B\u3080\u6CE2\u62EC\u5F27\u3067\u4F5C\u7528\u7D20\u3092\u6E21\u305B\
-    \u308B\n        LazyFoldableArray<acted_monoid::ClampAddMin<long long>> seg(std::vector<long\
-    \ long>{3, 1, 4, 1, 5});\n        seg.apply(0, 5, {{}, {}, 2});  // \u52A0\u7B97\
-    \n        seg.apply(0, 5, {4, {}});      // chmax\n        seg.apply(1, 3, {{},\
-    \ 5});      // chmin\n        check(seg.prod(0, 5) == 4 && seg.prod(2, 3) == 5\
-    \ && seg.get(4) == 7, \"ClampAddMin {} \u306E\u4F5C\u7528\u7D20\");\n    }\n\n\
-    \    // AddMaxWith: \u533A\u9593\u52A0\u7B97\u30FB\u533A\u9593\u6700\u5927\u5024\
-    \u3068\u305D\u306E\u4F4D\u7F6E (\u540C\u3058\u5024\u306A\u3089\u5DE6\u5074)\n\
-    \    {\n        using P = std::pair<long long, int>;\n        // \u4F4D\u7F6E\u306F\
-    \u5024\u3068\u4E00\u7DD2\u306B\u4FDD\u6301\u3059\u308B\u306E\u3067\u3001\u611A\
-    \u76F4\u306A\u8868\u73FE\u3082 {\u5024, \u4F4D\u7F6E} \u306B\u3059\u308B\n   \
-    \     test_lazy<acted_monoid::AddMaxWith<long long>, P>(\n            [&] { return\
-    \ P(small(), -1); }, small,\n            [](P x, int i) { return P(x.first, i);\
-    \ },\n            [](const std::vector<P>& a, int l, int r) {\n              \
-    \  P best(std::numeric_limits<long long>::lowest(), -1);  // \u7A7A\u533A\u9593\
-    \u3067\u306F\u4F4D\u7F6E -1\n                for (int i = l; i < r; i++)\n   \
-    \                 if (a[i].first > best.first) best = P(a[i].first, i);\n    \
-    \            return best;\n            },\n            [](long long f, P x) {\
-    \ return P(x.first + f, x.second); },\n            [](P x, P y) { return x.first\
-    \ == y.first && x.second == y.second; },\n            rng, \"AddMaxWith\");\n\
-    \    }\n    // AddMinWith: \u7A7A\u533A\u9593\u306F {\u578B\u306E\u6700\u5927\u5024\
-    , -1}\u3002\u5024\u304C\u578B\u306E\u6700\u5927\u5024\u306E\u8981\u7D20\u304C\u3042\
-    \u3063\u3066\u3082\u4F4D\u7F6E\u304C\u6B63\u3057\u304F\u3001\u5358\u4F4D\u5143\
-    \u306B\u306F\u52A0\u7B97\u3057\u306A\u3044\n    {\n        using A = acted_monoid::AddMinWith<long\
-    \ long, int>;\n        using P = std::pair<long long, int>;\n        constexpr\
-    \ long long INF = std::numeric_limits<long long>::max();\n        LazyFoldableArray<A>\
-    \ seg(std::vector<P>{{INF, 0}, {INF, 1}, {5, 2}});\n        check(seg.prod(0,\
-    \ 0) == P(INF, -1) && seg.prod(3, 3) == P(INF, -1), \"AddMinWith \u7A7A\u533A\u9593\
-    \");\n        check(seg.prod(0, 2) == P(INF, 0) && seg.prod(1, 2) == P(INF, 1)\
-    \ && seg.all_prod() == P(5, 2), \"AddMinWith \u6700\u5927\u5024\u306E\u8981\u7D20\
-    \");\n        seg.apply(2, 3, -3);\n        seg.apply(0, 0, 100);\n        check(seg.prod(1,\
-    \ 3) == P(2, 2) && seg.prod(2, 2) == P(INF, -1), \"AddMinWith \u52A0\u7B97\");\n\
-    \    }\n\n    // AddPowerSum: \u533A\u9593\u52A0\u7B97\u30FB\u533A\u9593\u306E\
-    \ 0 \u4E57\u548C\u304B\u3089 K \u4E57\u548C\n    {\n        constexpr int K =\
-    \ 3;\n        using A = acted_monoid::AddPowerSum<mint, K>;\n        test_lazy<A,\
-    \ mint>(\n            [&] { return mint(rng() % 100); }, [&] { return mint(rng()\
-    \ % 100); },\n            [](mint x, int) { return A::S(x); },\n            [](const\
-    \ std::vector<mint>& a, int l, int r) {\n                // \u671F\u5F85\u5024\
-    \u306E i \u4E57\u548C\u3092\u611A\u76F4\u306B\u8A08\u7B97\u3057\u3066 S \u306B\
-    \u8A70\u3081\u308B\n                A::S s;\n                for (int i = l; i\
-    \ < r; i++) {\n                    mint p = 1;\n                    for (int j\
-    \ = 0; j <= K; j++) {\n                        s.val[j] += p;\n              \
-    \          p *= a[i];\n                    }\n                }\n            \
-    \    return s;\n            },\n            [](mint f, mint x) { return x + f;\
-    \ },\n            [](const A::S& x, const A::S& y) {\n                for (int\
-    \ i = 0; i <= K; i++)\n                    if (x[i] != y[i]) return false;\n \
-    \               return true;\n            },\n            rng, \"AddPowerSum\"\
-    );\n        // S(x) \u3068 operator[] \u3067 i \u4E57\u548C\u3092\u53D6\u308A\u51FA\
-    \u305B\u308B\n        A::S s = A::op(A::S(mint(2)), A::S(mint(3)));\n        check(s[0]\
-    \ == 2 && s[1] == 5 && s[2] == 13 && s[3] == 35, \"AddPowerSum::S\");\n      \
-    \  check(A::e()[0] == 0, \"AddPowerSum::e\");\n        check(A::id() == 0 && A::composition(2,\
-    \ 3) == 5, \"AddPowerSum::composition\");\n    }\n\n    // Rearrange: \u6210\u5206\
-    \u306E\u4E26\u3079\u66FF\u3048 (\u5168\u5358\u5C04\u3068\u306F\u9650\u3089\u306A\
-    \u3044\u5199\u50CF)\u30FB\u6210\u5206\u3054\u3068\u306E\u7A4D\n    auto test_rearrange\
-    \ = [&](auto m, auto n, const char* name) {\n        using M = decltype(m);\n\
-    \        constexpr std::size_t N = decltype(n)::value;\n        using A = acted_monoid::Rearrange<M,\
-    \ N>;\n        using V = typename A::S;\n        using F = typename A::F;\n  \
-    \      test_lazy<A, V>(\n            [&] {\n                V x;\n           \
-    \     for (auto& y : x) y = small();\n                return x;\n            },\n\
-    \            [&] {\n                F f;\n                for (auto& y : f) y\
-    \ = rng() % N;\n                return f;\n            },\n            [](V x,\
-    \ int) { return x; },\n            [](const std::vector<V>& a, int l, int r) {\n\
-    \                V s;\n                for (std::size_t j = 0; j < N; j++) {\n\
-    \                    s[j] = M::e();\n                    for (int i = l; i < r;\
-    \ i++) s[j] = M::op(s[j], a[i][j]);\n                }\n                return\
-    \ s;\n            },\n            [](F f, V x) {\n                V y;\n     \
-    \           for (std::size_t j = 0; j < N; j++) y[j] = x[f[j]];\n            \
-    \    return y;\n            },\n            [](const V& x, const V& y) { return\
-    \ x == y; }, rng, name);\n    };\n    test_rearrange(monoid::Sum<long long>(),\
-    \ std::integral_constant<std::size_t, 3>(), \"Rearrange<Sum, 3>\");\n    test_rearrange(monoid::Min<long\
-    \ long>(), std::integral_constant<std::size_t, 4>(), \"Rearrange<Min, 4>\");\n\
-    \    {\n        using A = acted_monoid::Rearrange<monoid::Sum<long long>, 3>;\n\
-    \        // swap(0, 1) \u306E\u5F8C\u306B swap(1, 2) \u3092\u9069\u7528\u3059\u308B\
-    \u3068\u3001\u6210\u5206 0 \u306B\u306F\u5143\u306E\u6210\u5206 1\u3001\u6210\u5206\
+    \ P& y) { return x == y; }, rng, \"ClampAddMinMax\");\n        // act \u306B {}\
+    \ \u3092\u542B\u3080\u6CE2\u62EC\u5F27\u3067\u4F5C\u7528\u7D20\u3092\u6E21\u305B\
+    \u308B\n        ActFoldArray<acted_monoid::ClampAddMin<long long>> seg(std::vector<long\
+    \ long>{3, 1, 4, 1, 5});\n        seg.act(0, 5, {{}, {}, 2});  // \u52A0\u7B97\
+    \n        seg.act(0, 5, {4, {}});      // chmax\n        seg.act(1, 3, {{}, 5});\
+    \      // chmin\n        check(seg.fold(0, 5) == 4 && seg.fold(2, 3) == 5 && seg.get(4)\
+    \ == 7, \"ClampAddMin {} \u306E\u4F5C\u7528\u7D20\");\n    }\n\n    // AddMaxWith:\
+    \ \u533A\u9593\u52A0\u7B97\u30FB\u533A\u9593\u6700\u5927\u5024\u3068\u305D\u306E\
+    \u4F4D\u7F6E (\u540C\u3058\u5024\u306A\u3089\u5DE6\u5074)\n    {\n        using\
+    \ P = std::pair<long long, int>;\n        // \u4F4D\u7F6E\u306F\u5024\u3068\u4E00\
+    \u7DD2\u306B\u4FDD\u6301\u3059\u308B\u306E\u3067\u3001\u611A\u76F4\u306A\u8868\
+    \u73FE\u3082 {\u5024, \u4F4D\u7F6E} \u306B\u3059\u308B\n        test_lazy<acted_monoid::AddMaxWith<long\
+    \ long>, P>(\n            [&] { return P(small(), -1); }, small,\n           \
+    \ [](P x, int i) { return P(x.first, i); },\n            [](const std::vector<P>&\
+    \ a, int l, int r) {\n                P best(std::numeric_limits<long long>::lowest(),\
+    \ -1);  // \u7A7A\u533A\u9593\u3067\u306F\u4F4D\u7F6E -1\n                for\
+    \ (int i = l; i < r; i++)\n                    if (a[i].first > best.first) best\
+    \ = P(a[i].first, i);\n                return best;\n            },\n        \
+    \    [](long long f, P x) { return P(x.first + f, x.second); },\n            [](P\
+    \ x, P y) { return x.first == y.first && x.second == y.second; },\n          \
+    \  rng, \"AddMaxWith\");\n    }\n    // AddMinWith: \u7A7A\u533A\u9593\u306F {\u578B\
+    \u306E\u6700\u5927\u5024, -1}\u3002\u5024\u304C\u578B\u306E\u6700\u5927\u5024\u306E\
+    \u8981\u7D20\u304C\u3042\u3063\u3066\u3082\u4F4D\u7F6E\u304C\u6B63\u3057\u304F\
+    \u3001\u5358\u4F4D\u5143\u306B\u306F\u52A0\u7B97\u3057\u306A\u3044\n    {\n  \
+    \      using A = acted_monoid::AddMinWith<long long, int>;\n        using P =\
+    \ std::pair<long long, int>;\n        constexpr long long INF = std::numeric_limits<long\
+    \ long>::max();\n        ActFoldArray<A> seg(std::vector<P>{{INF, 0}, {INF, 1},\
+    \ {5, 2}});\n        check(seg.fold(0, 0) == P(INF, -1) && seg.fold(3, 3) == P(INF,\
+    \ -1), \"AddMinWith \u7A7A\u533A\u9593\");\n        check(seg.fold(0, 2) == P(INF,\
+    \ 0) && seg.fold(1, 2) == P(INF, 1) && seg.fold() == P(5, 2), \"AddMinWith \u6700\
+    \u5927\u5024\u306E\u8981\u7D20\");\n        seg.act(2, 3, -3);\n        seg.act(0,\
+    \ 0, 100);\n        check(seg.fold(1, 3) == P(2, 2) && seg.fold(2, 2) == P(INF,\
+    \ -1), \"AddMinWith \u52A0\u7B97\");\n    }\n\n    // AddPowerSum: \u533A\u9593\
+    \u52A0\u7B97\u30FB\u533A\u9593\u306E 0 \u4E57\u548C\u304B\u3089 K \u4E57\u548C\
+    \n    {\n        constexpr int K = 3;\n        using A = acted_monoid::AddPowerSum<mint,\
+    \ K>;\n        test_lazy<A, mint>(\n            [&] { return mint(rng() % 100);\
+    \ }, [&] { return mint(rng() % 100); },\n            [](mint x, int) { return\
+    \ A::S(x); },\n            [](const std::vector<mint>& a, int l, int r) {\n  \
+    \              // \u671F\u5F85\u5024\u306E i \u4E57\u548C\u3092\u611A\u76F4\u306B\
+    \u8A08\u7B97\u3057\u3066 S \u306B\u8A70\u3081\u308B\n                A::S s;\n\
+    \                for (int i = l; i < r; i++) {\n                    mint p = 1;\n\
+    \                    for (int j = 0; j <= K; j++) {\n                        s.val[j]\
+    \ += p;\n                        p *= a[i];\n                    }\n         \
+    \       }\n                return s;\n            },\n            [](mint f, mint\
+    \ x) { return x + f; },\n            [](const A::S& x, const A::S& y) {\n    \
+    \            for (int i = 0; i <= K; i++)\n                    if (x[i] != y[i])\
+    \ return false;\n                return true;\n            },\n            rng,\
+    \ \"AddPowerSum\");\n        // S(x) \u3068 operator[] \u3067 i \u4E57\u548C\u3092\
+    \u53D6\u308A\u51FA\u305B\u308B\n        A::S s = A::op(A::S(mint(2)), A::S(mint(3)));\n\
+    \        check(s[0] == 2 && s[1] == 5 && s[2] == 13 && s[3] == 35, \"AddPowerSum::S\"\
+    );\n        check(A::e()[0] == 0, \"AddPowerSum::e\");\n        check(A::id()\
+    \ == 0 && A::composition(2, 3) == 5, \"AddPowerSum::composition\");\n    }\n\n\
+    \    // Rearrange: \u6210\u5206\u306E\u4E26\u3079\u66FF\u3048 (\u5168\u5358\u5C04\
+    \u3068\u306F\u9650\u3089\u306A\u3044\u5199\u50CF)\u30FB\u6210\u5206\u3054\u3068\
+    \u306E\u7A4D\n    auto test_rearrange = [&](auto m, auto n, const char* name)\
+    \ {\n        using M = decltype(m);\n        constexpr std::size_t N = decltype(n)::value;\n\
+    \        using A = acted_monoid::Rearrange<M, N>;\n        using V = typename\
+    \ A::S;\n        using F = typename A::F;\n        test_lazy<A, V>(\n        \
+    \    [&] {\n                V x;\n                for (auto& y : x) y = small();\n\
+    \                return x;\n            },\n            [&] {\n              \
+    \  F f;\n                for (auto& y : f) y = rng() % N;\n                return\
+    \ f;\n            },\n            [](V x, int) { return x; },\n            [](const\
+    \ std::vector<V>& a, int l, int r) {\n                V s;\n                for\
+    \ (std::size_t j = 0; j < N; j++) {\n                    s[j] = M::e();\n    \
+    \                for (int i = l; i < r; i++) s[j] = M::op(s[j], a[i][j]);\n  \
+    \              }\n                return s;\n            },\n            [](F\
+    \ f, V x) {\n                V y;\n                for (std::size_t j = 0; j <\
+    \ N; j++) y[j] = x[f[j]];\n                return y;\n            },\n       \
+    \     [](const V& x, const V& y) { return x == y; }, rng, name);\n    };\n   \
+    \ test_rearrange(monoid::Sum<long long>(), std::integral_constant<std::size_t,\
+    \ 3>(), \"Rearrange<Sum, 3>\");\n    test_rearrange(monoid::Min<long long>(),\
+    \ std::integral_constant<std::size_t, 4>(), \"Rearrange<Min, 4>\");\n    {\n \
+    \       using A = acted_monoid::Rearrange<monoid::Sum<long long>, 3>;\n      \
+    \  // swap(0, 1) \u306E\u5F8C\u306B swap(1, 2) \u3092\u9069\u7528\u3059\u308B\u3068\
+    \u3001\u6210\u5206 0 \u306B\u306F\u5143\u306E\u6210\u5206 1\u3001\u6210\u5206\
     \ 1 \u306B\u306F\u5143\u306E\u6210\u5206 2 \u304C\u6765\u308B\n        A::F f\
     \ = A::composition(A::swap(1, 2), A::swap(0, 1));\n        check(A::mapping(f,\
     \ A::S{10, 20, 30}) == A::S{20, 30, 10}, \"Rearrange::composition\");\n      \
@@ -1667,22 +1665,22 @@ data:
     \u3059\u308B\n        check(A::mapping({1, 1, 2}, A::S{10, 20, 30}) == A::S{20,\
     \ 20, 30}, \"Rearrange \u4E0A\u66F8\u304D\");\n        check(A::mapping(A::id(),\
     \ A::S{10, 20, 30}) == A::S{10, 20, 30}, \"Rearrange::id\");\n    }\n\n    //\
-    \ LazyFoldableArray \u306E\u51FA\u529B\n    {\n        LazyFoldableArray<acted_monoid::AddMax<long\
-    \ long>> seg(std::vector<long long>{3, 1, 4});\n        seg.apply(0, 2, 10);\n\
-    \        std::ostringstream os;\n        os << seg;\n        check(os.str() ==\
-    \ \"13 11 4\", \"LazyFoldableArray <<\");\n    }\n\n    if (ok) std::cout << \"\
-    Hello World\" << std::endl;\n}\n"
+    \ ActFoldArray \u306E\u51FA\u529B\n    {\n        ActFoldArray<acted_monoid::AddMax<long\
+    \ long>> seg(std::vector<long long>{3, 1, 4});\n        seg.act(0, 2, 10);\n \
+    \       std::ostringstream os;\n        os << seg;\n        check(os.str() ==\
+    \ \"13 11 4\", \"ActFoldArray <<\");\n    }\n\n    if (ok) std::cout << \"Hello\
+    \ World\" << std::endl;\n}\n"
   dependsOn:
   - src/algebra/acted-monoid.hpp
   - src/algebra/monoid.hpp
-  - src/data_structures/imos.hpp
+  - src/data_structures/act-fold-array.hpp
   - src/utility/traits.hpp
-  - src/data_structures/lazy-foldable-array.hpp
+  - src/data_structures/imos.hpp
   - src/math/modint.hpp
   isVerificationFile: true
   path: test/unittest/algebra/acted-monoid.test.cpp
   requiredBy: []
-  timestamp: '2026-12-22 13:49:10+09:00'
+  timestamp: '2027-01-01 02:05:31+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/unittest/algebra/acted-monoid.test.cpp

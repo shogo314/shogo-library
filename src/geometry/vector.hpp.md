@@ -6,15 +6,15 @@ data:
     title: "\u578B\u7279\u6027"
   _extendedRequiredBy:
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/dual-segtree-2d.hpp
+    path: src/data_structures/act-point-set-2d.hpp
     title: "2\u6B21\u5143\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728 (\u9577\u65B9\
       \u5F62\u4F5C\u7528\u30011\u70B9\u53D6\u5F97)"
   - icon: ':heavy_check_mark:'
+    path: src/data_structures/fold-point-set-2d.hpp
+    title: "2\u6B21\u5143\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
+  - icon: ':heavy_check_mark:'
     path: src/data_structures/kd-tree.hpp
     title: kd-tree
-  - icon: ':heavy_check_mark:'
-    path: src/data_structures/segtree-2d.hpp
-    title: "2\u6B21\u5143\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
   - icon: ':heavy_check_mark:'
     path: src/geometry/axis-parallel-segments.hpp
     title: "\u8EF8\u306B\u5E73\u884C\u306A\u7DDA\u5206\u306E\u4EA4\u70B9\u306E\u500B\
@@ -174,20 +174,20 @@ data:
     path: test/aoj/volume33/3314.test.cpp
     title: test/aoj/volume33/3314.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/unittest/data_structures/act-array.test.cpp
+    title: test/unittest/data_structures/act-array.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/unittest/data_structures/act-point-set-2d.test.cpp
+    title: test/unittest/data_structures/act-point-set-2d.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/circular-sum.test.cpp
     title: test/unittest/data_structures/circular-sum.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/dual-segtree-2d.test.cpp
-    title: test/unittest/data_structures/dual-segtree-2d.test.cpp
-  - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/dual-segtree.test.cpp
-    title: test/unittest/data_structures/dual-segtree.test.cpp
+    path: test/unittest/data_structures/fold-point-set-2d.test.cpp
+    title: test/unittest/data_structures/fold-point-set-2d.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/kd-tree.test.cpp
     title: test/unittest/data_structures/kd-tree.test.cpp
-  - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/segtree-2d.test.cpp
-    title: test/unittest/data_structures/segtree-2d.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/unittest/geometry/angle.test.cpp
     title: test/unittest/geometry/angle.test.cpp
@@ -679,9 +679,9 @@ data:
   isVerificationFile: false
   path: src/geometry/vector.hpp
   requiredBy:
-  - src/data_structures/dual-segtree-2d.hpp
-  - src/data_structures/segtree-2d.hpp
+  - src/data_structures/fold-point-set-2d.hpp
   - src/data_structures/kd-tree.hpp
+  - src/data_structures/act-point-set-2d.hpp
   - src/offline/static-rectangle-add-rectangle-sum.hpp
   - src/geometry/polygon.hpp
   - src/geometry/plane.hpp
@@ -733,11 +733,11 @@ data:
   - test/aoj/cgl/cgl-3-a.test.cpp
   - test/aoj/volume12/1289.test.cpp
   - test/aoj/volume33/3314.test.cpp
-  - test/unittest/data_structures/dual-segtree.test.cpp
   - test/unittest/data_structures/kd-tree.test.cpp
   - test/unittest/data_structures/circular-sum.test.cpp
-  - test/unittest/data_structures/dual-segtree-2d.test.cpp
-  - test/unittest/data_structures/segtree-2d.test.cpp
+  - test/unittest/data_structures/fold-point-set-2d.test.cpp
+  - test/unittest/data_structures/act-point-set-2d.test.cpp
+  - test/unittest/data_structures/act-array.test.cpp
   - test/unittest/offline/static-rectangle-add-rectangle-sum.test.cpp
   - test/unittest/geometry/polygon-convex-cut.test.cpp
   - test/unittest/geometry/polygon-centroid.test.cpp

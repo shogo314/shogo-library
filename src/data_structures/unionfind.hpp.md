@@ -3,7 +3,7 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/monoid-unionfind.hpp
+    path: src/data_structures/fold-unionfind.hpp
     title: "\u53EF\u63DB\u30E2\u30CE\u30A4\u30C9\u3092\u4E57\u305B\u308BUnionFind"
   - icon: ':heavy_check_mark:'
     path: src/data_structures/persistent-unionfind.hpp
@@ -59,11 +59,11 @@ data:
     path: test/unittest/data_structures/find-cycle.test.cpp
     title: test/unittest/data_structures/find-cycle.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/unittest/data_structures/fold-unionfind.test.cpp
+    title: test/unittest/data_structures/fold-unionfind.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/graph_util.test.cpp
     title: test/unittest/data_structures/graph_util.test.cpp
-  - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/monoid-unionfind.test.cpp
-    title: test/unittest/data_structures/monoid-unionfind.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/persistent-unionfind.test.cpp
     title: test/unittest/data_structures/persistent-unionfind.test.cpp
@@ -267,9 +267,9 @@ data:
   isVerificationFile: false
   path: src/data_structures/unionfind.hpp
   requiredBy:
+  - src/data_structures/fold-unionfind.hpp
   - src/data_structures/rollback-unionfind.hpp
   - src/data_structures/persistent-unionfind.hpp
-  - src/data_structures/monoid-unionfind.hpp
   - src/data_structures/potentialized-unionfind.hpp
   - src/geometry/manhattan-mst.hpp
   - src/graph/two-sat.hpp
@@ -287,7 +287,7 @@ data:
   - test/aoj/volume29/2971.test.cpp
   - test/unittest/data_structures/rollback-unionfind.test.cpp
   - test/unittest/data_structures/graph_util.test.cpp
-  - test/unittest/data_structures/monoid-unionfind.test.cpp
+  - test/unittest/data_structures/fold-unionfind.test.cpp
   - test/unittest/data_structures/potentialized-unionfind.test.cpp
   - test/unittest/data_structures/find-cycle.test.cpp
   - test/unittest/data_structures/unionfind.test.cpp
@@ -363,7 +363,7 @@ auto [r, merged] = uf.merge(u, v);  // 代表元も受け取る
 
 ## 関連
 
-- 連結成分ごとに値 (和・最小値など) を持つなら [可換モノイドを乗せるUnionFind](monoid-unionfind.hpp)
+- 連結成分ごとに値 (和・最小値など) を持つなら [可換モノイドを乗せるUnionFind](fold-unionfind.hpp)
 - 頂点間のポテンシャルの差を管理するなら [ポテンシャル付きUnionFind](potentialized-unionfind.hpp)
 - 過去の版も使うなら [永続UnionFind](persistent-unionfind.hpp)
 

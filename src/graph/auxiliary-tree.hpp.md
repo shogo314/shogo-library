@@ -157,23 +157,23 @@ data:
     \    /**\n     * @brief \u6839\u4ED8\u304D\u6728\u306B\u3059\u308B\n     *\n \
     \    * @param root \u6839\n     * @return RootedTree<Cost> \u6839\u4ED8\u304D\u6728\
     \u306E\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\n     */\n    [[nodiscard]]\n    RootedTree<Cost>\
-    \ set_root(long long root) const& {\n        return RootedTree<Cost>(*this, root);\n\
+    \ rooted(long long root) const& {\n        return RootedTree<Cost>(*this, root);\n\
     \    }\n    /**\n     * @brief \u6839\u4ED8\u304D\u6728\u306B\u3057\u3066\u8FD4\
     \u3059\n     *\n     * @param root \u6839\n     * @return RootedTree<Cost> \u6839\
     \u4ED8\u304D\u6728\u306E\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\n     */\n    [[nodiscard]]\n\
-    \    RootedTree<Cost> set_root(long long root) && {\n        return RootedTree<Cost>(std::move(*this),\
+    \    RootedTree<Cost> rooted(long long root) && {\n        return RootedTree<Cost>(std::move(*this),\
     \ root);\n    }\n\n    /**\n     * @brief \u30C0\u30D6\u30EA\u30F3\u30B0LCA\u304C\
     \u4F7F\u3048\u308B\u6839\u4ED8\u304D\u6728\u3092\u8FD4\u3059\n     *\n     * @param\
     \ root \u6839\n     * @return DoublingClimbTree<Cost> \u30C0\u30D6\u30EA\u30F3\
     \u30B0\u6E08\u307F\u6839\u4ED8\u304D\u6728\u306E\u30AA\u30D6\u30B8\u30A7\u30AF\
-    \u30C8\n     */\n    [[nodiscard]]\n    DoublingClimbTree<Cost> build_lca(long\
+    \u30C8\n     */\n    [[nodiscard]]\n    DoublingClimbTree<Cost> binary_lifting(long\
     \ long root) const& {\n        RootedTree rooted_tree(*this, root);\n        return\
     \ DoublingClimbTree<Cost>(std::move(rooted_tree));\n    }\n    /**\n     * @brief\
     \ \u30C0\u30D6\u30EA\u30F3\u30B0LCA\u304C\u4F7F\u3048\u308B\u6839\u4ED8\u304D\u6728\
     \u3092\u8FD4\u3059\n     *\n     * @param root \u6839\n     * @return DoublingClimbTree<Cost>\
     \ \u30C0\u30D6\u30EA\u30F3\u30B0\u6E08\u307F\u6839\u4ED8\u304D\u6728\u306E\u30AA\
     \u30D6\u30B8\u30A7\u30AF\u30C8\n     */\n    [[nodiscard]]\n    DoublingClimbTree<Cost>\
-    \ build_lca(long long root) && {\n        RootedTree rooted_tree(std::move(*this),\
+    \ binary_lifting(long long root) && {\n        RootedTree rooted_tree(std::move(*this),\
     \ root);\n        return DoublingClimbTree<Cost>(std::move(rooted_tree));\n  \
     \  }\n};\n\n/**\n * @brief \u6839\u4ED8\u304D\u6728\n *\n * @tparam Cost = long\
     \ long \u8FBA\u306E\u30B3\u30B9\u30C8\n */\ntemplate <typename Cost = long long>\n\
@@ -251,13 +251,13 @@ data:
     \u30EA\u30F3\u30B0LCA\u304C\u4F7F\u3048\u308B\u6839\u4ED8\u304D\u6728\u3092\u5F97\
     \u308B\n     *\n     * @return DoublingClimbTree<Cost> \u30C0\u30D6\u30EA\u30F3\
     \u30B0\u6E08\u307F\u6839\u4ED8\u304D\u6728\u306E\u30AA\u30D6\u30B8\u30A7\u30AF\
-    \u30C8\n     */\n    [[nodiscard]]\n    DoublingClimbTree<Cost> build_lca() const&\
-    \ {\n        return DoublingClimbTree<Cost>(*this);\n    }\n\n    /**\n     *\
-    \ @brief \u30C0\u30D6\u30EA\u30F3\u30B0LCA\u304C\u4F7F\u3048\u308B\u6839\u4ED8\
-    \u304D\u6728\u3092\u5F97\u308B\n     *\n     * @return DoublingClimbTree<Cost>\
+    \u30C8\n     */\n    [[nodiscard]]\n    DoublingClimbTree<Cost> binary_lifting()\
+    \ const& {\n        return DoublingClimbTree<Cost>(*this);\n    }\n\n    /**\n\
+    \     * @brief \u30C0\u30D6\u30EA\u30F3\u30B0LCA\u304C\u4F7F\u3048\u308B\u6839\
+    \u4ED8\u304D\u6728\u3092\u5F97\u308B\n     *\n     * @return DoublingClimbTree<Cost>\
     \ \u30C0\u30D6\u30EA\u30F3\u30B0\u6E08\u307F\u6839\u4ED8\u304D\u6728\u306E\u30AA\
     \u30D6\u30B8\u30A7\u30AF\u30C8\n     */\n    [[nodiscard]]\n    DoublingClimbTree<Cost>\
-    \ build_lca() && {\n        return DoublingClimbTree<Cost>(std::move(*this));\n\
+    \ binary_lifting() && {\n        return DoublingClimbTree<Cost>(std::move(*this));\n\
     \    }\n\n   private:\n    void build() {\n        long long n = this->size();\n\
     \        assert(n > 0);\n        assert(0 <= _root && _root < n);\n        _par.resize(n);\n\
     \        _par[_root] = {_root, -1, 0, -1};\n        _child.resize(n);\n      \
@@ -369,7 +369,7 @@ data:
     \u3078\u306E\u30AF\u30A8\u30EA\u3092\u884C\u3046\n * \u524D\u8A08\u7B97 O(n)\u3002\
     DFS \u306F\u518D\u5E30\u3092\u4F7F\u308F\u306A\u3044\n * \u4F8B:\n * HeavyLightDecomposition\
     \ hld(tree, root);  // tree \u306F Tree<Cost>\n * for (auto [l, r, reverse] :\
-    \ hld.path(u, v)) sum += seg.prod(l, r);\n * auto [l, r] = hld.subtree(v);  //\
+    \ hld.path(u, v)) sum += seg.fold(l, r);\n * auto [l, r] = hld.subtree(v);  //\
     \ \u90E8\u5206\u6728\u306F\u533A\u9593 [l, r)\n */\nclass HeavyLightDecomposition\
     \ {\n    long long n, root;\n    // \u5185\u90E8\u306E\u914D\u5217\u306F int \u3067\
     \u6301\u3061\u3001\u516C\u958B\u3059\u308B\u95A2\u6570\u3067 long long \u306B\u3059\
@@ -630,7 +630,7 @@ data:
   isVerificationFile: false
   path: src/graph/auxiliary-tree.hpp
   requiredBy: []
-  timestamp: '2026-11-10 03:47:45+09:00'
+  timestamp: '2027-01-01 02:05:31+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/unittest/graph/auxiliary-tree.test.cpp

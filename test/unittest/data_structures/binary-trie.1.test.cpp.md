@@ -80,7 +80,7 @@ data:
     \    }\n        cur_ptr->subcnt -= cnt;\n    }\n\n    /**\n     * @brief \u96C6\
     \u5408\u304B\u3089n\u3092\u4E00\u3064\u3060\u3051\u524A\u9664 (O(d))\n     * @note\
     \ \u5B58\u5728\u3057\u306A\u3044\u8981\u7D20\u3092\u6307\u5B9A\u3057\u305F\u3068\
-    \u304D\u3001\u4F55\u3082\u8D77\u3053\u3089\u306A\u3044\n     */\n    void erase_one_element(T\
+    \u304D\u3001\u4F55\u3082\u8D77\u3053\u3089\u306A\u3044\n     */\n    void erase_one(T\
     \ n) {\n        if (count(n) == 0)\n            return;\n        NodePtr cur_ptr\
     \ = root_ptr;\n        while (!cur_ptr->is_leaf()) {\n            cur_ptr->affect_xor();\n\
     \            cur_ptr->subcnt -= 1;\n            NodePtr& nxt_ptr = cur_ptr->children[cur_ptr->get_bit(n)];\n\
@@ -89,11 +89,11 @@ data:
     \    }\n        cur_ptr->subcnt -= 1;\n    }\n\n    /**\n     * @brief \u6607\u9806\
     \u3067n\u756A\u76EE\u306E\u8981\u7D20\u3092\u63A2\u7D22 (O(d))\n     * @note n\u304C\
     trie\u6728\u306E\u30B5\u30A4\u30BA\u4EE5\u4E0A\u306A\u5834\u5408\u3001assert\n\
-    \     */\n    T nth_element(long long n) const {\n        assert(0 <= n && n <\
-    \ size());\n        T ret = 0;\n        NodePtr cur_ptr = root_ptr;\n        while\
-    \ (!cur_ptr->is_leaf()) {\n            cur_ptr->affect_xor();\n            ret\
-    \ <<= 1;\n            int state = cur_ptr->state_children();\n            NodePtr&\
-    \ z_ptr = cur_ptr->children[0];\n            NodePtr& o_ptr = cur_ptr->children[1];\n\
+    \     */\n    T kth_smallest(long long n) const {\n        assert(0 <= n && n\
+    \ < size());\n        T ret = 0;\n        NodePtr cur_ptr = root_ptr;\n      \
+    \  while (!cur_ptr->is_leaf()) {\n            cur_ptr->affect_xor();\n       \
+    \     ret <<= 1;\n            int state = cur_ptr->state_children();\n       \
+    \     NodePtr& z_ptr = cur_ptr->children[0];\n            NodePtr& o_ptr = cur_ptr->children[1];\n\
     \            assert(state > 0);\n            if (state == 1 || (state == 3 &&\
     \ n < static_cast<long long>(z_ptr->subcnt))) {\n                cur_ptr = z_ptr;\n\
     \            } else {\n                n -= (state & 1 ? z_ptr->subcnt : 0);\n\
@@ -118,7 +118,7 @@ data:
     \u30A4\u30BA\u304C\u8FD4\u308B\n     */\n    long long bisect_right(T n) const\
     \ {\n        return (n < std::numeric_limits<T>::max() ? bisect_left(n + 1) :\
     \ size());\n    }\n\n    /**\n     * @brief \u96C6\u5408\u306E\u3059\u3079\u3066\
-    \u306E\u8981\u7D20\u306Bxor\u3092\u4F5C\u7528\n     */\n    void apply_xor(T n)\
+    \u306E\u8981\u7D20\u306Bxor\u3092\u4F5C\u7528\n     */\n    void xor_all(T n)\
     \ {\n        if constexpr (d < std::numeric_limits<T>::digits) assert((n >> d)\
     \ == 0);\n        root_ptr->xval ^= n;\n    }\n\n    /**\n     * @brief \u8981\
     \u7D20\u3092\u3059\u3079\u3066\u524A\u9664\u3059\u308B\u3002\u78BA\u4FDD\u3057\
@@ -128,7 +128,7 @@ data:
     \n#include <iostream>\n#include <random>\n#include <set>\n#line 12 \"test/unittest/data_structures/binary-trie.1.test.cpp\"\
     \n\nint main() {\n    std::mt19937 rng(314);\n    bool ok = true;\n    {\n   \
     \     BinaryTrie<4, unsigned> original;\n        original.insert(1), original.insert(3),\
-    \ original.insert(3);\n        original.apply_xor(7);  // \u672A\u4F1D\u642C\u306E\
+    \ original.insert(3);\n        original.xor_all(7);  // \u672A\u4F1D\u642C\u306E\
     \ xor \u3082\u542B\u3081\u3066\u30B3\u30D4\u30FC\u3059\u308B\u3002\n        auto\
     \ copy = original;\n        copy.insert(5);\n        if (original.size() != 3\
     \ || original.count(5) != 0 || copy.size() != 4) ok = false;\n        original.erase(4);\n\
@@ -139,12 +139,12 @@ data:
     \    auto moved = std::move(assigned);\n        if (moved.size() != 4) ok = false;\n\
     \        if (original.count(22) != 0) ok = false;  // \u4E0B\u4F4D 4 bit \u304C\
     \u540C\u3058\u3067\u3082\u5225\u306E\u5024\u3002\n    }\n    {\n        BinaryTrie<0>\
-    \ zero;\n        zero.insert(0), zero.insert(0);\n        zero.apply_xor(0);\n\
-    \        if (zero.size() != 2 || zero.count(0) != 2 || zero.count(1) != 0 || zero.nth_element(1)\
+    \ zero;\n        zero.insert(0), zero.insert(0);\n        zero.xor_all(0);\n \
+    \       if (zero.size() != 2 || zero.count(0) != 2 || zero.count(1) != 0 || zero.kth_smallest(1)\
     \ != 0 ||\n            zero.bisect_left(0) != 0 || zero.bisect_right(0) != 2)\
     \ ok = false;\n        zero.erase(1);\n        if (zero.size() != 2) ok = false;\n\
-    \        zero.erase_one_element(0);\n        if (zero.size() != 1) ok = false;\n\
-    \        zero.erase(0);\n        if (zero.size() != 0) ok = false;\n        zero.insert(0);\n\
+    \        zero.erase_one(0);\n        if (zero.size() != 1) ok = false;\n     \
+    \   zero.erase(0);\n        if (zero.size() != 0) ok = false;\n        zero.insert(0);\n\
     \        zero.erase(0);\n        zero.erase(0);\n        if (zero.size() != 0)\
     \ ok = false;\n    }\n    for (int rep = 0; rep < 2000 && ok; rep++) {\n     \
     \   BinaryTrie<4, unsigned> bt;\n        std::multiset<unsigned> ms;\n       \
@@ -154,25 +154,25 @@ data:
     \u3001\u305D\u308C\u307E\u3067\u306B\u4F5C\u7528\u3055\u305B\u305F xor \u3082\u6D88\
     \u3048\u308B\n                bt.clear();\n                ms.clear();\n     \
     \           x_all = 0;\n            } else if (op == 1) {\n                unsigned\
-    \ x = rng() % 16;\n                bt.apply_xor(x);\n                x_all ^=\
-    \ x;\n            } else if (op <= 6) {\n                unsigned x = rng() %\
-    \ 16;\n                bt.insert(x);\n                // \u4F5C\u7528\u6E08\u307F\
-    \u306E xor \u3092\u6253\u3061\u6D88\u3057\u305F\u5024\u3067\u6301\u3063\u3066\u304A\
+    \ x = rng() % 16;\n                bt.xor_all(x);\n                x_all ^= x;\n\
+    \            } else if (op <= 6) {\n                unsigned x = rng() % 16;\n\
+    \                bt.insert(x);\n                // \u4F5C\u7528\u6E08\u307F\u306E\
+    \ xor \u3092\u6253\u3061\u6D88\u3057\u305F\u5024\u3067\u6301\u3063\u3066\u304A\
     \u304F\n                ms.insert(x ^ x_all);\n            } else {\n        \
-    \        unsigned x = rng() % 16;\n                bt.erase_one_element(x);\n\
-    \                auto itr = ms.find(x ^ x_all);\n                if (itr != ms.end())\
+    \        unsigned x = rng() % 16;\n                bt.erase_one(x);\n        \
+    \        auto itr = ms.find(x ^ x_all);\n                if (itr != ms.end())\
     \ ms.erase(itr);\n            }\n            if (t % 10 == 0) {\n            \
-    \    auto copied = bt;\n                copied.apply_xor(3);\n               \
-    \ copied.insert(11);\n                std::multiset<unsigned> expected;\n    \
-    \            for (unsigned x : ms) expected.insert(x ^ x_all ^ 3);\n         \
-    \       expected.insert(11);\n                for (unsigned x = 0; x < 16; x++)\
-    \ {\n                    if (copied.count(x) != static_cast<long long>(expected.count(x)))\
-    \ ok = false;\n                }\n            }\n            if (bt.size() !=\
-    \ static_cast<int>(ms.size())) ok = false;\n            for (unsigned x = 0; x\
-    \ < 16; x++) {\n                if (bt.count(x) != static_cast<int>(ms.count(x\
-    \ ^ x_all))) ok = false;\n            }\n        }\n    }\n    if (ok)\n     \
-    \   std::cout << \"Hello World\" << std::endl;\n    else {\n        std::cerr\
-    \ << \"failed\" << std::endl;\n        return 1;\n    }\n}\n"
+    \    auto copied = bt;\n                copied.xor_all(3);\n                copied.insert(11);\n\
+    \                std::multiset<unsigned> expected;\n                for (unsigned\
+    \ x : ms) expected.insert(x ^ x_all ^ 3);\n                expected.insert(11);\n\
+    \                for (unsigned x = 0; x < 16; x++) {\n                    if (copied.count(x)\
+    \ != static_cast<long long>(expected.count(x))) ok = false;\n                }\n\
+    \            }\n            if (bt.size() != static_cast<int>(ms.size())) ok =\
+    \ false;\n            for (unsigned x = 0; x < 16; x++) {\n                if\
+    \ (bt.count(x) != static_cast<int>(ms.count(x ^ x_all))) ok = false;\n       \
+    \     }\n        }\n    }\n    if (ok)\n        std::cout << \"Hello World\" <<\
+    \ std::endl;\n    else {\n        std::cerr << \"failed\" << std::endl;\n    \
+    \    return 1;\n    }\n}\n"
   code: "#define PROBLEM \"https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A\"\
     \n\n// BinaryTrie \u306E clear \u3092\u3001\u64CD\u4F5C\u5217\u306E\u9014\u4E2D\
     \u3067\u547C\u3093\u3067 std::multiset \u306B\u3088\u308B\u611A\u76F4\u306A\u5B9F\
@@ -182,7 +182,7 @@ data:
     \n\n#include <iostream>\n#include <random>\n#include <set>\n#include <utility>\n\
     \nint main() {\n    std::mt19937 rng(314);\n    bool ok = true;\n    {\n     \
     \   BinaryTrie<4, unsigned> original;\n        original.insert(1), original.insert(3),\
-    \ original.insert(3);\n        original.apply_xor(7);  // \u672A\u4F1D\u642C\u306E\
+    \ original.insert(3);\n        original.xor_all(7);  // \u672A\u4F1D\u642C\u306E\
     \ xor \u3082\u542B\u3081\u3066\u30B3\u30D4\u30FC\u3059\u308B\u3002\n        auto\
     \ copy = original;\n        copy.insert(5);\n        if (original.size() != 3\
     \ || original.count(5) != 0 || copy.size() != 4) ok = false;\n        original.erase(4);\n\
@@ -193,12 +193,12 @@ data:
     \    auto moved = std::move(assigned);\n        if (moved.size() != 4) ok = false;\n\
     \        if (original.count(22) != 0) ok = false;  // \u4E0B\u4F4D 4 bit \u304C\
     \u540C\u3058\u3067\u3082\u5225\u306E\u5024\u3002\n    }\n    {\n        BinaryTrie<0>\
-    \ zero;\n        zero.insert(0), zero.insert(0);\n        zero.apply_xor(0);\n\
-    \        if (zero.size() != 2 || zero.count(0) != 2 || zero.count(1) != 0 || zero.nth_element(1)\
+    \ zero;\n        zero.insert(0), zero.insert(0);\n        zero.xor_all(0);\n \
+    \       if (zero.size() != 2 || zero.count(0) != 2 || zero.count(1) != 0 || zero.kth_smallest(1)\
     \ != 0 ||\n            zero.bisect_left(0) != 0 || zero.bisect_right(0) != 2)\
     \ ok = false;\n        zero.erase(1);\n        if (zero.size() != 2) ok = false;\n\
-    \        zero.erase_one_element(0);\n        if (zero.size() != 1) ok = false;\n\
-    \        zero.erase(0);\n        if (zero.size() != 0) ok = false;\n        zero.insert(0);\n\
+    \        zero.erase_one(0);\n        if (zero.size() != 1) ok = false;\n     \
+    \   zero.erase(0);\n        if (zero.size() != 0) ok = false;\n        zero.insert(0);\n\
     \        zero.erase(0);\n        zero.erase(0);\n        if (zero.size() != 0)\
     \ ok = false;\n    }\n    for (int rep = 0; rep < 2000 && ok; rep++) {\n     \
     \   BinaryTrie<4, unsigned> bt;\n        std::multiset<unsigned> ms;\n       \
@@ -208,31 +208,31 @@ data:
     \u3001\u305D\u308C\u307E\u3067\u306B\u4F5C\u7528\u3055\u305B\u305F xor \u3082\u6D88\
     \u3048\u308B\n                bt.clear();\n                ms.clear();\n     \
     \           x_all = 0;\n            } else if (op == 1) {\n                unsigned\
-    \ x = rng() % 16;\n                bt.apply_xor(x);\n                x_all ^=\
-    \ x;\n            } else if (op <= 6) {\n                unsigned x = rng() %\
-    \ 16;\n                bt.insert(x);\n                // \u4F5C\u7528\u6E08\u307F\
-    \u306E xor \u3092\u6253\u3061\u6D88\u3057\u305F\u5024\u3067\u6301\u3063\u3066\u304A\
+    \ x = rng() % 16;\n                bt.xor_all(x);\n                x_all ^= x;\n\
+    \            } else if (op <= 6) {\n                unsigned x = rng() % 16;\n\
+    \                bt.insert(x);\n                // \u4F5C\u7528\u6E08\u307F\u306E\
+    \ xor \u3092\u6253\u3061\u6D88\u3057\u305F\u5024\u3067\u6301\u3063\u3066\u304A\
     \u304F\n                ms.insert(x ^ x_all);\n            } else {\n        \
-    \        unsigned x = rng() % 16;\n                bt.erase_one_element(x);\n\
-    \                auto itr = ms.find(x ^ x_all);\n                if (itr != ms.end())\
+    \        unsigned x = rng() % 16;\n                bt.erase_one(x);\n        \
+    \        auto itr = ms.find(x ^ x_all);\n                if (itr != ms.end())\
     \ ms.erase(itr);\n            }\n            if (t % 10 == 0) {\n            \
-    \    auto copied = bt;\n                copied.apply_xor(3);\n               \
-    \ copied.insert(11);\n                std::multiset<unsigned> expected;\n    \
-    \            for (unsigned x : ms) expected.insert(x ^ x_all ^ 3);\n         \
-    \       expected.insert(11);\n                for (unsigned x = 0; x < 16; x++)\
-    \ {\n                    if (copied.count(x) != static_cast<long long>(expected.count(x)))\
-    \ ok = false;\n                }\n            }\n            if (bt.size() !=\
-    \ static_cast<int>(ms.size())) ok = false;\n            for (unsigned x = 0; x\
-    \ < 16; x++) {\n                if (bt.count(x) != static_cast<int>(ms.count(x\
-    \ ^ x_all))) ok = false;\n            }\n        }\n    }\n    if (ok)\n     \
-    \   std::cout << \"Hello World\" << std::endl;\n    else {\n        std::cerr\
-    \ << \"failed\" << std::endl;\n        return 1;\n    }\n}\n"
+    \    auto copied = bt;\n                copied.xor_all(3);\n                copied.insert(11);\n\
+    \                std::multiset<unsigned> expected;\n                for (unsigned\
+    \ x : ms) expected.insert(x ^ x_all ^ 3);\n                expected.insert(11);\n\
+    \                for (unsigned x = 0; x < 16; x++) {\n                    if (copied.count(x)\
+    \ != static_cast<long long>(expected.count(x))) ok = false;\n                }\n\
+    \            }\n            if (bt.size() != static_cast<int>(ms.size())) ok =\
+    \ false;\n            for (unsigned x = 0; x < 16; x++) {\n                if\
+    \ (bt.count(x) != static_cast<int>(ms.count(x ^ x_all))) ok = false;\n       \
+    \     }\n        }\n    }\n    if (ok)\n        std::cout << \"Hello World\" <<\
+    \ std::endl;\n    else {\n        std::cerr << \"failed\" << std::endl;\n    \
+    \    return 1;\n    }\n}\n"
   dependsOn:
   - src/data_structures/binary-trie.hpp
   isVerificationFile: true
   path: test/unittest/data_structures/binary-trie.1.test.cpp
   requiredBy: []
-  timestamp: '2026-11-08 23:03:03+09:00'
+  timestamp: '2027-01-01 02:05:31+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/unittest/data_structures/binary-trie.1.test.cpp

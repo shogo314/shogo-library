@@ -8,74 +8,67 @@ data:
     path: src/algebra/monoid.hpp
     title: "\u30E2\u30CE\u30A4\u30C9\u306E\u5B9A\u7FA9"
   - icon: ':heavy_check_mark:'
-    path: src/geometry/rectangle.hpp
-    title: "\u8EF8\u306B\u5E73\u884C\u306A\u9577\u65B9\u5F62"
-  - icon: ':heavy_check_mark:'
-    path: src/geometry/vector.hpp
-    title: "\u5E7E\u4F55\u30D9\u30AF\u30C8\u30EB"
+    path: src/data_structures/internal/persistent_dynamic_sequence.hpp
+    title: src/data_structures/internal/persistent_dynamic_sequence.hpp
   - icon: ':heavy_check_mark:'
     path: src/utility/traits.hpp
     title: "\u578B\u7279\u6027"
   _extendedRequiredBy: []
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/dual-segtree-2d.test.cpp
-    title: test/unittest/data_structures/dual-segtree-2d.test.cpp
-  - icon: ':heavy_check_mark:'
-    path: test/yosupo/data_structure/rectangle-add-point-get.2.test.cpp
-    title: test/yosupo/data_structure/rectangle-add-point-get.2.test.cpp
+    path: test/unittest/data_structures/persistent-fold-dynamic-sequence.test.cpp
+    title: test/unittest/data_structures/persistent-fold-dynamic-sequence.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
-    document_title: "2\u6B21\u5143\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\
-      \ (\u9577\u65B9\u5F62\u4F5C\u7528\u30011\u70B9\u53D6\u5F97)"
+    document_title: "\u533A\u9593\u96C6\u7D04\u4ED8\u304D\u6C38\u7D9A\u52D5\u7684\u5217"
     links: []
-  bundledCode: "#line 2 \"src/data_structures/dual-segtree-2d.hpp\"\n\n/**\n * @file\
-    \ dual-segtree-2d.hpp\n * @brief 2\u6B21\u5143\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\
-    \u30C8\u6728 (\u9577\u65B9\u5F62\u4F5C\u7528\u30011\u70B9\u53D6\u5F97)\n */\n\n\
-    #include <algorithm>\n#include <cassert>\n#include <iterator>\n#include <utility>\n\
-    #include <vector>\n\n#line 2 \"src/algebra/acted-monoid.hpp\"\n\n/**\n * @file\
-    \ acted-monoid.hpp\n * @brief \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\
-    \u30C9\u306E\u5B9A\u7FA9\n *\n * \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\
-    \u30C9\u306F\u30E2\u30CE\u30A4\u30C9 (algebra/monoid.hpp) \u306E\u30E1\u30F3\u30D0\
-    \u306B\u52A0\u3048\u3066\u6B21\u306E\u30E1\u30F3\u30D0\u3092\u6301\u3064\u578B\
-    \u3068\u3057\u3066\u8868\u3059\n * - using F: \u4F5C\u7528\u7D20\u306E\u578B\n\
-    \ * - S mapping(const F& f, const S& x): \u4F5C\u7528\u7D20\u306E\u9069\u7528\
-    \ f(x)\n *   \u533A\u9593\u306E\u60C5\u5831\u304C\u5FC5\u8981\u306A\u5834\u5408\
-    \u306F mapping(f, x, sz) (sz \u306F\u533A\u9593\u306E\u9577\u3055) \u3084 mapping(f,\
-    \ x, l, r) (\u533A\u9593 [l, r)) \u3067\u3082\u3088\u3044\n *   sz, l, r \u306F\
-    \ long long \u3067\u6E21\u3059 (\u52D5\u7684\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\
-    \u3067\u306F int \u306B\u53CE\u307E\u3089\u306A\u3044\u3053\u3068\u304C\u3042\u308B\
-    )\n * - F composition(const F& f, const F& g): \u4F5C\u7528\u7D20\u306E\u5408\u6210\
-    \ f\u2218g (g\u3092\u9069\u7528\u3057\u305F\u5F8C\u306Bf\u3092\u9069\u7528\u3059\
-    \u308B)\n * - F id(): \u6052\u7B49\u5199\u50CF\n * \u4F5C\u7528\u7D20\u304C\u7FA4\
-    \u3092\u306A\u3059\u5834\u5408 (imos.hpp \u3067\u4F7F\u3046) \u306F\n * - F inv(const\
-    \ F& f): \u9006\u4F5C\u7528\u7D20\n */\n\n#line 19 \"src/algebra/acted-monoid.hpp\"\
+  bundledCode: "#line 2 \"src/data_structures/persistent-fold-dynamic-sequence.hpp\"\
+    \n\n/**\n * @file persistent-fold-dynamic-sequence.hpp\n * @brief \u533A\u9593\
+    \u96C6\u7D04\u4ED8\u304D\u6C38\u7D9A\u52D5\u7684\u5217\n */\n\n#include <algorithm>\n\
+    #include <cassert>\n#include <limits>\n#include <memory>\n#include <optional>\n\
+    #include <type_traits>\n#include <utility>\n#include <vector>\n\n#line 2 \"src/algebra/acted-monoid.hpp\"\
+    \n\n/**\n * @file acted-monoid.hpp\n * @brief \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\
+    \u30CE\u30A4\u30C9\u306E\u5B9A\u7FA9\n *\n * \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\
+    \u30CE\u30A4\u30C9\u306F\u30E2\u30CE\u30A4\u30C9 (algebra/monoid.hpp) \u306E\u30E1\
+    \u30F3\u30D0\u306B\u52A0\u3048\u3066\u6B21\u306E\u30E1\u30F3\u30D0\u3092\u6301\
+    \u3064\u578B\u3068\u3057\u3066\u8868\u3059\n * - using F: \u4F5C\u7528\u7D20\u306E\
+    \u578B\n * - S mapping(const F& f, const S& x): \u4F5C\u7528\u7D20\u306E\u9069\
+    \u7528 f(x)\n *   \u533A\u9593\u306E\u60C5\u5831\u304C\u5FC5\u8981\u306A\u5834\
+    \u5408\u306F mapping(f, x, sz) (sz \u306F\u533A\u9593\u306E\u9577\u3055) \u3084\
+    \ mapping(f, x, l, r) (\u533A\u9593 [l, r)) \u3067\u3082\u3088\u3044\n *   sz,\
+    \ l, r \u306F long long \u3067\u6E21\u3059 (\u52D5\u7684\u30BB\u30B0\u30E1\u30F3\
+    \u30C8\u6728\u3067\u306F int \u306B\u53CE\u307E\u3089\u306A\u3044\u3053\u3068\u304C\
+    \u3042\u308B)\n * - F composition(const F& f, const F& g): \u4F5C\u7528\u7D20\u306E\
+    \u5408\u6210 f\u2218g (g\u3092\u9069\u7528\u3057\u305F\u5F8C\u306Bf\u3092\u9069\
+    \u7528\u3059\u308B)\n * - F id(): \u6052\u7B49\u5199\u50CF\n * \u4F5C\u7528\u7D20\
+    \u304C\u7FA4\u3092\u306A\u3059\u5834\u5408 (imos.hpp \u3067\u4F7F\u3046) \u306F\
+    \n * - F inv(const F& f): \u9006\u4F5C\u7528\u7D20\n */\n\n#line 19 \"src/algebra/acted-monoid.hpp\"\
     \n#include <array>\n#line 21 \"src/algebra/acted-monoid.hpp\"\n#include <cstddef>\n\
-    #include <limits>\n#include <numeric>\n#include <optional>\n#include <type_traits>\n\
-    #line 27 \"src/algebra/acted-monoid.hpp\"\n\n#line 2 \"src/algebra/monoid.hpp\"\
-    \n\n/**\n * @file monoid.hpp\n * @brief \u30E2\u30CE\u30A4\u30C9\u306E\u5B9A\u7FA9\
-    \n *\n * \u30E2\u30CE\u30A4\u30C9\u306F\u6B21\u306E\u30E1\u30F3\u30D0\u3092\u6301\
-    \u3064\u578B\u3068\u3057\u3066\u8868\u3059\n * - using S: \u8981\u7D20\u306E\u578B\
-    \n * - S op(const S& a, const S& b): \u7A4D (\u7D50\u5408\u7684)\n * - S e():\
-    \ \u5358\u4F4D\u5143\n * op, e \u306F static \u3067\u3082\u975E static \u3067\u3082\
-    \u3088\u3044 (\u30C7\u30FC\u30BF\u69CB\u9020\u306F\u30E2\u30CE\u30A4\u30C9\u306E\
-    \u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u3092\u4FDD\u6301\u3057\u3066\u547C\u3073\
-    \u51FA\u3059)\n */\n\n#line 17 \"src/algebra/monoid.hpp\"\n#include <istream>\n\
-    #line 21 \"src/algebra/monoid.hpp\"\n#include <ostream>\n#line 24 \"src/algebra/monoid.hpp\"\
-    \n\n/**\n * @brief 1\u6B21\u95A2\u6570 f(x) = a * x + b\n *\n * monoid::Composite\
-    \ \u306E\u8981\u7D20\u3084 acted_monoid::AffineSum \u306E\u4F5C\u7528\u7D20\u306B\
-    \u4F7F\u3046\n * \u4F8B: Affine<mint> f{2, 3}; f(x) \u306F 2x + 3\u3002\u7701\u7565\
-    \u3059\u308B\u3068\u6052\u7B49\u5199\u50CF {1, 0}\n */\ntemplate <typename T>\n\
-    struct Affine {\n    T a = T(1);  //!< \u50BE\u304D\n    T b = T(0);  //!< \u5207\
-    \u7247\n    constexpr T operator()(const T& x) const { return a * x + b; }\n \
-    \   friend constexpr bool operator==(const Affine& f, const Affine& g) { return\
-    \ f.a == g.a && f.b == g.b; }\n    friend constexpr bool operator!=(const Affine&\
-    \ f, const Affine& g) { return !(f == g); }\n    template <class CharT, class\
-    \ Traits>\n    friend std::basic_istream<CharT, Traits>& operator>>(std::basic_istream<CharT,\
-    \ Traits>& is, Affine& f) {\n        return is >> f.a >> f.b;\n    }\n    template\
-    \ <class CharT, class Traits>\n    friend std::basic_ostream<CharT, Traits>& operator<<(std::basic_ostream<CharT,\
+    #line 23 \"src/algebra/acted-monoid.hpp\"\n#include <numeric>\n#line 27 \"src/algebra/acted-monoid.hpp\"\
+    \n\n#line 2 \"src/algebra/monoid.hpp\"\n\n/**\n * @file monoid.hpp\n * @brief\
+    \ \u30E2\u30CE\u30A4\u30C9\u306E\u5B9A\u7FA9\n *\n * \u30E2\u30CE\u30A4\u30C9\u306F\
+    \u6B21\u306E\u30E1\u30F3\u30D0\u3092\u6301\u3064\u578B\u3068\u3057\u3066\u8868\
+    \u3059\n * - using S: \u8981\u7D20\u306E\u578B\n * - S op(const S& a, const S&\
+    \ b): \u7A4D (\u7D50\u5408\u7684)\n * - S e(): \u5358\u4F4D\u5143\n * op, e \u306F\
+    \ static \u3067\u3082\u975E static \u3067\u3082\u3088\u3044 (\u30C7\u30FC\u30BF\
+    \u69CB\u9020\u306F\u30E2\u30CE\u30A4\u30C9\u306E\u30AA\u30D6\u30B8\u30A7\u30AF\
+    \u30C8\u3092\u4FDD\u6301\u3057\u3066\u547C\u3073\u51FA\u3059)\n */\n\n#line 17\
+    \ \"src/algebra/monoid.hpp\"\n#include <istream>\n#line 21 \"src/algebra/monoid.hpp\"\
+    \n#include <ostream>\n#line 24 \"src/algebra/monoid.hpp\"\n\n/**\n * @brief 1\u6B21\
+    \u95A2\u6570 f(x) = a * x + b\n *\n * monoid::Composite \u306E\u8981\u7D20\u3084\
+    \ acted_monoid::AffineSum \u306E\u4F5C\u7528\u7D20\u306B\u4F7F\u3046\n * \u4F8B\
+    : Affine<mint> f{2, 3}; f(x) \u306F 2x + 3\u3002\u7701\u7565\u3059\u308B\u3068\
+    \u6052\u7B49\u5199\u50CF {1, 0}\n */\ntemplate <typename T>\nstruct Affine {\n\
+    \    T a = T(1);  //!< \u50BE\u304D\n    T b = T(0);  //!< \u5207\u7247\n    constexpr\
+    \ T operator()(const T& x) const { return a * x + b; }\n    friend constexpr bool\
+    \ operator==(const Affine& f, const Affine& g) { return f.a == g.a && f.b == g.b;\
+    \ }\n    friend constexpr bool operator!=(const Affine& f, const Affine& g) {\
+    \ return !(f == g); }\n    template <class CharT, class Traits>\n    friend std::basic_istream<CharT,\
+    \ Traits>& operator>>(std::basic_istream<CharT, Traits>& is, Affine& f) {\n  \
+    \      return is >> f.a >> f.b;\n    }\n    template <class CharT, class Traits>\n\
+    \    friend std::basic_ostream<CharT, Traits>& operator<<(std::basic_ostream<CharT,\
     \ Traits>& os, const Affine& f) {\n        return os << f.a << CharT(' ') << f.b;\n\
     \    }\n};\n\n/**\n * @brief clamp \u3059\u308B\u95A2\u6570 f(x) = min(max(x,\
     \ lb), ub)\n *\n * monoid::ClampComposite \u306E\u8981\u7D20\u3084 acted_monoid::ClampMin\
@@ -189,8 +182,8 @@ data:
     \u9069\u7528\u3059\u308B)\u3002\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_l(...f_{r-1}(x))\
     \ \u3092\u8868\u3059\n * \u5DE6\u304B\u3089\u9806\u306B\u9069\u7528\u3057\u305F\
     \u3044\u5834\u5408\u306F monoid::Reverse<monoid::Mapping<N>> \u3092\u4F7F\u3046\
-    \n * \u4F8B: FoldableArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n\
-    \ * swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
+    \n * \u4F8B: FoldArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n *\
+    \ swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
     \u3092\u4F5C\u308C\u308B\n *\n * @tparam N \u5199\u50CF\u306E\u5B9A\u7FA9\u57DF\
     \u30FB\u5024\u57DF\u306E\u5927\u304D\u3055\n */\ntemplate <std::size_t N>\nstruct\
     \ Mapping {\n    using S = std::array<int, N>;\n    static constexpr S op(const\
@@ -378,7 +371,7 @@ data:
     \ + b.sum),\n                 std::max({a.best, b.best, a.suffix + b.prefix}));\n\
     \    }\n    static constexpr S e() { return S(); }\n};\n\n/**\n * @brief \u7A4D\
     \u306E\u9806\u5E8F\u3092\u9006\u306B\u3057\u305F\u30E2\u30CE\u30A4\u30C9 op(a,\
-    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldableArray<monoid::Reverse<monoid::Composite<mint>>>\
+    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldArray<monoid::Reverse<monoid::Composite<mint>>>\
     \ seg(v); \u306E\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_{r-1}(...f_l(x))\n *\n\
     \ * @tparam M \u3082\u3068\u306E\u30E2\u30CE\u30A4\u30C9\n */\ntemplate <typename\
     \ M>\nstruct Reverse {\n    using S = typename M::S;\n    M m;\n    constexpr\
@@ -387,18 +380,18 @@ data:
     \ constexpr S e() const { return m.e(); }\n};\n\n}  // namespace monoid\n\n/**\n\
     \ * @brief \u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u3068\u5358\u4F4D\u5143\
     \u304B\u3089\u5B9F\u884C\u6642\u306B\u4F5C\u308B\u30E2\u30CE\u30A4\u30C9\n * \u30E9\
-    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldableArray seg(v,\
-    \ Monoid([](int a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T\
-    \ \u8981\u7D20\u306E\u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\
-    \u30B8\u30A7\u30AF\u30C8\u306E\u578B\n */\ntemplate <typename T, typename Op>\n\
-    struct Monoid {\n    using S = T;\n    Op op_object;\n    S identity;\n    Monoid()\
-    \ = default;\n    constexpr Monoid(Op op, const S& e) : op_object(std::move(op)),\
-    \ identity(e) {}\n    constexpr S op(const S& a, const S& b) const { return op_object(a,\
-    \ b); }\n    constexpr S e() const { return identity; }\n};\ntemplate <typename\
-    \ Op, typename T>\nMonoid(Op, T) -> Monoid<T, Op>;\n#line 29 \"src/algebra/acted-monoid.hpp\"\
-    \n\n#if __cplusplus < 202002L\nnamespace internal_acted_monoid {\ntemplate <typename\
-    \ A, typename = void>\nstruct has_mapping_lr : std::false_type {};\ntemplate <typename\
-    \ A>\nstruct has_mapping_lr<A, std::void_t<decltype(std::declval<const A&>().mapping(std::declval<const\
+    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldArray seg(v, Monoid([](int\
+    \ a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T \u8981\u7D20\u306E\
+    \u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\
+    \u306E\u578B\n */\ntemplate <typename T, typename Op>\nstruct Monoid {\n    using\
+    \ S = T;\n    Op op_object;\n    S identity;\n    Monoid() = default;\n    constexpr\
+    \ Monoid(Op op, const S& e) : op_object(std::move(op)), identity(e) {}\n    constexpr\
+    \ S op(const S& a, const S& b) const { return op_object(a, b); }\n    constexpr\
+    \ S e() const { return identity; }\n};\ntemplate <typename Op, typename T>\nMonoid(Op,\
+    \ T) -> Monoid<T, Op>;\n#line 29 \"src/algebra/acted-monoid.hpp\"\n\n#if __cplusplus\
+    \ < 202002L\nnamespace internal_acted_monoid {\ntemplate <typename A, typename\
+    \ = void>\nstruct has_mapping_lr : std::false_type {};\ntemplate <typename A>\n\
+    struct has_mapping_lr<A, std::void_t<decltype(std::declval<const A&>().mapping(std::declval<const\
     \ typename A::F&>(), std::declval<const typename A::S&>(), 0, 0))>> : std::true_type\
     \ {};\ntemplate <typename A, typename = void>\nstruct has_mapping_sz : std::false_type\
     \ {};\ntemplate <typename A>\nstruct has_mapping_sz<A, std::void_t<decltype(std::declval<const\
@@ -741,25 +734,21 @@ data:
     \ }\n    constexpr F id() const { return lazy_identity; }\n};\ntemplate <typename\
     \ Op, typename T, typename Mapping, typename Composition, typename U>\nActedMonoid(Op,\
     \ T, Mapping, Composition, U) -> ActedMonoid<T, Op, U, Mapping, Composition>;\n\
-    #line 2 \"src/geometry/rectangle.hpp\"\n\n/**\n * @file rectangle.hpp\n * @brief\
-    \ \u8EF8\u306B\u5E73\u884C\u306A\u9577\u65B9\u5F62\n */\n\n#line 11 \"src/geometry/rectangle.hpp\"\
-    \n\n#line 2 \"src/geometry/vector.hpp\"\n\n/**\n * @file vector.hpp\n * @brief\
-    \ \u5E7E\u4F55\u30D9\u30AF\u30C8\u30EB\n */\n\n#line 10 \"src/geometry/vector.hpp\"\
-    \n#include <cmath>\n#line 15 \"src/geometry/vector.hpp\"\n\n#line 2 \"src/utility/traits.hpp\"\
-    \n\n/**\n * @file traits.hpp\n * @brief \u578B\u7279\u6027\n */\n\n#line 9 \"\
-    src/utility/traits.hpp\"\n#include <functional>\n#line 11 \"src/utility/traits.hpp\"\
-    \n#include <set>\n#line 14 \"src/utility/traits.hpp\"\n\n#if __cplusplus >= 202002L\n\
-    #include <concepts>\n#include <ranges>\n#endif\n\nnamespace internal_traits {\n\
-    using std::begin, std::end;\n\n#if __cplusplus >= 202002L\ntemplate <class T>\n\
-    \    struct is_range_impl : std::bool_constant < requires(T& t) {\n    begin(t);\n\
-    \    end(t);\n}>{};\n#else\ntemplate <class T, class = void>\nstruct is_range_impl\
-    \ : std::false_type {};\ntemplate <class T>\nstruct is_range_impl<T, std::void_t<decltype(begin(std::declval<T&>()),\
-    \ end(std::declval<T&>()))>> : std::true_type {};\n#endif\n\n// \u30B5\u30A4\u30BA\
-    \u4ED8\u304D\u7BC4\u56F2\u304B\u3089\u8981\u7D20\u3092\u76F4\u63A5\u69CB\u7BC9\
-    \u3059\u308B\u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\u3067\u5171\u6709\u3059\
-    \u308B\u3002\n#if __cplusplus >= 202002L\ntemplate <class R, class S>\nconcept\
-    \ sized_constructible_range = std::ranges::input_range<R> && std::ranges::sized_range<R>\
-    \ &&\n                                    std::is_constructible_v<S, std::ranges::range_reference_t<R>>;\n\
+    #line 2 \"src/utility/traits.hpp\"\n\n/**\n * @file traits.hpp\n * @brief \u578B\
+    \u7279\u6027\n */\n\n#line 9 \"src/utility/traits.hpp\"\n#include <functional>\n\
+    #include <iterator>\n#include <set>\n#line 14 \"src/utility/traits.hpp\"\n\n#if\
+    \ __cplusplus >= 202002L\n#include <concepts>\n#include <ranges>\n#endif\n\nnamespace\
+    \ internal_traits {\nusing std::begin, std::end;\n\n#if __cplusplus >= 202002L\n\
+    template <class T>\n    struct is_range_impl : std::bool_constant < requires(T&\
+    \ t) {\n    begin(t);\n    end(t);\n}>{};\n#else\ntemplate <class T, class = void>\n\
+    struct is_range_impl : std::false_type {};\ntemplate <class T>\nstruct is_range_impl<T,\
+    \ std::void_t<decltype(begin(std::declval<T&>()), end(std::declval<T&>()))>> :\
+    \ std::true_type {};\n#endif\n\n// \u30B5\u30A4\u30BA\u4ED8\u304D\u7BC4\u56F2\u304B\
+    \u3089\u8981\u7D20\u3092\u76F4\u63A5\u69CB\u7BC9\u3059\u308B\u30B3\u30F3\u30B9\
+    \u30C8\u30E9\u30AF\u30BF\u3067\u5171\u6709\u3059\u308B\u3002\n#if __cplusplus\
+    \ >= 202002L\ntemplate <class R, class S>\nconcept sized_constructible_range =\
+    \ std::ranges::input_range<R> && std::ranges::sized_range<R> &&\n            \
+    \                        std::is_constructible_v<S, std::ranges::range_reference_t<R>>;\n\
     \ntemplate <class R>\nauto range_size(R& r) {\n    return std::ranges::size(r);\n\
     }\ntemplate <class R>\nauto range_begin(R& r) {\n    return std::ranges::begin(r);\n\
     }\ntemplate <class R>\nusing range_value_t = std::ranges::range_value_t<R>;\n\
@@ -844,418 +833,475 @@ data:
     \ {};\n}  // namespace internal_traits\ntemplate <class T>\nstruct is_sorted_container\
     \ : internal_traits::is_sorted_container_impl<T>::type {};\ntemplate <class T>\n\
     inline constexpr bool is_sorted_container_v = is_sorted_container<T>::value;\n\
-    #line 17 \"src/geometry/vector.hpp\"\n\n/**\n * @brief \u5E7E\u4F55\u5B66\u3068\
-    \u3057\u3066\u306E\u30D9\u30AF\u30C8\u30EB\n *\n * @tparam T \u578B \u7701\u7565\
-    \u3057\u305F\u3089double\n * @tparam Dim \u6B21\u5143 \u7701\u7565\u3057\u305F\
-    \u30892\n */\ntemplate <typename T = double, int Dim = 2, ENABLE_IF_T(std::is_scalar_v<T>\
-    \ && (Dim > 0))>\nstruct Vector {\n    std::array<T, Dim> v;  //!< \u30D9\u30AF\
-    \u30C8\u30EB\u306E\u6210\u5206\u8868\u793A\n\n    /**\n     * @brief \u30C7\u30D5\
-    \u30A9\u30EB\u30C8\u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\n     * \u30BC\u30ED\
-    \u30D9\u30AF\u30C8\u30EB\n     */\n    constexpr Vector() noexcept : v() {}\n\
-    \    /**\n     * @brief \u53EF\u5909\u9577\u5F15\u6570\u306B\u3088\u308B\u30B3\
-    \u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\n     *\n     * \u5404\u6210\u5206\u3092\
-    \ T \u306B\u5909\u63DB\u3057\u3066\u5165\u308C\u308B (Vector(1, 2.5) \u306E\u3088\
-    \u3046\u306B\u578B\u304C\u6DF7\u3056\u3063\u3066\u3082\u7E2E\u5C0F\u5909\u63DB\
-    \u306E\u8B66\u544A\u3092\u51FA\u3055\u306A\u3044)\n     * @tparam Args\n     */\n\
-    \    template <typename... Args>\n    constexpr Vector(Args... args) noexcept\
-    \ : v{static_cast<T>(args)...} {}\n\n    /**\n     * @brief i\u756A\u76EE\u306E\
-    \u6210\u5206\u3092\u8FD4\u3059\n     *\n     * @param i\n     * @return T&\n \
-    \    */\n    constexpr T& operator[](long long i) noexcept {\n        return v[i];\n\
-    \    }\n    /**\n     * @brief i\u756A\u76EE\u306E\u6210\u5206\u3092\u8FD4\u3059\
-    \n     *\n     * @param i\n     * @return T&\n     */\n    constexpr const T&\
-    \ operator[](long long i) const noexcept {\n        return v[i];\n    }\n\n  \
-    \  /**\n     * @brief \u52A0\u7B97\u4EE3\u5165\u6F14\u7B97\u5B50\n     *\n   \
-    \  * @param rhs\n     * @return Vector&\n     */\n    constexpr Vector& operator+=(const\
-    \ Vector& rhs) noexcept {\n        for (int i = 0; i < Dim; i++) v[i] += rhs[i];\n\
-    \        return *this;\n    }\n    /**\n     * @brief \u6E1B\u7B97\u4EE3\u5165\
-    \u6F14\u7B97\u5B50\n     *\n     * @param rhs\n     * @return Vector&\n     */\n\
-    \    constexpr Vector& operator-=(const Vector& rhs) noexcept {\n        for (int\
-    \ i = 0; i < Dim; i++) v[i] -= rhs.v[i];\n        return *this;\n    }\n    /**\n\
-    \     * @brief \u30B9\u30AB\u30E9\u30FC\u500D\u4EE3\u5165\u6F14\u7B97\u5B50\n\
-    \     *\n     * @param coef\n     * @return Vector&\n     */\n    constexpr Vector&\
-    \ operator*=(const T& coef) noexcept {\n        for (int i = 0; i < Dim; i++)\
-    \ v[i] *= coef;\n        return *this;\n    }\n    /**\n     * @brief \u30B9\u30AB\
-    \u30E9\u30FC\u306E\u9006\u6570\u500D\u4EE3\u5165\u6F14\u7B97\u5B50\n     *\n \
-    \    * @param coef\n     * @return Vector&\n     */\n    constexpr Vector& operator/=(const\
-    \ T& coef) {\n        for (int i = 0; i < Dim; i++) {\n            if constexpr\
-    \ (std::is_integral_v<T>) {\n                assert(v[i] % coef == 0 && \"Vector::operator/=\
-    \ : coef must be a divisor of all elements\");\n            }\n            v[i]\
-    \ /= coef;\n        }\n        return *this;\n    }\n\n    /**\n     * @brief\
-    \ \u5358\u9805\u30D7\u30E9\u30B9\u6F14\u7B97\u5B50\n     *\n     * @return Vector\n\
-    \     */\n    [[nodiscard]]\n    constexpr Vector operator+() const noexcept {\n\
-    \        return *this;\n    }\n    /**\n     * @brief \u5358\u9805\u30DE\u30A4\
-    \u30CA\u30B9\u6F14\u7B97\u5B50\n     *\n     * @return Vector\n     */\n    [[nodiscard]]\n\
-    \    constexpr Vector operator-() const noexcept {\n        return *this * (-1);\n\
-    \    }\n\n    /**\n     * @brief \u52A0\u7B97\u6F14\u7B97\u5B50\n     *\n    \
-    \ * @param lhs\n     * @param rhs\n     * @return Vector\n     */\n    [[nodiscard]]\n\
-    \    friend constexpr Vector operator+(const Vector& lhs, const Vector& rhs) noexcept\
-    \ {\n        return std::move(Vector(lhs) += rhs);\n    }\n\n    /**\n     * @brief\
-    \ \u6E1B\u7B97\u6F14\u7B97\u5B50\n     *\n     * @param lhs\n     * @param rhs\n\
-    \     * @return Vector\n     */\n    [[nodiscard]]\n    friend constexpr Vector\
-    \ operator-(const Vector& lhs, const Vector& rhs) noexcept {\n        return std::move(Vector(lhs)\
-    \ -= rhs);\n    }\n\n    /**\n     * @brief \u30B9\u30AB\u30E9\u30FC\u500D\u6F14\
-    \u7B97\u5B50\n     *\n     * @param lhs\n     * @param coef\n     * @return Vector\n\
-    \     */\n    [[nodiscard]]\n    friend constexpr Vector operator*(const Vector&\
-    \ lhs, const T& coef) noexcept {\n        return std::move(Vector(lhs) *= coef);\n\
-    \    }\n\n    /**\n     * @brief \u30B9\u30AB\u30E9\u30FC\u500D\u6F14\u7B97\u5B50\
-    \n     *\n     * @param coef\n     * @param rhs\n     * @return Vector\n     */\n\
-    \    [[nodiscard]]\n    friend constexpr Vector operator*(const T& coef, const\
-    \ Vector& rhs) noexcept {\n        return std::move(Vector(rhs) *= coef);\n  \
-    \  }\n\n    /**\n     * @brief \u30B9\u30AB\u30E9\u30FC\u306E\u9006\u6570\u500D\
-    \u6F14\u7B97\u5B50\n     *\n     * @param lhs\n     * @param coef\n     * @return\
-    \ Vector\n     */\n    [[nodiscard]]\n    friend constexpr Vector operator/(const\
-    \ Vector& lhs, const T& coef) {\n        return std::move(Vector(lhs) /= coef);\n\
-    \    }\n\n    /**\n     * @brief \u7B49\u4FA1\u6F14\u7B97\u5B50\n     *\n    \
-    \ * @param lhs\n     * @param rhs\n     * @return bool\n     */\n    [[nodiscard]]\n\
-    \    friend constexpr bool operator==(const Vector& lhs, const Vector& rhs) noexcept\
-    \ {\n        return lhs.v == rhs.v;\n    }\n\n    /**\n     * @brief \u975E\u7B49\
-    \u4FA1\u6F14\u7B97\u5B50\n     *\n     * @param lhs\n     * @param rhs\n     *\
-    \ @return bool\n     */\n    [[nodiscard]]\n    friend constexpr bool operator!=(const\
-    \ Vector& lhs, const Vector& rhs) noexcept {\n        return lhs.v != rhs.v;\n\
-    \    }\n\n    /**\n     * @brief \u5C0F\u306A\u308A\u6F14\u7B97\u5B50\n     *\n\
-    \     * @param lhs\n     * @param rhs\n     * @return bool\n     */\n    [[nodiscard]]\n\
-    \    friend constexpr bool operator<(const Vector& lhs, const Vector& rhs) noexcept\
-    \ {\n        return lhs.v < rhs.v;\n    }\n    /**\n     * @brief \u5927\u306A\
-    \u308A\u6F14\u7B97\u5B50\n     *\n     * @param lhs\n     * @param rhs\n     *\
-    \ @return bool\n     */\n    [[nodiscard]]\n    friend constexpr bool operator>(const\
-    \ Vector& lhs, const Vector& rhs) noexcept {\n        return lhs.v > rhs.v;\n\
-    \    }\n    /**\n     * @brief \u5C0F\u306A\u308A\u30A4\u30B3\u30FC\u30EB\u6F14\
-    \u7B97\u5B50\n     *\n     * @param lhs\n     * @param rhs\n     * @return bool\n\
-    \     */\n    [[nodiscard]]\n    friend constexpr bool operator<=(const Vector&\
-    \ lhs, const Vector& rhs) noexcept {\n        return lhs.v <= rhs.v;\n    }\n\
-    \    /**\n     * @brief \u5927\u306A\u308A\u30A4\u30B3\u30FC\u30EB\u6F14\u7B97\
-    \u5B50\n     *\n     * @param lhs\n     * @param rhs\n     * @return bool\n  \
-    \   */\n    [[nodiscard]]\n    friend constexpr bool operator>=(const Vector&\
-    \ lhs, const Vector& rhs) noexcept {\n        return lhs.v >= rhs.v;\n    }\n\n\
-    \    /**\n     * @brief \u5165\u529B\u30B9\u30C8\u30EA\u30FC\u30E0\u304B\u3089\
-    \u306E\u8AAD\u307F\u8FBC\u307F\n     *\n     * @tparam CharT \u5165\u529B\u30B9\
-    \u30C8\u30EA\u30FC\u30E0\u306E\u6587\u5B57\u578B\n     * @tparam Traits \u5165\
-    \u529B\u30B9\u30C8\u30EA\u30FC\u30E0\u306E\u6587\u5B57\u578B\u7279\u6027\n   \
-    \  * @param is\n     * @param rhs\n     * @return std::basic_istream<CharT, Traits>&\n\
-    \     */\n    template <class CharT, class Traits>\n    friend std::basic_istream<CharT,\
-    \ Traits>& operator>>(std::basic_istream<CharT, Traits>& is, Vector& rhs) {\n\
-    \        for (int i = 0; i < Dim; i++) is >> rhs.v[i];\n        return is;\n \
-    \   }\n    /**\n     * @brief \u51FA\u529B\u30B9\u30C8\u30EA\u30FC\u30E0\u3078\
-    \u306E\u66F8\u304D\u8FBC\u307F\n     *\n     * @tparam CharT \u51FA\u529B\u30B9\
-    \u30C8\u30EA\u30FC\u30E0\u306E\u6587\u5B57\u578B\n     * @tparam Traits \u51FA\
-    \u529B\u30B9\u30C8\u30EA\u30FC\u30E0\u306E\u6587\u5B57\u578B\u7279\u6027\n   \
-    \  * @param is\n     * @param rhs\n     * @return std::basic_ostream<CharT, Traits>&\n\
-    \     */\n    template <class CharT, class Traits>\n    friend std::basic_ostream<CharT,\
-    \ Traits>& operator<<(std::basic_ostream<CharT, Traits>& os, const Vector& rhs)\
-    \ {\n        for (int i = 0; i < Dim; i++) {\n            if (i != 0) os << CharT('\
-    \ ');\n            os << rhs.v[i];\n        }\n        return os;\n    }\n\n \
-    \   /**\n     * @brief \u5185\u7A4D\n     *\n     * @param lhs\n     * @param\
-    \ rhs\n     * @return T\n     */\n    friend constexpr T dot(const Vector& lhs,\
-    \ const Vector& rhs) noexcept {\n        T ret = 0;\n        for (int i = 0; i\
-    \ < Dim; i++) ret += lhs[i] * rhs[i];\n        return ret;\n    }\n\n    /**\n\
-    \     * @brief \u7D76\u5BFE\u5024\u306E2\u4E57\n     *\n     * @return T\n   \
-    \  */\n    constexpr T squared_norm() const noexcept {\n        return dot(*this,\
-    \ *this);\n    }\n    /**\n     * @brief \u7D76\u5BFE\u5024\n     *\n     * @return\
-    \ double\n     */\n    constexpr double abs() const noexcept {\n        return\
-    \ std::sqrt(squared_norm());\n    }\n};\n\n/**\n * @brief \u6210\u5206\u304B\u3089\
-    \u4F5C\u308B\u3068\u304D\u306E\u63A8\u8AD6\u30AC\u30A4\u30C9\u3002\u578B\u306F\
-    \u6210\u5206\u306E\u5171\u901A\u306E\u578B\u3001\u6B21\u5143\u306F\u6210\u5206\
-    \u306E\u500B\u6570\u306B\u3059\u308B\n *\n * Vector(2LL, 3LL) \u306F Vector<long\
-    \ long, 2>\u3001Vector(1, 2, 3) \u306F Vector<int, 3>\u3001Vector(0.0, 0.0) \u306F\
-    \ Vector<double, 2>\n * (\u3053\u308C\u304C\u306A\u3044\u3068\u3001\u30C6\u30F3\
-    \u30D7\u30EC\u30FC\u30C8\u5F15\u6570\u306E\u7701\u7565\u6642\u306E\u5024\u304B\
-    \u3089 Vector<double, 2> \u306B\u306A\u3063\u3066\u3057\u307E\u3046)\n */\ntemplate\
-    \ <typename T, typename... U, ENABLE_IF_T(std::is_scalar_v<T> && (std::is_scalar_v<U>\
-    \ && ...))>\nVector(T, U...) -> Vector<std::common_type_t<T, U...>, 1 + sizeof...(U)>;\n\
-    \n/**\n * @brief \u4E8C\u6B21\u5143\u30D9\u30AF\u30C8\u30EB\u3069\u3046\u3057\u306E\
-    \u5916\u7A4D(\u5E73\u884C\u56DB\u8FBA\u5F62\u306E\u7B26\u53F7\u4ED8\u304D\u9762\
-    \u7A4D)\n *\n * @param lhs\n * @param rhs\n * @tparam T \u5EA7\u6A19\u306E\u578B\
-    \n * @return T\n */\ntemplate <typename T>\nconstexpr T cross(const Vector<T,\
-    \ 2>& lhs, const Vector<T, 2>& rhs) noexcept {\n    return lhs[0] * rhs[1] - lhs[1]\
-    \ * rhs[0];\n}\n/**\n * @brief \u4E09\u6B21\u5143\u30D9\u30AF\u30C8\u30EB\u3069\
-    \u3046\u3057\u306E\u5916\u7A4D\n *\n * @param lhs\n * @param rhs\n * @tparam T\
-    \ \u5EA7\u6A19\u306E\u578B\n * @return Vector<T, 3>\n */\ntemplate <typename T>\n\
-    constexpr Vector<T, 3> cross(const Vector<T, 3>& lhs, const Vector<T, 3>& rhs)\
-    \ noexcept {\n    Vector<T, 3> ret;\n    ret[0] = lhs[1] * rhs[2] - lhs[2] * rhs[1];\n\
-    \    ret[1] = lhs[2] * rhs[0] - lhs[0] * rhs[2];\n    ret[2] = lhs[0] * rhs[1]\
-    \ - lhs[1] * rhs[0];\n    return ret;\n}\n\n/**\n * @brief 3\u70B9\u306E\u4F4D\
-    \u7F6E\u95A2\u4FC2 (counter-clockwise)\n *\n * \u6574\u6570\u578B\u3067\u3082\u4F7F\
-    \u3048\u308B\u3002\u6D6E\u52D5\u5C0F\u6570\u70B9\u578B\u3067\u306F\u8AA4\u5DEE\
-    \u3092\u8003\u3048\u305A\u306B\u6BD4\u8F03\u3059\u308B\n *\n * @tparam T \u5EA7\
-    \u6A19\u306E\u578B\n * @return int 1: a\u2192b\u2192c \u304C\u53CD\u6642\u8A08\
-    \u56DE\u308A, -1: \u6642\u8A08\u56DE\u308A, 2: c, a, b \u306E\u9806\u306B\u4E00\
-    \u76F4\u7DDA\u4E0A, -2: a, b, c \u306E\u9806\u306B\u4E00\u76F4\u7DDA\u4E0A, 0:\
-    \ c \u304C\u7DDA\u5206 ab \u4E0A\n */\ntemplate <typename T>\nconstexpr int ccw(const\
-    \ Vector<T, 2>& a, const Vector<T, 2>& b, const Vector<T, 2>& c) {\n    Vector<T,\
-    \ 2> u = b - a, v = c - a;\n    T cr = cross(u, v);\n    if (cr > 0) return 1;\n\
-    \    if (cr < 0) return -1;\n    if (dot(u, v) < 0) return 2;\n    if (u.squared_norm()\
-    \ < v.squared_norm()) return -2;\n    return 0;\n}\n#line 13 \"src/geometry/rectangle.hpp\"\
-    \n\n/**\n * @brief \u534A\u958B\u9818\u57DF [left, right) \xD7 [bottom, top)\u3002\
-    \u5E45\u30FB\u9AD8\u3055 0 \u3082\u8A31\u3059\n * @tparam T \u5EA7\u6A19\u306E\
-    \u578B\u3002\u7701\u7565\u3057\u305F\u3089 long long\n */\ntemplate <typename\
-    \ T = long long>\nstruct Rectangle {\n    T left{}, bottom{}, right{}, top{};\n\
-    \n    constexpr Rectangle() = default;\n    constexpr Rectangle(T left, T bottom,\
-    \ T right, T top) : left(left), bottom(bottom), right(right), top(top) {\n   \
-    \     assert(left <= right && bottom <= top);\n    }\n    constexpr T width()\
-    \ const { return right - left; }\n    constexpr T height() const { return top\
-    \ - bottom; }\n    constexpr T area() const { return width() * height(); }\n \
-    \   constexpr bool empty() const { return left == right || bottom == top; }\n\
-    \    /** @brief \u5DE6\u8FBA\u30FB\u4E0B\u8FBA\u3092\u542B\u307F\u3001\u53F3\u8FBA\
-    \u30FB\u4E0A\u8FBA\u3092\u542B\u307E\u306A\u3044\u5305\u542B\u5224\u5B9A */\n\
-    \    constexpr bool contains(T x, T y) const {\n        return left <= x && x\
-    \ < right && bottom <= y && y < top;\n    }\n    constexpr bool contains(const\
-    \ Vector<T, 2>& p) const { return contains(p[0], p[1]); }\n    /** @brief 4 \u8FBA\
-    \u306E\u5EA7\u6A19\u304C\u3059\u3079\u3066\u7B49\u3057\u3044\u304B (\u7A7A\u306E\
-    \u9577\u65B9\u5F62\u3067\u3082\u5EA7\u6A19\u3092\u6BD4\u8F03\u3059\u308B) */\n\
-    \    constexpr bool operator==(const Rectangle& other) const {\n        return\
-    \ left == other.left && bottom == other.bottom && right == other.right && top\
-    \ == other.top;\n    }\n    constexpr bool operator!=(const Rectangle& other)\
-    \ const { return !(*this == other); }\n\n    /** @brief left bottom right top\
-    \ \u306E\u9806\u306B\u8AAD\u307F\u8FBC\u3080 */\n    template <class CharT, class\
-    \ Traits>\n    friend std::basic_istream<CharT, Traits>& operator>>(std::basic_istream<CharT,\
-    \ Traits>& is, Rectangle& rhs) {\n        if (is >> rhs.left >> rhs.bottom >>\
-    \ rhs.right >> rhs.top) {\n            assert(rhs.left <= rhs.right && rhs.bottom\
-    \ <= rhs.top);\n        }\n        return is;\n    }\n};\n\ntemplate <typename\
-    \ A, typename B, typename C, typename D>\nRectangle(A, B, C, D) -> Rectangle<std::common_type_t<A,\
-    \ B, C, D>>;\n#line 16 \"src/data_structures/dual-segtree-2d.hpp\"\n\n/**\n *\
-    \ @brief 2\u6B21\u5143\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728 (\u53D6\
-    \u5F97\u3059\u308B\u70B9\u3092\u5148\u8AAD\u307F\u3059\u308B)\n *\n * x \u5EA7\
-    \u6A19\u306E\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\u306E\u5404\u30CE\u30FC\u30C9\
-    \u306B\u3001\u305D\u306E\u90E8\u5206\u6728\u306B\u3042\u308B\u70B9\u306E y \u5EA7\
-    \u6A19\u306E\u5217\u3068\u3001\u305D\u306E\u4E0A\u306E\u53CC\u5BFE\u30BB\u30B0\
-    \u30E1\u30F3\u30C8\u6728\u3092\u6301\u305F\u305B\u308B\u3002\n * \u4F5C\u7528\u7D20\
-    \u3092\u4E0B\u3078\u4F1D\u3048\u306A\u3044\u306E\u3067\u3001\u4F5C\u7528\u7D20\
-    \u306E\u5408\u6210\u306F\u53EF\u63DB\u3067\u306A\u3051\u308C\u3070\u306A\u3089\
-    \u306A\u3044\n *\n * @tparam A \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\
-    \u30C9 (algebra/acted-monoid.hpp)\u3002composition \u306F\u53EF\u63DB\n */\ntemplate\
-    \ <typename A>\nclass DualSegTree2D {\n   public:\n    using S = typename A::S;\n\
-    \    using F = typename A::F;\n\n   private:\n    A a;\n    F composition(const\
-    \ F& f, const F& g) const { return a.composition(f, g); }\n    F id() const {\
-    \ return a.id(); }\n\n    int n;                                  // x \u5EA7\u6A19\
-    \u306E\u7A2E\u985E\u6570\n    S init;                                 // \u5404\
-    \u70B9\u306E\u521D\u671F\u5024\n    std::vector<long long> xs, ys;          //\
-    \ \u5727\u7E2E\u3057\u305F\u5EA7\u6A19\n    std::vector<std::vector<int>> node_ys;\
-    \  // \u5404\u30CE\u30FC\u30C9\u306B\u3042\u308B\u70B9\u306E y \u306E\u756A\u53F7\
-    \ (\u6607\u9806)\n    std::vector<std::vector<F>> lazy;       // \u5404\u30CE\u30FC\
-    \u30C9\u306E y \u306E\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728 (\u5927\u304D\
-    \u3055\u306F 2 * node_ys[k].size())\n\n    int lower(int k, int yi) const { return\
-    \ static_cast<int>(std::lower_bound(node_ys[k].begin(), node_ys[k].end(), yi)\
-    \ - node_ys[k].begin()); }\n\n    void construct(const std::vector<std::pair<long\
-    \ long, long long>>& points) {\n        for (auto [x, y] : points) {\n       \
-    \     xs.push_back(x);\n            ys.push_back(y);\n        }\n        std::sort(xs.begin(),\
-    \ xs.end());\n        xs.erase(std::unique(xs.begin(), xs.end()), xs.end());\n\
-    \        std::sort(ys.begin(), ys.end());\n        ys.erase(std::unique(ys.begin(),\
-    \ ys.end()), ys.end());\n        n = static_cast<int>(xs.size());\n        node_ys.resize(2\
-    \ * n);\n        for (auto [x, y] : points) {\n            int xi = static_cast<int>(std::lower_bound(xs.begin(),\
-    \ xs.end(), x) - xs.begin());\n            node_ys[n + xi].push_back(static_cast<int>(std::lower_bound(ys.begin(),\
-    \ ys.end(), y) - ys.begin()));\n        }\n        for (int k = n; k < 2 * n;\
-    \ k++) {\n            std::sort(node_ys[k].begin(), node_ys[k].end());\n     \
-    \       node_ys[k].erase(std::unique(node_ys[k].begin(), node_ys[k].end()), node_ys[k].end());\n\
-    \        }\n        for (int k = n - 1; k >= 1; k--) {\n            const auto\
-    \ &l = node_ys[2 * k], &r = node_ys[2 * k + 1];\n            std::set_union(l.begin(),\
-    \ l.end(), r.begin(), r.end(), std::back_inserter(node_ys[k]));\n        }\n \
-    \       lazy.resize(2 * n);\n        for (int k = 1; k < 2 * n; k++) lazy[k].assign(2\
-    \ * node_ys[k].size(), id());\n    }\n\n   public:\n    /**\n     * @param points\
-    \ get \u3059\u308B\u70B9 (x, y) \u306E\u5217 (\u91CD\u8907\u3057\u3066\u3088\u3044\
-    )\u3002\u5404\u70B9\u306F S() \u3067\u521D\u671F\u5316\u3059\u308B\n     * @param\
-    \ a \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\n     */\n    explicit\
-    \ DualSegTree2D(const std::vector<std::pair<long long, long long>>& points = {},\
-    \ A a = A()) : DualSegTree2D(points, S(), std::move(a)) {}\n    /**\n     * @param\
-    \ points get \u3059\u308B\u70B9 (x, y) \u306E\u5217 (\u91CD\u8907\u3057\u3066\u3088\
-    \u3044)\n     * @param value \u5404\u70B9\u306E\u521D\u671F\u5024\n     * @param\
-    \ a \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\n     */\n    DualSegTree2D(const\
-    \ std::vector<std::pair<long long, long long>>& points, const S& value, A a =\
-    \ A()) : a(std::move(a)), init(value) { construct(points); }\n\n    /**\n    \
-    \ * @brief [lx, rx) x [ly, ry) \u306B\u3042\u308B\u70B9\u306E\u5024\u306B f \u3092\
-    \u4F5C\u7528\u3055\u305B\u308B O(log^2 P)\n     */\n    void apply(const Rectangle<long\
-    \ long>& rect, const F& f) {\n        const auto& [lx, ly, rx, ry] = rect;\n \
-    \       assert(lx <= rx && ly <= ry);\n        int l = static_cast<int>(std::lower_bound(xs.begin(),\
-    \ xs.end(), lx) - xs.begin()) + n;\n        int r = static_cast<int>(std::lower_bound(xs.begin(),\
-    \ xs.end(), rx) - xs.begin()) + n;\n        int lyi = static_cast<int>(std::lower_bound(ys.begin(),\
-    \ ys.end(), ly) - ys.begin());\n        int ryi = static_cast<int>(std::lower_bound(ys.begin(),\
-    \ ys.end(), ry) - ys.begin());\n        auto apply_node = [&](int k) {\n     \
-    \       int len = static_cast<int>(node_ys[k].size());\n            for (int i\
-    \ = lower(k, lyi) + len, j = lower(k, ryi) + len; i < j; i >>= 1, j >>= 1) {\n\
-    \                if (i & 1) lazy[k][i] = composition(f, lazy[k][i]), i++;\n  \
-    \              if (j & 1) --j, lazy[k][j] = composition(f, lazy[k][j]);\n    \
-    \        }\n        };\n        for (; l < r; l >>= 1, r >>= 1) {\n          \
-    \  if (l & 1) apply_node(l++);\n            if (r & 1) apply_node(--r);\n    \
-    \    }\n    }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\u70B9\u306E\
-    \u5024\u3092\u8FD4\u3059 (\u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\u3067\u6E21\
-    \u3057\u305F\u70B9\u306E\u307F) O(log^2 P)\n     */\n    S get(long long x, long\
-    \ long y) const {\n        auto ix = std::lower_bound(xs.begin(), xs.end(), x);\n\
-    \        auto iy = std::lower_bound(ys.begin(), ys.end(), y);\n        assert(ix\
-    \ != xs.end() && *ix == x && iy != ys.end() && *iy == y);\n        int yi = static_cast<int>(iy\
-    \ - ys.begin());\n        F f = id();\n        for (int k = n + static_cast<int>(ix\
-    \ - xs.begin()); k >= 1; k >>= 1) {\n            int p = lower(k, yi);\n     \
-    \       assert(p < static_cast<int>(node_ys[k].size()) && node_ys[k][p] == yi);\
-    \  // \u6E21\u3057\u305F\u70B9\u304B\n            for (p += static_cast<int>(node_ys[k].size());\
-    \ p >= 1; p >>= 1) f = composition(lazy[k][p], f);\n        }\n        return\
-    \ acted_monoid::apply_mapping(a, f, init, 0, 1);\n    }\n};\n\ntemplate <typename\
-    \ A>\nDualSegTree2D(std::vector<std::pair<long long, long long>>, A) -> DualSegTree2D<A>;\n\
-    template <typename A>\nDualSegTree2D(std::vector<std::pair<long long, long long>>,\
-    \ typename A::S, A) -> DualSegTree2D<A>;\n\n// \u5225\u540D (\u4F5C\u7528\u7D20\
-    \u306E\u5408\u6210\u304C\u53EF\u63DB\u306A\u3082\u306E\u3060\u3051\u3002DualSegTree\
-    \ \u306E\u5225\u540D\u3068\u540C\u3058\u304F Min \u7CFB\u3092\u5B9F\u4F53\u306B\
-    \u3059\u308B)\n\n/**\n * @brief \u9577\u65B9\u5F62\u52A0\u7B97\u30011\u70B9\u53D6\
-    \u5F97\n *\n * @tparam S \u578B\n */\ntemplate <typename S>\nusing RAddQ2D = DualSegTree2D<acted_monoid::AddMin<S>>;\n\
-    /**\n * @brief \u9577\u65B9\u5F62 chmin\u30011\u70B9\u53D6\u5F97\n *\n * @tparam\
-    \ S \u578B\n */\ntemplate <typename S>\nusing RChminQ2D = DualSegTree2D<acted_monoid::ChminMin<S>>;\n\
-    /**\n * @brief \u9577\u65B9\u5F62 chmax\u30011\u70B9\u53D6\u5F97\n *\n * @tparam\
-    \ S \u578B\n */\ntemplate <typename S>\nusing RChmaxQ2D = DualSegTree2D<acted_monoid::ChmaxMax<S>>;\n"
-  code: "#pragma once\n\n/**\n * @file dual-segtree-2d.hpp\n * @brief 2\u6B21\u5143\
-    \u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728 (\u9577\u65B9\u5F62\u4F5C\u7528\
-    \u30011\u70B9\u53D6\u5F97)\n */\n\n#include <algorithm>\n#include <cassert>\n\
-    #include <iterator>\n#include <utility>\n#include <vector>\n\n#include \"../algebra/acted-monoid.hpp\"\
-    \n#include \"../geometry/rectangle.hpp\"\n\n/**\n * @brief 2\u6B21\u5143\u53CC\
-    \u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728 (\u53D6\u5F97\u3059\u308B\u70B9\u3092\
-    \u5148\u8AAD\u307F\u3059\u308B)\n *\n * x \u5EA7\u6A19\u306E\u30BB\u30B0\u30E1\
-    \u30F3\u30C8\u6728\u306E\u5404\u30CE\u30FC\u30C9\u306B\u3001\u305D\u306E\u90E8\
-    \u5206\u6728\u306B\u3042\u308B\u70B9\u306E y \u5EA7\u6A19\u306E\u5217\u3068\u3001\
-    \u305D\u306E\u4E0A\u306E\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\u3092\
-    \u6301\u305F\u305B\u308B\u3002\n * \u4F5C\u7528\u7D20\u3092\u4E0B\u3078\u4F1D\u3048\
-    \u306A\u3044\u306E\u3067\u3001\u4F5C\u7528\u7D20\u306E\u5408\u6210\u306F\u53EF\
-    \u63DB\u3067\u306A\u3051\u308C\u3070\u306A\u3089\u306A\u3044\n *\n * @tparam A\
-    \ \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9 (algebra/acted-monoid.hpp)\u3002\
-    composition \u306F\u53EF\u63DB\n */\ntemplate <typename A>\nclass DualSegTree2D\
-    \ {\n   public:\n    using S = typename A::S;\n    using F = typename A::F;\n\n\
-    \   private:\n    A a;\n    F composition(const F& f, const F& g) const { return\
-    \ a.composition(f, g); }\n    F id() const { return a.id(); }\n\n    int n;  \
-    \                                // x \u5EA7\u6A19\u306E\u7A2E\u985E\u6570\n \
-    \   S init;                                 // \u5404\u70B9\u306E\u521D\u671F\u5024\
-    \n    std::vector<long long> xs, ys;          // \u5727\u7E2E\u3057\u305F\u5EA7\
-    \u6A19\n    std::vector<std::vector<int>> node_ys;  // \u5404\u30CE\u30FC\u30C9\
-    \u306B\u3042\u308B\u70B9\u306E y \u306E\u756A\u53F7 (\u6607\u9806)\n    std::vector<std::vector<F>>\
-    \ lazy;       // \u5404\u30CE\u30FC\u30C9\u306E y \u306E\u53CC\u5BFE\u30BB\u30B0\
-    \u30E1\u30F3\u30C8\u6728 (\u5927\u304D\u3055\u306F 2 * node_ys[k].size())\n\n\
-    \    int lower(int k, int yi) const { return static_cast<int>(std::lower_bound(node_ys[k].begin(),\
-    \ node_ys[k].end(), yi) - node_ys[k].begin()); }\n\n    void construct(const std::vector<std::pair<long\
-    \ long, long long>>& points) {\n        for (auto [x, y] : points) {\n       \
-    \     xs.push_back(x);\n            ys.push_back(y);\n        }\n        std::sort(xs.begin(),\
-    \ xs.end());\n        xs.erase(std::unique(xs.begin(), xs.end()), xs.end());\n\
-    \        std::sort(ys.begin(), ys.end());\n        ys.erase(std::unique(ys.begin(),\
-    \ ys.end()), ys.end());\n        n = static_cast<int>(xs.size());\n        node_ys.resize(2\
-    \ * n);\n        for (auto [x, y] : points) {\n            int xi = static_cast<int>(std::lower_bound(xs.begin(),\
-    \ xs.end(), x) - xs.begin());\n            node_ys[n + xi].push_back(static_cast<int>(std::lower_bound(ys.begin(),\
-    \ ys.end(), y) - ys.begin()));\n        }\n        for (int k = n; k < 2 * n;\
-    \ k++) {\n            std::sort(node_ys[k].begin(), node_ys[k].end());\n     \
-    \       node_ys[k].erase(std::unique(node_ys[k].begin(), node_ys[k].end()), node_ys[k].end());\n\
-    \        }\n        for (int k = n - 1; k >= 1; k--) {\n            const auto\
-    \ &l = node_ys[2 * k], &r = node_ys[2 * k + 1];\n            std::set_union(l.begin(),\
-    \ l.end(), r.begin(), r.end(), std::back_inserter(node_ys[k]));\n        }\n \
-    \       lazy.resize(2 * n);\n        for (int k = 1; k < 2 * n; k++) lazy[k].assign(2\
-    \ * node_ys[k].size(), id());\n    }\n\n   public:\n    /**\n     * @param points\
-    \ get \u3059\u308B\u70B9 (x, y) \u306E\u5217 (\u91CD\u8907\u3057\u3066\u3088\u3044\
-    )\u3002\u5404\u70B9\u306F S() \u3067\u521D\u671F\u5316\u3059\u308B\n     * @param\
-    \ a \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\n     */\n    explicit\
-    \ DualSegTree2D(const std::vector<std::pair<long long, long long>>& points = {},\
-    \ A a = A()) : DualSegTree2D(points, S(), std::move(a)) {}\n    /**\n     * @param\
-    \ points get \u3059\u308B\u70B9 (x, y) \u306E\u5217 (\u91CD\u8907\u3057\u3066\u3088\
-    \u3044)\n     * @param value \u5404\u70B9\u306E\u521D\u671F\u5024\n     * @param\
-    \ a \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\n     */\n    DualSegTree2D(const\
-    \ std::vector<std::pair<long long, long long>>& points, const S& value, A a =\
-    \ A()) : a(std::move(a)), init(value) { construct(points); }\n\n    /**\n    \
-    \ * @brief [lx, rx) x [ly, ry) \u306B\u3042\u308B\u70B9\u306E\u5024\u306B f \u3092\
-    \u4F5C\u7528\u3055\u305B\u308B O(log^2 P)\n     */\n    void apply(const Rectangle<long\
-    \ long>& rect, const F& f) {\n        const auto& [lx, ly, rx, ry] = rect;\n \
-    \       assert(lx <= rx && ly <= ry);\n        int l = static_cast<int>(std::lower_bound(xs.begin(),\
-    \ xs.end(), lx) - xs.begin()) + n;\n        int r = static_cast<int>(std::lower_bound(xs.begin(),\
-    \ xs.end(), rx) - xs.begin()) + n;\n        int lyi = static_cast<int>(std::lower_bound(ys.begin(),\
-    \ ys.end(), ly) - ys.begin());\n        int ryi = static_cast<int>(std::lower_bound(ys.begin(),\
-    \ ys.end(), ry) - ys.begin());\n        auto apply_node = [&](int k) {\n     \
-    \       int len = static_cast<int>(node_ys[k].size());\n            for (int i\
-    \ = lower(k, lyi) + len, j = lower(k, ryi) + len; i < j; i >>= 1, j >>= 1) {\n\
-    \                if (i & 1) lazy[k][i] = composition(f, lazy[k][i]), i++;\n  \
-    \              if (j & 1) --j, lazy[k][j] = composition(f, lazy[k][j]);\n    \
-    \        }\n        };\n        for (; l < r; l >>= 1, r >>= 1) {\n          \
-    \  if (l & 1) apply_node(l++);\n            if (r & 1) apply_node(--r);\n    \
-    \    }\n    }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\u70B9\u306E\
-    \u5024\u3092\u8FD4\u3059 (\u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\u3067\u6E21\
-    \u3057\u305F\u70B9\u306E\u307F) O(log^2 P)\n     */\n    S get(long long x, long\
-    \ long y) const {\n        auto ix = std::lower_bound(xs.begin(), xs.end(), x);\n\
-    \        auto iy = std::lower_bound(ys.begin(), ys.end(), y);\n        assert(ix\
-    \ != xs.end() && *ix == x && iy != ys.end() && *iy == y);\n        int yi = static_cast<int>(iy\
-    \ - ys.begin());\n        F f = id();\n        for (int k = n + static_cast<int>(ix\
-    \ - xs.begin()); k >= 1; k >>= 1) {\n            int p = lower(k, yi);\n     \
-    \       assert(p < static_cast<int>(node_ys[k].size()) && node_ys[k][p] == yi);\
-    \  // \u6E21\u3057\u305F\u70B9\u304B\n            for (p += static_cast<int>(node_ys[k].size());\
-    \ p >= 1; p >>= 1) f = composition(lazy[k][p], f);\n        }\n        return\
-    \ acted_monoid::apply_mapping(a, f, init, 0, 1);\n    }\n};\n\ntemplate <typename\
-    \ A>\nDualSegTree2D(std::vector<std::pair<long long, long long>>, A) -> DualSegTree2D<A>;\n\
-    template <typename A>\nDualSegTree2D(std::vector<std::pair<long long, long long>>,\
-    \ typename A::S, A) -> DualSegTree2D<A>;\n\n// \u5225\u540D (\u4F5C\u7528\u7D20\
-    \u306E\u5408\u6210\u304C\u53EF\u63DB\u306A\u3082\u306E\u3060\u3051\u3002DualSegTree\
-    \ \u306E\u5225\u540D\u3068\u540C\u3058\u304F Min \u7CFB\u3092\u5B9F\u4F53\u306B\
-    \u3059\u308B)\n\n/**\n * @brief \u9577\u65B9\u5F62\u52A0\u7B97\u30011\u70B9\u53D6\
-    \u5F97\n *\n * @tparam S \u578B\n */\ntemplate <typename S>\nusing RAddQ2D = DualSegTree2D<acted_monoid::AddMin<S>>;\n\
-    /**\n * @brief \u9577\u65B9\u5F62 chmin\u30011\u70B9\u53D6\u5F97\n *\n * @tparam\
-    \ S \u578B\n */\ntemplate <typename S>\nusing RChminQ2D = DualSegTree2D<acted_monoid::ChminMin<S>>;\n\
-    /**\n * @brief \u9577\u65B9\u5F62 chmax\u30011\u70B9\u53D6\u5F97\n *\n * @tparam\
-    \ S \u578B\n */\ntemplate <typename S>\nusing RChmaxQ2D = DualSegTree2D<acted_monoid::ChmaxMax<S>>;\n"
+    #line 2 \"src/data_structures/internal/persistent_dynamic_sequence.hpp\"\n\n#line\
+    \ 6 \"src/data_structures/internal/persistent_dynamic_sequence.hpp\"\n\nnamespace\
+    \ internal_persistent_dynamic_sequence {\n\ntemplate <typename Sequence>\nstruct\
+    \ Split {\n    Sequence left, right;\n};\n\ntemplate <typename Node>\nauto ordered_children(const\
+    \ Node& node, bool reversed) {\n    using Ptr = std::shared_ptr<const Node>;\n\
+    \    if (reversed) return std::pair<const Ptr&, const Ptr&>{node.right, node.left};\n\
+    \    return std::pair<const Ptr&, const Ptr&>{node.left, node.right};\n}\n\n//\
+    \ \u8449\u306B\u8981\u7D20\u3092\u7F6E\u304F\u6C38\u7D9A AVL \u6728\u3002\u96C6\
+    \u7D04\u5024\u306E\u8A08\u7B97\u3068\u9045\u5EF6\u4F5C\u7528\u306E\u4F1D\u642C\
+    \u306F Operations \u304C\u884C\u3046\u3002\ntemplate <typename Node, typename\
+    \ Operations>\nclass Tree {\n    using Ptr = std::shared_ptr<const Node>;\n  \
+    \  const Operations& ops;\n\n    // \u9AD8\u3055\u306E\u5DEE\u304C\u6700\u5927\
+    \ 2 \u306E\u96A3\u308A\u5408\u3046\u90E8\u5206\u6728\u3092\u7D50\u5408\u3059\u308B\
+    \u3002\n    Ptr balance(const Ptr& left, const Ptr& right) const {\n        if\
+    \ (!left) return right;\n        if (!right) return left;\n        if (left->height\
+    \ > right->height + 1) {\n            const auto [a, b] = ops.children(left);\n\
+    \            if (a->height >= b->height) return ops.branch(a, ops.branch(b, right));\n\
+    \            const auto [bl, br] = ops.children(b);\n            return ops.branch(ops.branch(a,\
+    \ bl), ops.branch(br, right));\n        }\n        if (right->height > left->height\
+    \ + 1) {\n            const auto [a, b] = ops.children(right);\n            if\
+    \ (b->height >= a->height) return ops.branch(ops.branch(left, a), b);\n      \
+    \      const auto [al, ar] = ops.children(a);\n            return ops.branch(ops.branch(left,\
+    \ al), ops.branch(ar, b));\n        }\n        return ops.branch(left, right);\n\
+    \    }\n\n   public:\n    explicit Tree(const Operations& ops) : ops(ops) {}\n\
+    \n    template <typename T>\n    Ptr build(const std::vector<T>& values, long\
+    \ long l, long long r) const {\n        if (l == r) return nullptr;\n        if\
+    \ (r - l == 1) return std::make_shared<Node>(values[l]);\n        const long long\
+    \ mid = l + (r - l) / 2;\n        return ops.branch(build(values, l, mid), build(values,\
+    \ mid, r));\n    }\n\n    // \u9AD8\u3044\u5074\u3092\u4E0B\u308A\u3001\u5DE6\u53F3\
+    \u306E\u9AD8\u3055\u306E\u5DEE\u304C 1 \u4EE5\u4E0B\u306B\u306A\u308B\u3068\u3053\
+    \u308D\u3067\u7D50\u5408\u3059\u308B\u3002\n    Ptr join(const Ptr& left, const\
+    \ Ptr& right) const {\n        if (!left) return right;\n        if (!right) return\
+    \ left;\n        if (left->height > right->height + 1) {\n            const auto\
+    \ [a, b] = ops.children(left);\n            return balance(a, join(b, right));\n\
+    \        }\n        if (right->height > left->height + 1) {\n            const\
+    \ auto [a, b] = ops.children(right);\n            return balance(join(left, a),\
+    \ b);\n        }\n        return ops.branch(left, right);\n    }\n\n    Ptr slice(const\
+    \ Ptr& node, long long l, long long r) const {\n        if (l == r) return nullptr;\n\
+    \        if (l == 0 && r == node->size) return node;\n        const auto [left,\
+    \ right] = ops.children(node);\n        const long long mid = left->size;\n  \
+    \      if (r <= mid) return slice(left, l, r);\n        if (mid <= l) return slice(right,\
+    \ l - mid, r - mid);\n        return join(slice(left, l, mid), slice(right, 0,\
+    \ r - mid));\n    }\n\n    std::pair<Ptr, Ptr> split(const Ptr& node, long long\
+    \ k) const {\n        if (k == 0) return {nullptr, node};\n        if (k == node->size)\
+    \ return {node, nullptr};\n        const auto [left, right] = ops.children(node);\n\
+    \        const long long mid = left->size;\n        if (k == mid) return {left,\
+    \ right};\n        if (k < mid) {\n            auto [prefix, suffix] = split(left,\
+    \ k);\n            return {std::move(prefix), join(suffix, right)};\n        }\n\
+    \        auto [prefix, suffix] = split(right, k - mid);\n        return {join(left,\
+    \ prefix), std::move(suffix)};\n    }\n\n    Ptr reverse(const Ptr& node, long\
+    \ long l, long long r) const {\n        if (r - l <= 1) return node;\n       \
+    \ if (l == 0 && r == node->size) return ops.reversed_node(node);\n        const\
+    \ auto [left, rest] = split(node, l);\n        const auto [middle, right] = split(rest,\
+    \ r - l);\n        return join(join(left, ops.reversed_node(middle)), right);\n\
+    \    }\n\n    // \u633F\u5165\u3001\u7F6E\u63DB\u3001\u524A\u9664 (leaf \u304C\
+    \u7A7A) \u306E\u3044\u305A\u308C\u304B\u3092\u884C\u3046\u3002\n    Ptr edit(const\
+    \ Ptr& node, long long k, const Ptr& leaf, bool insert) const {\n        if (!node)\
+    \ return leaf;\n        if (node->size == 1) {\n            if (!insert) return\
+    \ leaf;\n            return k == 0 ? ops.branch(leaf, node) : ops.branch(node,\
+    \ leaf);\n        }\n        const auto [left, right] = ops.children(node);\n\
+    \        const long long mid = left->size;\n        if (k < mid) return balance(edit(left,\
+    \ k, leaf, insert), right);\n        return balance(left, edit(right, k - mid,\
+    \ leaf, insert));\n    }\n};\n\n}  // namespace internal_persistent_dynamic_sequence\n\
+    #line 20 \"src/data_structures/persistent-fold-dynamic-sequence.hpp\"\n\nnamespace\
+    \ internal_persistent_fold_dynamic_sequence {\n#if __cplusplus < 202002L\ntemplate\
+    \ <typename M, typename = void>\nstruct has_action : std::false_type {};\ntemplate\
+    \ <typename M>\nstruct has_action<M, std::void_t<typename M::F>> : std::true_type\
+    \ {};\n#endif\n\nstruct NoAction {\n    using F = NoAction;\n};\n}  // namespace\
+    \ internal_persistent_fold_dynamic_sequence\n\n/**\n * @brief \u533A\u9593\u96C6\
+    \u7D04\u30FB\u533A\u9593\u4F5C\u7528\u304C\u3067\u304D\u308B\u6C38\u7D9A\u52D5\
+    \u7684\u5217\n *\n * \u8981\u7D20\u9806\u306B\u30E2\u30CE\u30A4\u30C9\u3067\u96C6\
+    \u7D04\u3059\u308B\u3002\u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\
+    \u3092\u6E21\u3059\u3068\u533A\u9593\u4F5C\u7528\u3082\u3067\u304D\u308B\u3002\
+    \n * @tparam M \u30E2\u30CE\u30A4\u30C9\u304B\u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\
+    \u30CE\u30A4\u30C9\n */\ntemplate <typename M>\nclass PersistentFoldDynamicSequence\
+    \ {\n   public:\n    using S = typename M::S;\n#if __cplusplus >= 202002L\n  \
+    \  static constexpr bool acted = requires { typename M::F; };\n#else\n    static\
+    \ constexpr bool acted = internal_persistent_fold_dynamic_sequence::has_action<M>::value;\n\
+    #endif\n    using F = typename std::conditional_t<acted, M, internal_persistent_fold_dynamic_sequence::NoAction>::F;\n\
+    \n   private:\n#if __cplusplus >= 202002L\n    static_assert(!acted || !requires(const\
+    \ M& m, const F& f, const S& x) { m.mapping(f, x, 0LL, 0LL); }, \"PersistentFoldDynamicSequence:\
+    \ mapping(f, x, l, r) \u306F\u4F7F\u3048\u306A\u3044\");\n#else\n    static_assert(!acted\
+    \ || !internal_acted_monoid::has_mapping_lr<M>::value, \"PersistentFoldDynamicSequence:\
+    \ mapping(f, x, l, r) \u306F\u4F7F\u3048\u306A\u3044\");\n#endif\n    using Pending\
+    \ = std::conditional_t<acted, std::optional<F>, internal_persistent_fold_dynamic_sequence::NoAction>;\n\
+    \n    struct Traversal {\n        Pending action;\n        bool reversed = false;\n\
+    \    };\n\n    struct Node;\n    using Ptr = std::shared_ptr<const Node>;\n\n\
+    \    struct Node {\n        Ptr left, right;\n        S product, reverse_product;\n\
+    \        long long size;\n        int height;\n        Pending pending;\n    \
+    \    bool reversed = false;\n\n        explicit Node(const S& x) : product(x),\
+    \ reverse_product(x), size(1), height(1), pending() {}\n        Node(const Ptr&\
+    \ l, const Ptr& r, const S& x, const S& rx, const Pending& pending = {}, bool\
+    \ reversed = false)\n            : left(l), right(r), product(x), reverse_product(rx),\
+    \ size(l->size + r->size), height(1 + std::max(l->height, r->height)), pending(pending),\
+    \ reversed(reversed) {}\n    };\n\n    M m;\n    Ptr root;\n\n    using Tree =\
+    \ internal_persistent_dynamic_sequence::Tree<Node, PersistentFoldDynamicSequence>;\n\
+    \    friend Tree;\n\n    PersistentFoldDynamicSequence(const M& m, Ptr root) :\
+    \ m(m), root(std::move(root)) {}\n\n    Ptr branch(const Ptr& left, const Ptr&\
+    \ right) const {\n        return std::make_shared<Node>(left, right, m.op(left->product,\
+    \ right->product), m.op(right->reverse_product, left->reverse_product));\n   \
+    \ }\n\n    S read_product(const Node* node, const Traversal& inherited) const\
+    \ {\n        const S& product = inherited.reversed ? node->reverse_product : node->product;\n\
+    \        if constexpr (acted) {\n            if (inherited.action) return acted_monoid::apply_mapping(m,\
+    \ *inherited.action, product, 0, node->size);\n        }\n        return product;\n\
+    \    }\n\n    Pending compose(const Pending& newer, const Pending& older) const\
+    \ {\n        if constexpr (acted) {\n            if (!newer) return older;\n \
+    \           if (!older) return newer;\n            return m.composition(*newer,\
+    \ *older);\n        } else {\n            return {};\n        }\n    }\n\n   \
+    \ Traversal descend(const Node* node, const Traversal& inherited) const {\n  \
+    \      return {compose(inherited.action, node->pending), inherited.reversed !=\
+    \ node->reversed};\n    }\n\n    Ptr reversed_node(const Ptr& node) const {\n\
+    \        if (node->size == 1) return node;\n        return std::make_shared<Node>(node->left,\
+    \ node->right, node->reverse_product, node->product, node->pending, !node->reversed);\n\
+    \    }\n\n    Ptr transform(const Ptr& node, const Traversal& inherited) const\
+    \ {\n        if constexpr (acted) {\n            if (inherited.action) {\n   \
+    \             const S value = read_product(node.get(), inherited);\n         \
+    \       if (node->size == 1) return std::make_shared<Node>(value);\n         \
+    \       const S reverse_value = read_product(node.get(), {inherited.action, !inherited.reversed});\n\
+    \                const auto state = descend(node.get(), inherited);\n        \
+    \        return std::make_shared<Node>(node->left, node->right, value, reverse_value,\
+    \ state.action, state.reversed);\n            }\n        }\n        return inherited.reversed\
+    \ ? reversed_node(node) : node;\n    }\n\n    // \u6728\u306E\u5F62\u3092\u5909\
+    \u3048\u308B\u524D\u306B\u3001\u89AA\u306B\u6B8B\u3063\u3066\u3044\u308B\u4F5C\
+    \u7528\u3068\u53CD\u8EE2\u3092\u4E21\u65B9\u306E\u5B50\u3078\u6E21\u3059\u3002\
+    \n    std::pair<Ptr, Ptr> children(const Ptr& node) const {\n        const Traversal\
+    \ state{node->pending, node->reversed};\n        const auto [left, right] = internal_persistent_dynamic_sequence::ordered_children(*node,\
+    \ state.reversed);\n        return {transform(left, state), transform(right, state)};\n\
+    \    }\n\n    S fold_node(const Node* node, long long l, long long r, const Traversal&\
+    \ inherited) const {\n        if (l == 0 && r == node->size) return read_product(node,\
+    \ inherited);\n        const auto state = descend(node, inherited);\n        const\
+    \ auto [left, right] = internal_persistent_dynamic_sequence::ordered_children(*node,\
+    \ state.reversed);\n        const long long mid = left->size;\n        if (r <=\
+    \ mid) return fold_node(left.get(), l, r, state);\n        if (mid <= l) return\
+    \ fold_node(right.get(), l - mid, r - mid, state);\n        return m.op(fold_node(left.get(),\
+    \ l, mid, state), fold_node(right.get(), 0, r - mid, state));\n    }\n\n    template\
+    \ <typename Pred>\n    long long max_right_node(const Node* node, long long l,\
+    \ const Traversal& inherited, Pred& pred, S& product) const {\n        if (l ==\
+    \ 0) {\n            const S next = m.op(product, read_product(node, inherited));\n\
+    \            if (pred(next)) {\n                product = next;\n            \
+    \    return node->size;\n            }\n            if (node->size == 1) return\
+    \ 0;\n        }\n        const auto state = descend(node, inherited);\n      \
+    \  const auto [left, right] = internal_persistent_dynamic_sequence::ordered_children(*node,\
+    \ state.reversed);\n        const long long mid = left->size;\n        if (l <\
+    \ mid) {\n            const long long r = max_right_node(left.get(), l, state,\
+    \ pred, product);\n            if (r < mid) return r;\n        }\n        return\
+    \ mid + max_right_node(right.get(), std::max(0LL, l - mid), state, pred, product);\n\
+    \    }\n\n    template <typename Pred>\n    long long min_left_node(const Node*\
+    \ node, long long r, const Traversal& inherited, Pred& pred, S& product) const\
+    \ {\n        if (r == node->size) {\n            const S next = m.op(read_product(node,\
+    \ inherited), product);\n            if (pred(next)) {\n                product\
+    \ = next;\n                return 0;\n            }\n            if (node->size\
+    \ == 1) return 1;\n        }\n        const auto state = descend(node, inherited);\n\
+    \        const auto [left, right] = internal_persistent_dynamic_sequence::ordered_children(*node,\
+    \ state.reversed);\n        const long long mid = left->size;\n        if (mid\
+    \ < r) {\n            const long long l = min_left_node(right.get(), r - mid,\
+    \ state, pred, product);\n            if (l > 0) return mid + l;\n        }\n\
+    \        return min_left_node(left.get(), std::min(r, mid), state, pred, product);\n\
+    \    }\n\n    Ptr act_node(const Ptr& node, long long l, long long r, const Pending&\
+    \ action) const {\n        if (l == 0 && r == node->size) return transform(node,\
+    \ {action});\n        const auto [left, right] = children(node);\n        const\
+    \ long long mid = left->size;\n        if (r <= mid) return branch(act_node(left,\
+    \ l, r, action), right);\n        if (mid <= l) return branch(left, act_node(right,\
+    \ l - mid, r - mid, action));\n        return branch(act_node(left, l, mid, action),\
+    \ act_node(right, 0, r - mid, action));\n    }\n\n    void append_values(const\
+    \ Node* node, const Traversal& inherited, std::vector<S>& result) const {\n  \
+    \      if (node->size == 1) {\n            result.push_back(read_product(node,\
+    \ inherited));\n            return;\n        }\n        const auto state = descend(node,\
+    \ inherited);\n        const auto [left, right] = internal_persistent_dynamic_sequence::ordered_children(*node,\
+    \ state.reversed);\n        append_values(left.get(), state, result);\n      \
+    \  append_values(right.get(), state, result);\n    }\n\n   public:\n    using\
+    \ Split = internal_persistent_dynamic_sequence::Split<PersistentFoldDynamicSequence>;\n\
+    \n    explicit PersistentFoldDynamicSequence(M m = M()) : m(std::move(m)) {}\n\
+    \    explicit PersistentFoldDynamicSequence(const std::vector<S>& values, M m\
+    \ = M())\n        : m(std::move(m)), root(Tree(*this).build(values, 0, static_cast<long\
+    \ long>(values.size()))) {}\n\n    long long size() const { return root ? root->size\
+    \ : 0; }\n    bool empty() const { return !root; }\n\n    S fold(long long l,\
+    \ long long r) const {\n        assert(0 <= l && l <= r && r <= size());\n   \
+    \     return l == r ? m.e() : fold_node(root.get(), l, r, {});\n    }\n    S fold()\
+    \ const { return root ? root->product : m.e(); }\n\n    template <typename Pred>\n\
+    \    long long max_right(long long l, Pred pred) const {\n        assert(0 <=\
+    \ l && l <= size());\n        S product = m.e();\n        assert(pred(product));\n\
+    \        if (l == size()) return l;\n        return max_right_node(root.get(),\
+    \ l, {}, pred, product);\n    }\n\n    template <typename Pred>\n    long long\
+    \ min_left(long long r, Pred pred) const {\n        assert(0 <= r && r <= size());\n\
+    \        S product = m.e();\n        assert(pred(product));\n        if (r ==\
+    \ 0) return 0;\n        return min_left_node(root.get(), r, {}, pred, product);\n\
+    \    }\n\n    S get(long long k) const {\n        assert(0 <= k && k < size());\n\
+    \        return fold_node(root.get(), k, k + 1, {});\n    }\n    S operator[](long\
+    \ long k) const { return get(k); }\n    S front() const { return get(0); }\n \
+    \   S back() const { return get(size() - 1); }\n\n    PersistentFoldDynamicSequence\
+    \ set(long long k, const S& x) const {\n        assert(0 <= k && k < size());\n\
+    \        return PersistentFoldDynamicSequence(m, Tree(*this).edit(root, k, std::make_shared<Node>(x),\
+    \ false));\n    }\n    PersistentFoldDynamicSequence insert(long long k, const\
+    \ S& x) const {\n        assert(0 <= k && k <= size());\n        assert(size()\
+    \ < std::numeric_limits<long long>::max());\n        return PersistentFoldDynamicSequence(m,\
+    \ Tree(*this).edit(root, k, std::make_shared<Node>(x), true));\n    }\n    PersistentFoldDynamicSequence\
+    \ erase(long long k) const {\n        assert(0 <= k && k < size());\n        return\
+    \ PersistentFoldDynamicSequence(m, Tree(*this).edit(root, k, nullptr, false));\n\
+    \    }\n    PersistentFoldDynamicSequence push_front(const S& x) const { return\
+    \ insert(0, x); }\n    PersistentFoldDynamicSequence push_back(const S& x) const\
+    \ { return insert(size(), x); }\n    PersistentFoldDynamicSequence pop_front()\
+    \ const { return erase(0); }\n    PersistentFoldDynamicSequence pop_back() const\
+    \ { return erase(size() - 1); }\n\n    PersistentFoldDynamicSequence slice(long\
+    \ long l, long long r) const {\n        assert(0 <= l && l <= r && r <= size());\n\
+    \        return PersistentFoldDynamicSequence(m, Tree(*this).slice(root, l, r));\n\
+    \    }\n\n    Split split(long long k) const {\n        assert(0 <= k && k <=\
+    \ size());\n        auto [left, right] = Tree(*this).split(root, k);\n       \
+    \ return {PersistentFoldDynamicSequence(m, std::move(left)), PersistentFoldDynamicSequence(m,\
+    \ std::move(right))};\n    }\n\n    PersistentFoldDynamicSequence reverse(long\
+    \ long l, long long r) const {\n        assert(0 <= l && l <= r && r <= size());\n\
+    \        return PersistentFoldDynamicSequence(m, Tree(*this).reverse(root, l,\
+    \ r));\n    }\n\n    // \u4E21\u65B9\u306E\u5217\u3067\u540C\u3058\u30E2\u30CE\
+    \u30A4\u30C9\u6F14\u7B97\u30FB\u4F5C\u7528\u3092\u4F7F\u3063\u3066\u3044\u308B\
+    \u3053\u3068\u304C\u524D\u63D0\u3002\n    PersistentFoldDynamicSequence concat(const\
+    \ PersistentFoldDynamicSequence& other) const {\n        assert(other.size() <=\
+    \ std::numeric_limits<long long>::max() - size());\n        if (empty()) return\
+    \ other;\n        if (other.empty()) return *this;\n        return PersistentFoldDynamicSequence(m,\
+    \ Tree(*this).join(root, other.root));\n    }\n\n    PersistentFoldDynamicSequence\
+    \ act(long long k, const std::conditional_t<acted, F, S>& x) const {\n       \
+    \ assert(0 <= k && k < size());\n        if constexpr (acted)\n            return\
+    \ act(k, k + 1, x);\n        else\n            return set(k, m.op(get(k), x));\n\
+    \    }\n\n#if __cplusplus >= 202002L\n    PersistentFoldDynamicSequence act(long\
+    \ long l, long long r, const F& f) const\n        requires(acted)\n    {\n#else\n\
+    \    template <bool Enabled = acted, ENABLE_IF_T(Enabled&& acted)>\n    PersistentFoldDynamicSequence\
+    \ act(long long l, long long r, const F& f) const {\n#endif\n        assert(0\
+    \ <= l && l <= r && r <= size());\n    if (l == r) return *this;\n    return PersistentFoldDynamicSequence(m,\
+    \ act_node(root, l, r, Pending(f)));\n}\n\nstd::vector<S>\nto_vector() const {\n\
+    \    std::vector<S> result;\n    if (root) {\n        result.reserve(size());\n\
+    \        append_values(root.get(), {}, result);\n    }\n    return result;\n}\n\
+    }\n;\n"
+  code: "#pragma once\n\n/**\n * @file persistent-fold-dynamic-sequence.hpp\n * @brief\
+    \ \u533A\u9593\u96C6\u7D04\u4ED8\u304D\u6C38\u7D9A\u52D5\u7684\u5217\n */\n\n\
+    #include <algorithm>\n#include <cassert>\n#include <limits>\n#include <memory>\n\
+    #include <optional>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
+    \n#include \"../algebra/acted-monoid.hpp\"\n#include \"../utility/traits.hpp\"\
+    \n#include \"internal/persistent_dynamic_sequence.hpp\"\n\nnamespace internal_persistent_fold_dynamic_sequence\
+    \ {\n#if __cplusplus < 202002L\ntemplate <typename M, typename = void>\nstruct\
+    \ has_action : std::false_type {};\ntemplate <typename M>\nstruct has_action<M,\
+    \ std::void_t<typename M::F>> : std::true_type {};\n#endif\n\nstruct NoAction\
+    \ {\n    using F = NoAction;\n};\n}  // namespace internal_persistent_fold_dynamic_sequence\n\
+    \n/**\n * @brief \u533A\u9593\u96C6\u7D04\u30FB\u533A\u9593\u4F5C\u7528\u304C\u3067\
+    \u304D\u308B\u6C38\u7D9A\u52D5\u7684\u5217\n *\n * \u8981\u7D20\u9806\u306B\u30E2\
+    \u30CE\u30A4\u30C9\u3067\u96C6\u7D04\u3059\u308B\u3002\u4F5C\u7528\u7D20\u4ED8\
+    \u304D\u30E2\u30CE\u30A4\u30C9\u3092\u6E21\u3059\u3068\u533A\u9593\u4F5C\u7528\
+    \u3082\u3067\u304D\u308B\u3002\n * @tparam M \u30E2\u30CE\u30A4\u30C9\u304B\u4F5C\
+    \u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\n */\ntemplate <typename M>\n\
+    class PersistentFoldDynamicSequence {\n   public:\n    using S = typename M::S;\n\
+    #if __cplusplus >= 202002L\n    static constexpr bool acted = requires { typename\
+    \ M::F; };\n#else\n    static constexpr bool acted = internal_persistent_fold_dynamic_sequence::has_action<M>::value;\n\
+    #endif\n    using F = typename std::conditional_t<acted, M, internal_persistent_fold_dynamic_sequence::NoAction>::F;\n\
+    \n   private:\n#if __cplusplus >= 202002L\n    static_assert(!acted || !requires(const\
+    \ M& m, const F& f, const S& x) { m.mapping(f, x, 0LL, 0LL); }, \"PersistentFoldDynamicSequence:\
+    \ mapping(f, x, l, r) \u306F\u4F7F\u3048\u306A\u3044\");\n#else\n    static_assert(!acted\
+    \ || !internal_acted_monoid::has_mapping_lr<M>::value, \"PersistentFoldDynamicSequence:\
+    \ mapping(f, x, l, r) \u306F\u4F7F\u3048\u306A\u3044\");\n#endif\n    using Pending\
+    \ = std::conditional_t<acted, std::optional<F>, internal_persistent_fold_dynamic_sequence::NoAction>;\n\
+    \n    struct Traversal {\n        Pending action;\n        bool reversed = false;\n\
+    \    };\n\n    struct Node;\n    using Ptr = std::shared_ptr<const Node>;\n\n\
+    \    struct Node {\n        Ptr left, right;\n        S product, reverse_product;\n\
+    \        long long size;\n        int height;\n        Pending pending;\n    \
+    \    bool reversed = false;\n\n        explicit Node(const S& x) : product(x),\
+    \ reverse_product(x), size(1), height(1), pending() {}\n        Node(const Ptr&\
+    \ l, const Ptr& r, const S& x, const S& rx, const Pending& pending = {}, bool\
+    \ reversed = false)\n            : left(l), right(r), product(x), reverse_product(rx),\
+    \ size(l->size + r->size), height(1 + std::max(l->height, r->height)), pending(pending),\
+    \ reversed(reversed) {}\n    };\n\n    M m;\n    Ptr root;\n\n    using Tree =\
+    \ internal_persistent_dynamic_sequence::Tree<Node, PersistentFoldDynamicSequence>;\n\
+    \    friend Tree;\n\n    PersistentFoldDynamicSequence(const M& m, Ptr root) :\
+    \ m(m), root(std::move(root)) {}\n\n    Ptr branch(const Ptr& left, const Ptr&\
+    \ right) const {\n        return std::make_shared<Node>(left, right, m.op(left->product,\
+    \ right->product), m.op(right->reverse_product, left->reverse_product));\n   \
+    \ }\n\n    S read_product(const Node* node, const Traversal& inherited) const\
+    \ {\n        const S& product = inherited.reversed ? node->reverse_product : node->product;\n\
+    \        if constexpr (acted) {\n            if (inherited.action) return acted_monoid::apply_mapping(m,\
+    \ *inherited.action, product, 0, node->size);\n        }\n        return product;\n\
+    \    }\n\n    Pending compose(const Pending& newer, const Pending& older) const\
+    \ {\n        if constexpr (acted) {\n            if (!newer) return older;\n \
+    \           if (!older) return newer;\n            return m.composition(*newer,\
+    \ *older);\n        } else {\n            return {};\n        }\n    }\n\n   \
+    \ Traversal descend(const Node* node, const Traversal& inherited) const {\n  \
+    \      return {compose(inherited.action, node->pending), inherited.reversed !=\
+    \ node->reversed};\n    }\n\n    Ptr reversed_node(const Ptr& node) const {\n\
+    \        if (node->size == 1) return node;\n        return std::make_shared<Node>(node->left,\
+    \ node->right, node->reverse_product, node->product, node->pending, !node->reversed);\n\
+    \    }\n\n    Ptr transform(const Ptr& node, const Traversal& inherited) const\
+    \ {\n        if constexpr (acted) {\n            if (inherited.action) {\n   \
+    \             const S value = read_product(node.get(), inherited);\n         \
+    \       if (node->size == 1) return std::make_shared<Node>(value);\n         \
+    \       const S reverse_value = read_product(node.get(), {inherited.action, !inherited.reversed});\n\
+    \                const auto state = descend(node.get(), inherited);\n        \
+    \        return std::make_shared<Node>(node->left, node->right, value, reverse_value,\
+    \ state.action, state.reversed);\n            }\n        }\n        return inherited.reversed\
+    \ ? reversed_node(node) : node;\n    }\n\n    // \u6728\u306E\u5F62\u3092\u5909\
+    \u3048\u308B\u524D\u306B\u3001\u89AA\u306B\u6B8B\u3063\u3066\u3044\u308B\u4F5C\
+    \u7528\u3068\u53CD\u8EE2\u3092\u4E21\u65B9\u306E\u5B50\u3078\u6E21\u3059\u3002\
+    \n    std::pair<Ptr, Ptr> children(const Ptr& node) const {\n        const Traversal\
+    \ state{node->pending, node->reversed};\n        const auto [left, right] = internal_persistent_dynamic_sequence::ordered_children(*node,\
+    \ state.reversed);\n        return {transform(left, state), transform(right, state)};\n\
+    \    }\n\n    S fold_node(const Node* node, long long l, long long r, const Traversal&\
+    \ inherited) const {\n        if (l == 0 && r == node->size) return read_product(node,\
+    \ inherited);\n        const auto state = descend(node, inherited);\n        const\
+    \ auto [left, right] = internal_persistent_dynamic_sequence::ordered_children(*node,\
+    \ state.reversed);\n        const long long mid = left->size;\n        if (r <=\
+    \ mid) return fold_node(left.get(), l, r, state);\n        if (mid <= l) return\
+    \ fold_node(right.get(), l - mid, r - mid, state);\n        return m.op(fold_node(left.get(),\
+    \ l, mid, state), fold_node(right.get(), 0, r - mid, state));\n    }\n\n    template\
+    \ <typename Pred>\n    long long max_right_node(const Node* node, long long l,\
+    \ const Traversal& inherited, Pred& pred, S& product) const {\n        if (l ==\
+    \ 0) {\n            const S next = m.op(product, read_product(node, inherited));\n\
+    \            if (pred(next)) {\n                product = next;\n            \
+    \    return node->size;\n            }\n            if (node->size == 1) return\
+    \ 0;\n        }\n        const auto state = descend(node, inherited);\n      \
+    \  const auto [left, right] = internal_persistent_dynamic_sequence::ordered_children(*node,\
+    \ state.reversed);\n        const long long mid = left->size;\n        if (l <\
+    \ mid) {\n            const long long r = max_right_node(left.get(), l, state,\
+    \ pred, product);\n            if (r < mid) return r;\n        }\n        return\
+    \ mid + max_right_node(right.get(), std::max(0LL, l - mid), state, pred, product);\n\
+    \    }\n\n    template <typename Pred>\n    long long min_left_node(const Node*\
+    \ node, long long r, const Traversal& inherited, Pred& pred, S& product) const\
+    \ {\n        if (r == node->size) {\n            const S next = m.op(read_product(node,\
+    \ inherited), product);\n            if (pred(next)) {\n                product\
+    \ = next;\n                return 0;\n            }\n            if (node->size\
+    \ == 1) return 1;\n        }\n        const auto state = descend(node, inherited);\n\
+    \        const auto [left, right] = internal_persistent_dynamic_sequence::ordered_children(*node,\
+    \ state.reversed);\n        const long long mid = left->size;\n        if (mid\
+    \ < r) {\n            const long long l = min_left_node(right.get(), r - mid,\
+    \ state, pred, product);\n            if (l > 0) return mid + l;\n        }\n\
+    \        return min_left_node(left.get(), std::min(r, mid), state, pred, product);\n\
+    \    }\n\n    Ptr act_node(const Ptr& node, long long l, long long r, const Pending&\
+    \ action) const {\n        if (l == 0 && r == node->size) return transform(node,\
+    \ {action});\n        const auto [left, right] = children(node);\n        const\
+    \ long long mid = left->size;\n        if (r <= mid) return branch(act_node(left,\
+    \ l, r, action), right);\n        if (mid <= l) return branch(left, act_node(right,\
+    \ l - mid, r - mid, action));\n        return branch(act_node(left, l, mid, action),\
+    \ act_node(right, 0, r - mid, action));\n    }\n\n    void append_values(const\
+    \ Node* node, const Traversal& inherited, std::vector<S>& result) const {\n  \
+    \      if (node->size == 1) {\n            result.push_back(read_product(node,\
+    \ inherited));\n            return;\n        }\n        const auto state = descend(node,\
+    \ inherited);\n        const auto [left, right] = internal_persistent_dynamic_sequence::ordered_children(*node,\
+    \ state.reversed);\n        append_values(left.get(), state, result);\n      \
+    \  append_values(right.get(), state, result);\n    }\n\n   public:\n    using\
+    \ Split = internal_persistent_dynamic_sequence::Split<PersistentFoldDynamicSequence>;\n\
+    \n    explicit PersistentFoldDynamicSequence(M m = M()) : m(std::move(m)) {}\n\
+    \    explicit PersistentFoldDynamicSequence(const std::vector<S>& values, M m\
+    \ = M())\n        : m(std::move(m)), root(Tree(*this).build(values, 0, static_cast<long\
+    \ long>(values.size()))) {}\n\n    long long size() const { return root ? root->size\
+    \ : 0; }\n    bool empty() const { return !root; }\n\n    S fold(long long l,\
+    \ long long r) const {\n        assert(0 <= l && l <= r && r <= size());\n   \
+    \     return l == r ? m.e() : fold_node(root.get(), l, r, {});\n    }\n    S fold()\
+    \ const { return root ? root->product : m.e(); }\n\n    template <typename Pred>\n\
+    \    long long max_right(long long l, Pred pred) const {\n        assert(0 <=\
+    \ l && l <= size());\n        S product = m.e();\n        assert(pred(product));\n\
+    \        if (l == size()) return l;\n        return max_right_node(root.get(),\
+    \ l, {}, pred, product);\n    }\n\n    template <typename Pred>\n    long long\
+    \ min_left(long long r, Pred pred) const {\n        assert(0 <= r && r <= size());\n\
+    \        S product = m.e();\n        assert(pred(product));\n        if (r ==\
+    \ 0) return 0;\n        return min_left_node(root.get(), r, {}, pred, product);\n\
+    \    }\n\n    S get(long long k) const {\n        assert(0 <= k && k < size());\n\
+    \        return fold_node(root.get(), k, k + 1, {});\n    }\n    S operator[](long\
+    \ long k) const { return get(k); }\n    S front() const { return get(0); }\n \
+    \   S back() const { return get(size() - 1); }\n\n    PersistentFoldDynamicSequence\
+    \ set(long long k, const S& x) const {\n        assert(0 <= k && k < size());\n\
+    \        return PersistentFoldDynamicSequence(m, Tree(*this).edit(root, k, std::make_shared<Node>(x),\
+    \ false));\n    }\n    PersistentFoldDynamicSequence insert(long long k, const\
+    \ S& x) const {\n        assert(0 <= k && k <= size());\n        assert(size()\
+    \ < std::numeric_limits<long long>::max());\n        return PersistentFoldDynamicSequence(m,\
+    \ Tree(*this).edit(root, k, std::make_shared<Node>(x), true));\n    }\n    PersistentFoldDynamicSequence\
+    \ erase(long long k) const {\n        assert(0 <= k && k < size());\n        return\
+    \ PersistentFoldDynamicSequence(m, Tree(*this).edit(root, k, nullptr, false));\n\
+    \    }\n    PersistentFoldDynamicSequence push_front(const S& x) const { return\
+    \ insert(0, x); }\n    PersistentFoldDynamicSequence push_back(const S& x) const\
+    \ { return insert(size(), x); }\n    PersistentFoldDynamicSequence pop_front()\
+    \ const { return erase(0); }\n    PersistentFoldDynamicSequence pop_back() const\
+    \ { return erase(size() - 1); }\n\n    PersistentFoldDynamicSequence slice(long\
+    \ long l, long long r) const {\n        assert(0 <= l && l <= r && r <= size());\n\
+    \        return PersistentFoldDynamicSequence(m, Tree(*this).slice(root, l, r));\n\
+    \    }\n\n    Split split(long long k) const {\n        assert(0 <= k && k <=\
+    \ size());\n        auto [left, right] = Tree(*this).split(root, k);\n       \
+    \ return {PersistentFoldDynamicSequence(m, std::move(left)), PersistentFoldDynamicSequence(m,\
+    \ std::move(right))};\n    }\n\n    PersistentFoldDynamicSequence reverse(long\
+    \ long l, long long r) const {\n        assert(0 <= l && l <= r && r <= size());\n\
+    \        return PersistentFoldDynamicSequence(m, Tree(*this).reverse(root, l,\
+    \ r));\n    }\n\n    // \u4E21\u65B9\u306E\u5217\u3067\u540C\u3058\u30E2\u30CE\
+    \u30A4\u30C9\u6F14\u7B97\u30FB\u4F5C\u7528\u3092\u4F7F\u3063\u3066\u3044\u308B\
+    \u3053\u3068\u304C\u524D\u63D0\u3002\n    PersistentFoldDynamicSequence concat(const\
+    \ PersistentFoldDynamicSequence& other) const {\n        assert(other.size() <=\
+    \ std::numeric_limits<long long>::max() - size());\n        if (empty()) return\
+    \ other;\n        if (other.empty()) return *this;\n        return PersistentFoldDynamicSequence(m,\
+    \ Tree(*this).join(root, other.root));\n    }\n\n    PersistentFoldDynamicSequence\
+    \ act(long long k, const std::conditional_t<acted, F, S>& x) const {\n       \
+    \ assert(0 <= k && k < size());\n        if constexpr (acted)\n            return\
+    \ act(k, k + 1, x);\n        else\n            return set(k, m.op(get(k), x));\n\
+    \    }\n\n#if __cplusplus >= 202002L\n    PersistentFoldDynamicSequence act(long\
+    \ long l, long long r, const F& f) const\n        requires(acted)\n    {\n#else\n\
+    \    template <bool Enabled = acted, ENABLE_IF_T(Enabled&& acted)>\n    PersistentFoldDynamicSequence\
+    \ act(long long l, long long r, const F& f) const {\n#endif\n        assert(0\
+    \ <= l && l <= r && r <= size());\n    if (l == r) return *this;\n    return PersistentFoldDynamicSequence(m,\
+    \ act_node(root, l, r, Pending(f)));\n}\n\nstd::vector<S>\nto_vector() const {\n\
+    \    std::vector<S> result;\n    if (root) {\n        result.reserve(size());\n\
+    \        append_values(root.get(), {}, result);\n    }\n    return result;\n}\n\
+    }\n;\n"
   dependsOn:
   - src/algebra/acted-monoid.hpp
   - src/algebra/monoid.hpp
-  - src/geometry/rectangle.hpp
-  - src/geometry/vector.hpp
   - src/utility/traits.hpp
+  - src/data_structures/internal/persistent_dynamic_sequence.hpp
   isVerificationFile: false
-  path: src/data_structures/dual-segtree-2d.hpp
+  path: src/data_structures/persistent-fold-dynamic-sequence.hpp
   requiredBy: []
-  timestamp: '2026-12-22 13:49:10+09:00'
+  timestamp: '2027-01-01 02:05:31+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/data_structures/dual-segtree-2d.test.cpp
-  - test/yosupo/data_structure/rectangle-add-point-get.2.test.cpp
-documentation_of: src/data_structures/dual-segtree-2d.hpp
+  - test/unittest/data_structures/persistent-fold-dynamic-sequence.test.cpp
+documentation_of: src/data_structures/persistent-fold-dynamic-sequence.hpp
 layout: document
-title: "2\u6B21\u5143\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728 (\u9577\u65B9\
-  \u5F62\u4F5C\u7528\u30011\u70B9\u53D6\u5F97)"
+title: "\u533A\u9593\u96C6\u7D04\u4ED8\u304D\u6C38\u7D9A\u52D5\u7684\u5217"
 ---
 
-作用素付きモノイド ([algebra/acted-monoid.hpp](../algebra/acted-monoid.hpp)) を渡して使う2次元双対セグメント木です。値を取得する点を先読みし、長方形への作用と1点の取得を $O(\log^2 P)$ で行います。
+任意の位置への挿入・削除、区間の切り出し・反転、列の連結ができる永続列です。[モノイド](../algebra/monoid.hpp) による区間集約ができ、[作用素付きモノイド](../algebra/acted-monoid.hpp) を渡すと区間作用も使えます。
 
-```cpp
-std::vector<std::pair<long long, long long>> points = { {1, 2}, {3, 4}, {-1000000000000, 0} };  // get する点 (x, y)
-RAddQ2D<long long> seg(points);
-seg.apply(Rectangle<>(0, 0, 4, 3), 5);  // [0, 4) x [0, 3) に 5 を足す
-seg.apply(Rectangle<>(1, 2, 4, 5), 7);  // [1, 4) x [2, 5) に 7 を足す
-seg.get(1, 2);             // 12
-seg.get(3, 4);             // 7
+~~~cpp
+using Seq = PersistentFoldDynamicSequence<acted_monoid::AddSum<long long>>;
+Seq a(std::vector<long long>{1, 2, 3, 4});
+auto b = a.act(1, 3, 10);            // [1, 12, 13, 4]
+auto c = b.slice(1, 3).concat(a);      // [12, 13, 1, 2, 3, 4]
+auto d = c.insert(2, 9).erase(0);      // [13, 9, 1, 2, 3, 4]
+long long sum = d.fold(0, 3);          // 23
+~~~
 
-RChminQ2D<int> seg2(points, 1000000000);  // 長方形 chmin、初期値を指定する
-```
+添字は 0 始まりで区間は半開区間です。`fold` は要素を左から順に集約し、空区間では単位元を返します。更新操作は元の版を保持し、結果を新しい版として返します。
 
-座標は中で圧縮するので、大きな座標や負の座標もそのまま渡せます。`apply` の範囲は先読みせず、どんな範囲でも作用させられます。
+`max_right` と `min_left` には、単位元で真になり、区間を広げるにつれて真から偽にだけ変化する述語を渡します。たとえば値がすべて非負なら、`d.max_right(l, [](long long sum) { return sum <= 100; })` で、区間和が 100 以下に収まる右端を求められます。
 
-## 注意
+作用の `mapping` は `mapping(f, x)` または `mapping(f, x, sz)` の形で指定します。挿入・削除や連結で位置が変わるため、絶対位置を使う `mapping(f, x, l, r)` は使えません。
 
-- 作用素を下へ伝えないので、作用素の合成 (`composition`) は可換である必要があります。加算・chmin・chmax は使えますが、代入やアフィン変換は使えません。
-- `get` は、コンストラクタで渡した点にしか使えません (違えば assert で落ちます)。
-- 値は `mapping(作用素の合成, 初期値)` で求めます。`mapping` が区間の長さを使う作用素付きモノイドでは、長さ 1 として作用します。
-- 長方形への加算と点の取得では、[2次元セグメント木](segtree-2d.hpp) で4隅への加算に直すよりも、先読みする点が取得する点だけで済むので速く、メモリも少なくて済みます。
+`concat` の両辺には、同じ演算・単位元・作用を使っている列を渡します。モノイドが状態を持つ場合は、その状態も演算が一致するように揃えてください。空の列と連結した結果は、もう一方の版を共有します。挿入・連結後の要素数は `long long` の範囲内とします。
 
-## 別名
-
-| 別名 | 実体 | 作用 |
-|---|---|---|
-| `RAddQ2D<S>` | `DualSegTree2D<acted_monoid::AddMin<S>>` | 長方形加算 |
-| `RChminQ2D<S>` | `DualSegTree2D<acted_monoid::ChminMin<S>>` | 長方形 chmin |
-| `RChmaxQ2D<S>` | `DualSegTree2D<acted_monoid::ChmaxMax<S>>` | 長方形 chmax |
-
-[双対セグメント木](dual-segtree.hpp) の別名と同じく、`mapping` が区間の長さを使わない `Min` 系を実体にしています。
-
-領域 `rect` は [Rectangle](../geometry/rectangle.hpp) で渡します。座標の順序は `(left, bottom, right, top)` です。
+AVL 木の葉に要素を持ち、内部ノードには部分木の順方向・逆方向の集約値を持ちます。区間作用と反転は遅延伝搬し、読み取りは新しいノードを確保せずに行います。変更に関係しない部分木は版の間で共有し、参照がなくなったノードは解放します。
 
 ## メンバ関数
 
-$P$ を渡した点の数とします。
-
 | 関数 | 説明 | 計算量 |
 |---|---|---|
-| `DualSegTree2D<A>(points)` | 点の列 `points` を先読みする。各点は `S()` で初期化 | $O(P \log P)$ |
-| `DualSegTree2D<A>(points, x)` | 各点を `x` で初期化 | $O(P \log P)$ |
-| `apply(rect, f)` | $[l_x, r_x) \times [l_y, r_y)$ にある点の値に `f` を作用 | $O(\log^2 P)$ |
-| `get(x, y)` | $(x, y)$ の値 | $O(\log^2 P)$ |
+| `PersistentFoldDynamicSequence(m = M())` | 空の列 | $O(1)$ |
+| `PersistentFoldDynamicSequence(v, m = M())` | `std::vector<S>` から構築 | $O(n)$ |
+| `size()` / `empty()` | 要素数 / 空か | $O(1)$ |
+| `get(k)` / `d[k]` | `k` 番目の要素 | $O(\log(n+1))$ |
+| `front()` / `back()` | 先頭・末尾の要素 | $O(\log(n+1))$ |
+| `set(k, x)` | `k` 番目を `x` にした版 | $O(\log(n+1))$ |
+| `insert(k, x)` | `k` 番目の手前に挿入した版。末尾には `k = size()` で挿入 | $O(\log(n+2))$ |
+| `erase(k)` | `k` 番目を削除した版 | $O(\log(n+1))$ |
+| `push_front(x)` / `push_back(x)` | 先頭・末尾に挿入した版 | $O(\log(n+2))$ |
+| `pop_front()` / `pop_back()` | 先頭・末尾を削除した版 | $O(\log(n+1))$ |
+| `slice(l, r)` | 区間 $[l, r)$ を取り出した版 | $O(\log(n+2))$ |
+| `split(k)` | 先頭 `k` 要素と残りを `Split {left, right}` で返す。$0 \le k \le n$ | $O(\log(n+2))$ |
+| `reverse(l, r)` | 区間 $[l, r)$ の順序を反転した版 | $O(\log(n+2))$ |
+| `concat(other)` | 末尾に `other` を連結した版 | $O(1+\lvert h_1-h_2\rvert)$ |
+| `fold(l, r)` | 区間 $[l, r)$ の集約 | $O(\log(n+2))$ |
+| `fold()` | 全体の集約 | $O(1)$ |
+| `max_right(l, pred)` | `pred(fold(l, r))` が真になる最大の `r` | $O(\log(n+2))$ |
+| `min_left(r, pred)` | `pred(fold(l, r))` が真になる最小の `l` | $O(\log(n+2))$ |
+| `act(k, x)` | 通常のモノイドでは `k` 番目を `op(get(k), x)` に更新した版。作用素付きなら `act(k, k + 1, x)` と同じ | $O(\log(n+2))$ |
+| `act(l, r, f)` | 区間 $[l, r)$ に `f` を作用させた版。作用素付きモノイドで使用可能 | $O(\log(n+2))$ |
+| `to_vector()` | 全要素を先頭から順に並べた列 | $O(n+1)$ |
 
-メモリは $O(P \log P)$ です。
+計算量はモノイド・作用の演算、コピー、述語の評価を定数時間として見積もっています。連結の $h_1, h_2$ はそれぞれの AVL 木の高さです。
 
 ## 関連
 
-- 1次元なら [双対セグメント木](dual-segtree.hpp)
-- 1点更新・長方形の積なら [2次元セグメント木](segtree-2d.hpp)
-- 加算がすべて取得より前なら [2 次元のいもす法](imos-2d.hpp)
+- [永続動的列](persistent-dynamic-sequence.hpp)
+- [区間集約付き動的列](fold-dynamic-sequence.hpp)
+- 固定長なら [永続区間集約付き配列](persistent-fold-array.hpp) と [永続遅延伝搬セグメント木](persistent-act-fold-array.hpp)

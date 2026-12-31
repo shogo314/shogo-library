@@ -76,7 +76,7 @@ data:
     \    }\n        cur_ptr->subcnt -= cnt;\n    }\n\n    /**\n     * @brief \u96C6\
     \u5408\u304B\u3089n\u3092\u4E00\u3064\u3060\u3051\u524A\u9664 (O(d))\n     * @note\
     \ \u5B58\u5728\u3057\u306A\u3044\u8981\u7D20\u3092\u6307\u5B9A\u3057\u305F\u3068\
-    \u304D\u3001\u4F55\u3082\u8D77\u3053\u3089\u306A\u3044\n     */\n    void erase_one_element(T\
+    \u304D\u3001\u4F55\u3082\u8D77\u3053\u3089\u306A\u3044\n     */\n    void erase_one(T\
     \ n) {\n        if (count(n) == 0)\n            return;\n        NodePtr cur_ptr\
     \ = root_ptr;\n        while (!cur_ptr->is_leaf()) {\n            cur_ptr->affect_xor();\n\
     \            cur_ptr->subcnt -= 1;\n            NodePtr& nxt_ptr = cur_ptr->children[cur_ptr->get_bit(n)];\n\
@@ -85,11 +85,11 @@ data:
     \    }\n        cur_ptr->subcnt -= 1;\n    }\n\n    /**\n     * @brief \u6607\u9806\
     \u3067n\u756A\u76EE\u306E\u8981\u7D20\u3092\u63A2\u7D22 (O(d))\n     * @note n\u304C\
     trie\u6728\u306E\u30B5\u30A4\u30BA\u4EE5\u4E0A\u306A\u5834\u5408\u3001assert\n\
-    \     */\n    T nth_element(long long n) const {\n        assert(0 <= n && n <\
-    \ size());\n        T ret = 0;\n        NodePtr cur_ptr = root_ptr;\n        while\
-    \ (!cur_ptr->is_leaf()) {\n            cur_ptr->affect_xor();\n            ret\
-    \ <<= 1;\n            int state = cur_ptr->state_children();\n            NodePtr&\
-    \ z_ptr = cur_ptr->children[0];\n            NodePtr& o_ptr = cur_ptr->children[1];\n\
+    \     */\n    T kth_smallest(long long n) const {\n        assert(0 <= n && n\
+    \ < size());\n        T ret = 0;\n        NodePtr cur_ptr = root_ptr;\n      \
+    \  while (!cur_ptr->is_leaf()) {\n            cur_ptr->affect_xor();\n       \
+    \     ret <<= 1;\n            int state = cur_ptr->state_children();\n       \
+    \     NodePtr& z_ptr = cur_ptr->children[0];\n            NodePtr& o_ptr = cur_ptr->children[1];\n\
     \            assert(state > 0);\n            if (state == 1 || (state == 3 &&\
     \ n < static_cast<long long>(z_ptr->subcnt))) {\n                cur_ptr = z_ptr;\n\
     \            } else {\n                n -= (state & 1 ? z_ptr->subcnt : 0);\n\
@@ -114,7 +114,7 @@ data:
     \u30A4\u30BA\u304C\u8FD4\u308B\n     */\n    long long bisect_right(T n) const\
     \ {\n        return (n < std::numeric_limits<T>::max() ? bisect_left(n + 1) :\
     \ size());\n    }\n\n    /**\n     * @brief \u96C6\u5408\u306E\u3059\u3079\u3066\
-    \u306E\u8981\u7D20\u306Bxor\u3092\u4F5C\u7528\n     */\n    void apply_xor(T n)\
+    \u306E\u8981\u7D20\u306Bxor\u3092\u4F5C\u7528\n     */\n    void xor_all(T n)\
     \ {\n        if constexpr (d < std::numeric_limits<T>::digits) assert((n >> d)\
     \ == 0);\n        root_ptr->xval ^= n;\n    }\n\n    /**\n     * @brief \u8981\
     \u7D20\u3092\u3059\u3079\u3066\u524A\u9664\u3059\u308B\u3002\u78BA\u4FDD\u3057\
@@ -126,9 +126,9 @@ data:
     \ {\n            case 0:\n                if (A.count(x) == 0) {\n           \
     \         A.insert(x);\n                }\n                break;\n          \
     \  case 1:\n                A.erase(x);\n                break;\n            case\
-    \ 2:\n                A.apply_xor(x);\n                std::cout << A.nth_element(0)\
-    \ << std::endl;\n                A.apply_xor(x);\n                break;\n   \
-    \     }\n    }\n}\n"
+    \ 2:\n                A.xor_all(x);\n                std::cout << A.kth_smallest(0)\
+    \ << std::endl;\n                A.xor_all(x);\n                break;\n     \
+    \   }\n    }\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/set_xor_min\"\n\n#include\
     \ <iostream>\n\n#include \"../../../src/data_structures/binary-trie.hpp\"\n\n\
     int main(void) {\n    int Q;\n    std::cin >> Q;\n    BinaryTrie<30> A;\n    while\
@@ -136,15 +136,15 @@ data:
     \ {\n            case 0:\n                if (A.count(x) == 0) {\n           \
     \         A.insert(x);\n                }\n                break;\n          \
     \  case 1:\n                A.erase(x);\n                break;\n            case\
-    \ 2:\n                A.apply_xor(x);\n                std::cout << A.nth_element(0)\
-    \ << std::endl;\n                A.apply_xor(x);\n                break;\n   \
-    \     }\n    }\n}"
+    \ 2:\n                A.xor_all(x);\n                std::cout << A.kth_smallest(0)\
+    \ << std::endl;\n                A.xor_all(x);\n                break;\n     \
+    \   }\n    }\n}"
   dependsOn:
   - src/data_structures/binary-trie.hpp
   isVerificationFile: true
   path: test/yosupo/data_structure/set-xor-min.test.cpp
   requiredBy: []
-  timestamp: '2026-11-08 23:03:03+09:00'
+  timestamp: '2027-01-01 02:05:31+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/yosupo/data_structure/set-xor-min.test.cpp

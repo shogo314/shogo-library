@@ -145,23 +145,23 @@ data:
     \    /**\n     * @brief \u6839\u4ED8\u304D\u6728\u306B\u3059\u308B\n     *\n \
     \    * @param root \u6839\n     * @return RootedTree<Cost> \u6839\u4ED8\u304D\u6728\
     \u306E\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\n     */\n    [[nodiscard]]\n    RootedTree<Cost>\
-    \ set_root(long long root) const& {\n        return RootedTree<Cost>(*this, root);\n\
+    \ rooted(long long root) const& {\n        return RootedTree<Cost>(*this, root);\n\
     \    }\n    /**\n     * @brief \u6839\u4ED8\u304D\u6728\u306B\u3057\u3066\u8FD4\
     \u3059\n     *\n     * @param root \u6839\n     * @return RootedTree<Cost> \u6839\
     \u4ED8\u304D\u6728\u306E\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\n     */\n    [[nodiscard]]\n\
-    \    RootedTree<Cost> set_root(long long root) && {\n        return RootedTree<Cost>(std::move(*this),\
+    \    RootedTree<Cost> rooted(long long root) && {\n        return RootedTree<Cost>(std::move(*this),\
     \ root);\n    }\n\n    /**\n     * @brief \u30C0\u30D6\u30EA\u30F3\u30B0LCA\u304C\
     \u4F7F\u3048\u308B\u6839\u4ED8\u304D\u6728\u3092\u8FD4\u3059\n     *\n     * @param\
     \ root \u6839\n     * @return DoublingClimbTree<Cost> \u30C0\u30D6\u30EA\u30F3\
     \u30B0\u6E08\u307F\u6839\u4ED8\u304D\u6728\u306E\u30AA\u30D6\u30B8\u30A7\u30AF\
-    \u30C8\n     */\n    [[nodiscard]]\n    DoublingClimbTree<Cost> build_lca(long\
+    \u30C8\n     */\n    [[nodiscard]]\n    DoublingClimbTree<Cost> binary_lifting(long\
     \ long root) const& {\n        RootedTree rooted_tree(*this, root);\n        return\
     \ DoublingClimbTree<Cost>(std::move(rooted_tree));\n    }\n    /**\n     * @brief\
     \ \u30C0\u30D6\u30EA\u30F3\u30B0LCA\u304C\u4F7F\u3048\u308B\u6839\u4ED8\u304D\u6728\
     \u3092\u8FD4\u3059\n     *\n     * @param root \u6839\n     * @return DoublingClimbTree<Cost>\
     \ \u30C0\u30D6\u30EA\u30F3\u30B0\u6E08\u307F\u6839\u4ED8\u304D\u6728\u306E\u30AA\
     \u30D6\u30B8\u30A7\u30AF\u30C8\n     */\n    [[nodiscard]]\n    DoublingClimbTree<Cost>\
-    \ build_lca(long long root) && {\n        RootedTree rooted_tree(std::move(*this),\
+    \ binary_lifting(long long root) && {\n        RootedTree rooted_tree(std::move(*this),\
     \ root);\n        return DoublingClimbTree<Cost>(std::move(rooted_tree));\n  \
     \  }\n};\n\n/**\n * @brief \u6839\u4ED8\u304D\u6728\n *\n * @tparam Cost = long\
     \ long \u8FBA\u306E\u30B3\u30B9\u30C8\n */\ntemplate <typename Cost = long long>\n\
@@ -239,13 +239,13 @@ data:
     \u30EA\u30F3\u30B0LCA\u304C\u4F7F\u3048\u308B\u6839\u4ED8\u304D\u6728\u3092\u5F97\
     \u308B\n     *\n     * @return DoublingClimbTree<Cost> \u30C0\u30D6\u30EA\u30F3\
     \u30B0\u6E08\u307F\u6839\u4ED8\u304D\u6728\u306E\u30AA\u30D6\u30B8\u30A7\u30AF\
-    \u30C8\n     */\n    [[nodiscard]]\n    DoublingClimbTree<Cost> build_lca() const&\
-    \ {\n        return DoublingClimbTree<Cost>(*this);\n    }\n\n    /**\n     *\
-    \ @brief \u30C0\u30D6\u30EA\u30F3\u30B0LCA\u304C\u4F7F\u3048\u308B\u6839\u4ED8\
-    \u304D\u6728\u3092\u5F97\u308B\n     *\n     * @return DoublingClimbTree<Cost>\
+    \u30C8\n     */\n    [[nodiscard]]\n    DoublingClimbTree<Cost> binary_lifting()\
+    \ const& {\n        return DoublingClimbTree<Cost>(*this);\n    }\n\n    /**\n\
+    \     * @brief \u30C0\u30D6\u30EA\u30F3\u30B0LCA\u304C\u4F7F\u3048\u308B\u6839\
+    \u4ED8\u304D\u6728\u3092\u5F97\u308B\n     *\n     * @return DoublingClimbTree<Cost>\
     \ \u30C0\u30D6\u30EA\u30F3\u30B0\u6E08\u307F\u6839\u4ED8\u304D\u6728\u306E\u30AA\
     \u30D6\u30B8\u30A7\u30AF\u30C8\n     */\n    [[nodiscard]]\n    DoublingClimbTree<Cost>\
-    \ build_lca() && {\n        return DoublingClimbTree<Cost>(std::move(*this));\n\
+    \ binary_lifting() && {\n        return DoublingClimbTree<Cost>(std::move(*this));\n\
     \    }\n\n   private:\n    void build() {\n        long long n = this->size();\n\
     \        assert(n > 0);\n        assert(0 <= _root && _root < n);\n        _par.resize(n);\n\
     \        _par[_root] = {_root, -1, 0, -1};\n        _child.resize(n);\n      \
@@ -349,24 +349,24 @@ data:
     \                }\n            }\n        }\n    }\n};\n#line 7 \"test/yosupo/tree/jump-on-tree.1.test.cpp\"\
     \n\nint main() {\n    std::cin.tie(nullptr);\n    std::ios::sync_with_stdio(false);\n\
     \    int n, q;\n    std::cin >> n >> q;\n    Tree<int> tree(n);\n    tree.read(0);\n\
-    \    DoublingClimbTree<int> dt = std::move(tree).build_lca(0);\n    while (q--)\
-    \ {\n        int s, t, i;\n        std::cin >> s >> t >> i;\n        int l = dt.lca(s,\
-    \ t);\n        int ds = dt.unweighted_depth(s) - dt.unweighted_depth(l);\n   \
-    \     int dist = ds + dt.unweighted_depth(t) - dt.unweighted_depth(l);\n     \
-    \   if (i > dist) {\n            std::cout << -1 << '\\n';\n        } else if\
-    \ (i <= ds) {\n            std::cout << dt.hop(s, i) << '\\n';\n        } else\
+    \    DoublingClimbTree<int> dt = std::move(tree).binary_lifting(0);\n    while\
+    \ (q--) {\n        int s, t, i;\n        std::cin >> s >> t >> i;\n        int\
+    \ l = dt.lca(s, t);\n        int ds = dt.unweighted_depth(s) - dt.unweighted_depth(l);\n\
+    \        int dist = ds + dt.unweighted_depth(t) - dt.unweighted_depth(l);\n  \
+    \      if (i > dist) {\n            std::cout << -1 << '\\n';\n        } else\
+    \ if (i <= ds) {\n            std::cout << dt.hop(s, i) << '\\n';\n        } else\
     \ {\n            std::cout << dt.hop(t, dist - i) << '\\n';\n        }\n    }\n\
     }\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/jump_on_tree\"\n\n#include\
     \ <iostream>\n#include <utility>\n\n#include \"../../../src/graph/tree.hpp\"\n\
     \nint main() {\n    std::cin.tie(nullptr);\n    std::ios::sync_with_stdio(false);\n\
     \    int n, q;\n    std::cin >> n >> q;\n    Tree<int> tree(n);\n    tree.read(0);\n\
-    \    DoublingClimbTree<int> dt = std::move(tree).build_lca(0);\n    while (q--)\
-    \ {\n        int s, t, i;\n        std::cin >> s >> t >> i;\n        int l = dt.lca(s,\
-    \ t);\n        int ds = dt.unweighted_depth(s) - dt.unweighted_depth(l);\n   \
-    \     int dist = ds + dt.unweighted_depth(t) - dt.unweighted_depth(l);\n     \
-    \   if (i > dist) {\n            std::cout << -1 << '\\n';\n        } else if\
-    \ (i <= ds) {\n            std::cout << dt.hop(s, i) << '\\n';\n        } else\
+    \    DoublingClimbTree<int> dt = std::move(tree).binary_lifting(0);\n    while\
+    \ (q--) {\n        int s, t, i;\n        std::cin >> s >> t >> i;\n        int\
+    \ l = dt.lca(s, t);\n        int ds = dt.unweighted_depth(s) - dt.unweighted_depth(l);\n\
+    \        int dist = ds + dt.unweighted_depth(t) - dt.unweighted_depth(l);\n  \
+    \      if (i > dist) {\n            std::cout << -1 << '\\n';\n        } else\
+    \ if (i <= ds) {\n            std::cout << dt.hop(s, i) << '\\n';\n        } else\
     \ {\n            std::cout << dt.hop(t, dist - i) << '\\n';\n        }\n    }\n\
     }\n"
   dependsOn:
@@ -375,7 +375,7 @@ data:
   isVerificationFile: true
   path: test/yosupo/tree/jump-on-tree.1.test.cpp
   requiredBy: []
-  timestamp: '2026-11-09 05:14:57+09:00'
+  timestamp: '2027-01-01 02:05:31+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/yosupo/tree/jump-on-tree.1.test.cpp

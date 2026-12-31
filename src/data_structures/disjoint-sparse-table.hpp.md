@@ -162,8 +162,8 @@ data:
     \u9069\u7528\u3059\u308B)\u3002\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_l(...f_{r-1}(x))\
     \ \u3092\u8868\u3059\n * \u5DE6\u304B\u3089\u9806\u306B\u9069\u7528\u3057\u305F\
     \u3044\u5834\u5408\u306F monoid::Reverse<monoid::Mapping<N>> \u3092\u4F7F\u3046\
-    \n * \u4F8B: FoldableArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n\
-    \ * swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
+    \n * \u4F8B: FoldArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n *\
+    \ swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
     \u3092\u4F5C\u308C\u308B\n *\n * @tparam N \u5199\u50CF\u306E\u5B9A\u7FA9\u57DF\
     \u30FB\u5024\u57DF\u306E\u5927\u304D\u3055\n */\ntemplate <std::size_t N>\nstruct\
     \ Mapping {\n    using S = std::array<int, N>;\n    static constexpr S op(const\
@@ -351,7 +351,7 @@ data:
     \ + b.sum),\n                 std::max({a.best, b.best, a.suffix + b.prefix}));\n\
     \    }\n    static constexpr S e() { return S(); }\n};\n\n/**\n * @brief \u7A4D\
     \u306E\u9806\u5E8F\u3092\u9006\u306B\u3057\u305F\u30E2\u30CE\u30A4\u30C9 op(a,\
-    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldableArray<monoid::Reverse<monoid::Composite<mint>>>\
+    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldArray<monoid::Reverse<monoid::Composite<mint>>>\
     \ seg(v); \u306E\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_{r-1}(...f_l(x))\n *\n\
     \ * @tparam M \u3082\u3068\u306E\u30E2\u30CE\u30A4\u30C9\n */\ntemplate <typename\
     \ M>\nstruct Reverse {\n    using S = typename M::S;\n    M m;\n    constexpr\
@@ -360,77 +360,76 @@ data:
     \ constexpr S e() const { return m.e(); }\n};\n\n}  // namespace monoid\n\n/**\n\
     \ * @brief \u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u3068\u5358\u4F4D\u5143\
     \u304B\u3089\u5B9F\u884C\u6642\u306B\u4F5C\u308B\u30E2\u30CE\u30A4\u30C9\n * \u30E9\
-    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldableArray seg(v,\
-    \ Monoid([](int a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T\
-    \ \u8981\u7D20\u306E\u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\
-    \u30B8\u30A7\u30AF\u30C8\u306E\u578B\n */\ntemplate <typename T, typename Op>\n\
-    struct Monoid {\n    using S = T;\n    Op op_object;\n    S identity;\n    Monoid()\
-    \ = default;\n    constexpr Monoid(Op op, const S& e) : op_object(std::move(op)),\
-    \ identity(e) {}\n    constexpr S op(const S& a, const S& b) const { return op_object(a,\
-    \ b); }\n    constexpr S e() const { return identity; }\n};\ntemplate <typename\
-    \ Op, typename T>\nMonoid(Op, T) -> Monoid<T, Op>;\n#line 2 \"src/utility/bit.hpp\"\
-    \n\n/**\n * @file bit.hpp\n * @brief \u30D3\u30C3\u30C8\u6F14\u7B97\n */\n\n#line\
-    \ 10 \"src/utility/bit.hpp\"\n#include <iterator>\n#include <string>\n#line 13\
-    \ \"src/utility/bit.hpp\"\n\n/**\n * @brief 2\u9032\u6570\u306E\u6587\u5B57\u5217\
-    \u3092long long\u306B\u3059\u308B\n */\ninline long long btoll(std::string s,\
-    \ char one = '1') {\n    long long res = 0;\n    for (char c : s) {\n        res\
-    \ <<= 1;\n        if (c == one) ++res;\n    }\n    return res;\n}\n\n#if __cplusplus\
-    \ < 202000L\n\n// C++20 \u306E <bit> \u3068\u540C\u3058\u5024\u3092\u8FD4\u3059\
-    \ (0 \u306E\u3068\u304D\u3082\u540C\u3058)\n\n/**\n * @brief \u7ACB\u3063\u3066\
-    \u3044\u308B\u30D3\u30C3\u30C8\u3092\u6570\u3048\u308B\n * __builtin_popcountll\n\
-    \ */\ninline constexpr long long popcount(long long a) {\n    assert(a >= 0);\n\
-    \    return __builtin_popcountll(static_cast<unsigned long long>(a));\n}\n/**\n\
-    \ * @brief \u5DE6\u304B\u3089\u9023\u7D9A\u3057\u305F0\u306E\u30D3\u30C3\u30C8\
-    \u3092\u6570\u3048\u308B\n * __builtin_clzll\n */\ninline constexpr long long\
-    \ countl_zero(long long a) {\n    assert(a >= 0);\n    return a == 0 ? 64 : __builtin_clzll(static_cast<unsigned\
+    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldArray seg(v, Monoid([](int\
+    \ a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T \u8981\u7D20\u306E\
+    \u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\
+    \u306E\u578B\n */\ntemplate <typename T, typename Op>\nstruct Monoid {\n    using\
+    \ S = T;\n    Op op_object;\n    S identity;\n    Monoid() = default;\n    constexpr\
+    \ Monoid(Op op, const S& e) : op_object(std::move(op)), identity(e) {}\n    constexpr\
+    \ S op(const S& a, const S& b) const { return op_object(a, b); }\n    constexpr\
+    \ S e() const { return identity; }\n};\ntemplate <typename Op, typename T>\nMonoid(Op,\
+    \ T) -> Monoid<T, Op>;\n#line 2 \"src/utility/bit.hpp\"\n\n/**\n * @file bit.hpp\n\
+    \ * @brief \u30D3\u30C3\u30C8\u6F14\u7B97\n */\n\n#line 10 \"src/utility/bit.hpp\"\
+    \n#include <iterator>\n#include <string>\n#line 13 \"src/utility/bit.hpp\"\n\n\
+    /**\n * @brief 2\u9032\u6570\u306E\u6587\u5B57\u5217\u3092long long\u306B\u3059\
+    \u308B\n */\ninline long long btoll(std::string s, char one = '1') {\n    long\
+    \ long res = 0;\n    for (char c : s) {\n        res <<= 1;\n        if (c ==\
+    \ one) ++res;\n    }\n    return res;\n}\n\n#if __cplusplus < 202000L\n\n// C++20\
+    \ \u306E <bit> \u3068\u540C\u3058\u5024\u3092\u8FD4\u3059 (0 \u306E\u3068\u304D\
+    \u3082\u540C\u3058)\n\n/**\n * @brief \u7ACB\u3063\u3066\u3044\u308B\u30D3\u30C3\
+    \u30C8\u3092\u6570\u3048\u308B\n * __builtin_popcountll\n */\ninline constexpr\
+    \ long long popcount(long long a) {\n    assert(a >= 0);\n    return __builtin_popcountll(static_cast<unsigned\
     \ long long>(a));\n}\n/**\n * @brief \u5DE6\u304B\u3089\u9023\u7D9A\u3057\u305F\
+    0\u306E\u30D3\u30C3\u30C8\u3092\u6570\u3048\u308B\n * __builtin_clzll\n */\ninline\
+    \ constexpr long long countl_zero(long long a) {\n    assert(a >= 0);\n    return\
+    \ a == 0 ? 64 : __builtin_clzll(static_cast<unsigned long long>(a));\n}\n/**\n\
+    \ * @brief \u5DE6\u304B\u3089\u9023\u7D9A\u3057\u305F1\u306E\u30D3\u30C3\u30C8\
+    \u3092\u6570\u3048\u308B\n */\ninline constexpr long long countl_one(long long\
+    \ a) {\n    assert(a >= 0);\n    unsigned long long x = ~static_cast<unsigned\
+    \ long long>(a);\n    return x == 0 ? 64 : __builtin_clzll(x);\n}\n/**\n * @brief\
+    \ \u53F3\u304B\u3089\u9023\u7D9A\u3057\u305F0\u306E\u30D3\u30C3\u30C8\u3092\u6570\
+    \u3048\u308B\n * __builtin_ctzll\n */\ninline constexpr long long countr_zero(long\
+    \ long a) {\n    assert(a >= 0);\n    return a == 0 ? 64 : __builtin_ctzll(static_cast<unsigned\
+    \ long long>(a));\n}\n/**\n * @brief \u53F3\u304B\u3089\u9023\u7D9A\u3057\u305F\
     1\u306E\u30D3\u30C3\u30C8\u3092\u6570\u3048\u308B\n */\ninline constexpr long\
-    \ long countl_one(long long a) {\n    assert(a >= 0);\n    unsigned long long\
-    \ x = ~static_cast<unsigned long long>(a);\n    return x == 0 ? 64 : __builtin_clzll(x);\n\
-    }\n/**\n * @brief \u53F3\u304B\u3089\u9023\u7D9A\u3057\u305F0\u306E\u30D3\u30C3\
-    \u30C8\u3092\u6570\u3048\u308B\n * __builtin_ctzll\n */\ninline constexpr long\
-    \ long countr_zero(long long a) {\n    assert(a >= 0);\n    return a == 0 ? 64\
-    \ : __builtin_ctzll(static_cast<unsigned long long>(a));\n}\n/**\n * @brief \u53F3\
-    \u304B\u3089\u9023\u7D9A\u3057\u305F1\u306E\u30D3\u30C3\u30C8\u3092\u6570\u3048\
-    \u308B\n */\ninline constexpr long long countr_one(long long a) {\n    assert(a\
-    \ >= 0);\n    unsigned long long x = ~static_cast<unsigned long long>(a);\n  \
-    \  return x == 0 ? 64 : __builtin_ctzll(x);\n}\n/**\n * @brief \u5024\u3092\u8868\
-    \u73FE\u3059\u308B\u305F\u3081\u306B\u5FC5\u8981\u306A\u30D3\u30C3\u30C8\u5E45\
-    \u3092\u6C42\u3081\u308B\n */\ninline constexpr long long bit_width(long long\
-    \ a) {\n    assert(a >= 0);\n    return 64 - countl_zero(a);\n}\n/**\n * @brief\
-    \ \u6574\u6570\u5024\u30922\u306E\u7D2F\u4E57\u5024\u306B\u5207\u308A\u4E0A\u3052\
-    \u308B\n */\ninline constexpr long long bit_ceil(long long a) {\n    assert(0\
-    \ <= a && a <= (1LL << 62));\n    return a <= 1 ? 1 : 1LL << bit_width(a - 1);\n\
+    \ long countr_one(long long a) {\n    assert(a >= 0);\n    unsigned long long\
+    \ x = ~static_cast<unsigned long long>(a);\n    return x == 0 ? 64 : __builtin_ctzll(x);\n\
+    }\n/**\n * @brief \u5024\u3092\u8868\u73FE\u3059\u308B\u305F\u3081\u306B\u5FC5\
+    \u8981\u306A\u30D3\u30C3\u30C8\u5E45\u3092\u6C42\u3081\u308B\n */\ninline constexpr\
+    \ long long bit_width(long long a) {\n    assert(a >= 0);\n    return 64 - countl_zero(a);\n\
     }\n/**\n * @brief \u6574\u6570\u5024\u30922\u306E\u7D2F\u4E57\u5024\u306B\u5207\
-    \u308A\u4E0B\u3052\u308B\n */\ninline constexpr long long bit_floor(long long\
-    \ a) {\n    assert(a >= 0);\n    return a == 0 ? 0 : 1LL << (bit_width(a) - 1);\n\
-    }\n/**\n * @brief 2 \u306E\u7D2F\u4E57\u304B (\u3061\u3087\u3046\u3069 1 \u3064\
-    \u306E\u30D3\u30C3\u30C8\u304C\u7ACB\u3063\u3066\u3044\u308B\u304B)\n */\ninline\
-    \ constexpr bool has_single_bit(long long a) {\n    assert(a >= 0);\n    return\
-    \ a != 0 && (a & (a - 1)) == 0;\n}\n\n#else\n\n#include <bit>\n#define BIT_FUNC_EXPAND(func)\
-    \                                 \\\n    inline constexpr long long func(long\
-    \ long a) {            \\\n        assert(a >= 0);                           \
-    \            \\\n        return std::func(static_cast<unsigned long long>(a));\
-    \ \\\n    }\n\n/**\n * @brief \u7ACB\u3063\u3066\u3044\u308B\u30D3\u30C3\u30C8\
-    \u3092\u6570\u3048\u308B\n */\nBIT_FUNC_EXPAND(popcount)\n/**\n * @brief \u5DE6\
-    \u304B\u3089\u9023\u7D9A\u3057\u305F0\u306E\u30D3\u30C3\u30C8\u3092\u6570\u3048\
-    \u308B\n */\nBIT_FUNC_EXPAND(countl_zero)\n/**\n * @brief \u5DE6\u304B\u3089\u9023\
-    \u7D9A\u3057\u305F1\u306E\u30D3\u30C3\u30C8\u3092\u6570\u3048\u308B\n */\nBIT_FUNC_EXPAND(countl_one)\n\
-    /**\n * @brief \u53F3\u304B\u3089\u9023\u7D9A\u3057\u305F0\u306E\u30D3\u30C3\u30C8\
-    \u3092\u6570\u3048\u308B\n */\nBIT_FUNC_EXPAND(countr_zero)\n/**\n * @brief \u53F3\
-    \u304B\u3089\u9023\u7D9A\u3057\u305F1\u306E\u30D3\u30C3\u30C8\u3092\u6570\u3048\
-    \u308B\n */\nBIT_FUNC_EXPAND(countr_one)\n/**\n * @brief \u6574\u6570\u5024\u3092\
-    2\u306E\u7D2F\u4E57\u5024\u306B\u5207\u308A\u4E0A\u3052\u308B\n */\ninline constexpr\
-    \ long long bit_ceil(long long a) {\n    // \u7D50\u679C\u304C long long \u306B\
-    \u53CE\u307E\u308B\u7BC4\u56F2\u306B\u9650\u308B\n    assert(0 <= a && a <= (1LL\
-    \ << 62));\n    return std::bit_ceil(static_cast<unsigned long long>(a));\n}\n\
-    /**\n * @brief \u6574\u6570\u5024\u30922\u306E\u7D2F\u4E57\u5024\u306B\u5207\u308A\
-    \u4E0B\u3052\u308B\n */\nBIT_FUNC_EXPAND(bit_floor)\n/**\n * @brief \u5024\u3092\
-    \u8868\u73FE\u3059\u308B\u305F\u3081\u306B\u5FC5\u8981\u306A\u30D3\u30C3\u30C8\
-    \u5E45\u3092\u6C42\u3081\u308B\n */\nBIT_FUNC_EXPAND(bit_width)\n/**\n * @brief\
-    \ 2 \u306E\u7D2F\u4E57\u304B (\u3061\u3087\u3046\u3069 1 \u3064\u306E\u30D3\u30C3\
-    \u30C8\u304C\u7ACB\u3063\u3066\u3044\u308B\u304B)\n */\ninline constexpr bool\
-    \ has_single_bit(long long a) {\n    assert(a >= 0);\n    return std::has_single_bit(static_cast<unsigned\
+    \u308A\u4E0A\u3052\u308B\n */\ninline constexpr long long bit_ceil(long long a)\
+    \ {\n    assert(0 <= a && a <= (1LL << 62));\n    return a <= 1 ? 1 : 1LL << bit_width(a\
+    \ - 1);\n}\n/**\n * @brief \u6574\u6570\u5024\u30922\u306E\u7D2F\u4E57\u5024\u306B\
+    \u5207\u308A\u4E0B\u3052\u308B\n */\ninline constexpr long long bit_floor(long\
+    \ long a) {\n    assert(a >= 0);\n    return a == 0 ? 0 : 1LL << (bit_width(a)\
+    \ - 1);\n}\n/**\n * @brief 2 \u306E\u7D2F\u4E57\u304B (\u3061\u3087\u3046\u3069\
+    \ 1 \u3064\u306E\u30D3\u30C3\u30C8\u304C\u7ACB\u3063\u3066\u3044\u308B\u304B)\n\
+    \ */\ninline constexpr bool has_single_bit(long long a) {\n    assert(a >= 0);\n\
+    \    return a != 0 && (a & (a - 1)) == 0;\n}\n\n#else\n\n#include <bit>\n#define\
+    \ BIT_FUNC_EXPAND(func)                                 \\\n    inline constexpr\
+    \ long long func(long long a) {            \\\n        assert(a >= 0);       \
+    \                                \\\n        return std::func(static_cast<unsigned\
+    \ long long>(a)); \\\n    }\n\n/**\n * @brief \u7ACB\u3063\u3066\u3044\u308B\u30D3\
+    \u30C3\u30C8\u3092\u6570\u3048\u308B\n */\nBIT_FUNC_EXPAND(popcount)\n/**\n *\
+    \ @brief \u5DE6\u304B\u3089\u9023\u7D9A\u3057\u305F0\u306E\u30D3\u30C3\u30C8\u3092\
+    \u6570\u3048\u308B\n */\nBIT_FUNC_EXPAND(countl_zero)\n/**\n * @brief \u5DE6\u304B\
+    \u3089\u9023\u7D9A\u3057\u305F1\u306E\u30D3\u30C3\u30C8\u3092\u6570\u3048\u308B\
+    \n */\nBIT_FUNC_EXPAND(countl_one)\n/**\n * @brief \u53F3\u304B\u3089\u9023\u7D9A\
+    \u3057\u305F0\u306E\u30D3\u30C3\u30C8\u3092\u6570\u3048\u308B\n */\nBIT_FUNC_EXPAND(countr_zero)\n\
+    /**\n * @brief \u53F3\u304B\u3089\u9023\u7D9A\u3057\u305F1\u306E\u30D3\u30C3\u30C8\
+    \u3092\u6570\u3048\u308B\n */\nBIT_FUNC_EXPAND(countr_one)\n/**\n * @brief \u6574\
+    \u6570\u5024\u30922\u306E\u7D2F\u4E57\u5024\u306B\u5207\u308A\u4E0A\u3052\u308B\
+    \n */\ninline constexpr long long bit_ceil(long long a) {\n    // \u7D50\u679C\
+    \u304C long long \u306B\u53CE\u307E\u308B\u7BC4\u56F2\u306B\u9650\u308B\n    assert(0\
+    \ <= a && a <= (1LL << 62));\n    return std::bit_ceil(static_cast<unsigned long\
+    \ long>(a));\n}\n/**\n * @brief \u6574\u6570\u5024\u30922\u306E\u7D2F\u4E57\u5024\
+    \u306B\u5207\u308A\u4E0B\u3052\u308B\n */\nBIT_FUNC_EXPAND(bit_floor)\n/**\n *\
+    \ @brief \u5024\u3092\u8868\u73FE\u3059\u308B\u305F\u3081\u306B\u5FC5\u8981\u306A\
+    \u30D3\u30C3\u30C8\u5E45\u3092\u6C42\u3081\u308B\n */\nBIT_FUNC_EXPAND(bit_width)\n\
+    /**\n * @brief 2 \u306E\u7D2F\u4E57\u304B (\u3061\u3087\u3046\u3069 1 \u3064\u306E\
+    \u30D3\u30C3\u30C8\u304C\u7ACB\u3063\u3066\u3044\u308B\u304B)\n */\ninline constexpr\
+    \ bool has_single_bit(long long a) {\n    assert(a >= 0);\n    return std::has_single_bit(static_cast<unsigned\
     \ long long>(a));\n}\n\n#endif\n\n/**\n * @brief 2 \u3064\u306E\u6574\u6570\u306E\
     \u30CF\u30DF\u30F3\u30B0\u8DDD\u96E2 (\u30D3\u30C3\u30C8\u304C\u7570\u306A\u308B\
     \u4F4D\u7F6E\u306E\u6570)\n */\ninline constexpr long long hamming_distance(long\
@@ -773,12 +772,12 @@ data:
     \ row[i] = this->m.op(row[i - 1], values[i]);\n                }\n           \
     \ }\n            table.push_back(std::move(row));\n        }\n    }\n\n    long\
     \ long size() const { return n; }\n    S get(long long k) const {\n        assert(0\
-    \ <= k && k < n);\n        return values[k];\n    }\n    S prod(long long l, long\
+    \ <= k && k < n);\n        return values[k];\n    }\n    S fold(long long l, long\
     \ long r) const {\n        assert(0 <= l && l <= r && r <= n);\n        if (l\
     \ == r) return m.e();\n        if (r - l == 1) return values[l];\n        const\
     \ int k = static_cast<int>(bit_width(l ^ (r - 1))) - 1;\n        return m.op(table[k][l],\
-    \ table[k][r - 1]);\n    }\n    S all_prod() const { return prod(0, n); }\n};\n\
-    \ntemplate <class R, typename M>\nDisjointSparseTable(R&&, M) -> DisjointSparseTable<M>;\n\
+    \ table[k][r - 1]);\n    }\n    S fold() const { return fold(0, n); }\n};\n\n\
+    template <class R, typename M>\nDisjointSparseTable(R&&, M) -> DisjointSparseTable<M>;\n\
     template <typename M>\nDisjointSparseTable(std::initializer_list<typename M::S>,\
     \ M) -> DisjointSparseTable<M>;\n"
   code: "#pragma once\n\n/**\n * @file disjoint-sparse-table.hpp\n * @brief \u51AA\
@@ -806,12 +805,12 @@ data:
     \ row[i] = this->m.op(row[i - 1], values[i]);\n                }\n           \
     \ }\n            table.push_back(std::move(row));\n        }\n    }\n\n    long\
     \ long size() const { return n; }\n    S get(long long k) const {\n        assert(0\
-    \ <= k && k < n);\n        return values[k];\n    }\n    S prod(long long l, long\
+    \ <= k && k < n);\n        return values[k];\n    }\n    S fold(long long l, long\
     \ long r) const {\n        assert(0 <= l && l <= r && r <= n);\n        if (l\
     \ == r) return m.e();\n        if (r - l == 1) return values[l];\n        const\
     \ int k = static_cast<int>(bit_width(l ^ (r - 1))) - 1;\n        return m.op(table[k][l],\
-    \ table[k][r - 1]);\n    }\n    S all_prod() const { return prod(0, n); }\n};\n\
-    \ntemplate <class R, typename M>\nDisjointSparseTable(R&&, M) -> DisjointSparseTable<M>;\n\
+    \ table[k][r - 1]);\n    }\n    S fold() const { return fold(0, n); }\n};\n\n\
+    template <class R, typename M>\nDisjointSparseTable(R&&, M) -> DisjointSparseTable<M>;\n\
     template <typename M>\nDisjointSparseTable(std::initializer_list<typename M::S>,\
     \ M) -> DisjointSparseTable<M>;\n"
   dependsOn:
@@ -821,7 +820,7 @@ data:
   isVerificationFile: false
   path: src/data_structures/disjoint-sparse-table.hpp
   requiredBy: []
-  timestamp: '2026-12-22 13:49:10+09:00'
+  timestamp: '2027-01-01 02:05:31+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/unittest/data_structures/disjoint-sparse-table.test.cpp
@@ -835,9 +834,9 @@ title: Disjoint Sparse Table
 ```cpp
 int a[] = {1, 2, 3, 4};
 DisjointSparseTable<monoid::Sum<long long>> st(a);
-long long sum = st.prod(1, 4);  // 9
+long long sum = st.fold(1, 4);  // 9
 DisjointSparseTable<monoid::Composite<mint>> functions(fs);
-auto f = functions.prod(l, r);  // 左からの順序を保って合成
+auto f = functions.fold(l, r);  // 左からの順序を保って合成
 ```
 
 範囲は半開区間です。サイズ付きの範囲から各要素を `S(x)` で直接構築し、配列・`vector`・`list`・初期化リストに対応します。C++20 ではサイズ付きの入力範囲のビューも使えます。ラムダ式から作る `Monoid` と型推論も使えます。メモリは $O(n\log n)$ で、値の更新はできません。
@@ -849,10 +848,10 @@ auto f = functions.prod(l, r);  // 左からの順序を保って合成
 | `DisjointSparseTable(v = {}, m = M())` | 範囲 `v` から作る | $O(n\log n)$ |
 | `size()` | 要素数 | $O(1)$ |
 | `get(k)` | `k` 番目の値 | $O(1)$ |
-| `prod(l, r)` | 区間 `[l, r)` の積。空なら単位元 | $O(1)$ |
-| `all_prod()` | 全体の積 | $O(1)$ |
+| `fold(l, r)` | 区間 `[l, r)` の積。空なら単位元 | $O(1)$ |
+| `fold()` | 全体の積 | $O(1)$ |
 
 ## 関連
 
 - 冪等な演算に限定するなら [Sparse Table](sparse-table.hpp)
-- 値の更新が必要なら [セグメント木](foldable-array.hpp)
+- 値の更新が必要なら [セグメント木](fold-array.hpp)

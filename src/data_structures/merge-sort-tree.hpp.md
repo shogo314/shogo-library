@@ -165,8 +165,8 @@ data:
     \u9069\u7528\u3059\u308B)\u3002\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_l(...f_{r-1}(x))\
     \ \u3092\u8868\u3059\n * \u5DE6\u304B\u3089\u9806\u306B\u9069\u7528\u3057\u305F\
     \u3044\u5834\u5408\u306F monoid::Reverse<monoid::Mapping<N>> \u3092\u4F7F\u3046\
-    \n * \u4F8B: FoldableArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n\
-    \ * swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
+    \n * \u4F8B: FoldArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n *\
+    \ swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
     \u3092\u4F5C\u308C\u308B\n *\n * @tparam N \u5199\u50CF\u306E\u5B9A\u7FA9\u57DF\
     \u30FB\u5024\u57DF\u306E\u5927\u304D\u3055\n */\ntemplate <std::size_t N>\nstruct\
     \ Mapping {\n    using S = std::array<int, N>;\n    static constexpr S op(const\
@@ -354,7 +354,7 @@ data:
     \ + b.sum),\n                 std::max({a.best, b.best, a.suffix + b.prefix}));\n\
     \    }\n    static constexpr S e() { return S(); }\n};\n\n/**\n * @brief \u7A4D\
     \u306E\u9806\u5E8F\u3092\u9006\u306B\u3057\u305F\u30E2\u30CE\u30A4\u30C9 op(a,\
-    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldableArray<monoid::Reverse<monoid::Composite<mint>>>\
+    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldArray<monoid::Reverse<monoid::Composite<mint>>>\
     \ seg(v); \u306E\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_{r-1}(...f_l(x))\n *\n\
     \ * @tparam M \u3082\u3068\u306E\u30E2\u30CE\u30A4\u30C9\n */\ntemplate <typename\
     \ M>\nstruct Reverse {\n    using S = typename M::S;\n    M m;\n    constexpr\
@@ -363,63 +363,63 @@ data:
     \ constexpr S e() const { return m.e(); }\n};\n\n}  // namespace monoid\n\n/**\n\
     \ * @brief \u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u3068\u5358\u4F4D\u5143\
     \u304B\u3089\u5B9F\u884C\u6642\u306B\u4F5C\u308B\u30E2\u30CE\u30A4\u30C9\n * \u30E9\
-    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldableArray seg(v,\
-    \ Monoid([](int a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T\
-    \ \u8981\u7D20\u306E\u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\
-    \u30B8\u30A7\u30AF\u30C8\u306E\u578B\n */\ntemplate <typename T, typename Op>\n\
-    struct Monoid {\n    using S = T;\n    Op op_object;\n    S identity;\n    Monoid()\
-    \ = default;\n    constexpr Monoid(Op op, const S& e) : op_object(std::move(op)),\
-    \ identity(e) {}\n    constexpr S op(const S& a, const S& b) const { return op_object(a,\
-    \ b); }\n    constexpr S e() const { return identity; }\n};\ntemplate <typename\
-    \ Op, typename T>\nMonoid(Op, T) -> Monoid<T, Op>;\n#line 16 \"src/algebra/group.hpp\"\
-    \n\nnamespace group {\n\n/**\n * @brief \u52A0\u6CD5\u7FA4\n */\ntemplate <typename\
-    \ T>\nstruct Sum : monoid::Sum<T> {\n    using S = T;\n    static constexpr S\
-    \ inv(const S& a) { return -a; }\n};\n\n/**\n * @brief \u4E57\u6CD5\u7FA4 (0\u3092\
-    \u542B\u307E\u306A\u3044\u4F53\u306E\u5143\u306A\u3069)\n */\ntemplate <typename\
-    \ T>\nstruct Prod : monoid::Prod<T> {\n    using S = T;\n    static constexpr\
-    \ S inv(const S& a) { return S(1) / a; }\n};\n\n/**\n * @brief \u6392\u4ED6\u7684\
-    \u8AD6\u7406\u548C\n */\ntemplate <typename T>\nstruct Xor : monoid::Xor<T> {\n\
-    \    using S = T;\n    static constexpr S inv(const S& a) { return a; }\n};\n\n\
-    /**\n * @brief {0, 1, ..., N-1} \u306E\u7F6E\u63DB (\u5168\u5358\u5C04) \u306E\
-    \u5408\u6210\n *\n * monoid::Mapping<N> \u306B\u9006\u7F6E\u63DB\u3092\u52A0\u3048\
-    \u305F\u3082\u306E\u3002\u8981\u7D20\u306F\u7F6E\u63DB\u3067\u3042\u308B\u3053\
-    \u3068\n * op(f, g) = f\u2218g (g \u3092\u5148\u306B\u9069\u7528\u3059\u308B)\n\
-    \ *\n * @tparam N \u7F6E\u63DB\u3059\u308B\u8981\u7D20\u306E\u500B\u6570\n */\n\
-    template <std::size_t N>\nstruct Permutation : monoid::Mapping<N> {\n    using\
-    \ S = std::array<int, N>;\n    static constexpr S inv(const S& f) {\n        S\
-    \ h{};\n        for (std::size_t x = 0; x < N; x++) h[f[x]] = static_cast<int>(x);\n\
-    \        return h;\n    }\n};\n\n}  // namespace group\n\n/**\n * @brief \u95A2\
-    \u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u3068\u5358\u4F4D\u5143\u304B\u3089\
-    \u5B9F\u884C\u6642\u306B\u4F5C\u308B\u7FA4\n * \u30E9\u30E0\u30C0\u5F0F\u3092\u4F7F\
-    \u3048\u308B\n *\n * @tparam T \u8981\u7D20\u306E\u578B\n * @tparam Op \u7A4D\u306E\
-    \u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u306E\u578B\n * @tparam Inv \u9006\
-    \u5143\u306E\u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u306E\u578B\n */\n\
-    template <typename T, typename Op, typename Inv>\nstruct Group {\n    using S\
-    \ = T;\n    Op op_object;\n    S identity;\n    Inv inv_object;\n    Group() =\
-    \ default;\n    constexpr Group(Op op, const S& e, Inv inv) : op_object(std::move(op)),\
-    \ identity(e), inv_object(std::move(inv)) {}\n    constexpr S op(const S& a, const\
-    \ S& b) const { return op_object(a, b); }\n    constexpr S e() const { return\
-    \ identity; }\n    constexpr S inv(const S& a) const { return inv_object(a); }\n\
-    };\ntemplate <typename Op, typename T, typename Inv>\nGroup(Op, T, Inv) -> Group<T,\
-    \ Op, Inv>;\n#line 16 \"src/data_structures/merge-sort-tree.hpp\"\n\n/**\n * @brief\
-    \ \u533A\u9593\u306E\u95BE\u5024\u4EE5\u5185\u306E\u5024\u306E\u7A4D\n *\n * @tparam\
-    \ G \u5024\u306E\u53EF\u63DB\u7FA4 (algebra/group.hpp)\n * @tparam K key_type\
-    \ \u30BD\u30FC\u30C8\u306B\u4F7F\u3046\u578B\n * @tparam Comp K\u3092\u6BD4\u8F03\
-    \u3059\u308B\u30D5\u30A1\u30F3\u30AF\u30BF\n */\ntemplate <typename G = group::Sum<long\
-    \ long>,\n          typename K = long long,\n          class Comp = std::less<K>>\n\
-    class MergeSortTree {\n   public:\n    using value_type = typename G::S;\n   \
-    \ using key_type = K;\n\n    inline constexpr static auto comp = Comp();\n\n \
-    \  private:\n    G g;\n    value_type op(const value_type& x, const value_type&\
-    \ y) const { return g.op(x, y); }\n    value_type e() const { return g.e(); }\n\
-    \    value_type inv(const value_type& x) const { return g.inv(x); }\n\n   private:\n\
-    \    long long n, sz;\n    int height;\n    std::vector<key_type> key_data;\n\
-    \    std::vector<value_type> cumulative_value;\n\n    void initialize(const std::vector<value_type>&\
-    \ value, const std::vector<key_type>& key) {\n        n = key.size();\n      \
-    \  sz = 1;\n        height = 1;\n        while (sz < n) {\n            sz <<=\
-    \ 1;\n            height++;\n        }\n        key_data.assign(sz * height, {});\n\
-    \        std::vector<value_type> value_data(sz * height, e());\n        cumulative_value.assign(sz\
-    \ * height, {});\n        for (long long i = 0; i < n; i++) {\n            key_data[(height\
-    \ - 1) * sz + i] = key[i];\n            value_data[(height - 1) * sz + i] = value[i];\n\
+    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldArray seg(v, Monoid([](int\
+    \ a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T \u8981\u7D20\u306E\
+    \u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\
+    \u306E\u578B\n */\ntemplate <typename T, typename Op>\nstruct Monoid {\n    using\
+    \ S = T;\n    Op op_object;\n    S identity;\n    Monoid() = default;\n    constexpr\
+    \ Monoid(Op op, const S& e) : op_object(std::move(op)), identity(e) {}\n    constexpr\
+    \ S op(const S& a, const S& b) const { return op_object(a, b); }\n    constexpr\
+    \ S e() const { return identity; }\n};\ntemplate <typename Op, typename T>\nMonoid(Op,\
+    \ T) -> Monoid<T, Op>;\n#line 16 \"src/algebra/group.hpp\"\n\nnamespace group\
+    \ {\n\n/**\n * @brief \u52A0\u6CD5\u7FA4\n */\ntemplate <typename T>\nstruct Sum\
+    \ : monoid::Sum<T> {\n    using S = T;\n    static constexpr S inv(const S& a)\
+    \ { return -a; }\n};\n\n/**\n * @brief \u4E57\u6CD5\u7FA4 (0\u3092\u542B\u307E\
+    \u306A\u3044\u4F53\u306E\u5143\u306A\u3069)\n */\ntemplate <typename T>\nstruct\
+    \ Prod : monoid::Prod<T> {\n    using S = T;\n    static constexpr S inv(const\
+    \ S& a) { return S(1) / a; }\n};\n\n/**\n * @brief \u6392\u4ED6\u7684\u8AD6\u7406\
+    \u548C\n */\ntemplate <typename T>\nstruct Xor : monoid::Xor<T> {\n    using S\
+    \ = T;\n    static constexpr S inv(const S& a) { return a; }\n};\n\n/**\n * @brief\
+    \ {0, 1, ..., N-1} \u306E\u7F6E\u63DB (\u5168\u5358\u5C04) \u306E\u5408\u6210\n\
+    \ *\n * monoid::Mapping<N> \u306B\u9006\u7F6E\u63DB\u3092\u52A0\u3048\u305F\u3082\
+    \u306E\u3002\u8981\u7D20\u306F\u7F6E\u63DB\u3067\u3042\u308B\u3053\u3068\n * op(f,\
+    \ g) = f\u2218g (g \u3092\u5148\u306B\u9069\u7528\u3059\u308B)\n *\n * @tparam\
+    \ N \u7F6E\u63DB\u3059\u308B\u8981\u7D20\u306E\u500B\u6570\n */\ntemplate <std::size_t\
+    \ N>\nstruct Permutation : monoid::Mapping<N> {\n    using S = std::array<int,\
+    \ N>;\n    static constexpr S inv(const S& f) {\n        S h{};\n        for (std::size_t\
+    \ x = 0; x < N; x++) h[f[x]] = static_cast<int>(x);\n        return h;\n    }\n\
+    };\n\n}  // namespace group\n\n/**\n * @brief \u95A2\u6570\u30AA\u30D6\u30B8\u30A7\
+    \u30AF\u30C8\u3068\u5358\u4F4D\u5143\u304B\u3089\u5B9F\u884C\u6642\u306B\u4F5C\
+    \u308B\u7FA4\n * \u30E9\u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * @tparam\
+    \ T \u8981\u7D20\u306E\u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\
+    \u30B8\u30A7\u30AF\u30C8\u306E\u578B\n * @tparam Inv \u9006\u5143\u306E\u95A2\u6570\
+    \u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u306E\u578B\n */\ntemplate <typename T, typename\
+    \ Op, typename Inv>\nstruct Group {\n    using S = T;\n    Op op_object;\n   \
+    \ S identity;\n    Inv inv_object;\n    Group() = default;\n    constexpr Group(Op\
+    \ op, const S& e, Inv inv) : op_object(std::move(op)), identity(e), inv_object(std::move(inv))\
+    \ {}\n    constexpr S op(const S& a, const S& b) const { return op_object(a, b);\
+    \ }\n    constexpr S e() const { return identity; }\n    constexpr S inv(const\
+    \ S& a) const { return inv_object(a); }\n};\ntemplate <typename Op, typename T,\
+    \ typename Inv>\nGroup(Op, T, Inv) -> Group<T, Op, Inv>;\n#line 16 \"src/data_structures/merge-sort-tree.hpp\"\
+    \n\n/**\n * @brief \u533A\u9593\u306E\u95BE\u5024\u4EE5\u5185\u306E\u5024\u306E\
+    \u7A4D\n *\n * @tparam G \u5024\u306E\u53EF\u63DB\u7FA4 (algebra/group.hpp)\n\
+    \ * @tparam K key_type \u30BD\u30FC\u30C8\u306B\u4F7F\u3046\u578B\n * @tparam\
+    \ Comp K\u3092\u6BD4\u8F03\u3059\u308B\u30D5\u30A1\u30F3\u30AF\u30BF\n */\ntemplate\
+    \ <typename G = group::Sum<long long>,\n          typename K = long long,\n  \
+    \        class Comp = std::less<K>>\nclass MergeSortTree {\n   public:\n    using\
+    \ value_type = typename G::S;\n    using key_type = K;\n\n    inline constexpr\
+    \ static auto comp = Comp();\n\n   private:\n    G g;\n    value_type op(const\
+    \ value_type& x, const value_type& y) const { return g.op(x, y); }\n    value_type\
+    \ e() const { return g.e(); }\n    value_type inv(const value_type& x) const {\
+    \ return g.inv(x); }\n\n   private:\n    long long n, sz;\n    int height;\n \
+    \   std::vector<key_type> key_data;\n    std::vector<value_type> cumulative_value;\n\
+    \n    void initialize(const std::vector<value_type>& value, const std::vector<key_type>&\
+    \ key) {\n        n = key.size();\n        sz = 1;\n        height = 1;\n    \
+    \    while (sz < n) {\n            sz <<= 1;\n            height++;\n        }\n\
+    \        key_data.assign(sz * height, {});\n        std::vector<value_type> value_data(sz\
+    \ * height, e());\n        cumulative_value.assign(sz * height, {});\n       \
+    \ for (long long i = 0; i < n; i++) {\n            key_data[(height - 1) * sz\
+    \ + i] = key[i];\n            value_data[(height - 1) * sz + i] = value[i];\n\
     \            cumulative_value[(height - 1) * sz + i] = value[i];\n        }\n\
     \        long long t = 1;\n        for (int h = height - 1; h > 0; h--) {\n  \
     \          for (long long i = 0; i < n; i += t * 2) {\n                long long\
@@ -437,7 +437,7 @@ data:
     \ - 1) * sz + i];\n                for (long long j = i + 1; j < std::min(n, i\
     \ + t * 2); j++) {\n                    cumulative_value[(h - 1) * sz + j] = op(cumulative_value[(h\
     \ - 1) * sz + j - 1], value_data[(h - 1) * sz + j]);\n                }\n    \
-    \        }\n            t <<= 1;\n        }\n    }\n\n    value_type prod_section(long\
+    \        }\n            t <<= 1;\n        }\n    }\n\n    value_type fold_section(long\
     \ long l, long long r, std::optional<key_type> a, std::optional<key_type> b) const\
     \ {\n        value_type ret = cumulative_value[r - 1];\n        if (b.has_value())\
     \ {\n            long long i = std::lower_bound(key_data.begin() + l, key_data.begin()\
@@ -455,7 +455,7 @@ data:
     \        value.reserve(value_key.size());\n        for (std::size_t i = 0; i <\
     \ value_key.size(); i++) {\n            value.push_back(value_key[i].first);\n\
     \            key.push_back(value_key[i].second);\n        }\n        this->initialize(value,\
-    \ key);\n    }\n    /**\n     * @param value prod\u3067\u8A08\u7B97\u3059\u308B\
+    \ key);\n    }\n    /**\n     * @param value fold\u3067\u8A08\u7B97\u3059\u308B\
     \u5BFE\u8C61\n     * @param key \u30BD\u30FC\u30C8\u3059\u308B\u57FA\u6E96\n \
     \    */\n    MergeSortTree(const std::vector<value_type>& value, const std::vector<key_type>&\
     \ key, G g = G()) : g(std::move(g)) {\n        assert(key.size() == value.size());\n\
@@ -465,16 +465,16 @@ data:
     \ r \u534A\u958B\u533A\u9593\u306E\u7D42\u7AEF 0<=l<=r<=n nullopt\u306E\u5834\u5408\
     \u306Fn\n     * @param a nullopt\u306E\u5834\u5408\u306F\u8CA0\u306E\u7121\u9650\
     \u5927\n     * @param b nullopt\u306E\u5834\u5408\u306F\u6B63\u306E\u7121\u9650\
-    \u5927\n     */\n    value_type prod(std::optional<long long> l_ = std::nullopt,\
+    \u5927\n     */\n    value_type fold(std::optional<long long> l_ = std::nullopt,\
     \ std::optional<long long> r_ = std::nullopt, std::optional<key_type> a = std::nullopt,\
     \ std::optional<key_type> b = std::nullopt) const {\n        long long l = l_.value_or(0),\
     \ r = r_.value_or(n);\n        assert(0 <= l && l <= r && r <= n);\n        if\
     \ (a.has_value() && b.has_value() && !comp(a.value(), b.value())) return e();\n\
     \        value_type ret = e();\n        int h = height - 1;\n        long long\
     \ t = 1;\n        while (l < r) {\n            if (l & t) {\n                ret\
-    \ = op(ret, prod_section(h * sz + l, h * sz + l + t, a, b));\n               \
+    \ = op(ret, fold_section(h * sz + l, h * sz + l + t, a, b));\n               \
     \ l += t;\n            }\n            if (r & t) {\n                r -= t;\n\
-    \                ret = op(ret, prod_section(h * sz + r, h * sz + r + t, a, b));\n\
+    \                ret = op(ret, fold_section(h * sz + r, h * sz + r + t, a, b));\n\
     \            }\n            h--;\n            t <<= 1;\n        }\n        return\
     \ ret;\n    }\n};\n\ntemplate <typename G, typename K>\nMergeSortTree(std::vector<std::pair<typename\
     \ G::S, K>>, G) -> MergeSortTree<G, K>;\ntemplate <typename G, typename K>\nMergeSortTree(std::vector<typename\
@@ -519,7 +519,7 @@ data:
     \ j = i + 1; j < std::min(n, i + t * 2); j++) {\n                    cumulative_value[(h\
     \ - 1) * sz + j] = op(cumulative_value[(h - 1) * sz + j - 1], value_data[(h -\
     \ 1) * sz + j]);\n                }\n            }\n            t <<= 1;\n   \
-    \     }\n    }\n\n    value_type prod_section(long long l, long long r, std::optional<key_type>\
+    \     }\n    }\n\n    value_type fold_section(long long l, long long r, std::optional<key_type>\
     \ a, std::optional<key_type> b) const {\n        value_type ret = cumulative_value[r\
     \ - 1];\n        if (b.has_value()) {\n            long long i = std::lower_bound(key_data.begin()\
     \ + l, key_data.begin() + r, b.value(), comp) - key_data.begin();\n          \
@@ -536,7 +536,7 @@ data:
     \        value.reserve(value_key.size());\n        for (std::size_t i = 0; i <\
     \ value_key.size(); i++) {\n            value.push_back(value_key[i].first);\n\
     \            key.push_back(value_key[i].second);\n        }\n        this->initialize(value,\
-    \ key);\n    }\n    /**\n     * @param value prod\u3067\u8A08\u7B97\u3059\u308B\
+    \ key);\n    }\n    /**\n     * @param value fold\u3067\u8A08\u7B97\u3059\u308B\
     \u5BFE\u8C61\n     * @param key \u30BD\u30FC\u30C8\u3059\u308B\u57FA\u6E96\n \
     \    */\n    MergeSortTree(const std::vector<value_type>& value, const std::vector<key_type>&\
     \ key, G g = G()) : g(std::move(g)) {\n        assert(key.size() == value.size());\n\
@@ -546,16 +546,16 @@ data:
     \ r \u534A\u958B\u533A\u9593\u306E\u7D42\u7AEF 0<=l<=r<=n nullopt\u306E\u5834\u5408\
     \u306Fn\n     * @param a nullopt\u306E\u5834\u5408\u306F\u8CA0\u306E\u7121\u9650\
     \u5927\n     * @param b nullopt\u306E\u5834\u5408\u306F\u6B63\u306E\u7121\u9650\
-    \u5927\n     */\n    value_type prod(std::optional<long long> l_ = std::nullopt,\
+    \u5927\n     */\n    value_type fold(std::optional<long long> l_ = std::nullopt,\
     \ std::optional<long long> r_ = std::nullopt, std::optional<key_type> a = std::nullopt,\
     \ std::optional<key_type> b = std::nullopt) const {\n        long long l = l_.value_or(0),\
     \ r = r_.value_or(n);\n        assert(0 <= l && l <= r && r <= n);\n        if\
     \ (a.has_value() && b.has_value() && !comp(a.value(), b.value())) return e();\n\
     \        value_type ret = e();\n        int h = height - 1;\n        long long\
     \ t = 1;\n        while (l < r) {\n            if (l & t) {\n                ret\
-    \ = op(ret, prod_section(h * sz + l, h * sz + l + t, a, b));\n               \
+    \ = op(ret, fold_section(h * sz + l, h * sz + l + t, a, b));\n               \
     \ l += t;\n            }\n            if (r & t) {\n                r -= t;\n\
-    \                ret = op(ret, prod_section(h * sz + r, h * sz + r + t, a, b));\n\
+    \                ret = op(ret, fold_section(h * sz + r, h * sz + r + t, a, b));\n\
     \            }\n            h--;\n            t <<= 1;\n        }\n        return\
     \ ret;\n    }\n};\n\ntemplate <typename G, typename K>\nMergeSortTree(std::vector<std::pair<typename\
     \ G::S, K>>, G) -> MergeSortTree<G, K>;\ntemplate <typename G, typename K>\nMergeSortTree(std::vector<typename\
@@ -566,7 +566,7 @@ data:
   isVerificationFile: false
   path: src/data_structures/merge-sort-tree.hpp
   requiredBy: []
-  timestamp: '2026-12-22 13:49:10+09:00'
+  timestamp: '2027-01-01 02:05:31+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/yosupo/data_structure/rectangle-sum.2.test.cpp
@@ -582,8 +582,8 @@ title: "\u30DE\u30FC\u30B8\u30BD\u30FC\u30C8\u30C4\u30EA\u30FC"
 std::vector<long long> value = {1, 2, 3, 4, 5};
 std::vector<long long> key   = {5, 1, 4, 2, 3};
 MergeSortTree<> mst(value, key);           // 値は long long の和
-mst.prod(1, 4, 2, 5);                      // i ∈ [1, 4) かつ key ∈ [2, 5) → 3 + 4 = 7
-mst.prod(0, 5, std::nullopt, 3);           // key < 3 → 2 + 4 = 6
+mst.fold(1, 4, 2, 5);                      // i ∈ [1, 4) かつ key ∈ [2, 5) → 3 + 4 = 7
+mst.fold(0, 5, std::nullopt, 3);           // key < 3 → 2 + 4 = 6
 MergeSortTree mst2(value, key, group::Sum<long long>());  // 群の値と key の型から推論する
 ```
 
@@ -605,9 +605,9 @@ MergeSortTree mst2(value, key, group::Sum<long long>());  // 群の値と key �
 |---|---|---|
 | `MergeSortTree(value, key, g = G())` | 値の列とキーの列から作る | $O(n \log n)$ |
 | `MergeSortTree(value_key, g = G())` | `(値, キー)` の `pair` の列から作る | $O(n \log n)$ |
-| `prod(l, r, a, b)` | $l \le i < r$ かつ $a \le \mathrm{key}_i < b$ の $\mathrm{value}_i$ の積。どの引数も `std::nullopt` (省略) にでき、`l`、`r` は 0、`n`、`a`、`b` は $-\infty$、$+\infty$ になる | $O(\log^2 n)$ |
+| `fold(l, r, a, b)` | $l \le i < r$ かつ $a \le \mathrm{key}_i < b$ の $\mathrm{value}_i$ の積。どの引数も `std::nullopt` (省略) にでき、`l`、`r` は 0、`n`、`a`、`b` は $-\infty$、$+\infty$ になる | $O(\log^2 n)$ |
 
 ## 関連
 
-- 更新もしたい場合は [2次元セグメント木](segtree-2d.hpp)
+- 更新もしたい場合は [2次元セグメント木](fold-point-set-2d.hpp)
 - 区間の $k$ 番目の値や、値の範囲にある要素の個数・和を $O(\log \sigma)$ で求めるなら [Wavelet Matrix](wavelet-matrix.hpp)

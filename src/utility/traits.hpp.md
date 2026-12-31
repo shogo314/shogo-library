@@ -3,6 +3,17 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':heavy_check_mark:'
+    path: src/data_structures/act-array.hpp
+    title: "\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728 (\u533A\u9593\u4F5C\u7528\
+      \u30011\u70B9\u53D6\u5F97)"
+  - icon: ':heavy_check_mark:'
+    path: src/data_structures/act-fold-array.hpp
+    title: "\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
+  - icon: ':heavy_check_mark:'
+    path: src/data_structures/act-point-set-2d.hpp
+    title: "2\u6B21\u5143\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728 (\u9577\u65B9\
+      \u5F62\u4F5C\u7528\u30011\u70B9\u53D6\u5F97)"
+  - icon: ':heavy_check_mark:'
     path: src/data_structures/convex-hull-trick.hpp
     title: Convex Hull Trick
   - icon: ':heavy_check_mark:'
@@ -13,22 +24,20 @@ data:
     path: src/data_structures/disjoint-sparse-table.hpp
     title: Disjoint Sparse Table
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/dual-segtree-2d.hpp
-    title: "2\u6B21\u5143\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728 (\u9577\u65B9\
-      \u5F62\u4F5C\u7528\u30011\u70B9\u53D6\u5F97)"
-  - icon: ':heavy_check_mark:'
-    path: src/data_structures/dual-segtree.hpp
-    title: "\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728 (\u533A\u9593\u4F5C\u7528\
-      \u30011\u70B9\u53D6\u5F97)"
-  - icon: ':heavy_check_mark:'
     path: src/data_structures/fenwick-tree.hpp
     title: Fenwick Tree (Binary Indexed Tree)
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/foldable-array.hpp
+    path: src/data_structures/fold-array.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/foldable-dynamic-sequence.hpp
+    path: src/data_structures/fold-dynamic-sequence.hpp
     title: "\u533A\u9593\u96C6\u7D04\u4ED8\u304D\u52D5\u7684\u5217"
+  - icon: ':heavy_check_mark:'
+    path: src/data_structures/fold-point-set-2d.hpp
+    title: "2\u6B21\u5143\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
+  - icon: ':heavy_check_mark:'
+    path: src/data_structures/fold-unionfind.hpp
+    title: "\u53EF\u63DB\u30E2\u30CE\u30A4\u30C9\u3092\u4E57\u305B\u308BUnionFind"
   - icon: ':heavy_check_mark:'
     path: src/data_structures/imos.hpp
     title: "imos\u6CD5\u3067\u533A\u9593\u4F5C\u7528\u30011\u70B9\u53D6\u5F97"
@@ -39,34 +48,25 @@ data:
     path: src/data_structures/kd-tree.hpp
     title: kd-tree
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/lazy-foldable-array.hpp
-    title: "\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
-  - icon: ':heavy_check_mark:'
     path: src/data_structures/link-cut-tree.hpp
     title: Link-Cut Tree
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/monoid-unionfind.hpp
-    title: "\u53EF\u63DB\u30E2\u30CE\u30A4\u30C9\u3092\u4E57\u305B\u308BUnionFind"
+    path: src/data_structures/persistent-act-fold-array.hpp
+    title: "\u6C38\u7D9A\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/persistent-foldable-array.hpp
+    path: src/data_structures/persistent-fold-array.hpp
     title: "\u6C38\u7D9A\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/persistent-foldable-dynamic-sequence.hpp
+    path: src/data_structures/persistent-fold-dynamic-sequence.hpp
     title: "\u533A\u9593\u96C6\u7D04\u4ED8\u304D\u6C38\u7D9A\u52D5\u7684\u5217"
-  - icon: ':heavy_check_mark:'
-    path: src/data_structures/persistent-lazy-foldable-array.hpp
-    title: "\u6C38\u7D9A\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
   - icon: ':heavy_check_mark:'
     path: src/data_structures/priority_counter.hpp
     title: "\u4E0A\u4F4D K \u500B\u306E\u5024\u3068\u305D\u306E\u500B\u6570"
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/segtree-2d.hpp
-    title: "2\u6B21\u5143\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
-  - icon: ':heavy_check_mark:'
     path: src/data_structures/segtree-beats.hpp
     title: Segment Tree Beats
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/sortable-segtree.hpp
+    path: src/data_structures/sortable-fold-array.hpp
     title: "\u533A\u9593\u30BD\u30FC\u30C8\u306E\u3067\u304D\u308B\u30BB\u30B0\u30E1\
       \u30F3\u30C8\u6728"
   - icon: ':heavy_check_mark:'
@@ -433,6 +433,12 @@ data:
     path: test/unittest/base/functions.test.cpp
     title: test/unittest/base/functions.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/unittest/data_structures/act-array.test.cpp
+    title: test/unittest/data_structures/act-array.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/unittest/data_structures/act-point-set-2d.test.cpp
+    title: test/unittest/data_structures/act-point-set-2d.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/circular-sum.test.cpp
     title: test/unittest/data_structures/circular-sum.test.cpp
   - icon: ':heavy_check_mark:'
@@ -445,17 +451,17 @@ data:
     path: test/unittest/data_structures/disjoint-sparse-table.test.cpp
     title: test/unittest/data_structures/disjoint-sparse-table.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/dual-segtree-2d.test.cpp
-    title: test/unittest/data_structures/dual-segtree-2d.test.cpp
-  - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/dual-segtree.test.cpp
-    title: test/unittest/data_structures/dual-segtree.test.cpp
-  - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/fenwick-tree.test.cpp
     title: test/unittest/data_structures/fenwick-tree.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/foldable-dynamic-sequence.test.cpp
-    title: test/unittest/data_structures/foldable-dynamic-sequence.test.cpp
+    path: test/unittest/data_structures/fold-dynamic-sequence.test.cpp
+    title: test/unittest/data_structures/fold-dynamic-sequence.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/unittest/data_structures/fold-point-set-2d.test.cpp
+    title: test/unittest/data_structures/fold-point-set-2d.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/unittest/data_structures/fold-unionfind.test.cpp
+    title: test/unittest/data_structures/fold-unionfind.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/imos.test.cpp
     title: test/unittest/data_structures/imos.test.cpp
@@ -469,23 +475,17 @@ data:
     path: test/unittest/data_structures/link-cut-tree.test.cpp
     title: test/unittest/data_structures/link-cut-tree.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/monoid-unionfind.test.cpp
-    title: test/unittest/data_structures/monoid-unionfind.test.cpp
+    path: test/unittest/data_structures/persistent-act-fold-array.test.cpp
+    title: test/unittest/data_structures/persistent-act-fold-array.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/persistent-foldable-array.test.cpp
-    title: test/unittest/data_structures/persistent-foldable-array.test.cpp
+    path: test/unittest/data_structures/persistent-fold-array.test.cpp
+    title: test/unittest/data_structures/persistent-fold-array.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/persistent-foldable-dynamic-sequence.test.cpp
-    title: test/unittest/data_structures/persistent-foldable-dynamic-sequence.test.cpp
-  - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/persistent-lazy-foldable-array.test.cpp
-    title: test/unittest/data_structures/persistent-lazy-foldable-array.test.cpp
+    path: test/unittest/data_structures/persistent-fold-dynamic-sequence.test.cpp
+    title: test/unittest/data_structures/persistent-fold-dynamic-sequence.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/priority_counter.test.cpp
     title: test/unittest/data_structures/priority_counter.test.cpp
-  - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/segtree-2d.test.cpp
-    title: test/unittest/data_structures/segtree-2d.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/segtree-beats.test.cpp
     title: test/unittest/data_structures/segtree-beats.test.cpp
@@ -493,14 +493,14 @@ data:
     path: test/unittest/data_structures/sliding-window-aggregation.test.cpp
     title: test/unittest/data_structures/sliding-window-aggregation.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/sortable-segtree.test.cpp
-    title: test/unittest/data_structures/sortable-segtree.test.cpp
+    path: test/unittest/data_structures/sortable-fold-array.test.cpp
+    title: test/unittest/data_structures/sortable-fold-array.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/sparse-foldable-array.test.cpp
-    title: test/unittest/data_structures/sparse-foldable-array.test.cpp
+    path: test/unittest/data_structures/sparse-act-fold-array.test.cpp
+    title: test/unittest/data_structures/sparse-act-fold-array.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/sparse-lazy-foldable-array.test.cpp
-    title: test/unittest/data_structures/sparse-lazy-foldable-array.test.cpp
+    path: test/unittest/data_structures/sparse-fold-array.test.cpp
+    title: test/unittest/data_structures/sparse-fold-array.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/sparse-table.test.cpp
     title: test/unittest/data_structures/sparse-table.test.cpp
@@ -1256,28 +1256,28 @@ data:
   requiredBy:
   - src/string/wildcard-matching.hpp
   - src/string/rolling-hash.hpp
-  - src/data_structures/persistent-foldable-dynamic-sequence.hpp
+  - src/data_structures/fold-unionfind.hpp
   - src/data_structures/link-cut-tree.hpp
+  - src/data_structures/fold-dynamic-sequence.hpp
   - src/data_structures/sparse-table.hpp
-  - src/data_structures/dual-segtree-2d.hpp
-  - src/data_structures/foldable-array.hpp
+  - src/data_structures/sortable-fold-array.hpp
   - src/data_structures/priority_counter.hpp
   - src/data_structures/counter.hpp
-  - src/data_structures/dual-segtree.hpp
-  - src/data_structures/foldable-dynamic-sequence.hpp
-  - src/data_structures/segtree-2d.hpp
-  - src/data_structures/sortable-segtree.hpp
-  - src/data_structures/persistent-foldable-array.hpp
+  - src/data_structures/persistent-fold-dynamic-sequence.hpp
+  - src/data_structures/fold-point-set-2d.hpp
   - src/data_structures/interval-set.hpp
   - src/data_structures/convex-hull-trick.hpp
   - src/data_structures/segtree-beats.hpp
   - src/data_structures/fenwick-tree.hpp
-  - src/data_structures/monoid-unionfind.hpp
-  - src/data_structures/lazy-foldable-array.hpp
-  - src/data_structures/persistent-lazy-foldable-array.hpp
+  - src/data_structures/persistent-fold-array.hpp
+  - src/data_structures/fold-array.hpp
+  - src/data_structures/act-fold-array.hpp
+  - src/data_structures/persistent-act-fold-array.hpp
   - src/data_structures/kd-tree.hpp
   - src/data_structures/imos.hpp
   - src/data_structures/disjoint-sparse-table.hpp
+  - src/data_structures/act-array.hpp
+  - src/data_structures/act-point-set-2d.hpp
   - src/dp/subset-sum-count.hpp
   - src/offline/static-rectangle-add-rectangle-sum.hpp
   - src/geometry/polygon.hpp
@@ -1385,30 +1385,30 @@ data:
   - test/aoj/dpl/dpl-5-b.2.test.cpp
   - test/unittest/string/rolling-hash.test.cpp
   - test/unittest/string/wildcard-matching.test.cpp
-  - test/unittest/data_structures/persistent-foldable-array.test.cpp
-  - test/unittest/data_structures/foldable-dynamic-sequence.test.cpp
   - test/unittest/data_structures/priority_counter.test.cpp
-  - test/unittest/data_structures/sparse-lazy-foldable-array.test.cpp
   - test/unittest/data_structures/disjoint-sparse-table.test.cpp
-  - test/unittest/data_structures/sparse-foldable-array.test.cpp
   - test/unittest/data_structures/imos.test.cpp
   - test/unittest/data_structures/fenwick-tree.test.cpp
-  - test/unittest/data_structures/dual-segtree.test.cpp
+  - test/unittest/data_structures/sparse-fold-array.test.cpp
   - test/unittest/data_structures/kd-tree.test.cpp
+  - test/unittest/data_structures/persistent-fold-array.test.cpp
   - test/unittest/data_structures/interval-set.test.cpp
   - test/unittest/data_structures/link-cut-tree.test.cpp
   - test/unittest/data_structures/circular-sum.test.cpp
-  - test/unittest/data_structures/dual-segtree-2d.test.cpp
-  - test/unittest/data_structures/persistent-lazy-foldable-array.test.cpp
   - test/unittest/data_structures/counter.test.cpp
   - test/unittest/data_structures/sparse-table.test.cpp
-  - test/unittest/data_structures/monoid-unionfind.test.cpp
-  - test/unittest/data_structures/segtree-2d.test.cpp
+  - test/unittest/data_structures/persistent-act-fold-array.test.cpp
+  - test/unittest/data_structures/fold-unionfind.test.cpp
+  - test/unittest/data_structures/fold-point-set-2d.test.cpp
   - test/unittest/data_structures/sliding-window-aggregation.test.cpp
-  - test/unittest/data_structures/sortable-segtree.test.cpp
-  - test/unittest/data_structures/persistent-foldable-dynamic-sequence.test.cpp
+  - test/unittest/data_structures/sortable-fold-array.test.cpp
+  - test/unittest/data_structures/act-point-set-2d.test.cpp
+  - test/unittest/data_structures/act-array.test.cpp
   - test/unittest/data_structures/convex-hull-trick.test.cpp
+  - test/unittest/data_structures/fold-dynamic-sequence.test.cpp
   - test/unittest/data_structures/segtree-beats.test.cpp
+  - test/unittest/data_structures/persistent-fold-dynamic-sequence.test.cpp
+  - test/unittest/data_structures/sparse-act-fold-array.test.cpp
   - test/unittest/dp/subset-sum.test.cpp
   - test/unittest/offline/static-rectangle-add-rectangle-sum.test.cpp
   - test/unittest/geometry/polygon-convex-cut.test.cpp

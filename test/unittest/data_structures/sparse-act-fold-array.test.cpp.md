@@ -8,27 +8,39 @@ data:
     path: src/algebra/monoid.hpp
     title: "\u30E2\u30CE\u30A4\u30C9\u306E\u5B9A\u7FA9"
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/internal/persistent_dynamic_sequence.hpp
-    title: src/data_structures/internal/persistent_dynamic_sequence.hpp
+    path: src/data_structures/sparse-act-fold-array.hpp
+    title: "\u52D5\u7684\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
+  - icon: ':heavy_check_mark:'
+    path: src/math/modint.hpp
+    title: "\u56DB\u5247\u6F14\u7B97\u306B\u304A\u3044\u3066\u81EA\u52D5\u3067 mod\
+      \ \u3092\u53D6\u308B\u30AF\u30E9\u30B9"
   - icon: ':heavy_check_mark:'
     path: src/utility/traits.hpp
     title: "\u578B\u7279\u6027"
   _extendedRequiredBy: []
-  _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/persistent-foldable-dynamic-sequence.test.cpp
-    title: test/unittest/data_structures/persistent-foldable-dynamic-sequence.test.cpp
+  _extendedVerifiedWith: []
   _isVerificationFailed: false
-  _pathExtension: hpp
+  _pathExtension: cpp
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
-    document_title: "\u533A\u9593\u96C6\u7D04\u4ED8\u304D\u6C38\u7D9A\u52D5\u7684\u5217"
-    links: []
-  bundledCode: "#line 2 \"src/data_structures/persistent-foldable-dynamic-sequence.hpp\"\
-    \n\n/**\n * @file persistent-foldable-dynamic-sequence.hpp\n * @brief \u533A\u9593\
-    \u96C6\u7D04\u4ED8\u304D\u6C38\u7D9A\u52D5\u7684\u5217\n */\n\n#include <algorithm>\n\
-    #include <cassert>\n#include <limits>\n#include <memory>\n#include <optional>\n\
-    #include <type_traits>\n#include <utility>\n#include <vector>\n\n#line 2 \"src/algebra/acted-monoid.hpp\"\
+    '*NOT_SPECIAL_COMMENTS*': ''
+    PROBLEM: https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A
+    links:
+    - https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A
+  bundledCode: "#line 1 \"test/unittest/data_structures/sparse-act-fold-array.test.cpp\"\
+    \n#define PROBLEM \"https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A\"\
+    \n\n// SparseActFoldArray \u3092\u611A\u76F4\u306A\u5B9F\u88C5\u3068\u30E9\u30F3\
+    \u30C0\u30E0\u306B\u6BD4\u8F03\u3059\u308B\n// \u5408\u6210\u304C\u53EF\u63DB\u3067\
+    \u306A\u3044\u4F5C\u7528 (\u30A2\u30D5\u30A3\u30F3\u5909\u63DB) \u3068\u3001\u533A\
+    \u9593\u306E\u4F4D\u7F6E\u3092\u4F7F\u3046\u4F5C\u7528 (a_i \u306B f * i \u3092\
+    \u8DB3\u3059) \u3092\u4F7F\u3044\u3001\n// \u8981\u7D20\u6570\u304C int \u306B\
+    \u53CE\u307E\u3089\u306A\u3044\u307B\u3069\u5927\u304D\u3044\u5834\u5408\u3082\
+    \u78BA\u304B\u3081\u308B\n// \u554F\u984C\u306E\u5165\u529B\u306F\u4F7F\u308F\u305A\
+    \u3001\u3059\u3079\u3066\u4E00\u81F4\u3057\u305F\u3089 Hello World \u3092\u51FA\
+    \u529B\u3059\u308B\n\n#line 2 \"src/data_structures/sparse-act-fold-array.hpp\"\
+    \n\n/**\n * @file sparse-act-fold-array.hpp\n * @brief \u52D5\u7684\u9045\u5EF6\
+    \u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\n */\n\n#include <algorithm>\n\
+    #include <cassert>\n#include <utility>\n#include <vector>\n\n#line 2 \"src/algebra/acted-monoid.hpp\"\
     \n\n/**\n * @file acted-monoid.hpp\n * @brief \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\
     \u30CE\u30A4\u30C9\u306E\u5B9A\u7FA9\n *\n * \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\
     \u30CE\u30A4\u30C9\u306F\u30E2\u30CE\u30A4\u30C9 (algebra/monoid.hpp) \u306E\u30E1\
@@ -46,29 +58,29 @@ data:
     \u304C\u7FA4\u3092\u306A\u3059\u5834\u5408 (imos.hpp \u3067\u4F7F\u3046) \u306F\
     \n * - F inv(const F& f): \u9006\u4F5C\u7528\u7D20\n */\n\n#line 19 \"src/algebra/acted-monoid.hpp\"\
     \n#include <array>\n#line 21 \"src/algebra/acted-monoid.hpp\"\n#include <cstddef>\n\
-    #line 23 \"src/algebra/acted-monoid.hpp\"\n#include <numeric>\n#line 27 \"src/algebra/acted-monoid.hpp\"\
-    \n\n#line 2 \"src/algebra/monoid.hpp\"\n\n/**\n * @file monoid.hpp\n * @brief\
-    \ \u30E2\u30CE\u30A4\u30C9\u306E\u5B9A\u7FA9\n *\n * \u30E2\u30CE\u30A4\u30C9\u306F\
-    \u6B21\u306E\u30E1\u30F3\u30D0\u3092\u6301\u3064\u578B\u3068\u3057\u3066\u8868\
-    \u3059\n * - using S: \u8981\u7D20\u306E\u578B\n * - S op(const S& a, const S&\
-    \ b): \u7A4D (\u7D50\u5408\u7684)\n * - S e(): \u5358\u4F4D\u5143\n * op, e \u306F\
-    \ static \u3067\u3082\u975E static \u3067\u3082\u3088\u3044 (\u30C7\u30FC\u30BF\
-    \u69CB\u9020\u306F\u30E2\u30CE\u30A4\u30C9\u306E\u30AA\u30D6\u30B8\u30A7\u30AF\
-    \u30C8\u3092\u4FDD\u6301\u3057\u3066\u547C\u3073\u51FA\u3059)\n */\n\n#line 17\
-    \ \"src/algebra/monoid.hpp\"\n#include <istream>\n#line 21 \"src/algebra/monoid.hpp\"\
-    \n#include <ostream>\n#line 24 \"src/algebra/monoid.hpp\"\n\n/**\n * @brief 1\u6B21\
-    \u95A2\u6570 f(x) = a * x + b\n *\n * monoid::Composite \u306E\u8981\u7D20\u3084\
-    \ acted_monoid::AffineSum \u306E\u4F5C\u7528\u7D20\u306B\u4F7F\u3046\n * \u4F8B\
-    : Affine<mint> f{2, 3}; f(x) \u306F 2x + 3\u3002\u7701\u7565\u3059\u308B\u3068\
-    \u6052\u7B49\u5199\u50CF {1, 0}\n */\ntemplate <typename T>\nstruct Affine {\n\
-    \    T a = T(1);  //!< \u50BE\u304D\n    T b = T(0);  //!< \u5207\u7247\n    constexpr\
-    \ T operator()(const T& x) const { return a * x + b; }\n    friend constexpr bool\
-    \ operator==(const Affine& f, const Affine& g) { return f.a == g.a && f.b == g.b;\
-    \ }\n    friend constexpr bool operator!=(const Affine& f, const Affine& g) {\
-    \ return !(f == g); }\n    template <class CharT, class Traits>\n    friend std::basic_istream<CharT,\
-    \ Traits>& operator>>(std::basic_istream<CharT, Traits>& is, Affine& f) {\n  \
-    \      return is >> f.a >> f.b;\n    }\n    template <class CharT, class Traits>\n\
-    \    friend std::basic_ostream<CharT, Traits>& operator<<(std::basic_ostream<CharT,\
+    #include <limits>\n#include <numeric>\n#include <optional>\n#include <type_traits>\n\
+    #line 27 \"src/algebra/acted-monoid.hpp\"\n\n#line 2 \"src/algebra/monoid.hpp\"\
+    \n\n/**\n * @file monoid.hpp\n * @brief \u30E2\u30CE\u30A4\u30C9\u306E\u5B9A\u7FA9\
+    \n *\n * \u30E2\u30CE\u30A4\u30C9\u306F\u6B21\u306E\u30E1\u30F3\u30D0\u3092\u6301\
+    \u3064\u578B\u3068\u3057\u3066\u8868\u3059\n * - using S: \u8981\u7D20\u306E\u578B\
+    \n * - S op(const S& a, const S& b): \u7A4D (\u7D50\u5408\u7684)\n * - S e():\
+    \ \u5358\u4F4D\u5143\n * op, e \u306F static \u3067\u3082\u975E static \u3067\u3082\
+    \u3088\u3044 (\u30C7\u30FC\u30BF\u69CB\u9020\u306F\u30E2\u30CE\u30A4\u30C9\u306E\
+    \u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u3092\u4FDD\u6301\u3057\u3066\u547C\u3073\
+    \u51FA\u3059)\n */\n\n#line 17 \"src/algebra/monoid.hpp\"\n#include <istream>\n\
+    #line 21 \"src/algebra/monoid.hpp\"\n#include <ostream>\n#line 24 \"src/algebra/monoid.hpp\"\
+    \n\n/**\n * @brief 1\u6B21\u95A2\u6570 f(x) = a * x + b\n *\n * monoid::Composite\
+    \ \u306E\u8981\u7D20\u3084 acted_monoid::AffineSum \u306E\u4F5C\u7528\u7D20\u306B\
+    \u4F7F\u3046\n * \u4F8B: Affine<mint> f{2, 3}; f(x) \u306F 2x + 3\u3002\u7701\u7565\
+    \u3059\u308B\u3068\u6052\u7B49\u5199\u50CF {1, 0}\n */\ntemplate <typename T>\n\
+    struct Affine {\n    T a = T(1);  //!< \u50BE\u304D\n    T b = T(0);  //!< \u5207\
+    \u7247\n    constexpr T operator()(const T& x) const { return a * x + b; }\n \
+    \   friend constexpr bool operator==(const Affine& f, const Affine& g) { return\
+    \ f.a == g.a && f.b == g.b; }\n    friend constexpr bool operator!=(const Affine&\
+    \ f, const Affine& g) { return !(f == g); }\n    template <class CharT, class\
+    \ Traits>\n    friend std::basic_istream<CharT, Traits>& operator>>(std::basic_istream<CharT,\
+    \ Traits>& is, Affine& f) {\n        return is >> f.a >> f.b;\n    }\n    template\
+    \ <class CharT, class Traits>\n    friend std::basic_ostream<CharT, Traits>& operator<<(std::basic_ostream<CharT,\
     \ Traits>& os, const Affine& f) {\n        return os << f.a << CharT(' ') << f.b;\n\
     \    }\n};\n\n/**\n * @brief clamp \u3059\u308B\u95A2\u6570 f(x) = min(max(x,\
     \ lb), ub)\n *\n * monoid::ClampComposite \u306E\u8981\u7D20\u3084 acted_monoid::ClampMin\
@@ -182,8 +194,8 @@ data:
     \u9069\u7528\u3059\u308B)\u3002\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_l(...f_{r-1}(x))\
     \ \u3092\u8868\u3059\n * \u5DE6\u304B\u3089\u9806\u306B\u9069\u7528\u3057\u305F\
     \u3044\u5834\u5408\u306F monoid::Reverse<monoid::Mapping<N>> \u3092\u4F7F\u3046\
-    \n * \u4F8B: FoldableArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n\
-    \ * swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
+    \n * \u4F8B: FoldArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n *\
+    \ swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
     \u3092\u4F5C\u308C\u308B\n *\n * @tparam N \u5199\u50CF\u306E\u5B9A\u7FA9\u57DF\
     \u30FB\u5024\u57DF\u306E\u5927\u304D\u3055\n */\ntemplate <std::size_t N>\nstruct\
     \ Mapping {\n    using S = std::array<int, N>;\n    static constexpr S op(const\
@@ -371,7 +383,7 @@ data:
     \ + b.sum),\n                 std::max({a.best, b.best, a.suffix + b.prefix}));\n\
     \    }\n    static constexpr S e() { return S(); }\n};\n\n/**\n * @brief \u7A4D\
     \u306E\u9806\u5E8F\u3092\u9006\u306B\u3057\u305F\u30E2\u30CE\u30A4\u30C9 op(a,\
-    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldableArray<monoid::Reverse<monoid::Composite<mint>>>\
+    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldArray<monoid::Reverse<monoid::Composite<mint>>>\
     \ seg(v); \u306E\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_{r-1}(...f_l(x))\n *\n\
     \ * @tparam M \u3082\u3068\u306E\u30E2\u30CE\u30A4\u30C9\n */\ntemplate <typename\
     \ M>\nstruct Reverse {\n    using S = typename M::S;\n    M m;\n    constexpr\
@@ -380,18 +392,18 @@ data:
     \ constexpr S e() const { return m.e(); }\n};\n\n}  // namespace monoid\n\n/**\n\
     \ * @brief \u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u3068\u5358\u4F4D\u5143\
     \u304B\u3089\u5B9F\u884C\u6642\u306B\u4F5C\u308B\u30E2\u30CE\u30A4\u30C9\n * \u30E9\
-    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldableArray seg(v,\
-    \ Monoid([](int a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T\
-    \ \u8981\u7D20\u306E\u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\
-    \u30B8\u30A7\u30AF\u30C8\u306E\u578B\n */\ntemplate <typename T, typename Op>\n\
-    struct Monoid {\n    using S = T;\n    Op op_object;\n    S identity;\n    Monoid()\
-    \ = default;\n    constexpr Monoid(Op op, const S& e) : op_object(std::move(op)),\
-    \ identity(e) {}\n    constexpr S op(const S& a, const S& b) const { return op_object(a,\
-    \ b); }\n    constexpr S e() const { return identity; }\n};\ntemplate <typename\
-    \ Op, typename T>\nMonoid(Op, T) -> Monoid<T, Op>;\n#line 29 \"src/algebra/acted-monoid.hpp\"\
-    \n\n#if __cplusplus < 202002L\nnamespace internal_acted_monoid {\ntemplate <typename\
-    \ A, typename = void>\nstruct has_mapping_lr : std::false_type {};\ntemplate <typename\
-    \ A>\nstruct has_mapping_lr<A, std::void_t<decltype(std::declval<const A&>().mapping(std::declval<const\
+    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldArray seg(v, Monoid([](int\
+    \ a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T \u8981\u7D20\u306E\
+    \u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\
+    \u306E\u578B\n */\ntemplate <typename T, typename Op>\nstruct Monoid {\n    using\
+    \ S = T;\n    Op op_object;\n    S identity;\n    Monoid() = default;\n    constexpr\
+    \ Monoid(Op op, const S& e) : op_object(std::move(op)), identity(e) {}\n    constexpr\
+    \ S op(const S& a, const S& b) const { return op_object(a, b); }\n    constexpr\
+    \ S e() const { return identity; }\n};\ntemplate <typename Op, typename T>\nMonoid(Op,\
+    \ T) -> Monoid<T, Op>;\n#line 29 \"src/algebra/acted-monoid.hpp\"\n\n#if __cplusplus\
+    \ < 202002L\nnamespace internal_acted_monoid {\ntemplate <typename A, typename\
+    \ = void>\nstruct has_mapping_lr : std::false_type {};\ntemplate <typename A>\n\
+    struct has_mapping_lr<A, std::void_t<decltype(std::declval<const A&>().mapping(std::declval<const\
     \ typename A::F&>(), std::declval<const typename A::S&>(), 0, 0))>> : std::true_type\
     \ {};\ntemplate <typename A, typename = void>\nstruct has_mapping_sz : std::false_type\
     \ {};\ntemplate <typename A>\nstruct has_mapping_sz<A, std::void_t<decltype(std::declval<const\
@@ -734,21 +746,187 @@ data:
     \ }\n    constexpr F id() const { return lazy_identity; }\n};\ntemplate <typename\
     \ Op, typename T, typename Mapping, typename Composition, typename U>\nActedMonoid(Op,\
     \ T, Mapping, Composition, U) -> ActedMonoid<T, Op, U, Mapping, Composition>;\n\
-    #line 2 \"src/utility/traits.hpp\"\n\n/**\n * @file traits.hpp\n * @brief \u578B\
-    \u7279\u6027\n */\n\n#line 9 \"src/utility/traits.hpp\"\n#include <functional>\n\
-    #include <iterator>\n#include <set>\n#line 14 \"src/utility/traits.hpp\"\n\n#if\
-    \ __cplusplus >= 202002L\n#include <concepts>\n#include <ranges>\n#endif\n\nnamespace\
-    \ internal_traits {\nusing std::begin, std::end;\n\n#if __cplusplus >= 202002L\n\
-    template <class T>\n    struct is_range_impl : std::bool_constant < requires(T&\
-    \ t) {\n    begin(t);\n    end(t);\n}>{};\n#else\ntemplate <class T, class = void>\n\
-    struct is_range_impl : std::false_type {};\ntemplate <class T>\nstruct is_range_impl<T,\
-    \ std::void_t<decltype(begin(std::declval<T&>()), end(std::declval<T&>()))>> :\
-    \ std::true_type {};\n#endif\n\n// \u30B5\u30A4\u30BA\u4ED8\u304D\u7BC4\u56F2\u304B\
-    \u3089\u8981\u7D20\u3092\u76F4\u63A5\u69CB\u7BC9\u3059\u308B\u30B3\u30F3\u30B9\
-    \u30C8\u30E9\u30AF\u30BF\u3067\u5171\u6709\u3059\u308B\u3002\n#if __cplusplus\
-    \ >= 202002L\ntemplate <class R, class S>\nconcept sized_constructible_range =\
-    \ std::ranges::input_range<R> && std::ranges::sized_range<R> &&\n            \
-    \                        std::is_constructible_v<S, std::ranges::range_reference_t<R>>;\n\
+    #line 14 \"src/data_structures/sparse-act-fold-array.hpp\"\n\n/**\n * @brief \u52D5\
+    \u7684\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\n *\n * \u8981\
+    \u7D20\u6570\u304C\u5927\u304D\u304F\u3066\u3082\u4F7F\u3048\u308B\u9045\u5EF6\
+    \u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\u3002\u6700\u521D\u306F\u3059\
+    \u3079\u3066\u5358\u4F4D\u5143\u3067\u3001\u66F4\u65B0\u3057\u305F\u3068\u3053\
+    \u308D\u306E\u30CE\u30FC\u30C9\u3060\u3051\u3092\u4F5C\u308B\n * \u4F8B:\n * SparseActFoldArray<acted_monoid::AddSum<long\
+    \ long>> seg(1000000000000000000);\n * seg.act(0, 1000000000000000000, 1);\n *\
+    \ seg.fold(10, 20);  // 10\n *\n * @tparam A \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\
+    \u30CE\u30A4\u30C9 (algebra/acted-monoid.hpp)\n */\ntemplate <typename A>\nclass\
+    \ SparseActFoldArray {\n   public:\n    using S = typename A::S;\n    using F\
+    \ = typename A::F;\n\n   private:\n    A a;\n    S op(const S& x, const S& y)\
+    \ const { return a.op(x, y); }\n    S e() const { return a.e(); }\n    S mapping(const\
+    \ F& f, const S& x, long long l, long long r) const { return acted_monoid::apply_mapping(a,\
+    \ f, x, l, r); }\n    F composition(const F& f, const F& g) const { return a.composition(f,\
+    \ g); }\n    F id() const { return a.id(); }\n\n    long long n;\n    int root;\
+    \  // \u307E\u3060\u4F5C\u3063\u3066\u3044\u306A\u3044\u30CE\u30FC\u30C9\u306F\
+    \ -1 \u3067\u3001\u533A\u9593\u306E\u3059\u3079\u3066\u306E\u8981\u7D20\u304C\u5358\
+    \u4F4D\u5143\u3067\u3042\u308B\u3053\u3068\u3092\u8868\u3059\n    // val \u306F\
+    \u30CE\u30FC\u30C9\u306E\u533A\u9593\u306E\u7A4D\u3067\u3001\u305D\u306E\u30CE\
+    \u30FC\u30C9\u306E lazy \u306F\u9069\u7528\u6E08\u307F\u3002lazy \u306F\u5B50\u306B\
+    \u307E\u3060\u4F1D\u3048\u3066\u3044\u306A\u3044\u4F5C\u7528\u7D20\n    std::vector<S>\
+    \ val;\n    std::vector<F> lazy;\n    std::vector<int> left, right;\n\n    class\
+    \ SparseActFoldArrayReference {\n        SparseActFoldArray& segtree;\n      \
+    \  long long k;\n\n       public:\n        SparseActFoldArrayReference(SparseActFoldArray&\
+    \ segtree, long long k) : segtree(segtree), k(k) {}\n        SparseActFoldArrayReference&\
+    \ operator=(const S& x) {\n            segtree.set(k, x);\n            return\
+    \ *this;\n        }\n        operator S() const { return segtree.get(k); }\n \
+    \   };\n\n    int make_node(const S& x, const F& f) {\n        val.push_back(x);\n\
+    \        lazy.push_back(f);\n        left.push_back(-1);\n        right.push_back(-1);\n\
+    \        return static_cast<int>(val.size()) - 1;\n    }\n    // \u30CE\u30FC\u30C9\
+    \ t ([a, b)) \u306B f \u3092\u4F5C\u7528\u3055\u305B\u308B\u3002t \u304C -1 \u306A\
+    \u3089\u30CE\u30FC\u30C9\u3092\u4F5C\u308B\n    int act_node(int t, long long\
+    \ a, long long b, const F& f) {\n        if (t == -1) return make_node(mapping(f,\
+    \ e(), a, b), f);\n        val[t] = mapping(f, val[t], a, b);\n        lazy[t]\
+    \ = composition(f, lazy[t]);\n        return t;\n    }\n    // \u30CE\u30FC\u30C9\
+    \ t ([a, b)) \u306E lazy \u3092\u5B50\u306B\u4F1D\u3048\u308B\n    void push(int\
+    \ t, long long a, long long b) {\n        long long mid = (a + b) / 2;\n     \
+    \   const F f = lazy[t];\n        int l = act_node(left[t], a, mid, f);\n    \
+    \    left[t] = l;\n        int r = act_node(right[t], mid, b, f);\n        right[t]\
+    \ = r;\n        lazy[t] = id();\n    }\n    S value(int t) const { return t ==\
+    \ -1 ? e() : val[t]; }\n    void update(int t) { val[t] = op(value(left[t]), value(right[t]));\
+    \ }\n\n    int set_rec(int t, long long a, long long b, long long k, const S&\
+    \ x) {\n        if (b - a == 1) {\n            if (t == -1) return make_node(x,\
+    \ id());\n            val[t] = x;\n            return t;\n        }\n        long\
+    \ long mid = (a + b) / 2;\n        // \u4F5C\u3063\u305F\u3070\u304B\u308A\u306E\
+    \u30CE\u30FC\u30C9\u306F\u5B50\u304C\u306A\u304F lazy \u3082\u6052\u7B49\u5199\
+    \u50CF\u306A\u306E\u3067\u3001\u4F1D\u3048\u306A\u304F\u3066\u3088\u3044\n   \
+    \     if (t == -1)\n            t = make_node(e(), id());\n        else\n    \
+    \        push(t, a, b);\n        if (k < mid) {\n            int c = set_rec(left[t],\
+    \ a, mid, k, x);\n            left[t] = c;\n        } else {\n            int\
+    \ c = set_rec(right[t], mid, b, k, x);\n            right[t] = c;\n        }\n\
+    \        update(t);\n        return t;\n    }\n    int act_rec(int t, long long\
+    \ a, long long b, long long l, long long r, const F& f) {\n        if (r <= a\
+    \ || b <= l) return t;\n        if (l <= a && b <= r) return act_node(t, a, b,\
+    \ f);\n        long long mid = (a + b) / 2;\n        if (t == -1)\n          \
+    \  t = make_node(e(), id());\n        else\n            push(t, a, b);\n     \
+    \   int lc = act_rec(left[t], a, mid, l, r, f);\n        left[t] = lc;\n     \
+    \   int rc = act_rec(right[t], mid, b, l, r, f);\n        right[t] = rc;\n   \
+    \     update(t);\n        return t;\n    }\n    // f \u306F\u30CE\u30FC\u30C9\
+    \ t \u306E\u7956\u5148\u306B\u3042\u3063\u3066\u3001\u307E\u3060 t \u306B\u9069\
+    \u7528\u3057\u3066\u3044\u306A\u3044\u4F5C\u7528\u7D20\n    S fold_rec(int t,\
+    \ long long a, long long b, long long l, long long r, const F& f) const {\n  \
+    \      if (r <= a || b <= l) return e();\n        // \u4F5C\u3063\u3066\u3044\u306A\
+    \u3044\u30CE\u30FC\u30C9\u306E\u533A\u9593\u306F\u5358\u4F4D\u5143\u3060\u3051\
+    \u306A\u306E\u3067\u3001f \u3092\u4F5C\u7528\u3055\u305B\u305F\u5024\u306F\u533A\
+    \u9593\u306E\u4F4D\u7F6E\u3060\u3051\u3067\u6C7A\u307E\u308B\n        if (t ==\
+    \ -1) return mapping(f, e(), std::max(a, l), std::min(b, r));\n        if (l <=\
+    \ a && b <= r) return mapping(f, val[t], a, b);\n        long long mid = (a +\
+    \ b) / 2;\n        F g = composition(f, lazy[t]);\n        return op(fold_rec(left[t],\
+    \ a, mid, l, r, g), fold_rec(right[t], mid, b, l, r, g));\n    }\n    // [a, b)\
+    \ \u306E\u3046\u3061 l \u4EE5\u964D\u3067\u3001sum \u306B\u639B\u3051\u308B\u3068\
+    \ g \u304C\u507D\u306B\u306A\u308B\u6700\u521D\u306E\u4F4D\u7F6E (\u306A\u3051\
+    \u308C\u3070 b)\n    template <typename G>\n    long long max_right_rec(int t,\
+    \ long long a, long long b, long long l, G& g, S& sum, const F& f) const {\n \
+    \       if (b <= l) return b;\n        if (l <= a) {\n            S s = op(sum,\
+    \ t == -1 ? mapping(f, e(), a, b) : mapping(f, val[t], a, b));\n            if\
+    \ (g(s)) {\n                sum = s;\n                return b;\n            }\n\
+    \            if (b - a == 1) return a;\n        }\n        long long mid = (a\
+    \ + b) / 2;\n        F h = t == -1 ? f : composition(f, lazy[t]);\n        long\
+    \ long x = max_right_rec(t == -1 ? -1 : left[t], a, mid, l, g, sum, h);\n    \
+    \    if (x < mid) return x;\n        return max_right_rec(t == -1 ? -1 : right[t],\
+    \ mid, b, l, g, sum, h);\n    }\n    // [a, b) \u306E\u3046\u3061 r \u3088\u308A\
+    \u524D\u3067\u3001sum \u306B\u5DE6\u304B\u3089\u639B\u3051\u308B\u3068 g \u304C\
+    \u507D\u306B\u306A\u308B\u6700\u5F8C\u306E\u4F4D\u7F6E + 1 (\u306A\u3051\u308C\
+    \u3070 a)\n    template <typename G>\n    long long min_left_rec(int t, long long\
+    \ a, long long b, long long r, G& g, S& sum, const F& f) const {\n        if (r\
+    \ <= a) return a;\n        if (b <= r) {\n            S s = op(t == -1 ? mapping(f,\
+    \ e(), a, b) : mapping(f, val[t], a, b), sum);\n            if (g(s)) {\n    \
+    \            sum = s;\n                return a;\n            }\n            if\
+    \ (b - a == 1) return b;\n        }\n        long long mid = (a + b) / 2;\n  \
+    \      F h = t == -1 ? f : composition(f, lazy[t]);\n        long long x = min_left_rec(t\
+    \ == -1 ? -1 : right[t], mid, b, r, g, sum, h);\n        if (x > mid) return x;\n\
+    \        return min_left_rec(t == -1 ? -1 : left[t], a, mid, r, g, sum, h);\n\
+    \    }\n\n   public:\n    /**\n     * @brief \u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\
+    \u30BF\n     *\n     * \u3059\u3079\u3066\u306E\u8981\u7D20\u3092\u5358\u4F4D\u5143\
+    \u3067\u521D\u671F\u5316\u3059\u308B\u3002\u30CE\u30FC\u30C9\u306F\u66F4\u65B0\
+    \u3057\u305F\u3068\u304D\u306B\u4F5C\u308B\u306E\u3067 O(1)\n     *\n     * @param\
+    \ n \u8981\u7D20\u6570\n     * @param a \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\
+    \u30A4\u30C9\n     */\n    explicit SparseActFoldArray(long long n = 0, A a =\
+    \ A()) : a(std::move(a)), n(n), root(-1) {\n        assert(0 <= n);\n    }\n\n\
+    \    /**\n     * @brief \u8981\u7D20\u6570\u3092\u8FD4\u3059\n     */\n    long\
+    \ long size() const { return n; }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\
+    \u308C\u305F\u8981\u7D20\u306E\u5024\u3092\u8FD4\u3059\n     *\n     * @param\
+    \ k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n     * @return S \u5024\n     */\n \
+    \   S get(long long k) const {\n        assert(0 <= k && k < n);\n        int\
+    \ t = root;\n        long long a = 0, b = n;\n        F f = id();\n        while\
+    \ (t != -1 && b - a > 1) {\n            f = composition(f, lazy[t]);\n       \
+    \     long long mid = (a + b) / 2;\n            if (k < mid) {\n             \
+    \   t = left[t];\n                b = mid;\n            } else {\n           \
+    \     t = right[t];\n                a = mid;\n            }\n        }\n    \
+    \    return mapping(f, t == -1 ? e() : val[t], k, k + 1);\n    }\n    /**\n  \
+    \   * @brief \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u306E\u5024\u3092\u8FD4\
+    \u3059\n     *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n     * @return\
+    \ S \u5024\n     */\n    S operator[](long long k) const { return get(k); }\n\
+    \    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u3078\u306E\
+    \u53C2\u7167\u3092\u8FD4\u3059\n     *\n     * @param k\n     * @return SparseActFoldArrayReference\
+    \ \u8981\u7D20\u3078\u306E\u53C2\u7167 \u4EE3\u5165\u3055\u308C\u308B\u3068set()\u304C\
+    \u547C\u3070\u308C\u308B\n     */\n    SparseActFoldArrayReference operator[](long\
+    \ long k) { return SparseActFoldArrayReference(*this, k); }\n\n    /**\n     *\
+    \ @brief \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u306E\u5024\u3092x\u306B\u66F4\
+    \u65B0\u3059\u308B\n     *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\
+    \n     * @param x \u65B0\u3057\u3044\u5024\n     */\n    void set(long long k,\
+    \ const S& x) {\n        assert(0 <= k && k < n);\n        root = set_rec(root,\
+    \ 0, n, k, x);\n    }\n\n    /**\n     * @brief [l, r)\u306E\u533A\u9593\u306E\
+    \u7DCF\u7A4D\u3092\u8FD4\u3059\n     *\n     * @param l \u534A\u958B\u533A\u9593\
+    \u306E\u958B\u59CB\n     * @param r \u534A\u958B\u533A\u9593\u306E\u7D42\u7AEF\
+    \ 0<=l<=r<=n\n     * @return S \u7DCF\u7A4D\n     */\n    S fold(long long l,\
+    \ long long r) const {\n        assert(0 <= l && l <= r && r <= n);\n        if\
+    \ (l == r) return e();\n        return fold_rec(root, 0, n, l, r, id());\n   \
+    \ }\n    /**\n     * @brief \u3059\u3079\u3066\u306E\u8981\u7D20\u306E\u7DCF\u7A4D\
+    \u3092\u8FD4\u3059\n     *\n     * @return S \u7DCF\u7A4D\n     */\n    S fold()\
+    \ const { return value(root); }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\
+    \u305F\u8981\u7D20\u306E\u5024\u306Bf\u3092\u4F5C\u7528\u3055\u305B\u308B\n  \
+    \   *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n     * @param f \u4F5C\
+    \u7528\u7D20\n     */\n    void act(long long k, const F& f) {\n        assert(0\
+    \ <= k && k < n);\n        act(k, k + 1, f);\n    }\n    /**\n     * @brief [l,\
+    \ r)\u306E\u533A\u9593\u306E\u5024\u306Bf\u3092\u4F5C\u7528\u3055\u305B\u308B\n\
+    \     *\n     * @param l \u534A\u958B\u533A\u9593\u306E\u958B\u59CB\n     * @param\
+    \ r \u534A\u958B\u533A\u9593\u306E\u7D42\u7AEF 0<=l<=r<=n\n     * @param f \u4F5C\
+    \u7528\u7D20\n     */\n    void act(long long l, long long r, const F& f) {\n\
+    \        assert(0 <= l && l <= r && r <= n);\n        if (l == r) return;\n  \
+    \      root = act_rec(root, 0, n, l, r, f);\n    }\n\n    /**\n     * @brief (r\
+    \ = l or g(fold([l, r))) = true) and (r = n or g(fold([l, r+1))) = false)\u3068\
+    \u306A\u308Br\u3092\u8FD4\u3059\n     * g\u304C\u5358\u8ABF\u306A\u3089\u3001\
+    g(fold([l, r))) = true\u3068\u306A\u308B\u6700\u5927\u306Er\n     *\n     * @tparam\
+    \ G\n     * @param l \u534A\u958B\u533A\u9593\u306E\u958B\u59CB 0<=l<=n\n    \
+    \ * @param g \u5224\u5B9A\u95A2\u6570 g(e) = true\n     * @return long long\n\
+    \     */\n    template <typename G>\n    long long max_right(long long l, G g)\
+    \ const {\n        assert(g(e()));\n        assert(0 <= l && l <= n);\n      \
+    \  if (l == n) return n;\n        S sum = e();\n        return max_right_rec(root,\
+    \ 0, n, l, g, sum, id());\n    }\n    /**\n     * @brief (l = 0 or g(fold([l,\
+    \ r))) = true) and (l = r or g(fold([l-1, r))) = false)\u3068\u306A\u308Bl\u3092\
+    \u8FD4\u3059\n     * g\u304C\u5358\u8ABF\u306A\u3089\u3001g(fold([l, r))) = true\u3068\
+    \u306A\u308B\u6700\u5C0F\u306El\n     *\n     * @tparam G\n     * @param r \u534A\
+    \u958B\u533A\u9593\u306E\u7D42\u7AEF 0<=r<=n\n     * @param g \u5224\u5B9A\u95A2\
+    \u6570 g(e) = true\n     * @return long long\n     */\n    template <typename\
+    \ G>\n    long long min_left(long long r, G g) const {\n        assert(g(e()));\n\
+    \        assert(0 <= r && r <= n);\n        if (r == 0) return 0;\n        S sum\
+    \ = e();\n        return min_left_rec(root, 0, n, r, g, sum, id());\n    }\n};\n\
+    \ntemplate <typename A>\nSparseActFoldArray(long long, A) -> SparseActFoldArray<A>;\n\
+    #line 9 \"test/unittest/data_structures/sparse-act-fold-array.test.cpp\"\n\n#line\
+    \ 12 \"test/unittest/data_structures/sparse-act-fold-array.test.cpp\"\n#include\
+    \ <iostream>\n#include <random>\n#line 16 \"test/unittest/data_structures/sparse-act-fold-array.test.cpp\"\
+    \n\n#line 2 \"src/math/modint.hpp\"\n\n/**\n * @file modint.hpp\n * @brief \u56DB\
+    \u5247\u6F14\u7B97\u306B\u304A\u3044\u3066\u81EA\u52D5\u3067 mod \u3092\u53D6\u308B\
+    \u30AF\u30E9\u30B9\n */\n\n#line 9 \"src/math/modint.hpp\"\n#include <cstdint>\n\
+    #line 14 \"src/math/modint.hpp\"\n\n#line 2 \"src/utility/traits.hpp\"\n\n/**\n\
+    \ * @file traits.hpp\n * @brief \u578B\u7279\u6027\n */\n\n#line 9 \"src/utility/traits.hpp\"\
+    \n#include <functional>\n#include <iterator>\n#include <set>\n#line 14 \"src/utility/traits.hpp\"\
+    \n\n#if __cplusplus >= 202002L\n#include <concepts>\n#include <ranges>\n#endif\n\
+    \nnamespace internal_traits {\nusing std::begin, std::end;\n\n#if __cplusplus\
+    \ >= 202002L\ntemplate <class T>\n    struct is_range_impl : std::bool_constant\
+    \ < requires(T& t) {\n    begin(t);\n    end(t);\n}>{};\n#else\ntemplate <class\
+    \ T, class = void>\nstruct is_range_impl : std::false_type {};\ntemplate <class\
+    \ T>\nstruct is_range_impl<T, std::void_t<decltype(begin(std::declval<T&>()),\
+    \ end(std::declval<T&>()))>> : std::true_type {};\n#endif\n\n// \u30B5\u30A4\u30BA\
+    \u4ED8\u304D\u7BC4\u56F2\u304B\u3089\u8981\u7D20\u3092\u76F4\u63A5\u69CB\u7BC9\
+    \u3059\u308B\u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\u3067\u5171\u6709\u3059\
+    \u308B\u3002\n#if __cplusplus >= 202002L\ntemplate <class R, class S>\nconcept\
+    \ sized_constructible_range = std::ranges::input_range<R> && std::ranges::sized_range<R>\
+    \ &&\n                                    std::is_constructible_v<S, std::ranges::range_reference_t<R>>;\n\
     \ntemplate <class R>\nauto range_size(R& r) {\n    return std::ranges::size(r);\n\
     }\ntemplate <class R>\nauto range_begin(R& r) {\n    return std::ranges::begin(r);\n\
     }\ntemplate <class R>\nusing range_value_t = std::ranges::range_value_t<R>;\n\
@@ -833,468 +1011,466 @@ data:
     \ {};\n}  // namespace internal_traits\ntemplate <class T>\nstruct is_sorted_container\
     \ : internal_traits::is_sorted_container_impl<T>::type {};\ntemplate <class T>\n\
     inline constexpr bool is_sorted_container_v = is_sorted_container<T>::value;\n\
-    #line 2 \"src/data_structures/internal/persistent_dynamic_sequence.hpp\"\n\n#line\
-    \ 6 \"src/data_structures/internal/persistent_dynamic_sequence.hpp\"\n\nnamespace\
-    \ internal_persistent_dynamic_sequence {\n\ntemplate <typename Sequence>\nstruct\
-    \ Split {\n    Sequence left, right;\n};\n\ntemplate <typename Node>\nauto ordered_children(const\
-    \ Node& node, bool reversed) {\n    using Ptr = std::shared_ptr<const Node>;\n\
-    \    if (reversed) return std::pair<const Ptr&, const Ptr&>{node.right, node.left};\n\
-    \    return std::pair<const Ptr&, const Ptr&>{node.left, node.right};\n}\n\n//\
-    \ \u8449\u306B\u8981\u7D20\u3092\u7F6E\u304F\u6C38\u7D9A AVL \u6728\u3002\u96C6\
-    \u7D04\u5024\u306E\u8A08\u7B97\u3068\u9045\u5EF6\u4F5C\u7528\u306E\u4F1D\u642C\
-    \u306F Operations \u304C\u884C\u3046\u3002\ntemplate <typename Node, typename\
-    \ Operations>\nclass Tree {\n    using Ptr = std::shared_ptr<const Node>;\n  \
-    \  const Operations& ops;\n\n    // \u9AD8\u3055\u306E\u5DEE\u304C\u6700\u5927\
-    \ 2 \u306E\u96A3\u308A\u5408\u3046\u90E8\u5206\u6728\u3092\u7D50\u5408\u3059\u308B\
-    \u3002\n    Ptr balance(const Ptr& left, const Ptr& right) const {\n        if\
-    \ (!left) return right;\n        if (!right) return left;\n        if (left->height\
-    \ > right->height + 1) {\n            const auto [a, b] = ops.children(left);\n\
-    \            if (a->height >= b->height) return ops.branch(a, ops.branch(b, right));\n\
-    \            const auto [bl, br] = ops.children(b);\n            return ops.branch(ops.branch(a,\
-    \ bl), ops.branch(br, right));\n        }\n        if (right->height > left->height\
-    \ + 1) {\n            const auto [a, b] = ops.children(right);\n            if\
-    \ (b->height >= a->height) return ops.branch(ops.branch(left, a), b);\n      \
-    \      const auto [al, ar] = ops.children(a);\n            return ops.branch(ops.branch(left,\
-    \ al), ops.branch(ar, b));\n        }\n        return ops.branch(left, right);\n\
-    \    }\n\n   public:\n    explicit Tree(const Operations& ops) : ops(ops) {}\n\
-    \n    template <typename T>\n    Ptr build(const std::vector<T>& values, long\
-    \ long l, long long r) const {\n        if (l == r) return nullptr;\n        if\
-    \ (r - l == 1) return std::make_shared<Node>(values[l]);\n        const long long\
-    \ mid = l + (r - l) / 2;\n        return ops.branch(build(values, l, mid), build(values,\
-    \ mid, r));\n    }\n\n    // \u9AD8\u3044\u5074\u3092\u4E0B\u308A\u3001\u5DE6\u53F3\
-    \u306E\u9AD8\u3055\u306E\u5DEE\u304C 1 \u4EE5\u4E0B\u306B\u306A\u308B\u3068\u3053\
-    \u308D\u3067\u7D50\u5408\u3059\u308B\u3002\n    Ptr join(const Ptr& left, const\
-    \ Ptr& right) const {\n        if (!left) return right;\n        if (!right) return\
-    \ left;\n        if (left->height > right->height + 1) {\n            const auto\
-    \ [a, b] = ops.children(left);\n            return balance(a, join(b, right));\n\
-    \        }\n        if (right->height > left->height + 1) {\n            const\
-    \ auto [a, b] = ops.children(right);\n            return balance(join(left, a),\
-    \ b);\n        }\n        return ops.branch(left, right);\n    }\n\n    Ptr slice(const\
-    \ Ptr& node, long long l, long long r) const {\n        if (l == r) return nullptr;\n\
-    \        if (l == 0 && r == node->size) return node;\n        const auto [left,\
-    \ right] = ops.children(node);\n        const long long mid = left->size;\n  \
-    \      if (r <= mid) return slice(left, l, r);\n        if (mid <= l) return slice(right,\
-    \ l - mid, r - mid);\n        return join(slice(left, l, mid), slice(right, 0,\
-    \ r - mid));\n    }\n\n    std::pair<Ptr, Ptr> split(const Ptr& node, long long\
-    \ k) const {\n        if (k == 0) return {nullptr, node};\n        if (k == node->size)\
-    \ return {node, nullptr};\n        const auto [left, right] = ops.children(node);\n\
-    \        const long long mid = left->size;\n        if (k == mid) return {left,\
-    \ right};\n        if (k < mid) {\n            auto [prefix, suffix] = split(left,\
-    \ k);\n            return {std::move(prefix), join(suffix, right)};\n        }\n\
-    \        auto [prefix, suffix] = split(right, k - mid);\n        return {join(left,\
-    \ prefix), std::move(suffix)};\n    }\n\n    Ptr reverse(const Ptr& node, long\
-    \ long l, long long r) const {\n        if (r - l <= 1) return node;\n       \
-    \ if (l == 0 && r == node->size) return ops.reversed_node(node);\n        const\
-    \ auto [left, rest] = split(node, l);\n        const auto [middle, right] = split(rest,\
-    \ r - l);\n        return join(join(left, ops.reversed_node(middle)), right);\n\
-    \    }\n\n    // \u633F\u5165\u3001\u7F6E\u63DB\u3001\u524A\u9664 (leaf \u304C\
-    \u7A7A) \u306E\u3044\u305A\u308C\u304B\u3092\u884C\u3046\u3002\n    Ptr edit(const\
-    \ Ptr& node, long long k, const Ptr& leaf, bool insert) const {\n        if (!node)\
-    \ return leaf;\n        if (node->size == 1) {\n            if (!insert) return\
-    \ leaf;\n            return k == 0 ? ops.branch(leaf, node) : ops.branch(node,\
-    \ leaf);\n        }\n        const auto [left, right] = ops.children(node);\n\
-    \        const long long mid = left->size;\n        if (k < mid) return balance(edit(left,\
-    \ k, leaf, insert), right);\n        return balance(left, edit(right, k - mid,\
-    \ leaf, insert));\n    }\n};\n\n}  // namespace internal_persistent_dynamic_sequence\n\
-    #line 20 \"src/data_structures/persistent-foldable-dynamic-sequence.hpp\"\n\n\
-    namespace internal_persistent_foldable_dynamic_sequence {\n#if __cplusplus < 202002L\n\
-    template <typename M, typename = void>\nstruct has_action : std::false_type {};\n\
-    template <typename M>\nstruct has_action<M, std::void_t<typename M::F>> : std::true_type\
-    \ {};\n#endif\n\nstruct NoAction {\n    using F = NoAction;\n};\n}  // namespace\
-    \ internal_persistent_foldable_dynamic_sequence\n\n/**\n * @brief \u533A\u9593\
-    \u96C6\u7D04\u30FB\u533A\u9593\u4F5C\u7528\u304C\u3067\u304D\u308B\u6C38\u7D9A\
-    \u52D5\u7684\u5217\n *\n * \u8981\u7D20\u9806\u306B\u30E2\u30CE\u30A4\u30C9\u3067\
-    \u96C6\u7D04\u3059\u308B\u3002\u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\
-    \u30C9\u3092\u6E21\u3059\u3068\u533A\u9593\u4F5C\u7528\u3082\u3067\u304D\u308B\
-    \u3002\n * @tparam M \u30E2\u30CE\u30A4\u30C9\u304B\u4F5C\u7528\u7D20\u4ED8\u304D\
-    \u30E2\u30CE\u30A4\u30C9\n */\ntemplate <typename M>\nclass PersistentFoldableDynamicSequence\
-    \ {\n   public:\n    using S = typename M::S;\n#if __cplusplus >= 202002L\n  \
-    \  static constexpr bool acted = requires { typename M::F; };\n#else\n    static\
-    \ constexpr bool acted = internal_persistent_foldable_dynamic_sequence::has_action<M>::value;\n\
-    #endif\n    using F = typename std::conditional_t<acted, M, internal_persistent_foldable_dynamic_sequence::NoAction>::F;\n\
-    \n   private:\n#if __cplusplus >= 202002L\n    static_assert(!acted || !requires(const\
-    \ M& m, const F& f, const S& x) { m.mapping(f, x, 0LL, 0LL); }, \"PersistentFoldableDynamicSequence:\
-    \ mapping(f, x, l, r) \u306F\u4F7F\u3048\u306A\u3044\");\n#else\n    static_assert(!acted\
-    \ || !internal_acted_monoid::has_mapping_lr<M>::value, \"PersistentFoldableDynamicSequence:\
-    \ mapping(f, x, l, r) \u306F\u4F7F\u3048\u306A\u3044\");\n#endif\n    using Pending\
-    \ = std::conditional_t<acted, std::optional<F>, internal_persistent_foldable_dynamic_sequence::NoAction>;\n\
-    \n    struct Traversal {\n        Pending action;\n        bool reversed = false;\n\
-    \    };\n\n    struct Node;\n    using Ptr = std::shared_ptr<const Node>;\n\n\
-    \    struct Node {\n        Ptr left, right;\n        S product, reverse_product;\n\
-    \        long long size;\n        int height;\n        Pending pending;\n    \
-    \    bool reversed = false;\n\n        explicit Node(const S& x) : product(x),\
-    \ reverse_product(x), size(1), height(1), pending() {}\n        Node(const Ptr&\
-    \ l, const Ptr& r, const S& x, const S& rx, const Pending& pending = {}, bool\
-    \ reversed = false)\n            : left(l), right(r), product(x), reverse_product(rx),\
-    \ size(l->size + r->size), height(1 + std::max(l->height, r->height)), pending(pending),\
-    \ reversed(reversed) {}\n    };\n\n    M m;\n    Ptr root;\n\n    using Tree =\
-    \ internal_persistent_dynamic_sequence::Tree<Node, PersistentFoldableDynamicSequence>;\n\
-    \    friend Tree;\n\n    PersistentFoldableDynamicSequence(const M& m, Ptr root)\
-    \ : m(m), root(std::move(root)) {}\n\n    Ptr branch(const Ptr& left, const Ptr&\
-    \ right) const {\n        return std::make_shared<Node>(left, right, m.op(left->product,\
-    \ right->product), m.op(right->reverse_product, left->reverse_product));\n   \
-    \ }\n\n    S read_product(const Node* node, const Traversal& inherited) const\
-    \ {\n        const S& product = inherited.reversed ? node->reverse_product : node->product;\n\
-    \        if constexpr (acted) {\n            if (inherited.action) return acted_monoid::apply_mapping(m,\
-    \ *inherited.action, product, 0, node->size);\n        }\n        return product;\n\
-    \    }\n\n    Pending compose(const Pending& newer, const Pending& older) const\
-    \ {\n        if constexpr (acted) {\n            if (!newer) return older;\n \
-    \           if (!older) return newer;\n            return m.composition(*newer,\
-    \ *older);\n        } else {\n            return {};\n        }\n    }\n\n   \
-    \ Traversal descend(const Node* node, const Traversal& inherited) const {\n  \
-    \      return {compose(inherited.action, node->pending), inherited.reversed !=\
-    \ node->reversed};\n    }\n\n    Ptr reversed_node(const Ptr& node) const {\n\
-    \        if (node->size == 1) return node;\n        return std::make_shared<Node>(node->left,\
-    \ node->right, node->reverse_product, node->product, node->pending, !node->reversed);\n\
-    \    }\n\n    Ptr transform(const Ptr& node, const Traversal& inherited) const\
-    \ {\n        if constexpr (acted) {\n            if (inherited.action) {\n   \
-    \             const S value = read_product(node.get(), inherited);\n         \
-    \       if (node->size == 1) return std::make_shared<Node>(value);\n         \
-    \       const S reverse_value = read_product(node.get(), {inherited.action, !inherited.reversed});\n\
-    \                const auto state = descend(node.get(), inherited);\n        \
-    \        return std::make_shared<Node>(node->left, node->right, value, reverse_value,\
-    \ state.action, state.reversed);\n            }\n        }\n        return inherited.reversed\
-    \ ? reversed_node(node) : node;\n    }\n\n    // \u6728\u306E\u5F62\u3092\u5909\
-    \u3048\u308B\u524D\u306B\u3001\u89AA\u306B\u6B8B\u3063\u3066\u3044\u308B\u4F5C\
-    \u7528\u3068\u53CD\u8EE2\u3092\u4E21\u65B9\u306E\u5B50\u3078\u6E21\u3059\u3002\
-    \n    std::pair<Ptr, Ptr> children(const Ptr& node) const {\n        const Traversal\
-    \ state{node->pending, node->reversed};\n        const auto [left, right] = internal_persistent_dynamic_sequence::ordered_children(*node,\
-    \ state.reversed);\n        return {transform(left, state), transform(right, state)};\n\
-    \    }\n\n    S prod_node(const Node* node, long long l, long long r, const Traversal&\
-    \ inherited) const {\n        if (l == 0 && r == node->size) return read_product(node,\
-    \ inherited);\n        const auto state = descend(node, inherited);\n        const\
-    \ auto [left, right] = internal_persistent_dynamic_sequence::ordered_children(*node,\
-    \ state.reversed);\n        const long long mid = left->size;\n        if (r <=\
-    \ mid) return prod_node(left.get(), l, r, state);\n        if (mid <= l) return\
-    \ prod_node(right.get(), l - mid, r - mid, state);\n        return m.op(prod_node(left.get(),\
-    \ l, mid, state), prod_node(right.get(), 0, r - mid, state));\n    }\n\n    template\
-    \ <typename Pred>\n    long long max_right_node(const Node* node, long long l,\
-    \ const Traversal& inherited, Pred& pred, S& product) const {\n        if (l ==\
-    \ 0) {\n            const S next = m.op(product, read_product(node, inherited));\n\
-    \            if (pred(next)) {\n                product = next;\n            \
-    \    return node->size;\n            }\n            if (node->size == 1) return\
-    \ 0;\n        }\n        const auto state = descend(node, inherited);\n      \
-    \  const auto [left, right] = internal_persistent_dynamic_sequence::ordered_children(*node,\
-    \ state.reversed);\n        const long long mid = left->size;\n        if (l <\
-    \ mid) {\n            const long long r = max_right_node(left.get(), l, state,\
-    \ pred, product);\n            if (r < mid) return r;\n        }\n        return\
-    \ mid + max_right_node(right.get(), std::max(0LL, l - mid), state, pred, product);\n\
-    \    }\n\n    template <typename Pred>\n    long long min_left_node(const Node*\
-    \ node, long long r, const Traversal& inherited, Pred& pred, S& product) const\
-    \ {\n        if (r == node->size) {\n            const S next = m.op(read_product(node,\
-    \ inherited), product);\n            if (pred(next)) {\n                product\
-    \ = next;\n                return 0;\n            }\n            if (node->size\
-    \ == 1) return 1;\n        }\n        const auto state = descend(node, inherited);\n\
-    \        const auto [left, right] = internal_persistent_dynamic_sequence::ordered_children(*node,\
-    \ state.reversed);\n        const long long mid = left->size;\n        if (mid\
-    \ < r) {\n            const long long l = min_left_node(right.get(), r - mid,\
-    \ state, pred, product);\n            if (l > 0) return mid + l;\n        }\n\
-    \        return min_left_node(left.get(), std::min(r, mid), state, pred, product);\n\
-    \    }\n\n    Ptr apply_node(const Ptr& node, long long l, long long r, const\
-    \ Pending& action) const {\n        if (l == 0 && r == node->size) return transform(node,\
-    \ {action});\n        const auto [left, right] = children(node);\n        const\
-    \ long long mid = left->size;\n        if (r <= mid) return branch(apply_node(left,\
-    \ l, r, action), right);\n        if (mid <= l) return branch(left, apply_node(right,\
-    \ l - mid, r - mid, action));\n        return branch(apply_node(left, l, mid,\
-    \ action), apply_node(right, 0, r - mid, action));\n    }\n\n    void append_values(const\
-    \ Node* node, const Traversal& inherited, std::vector<S>& result) const {\n  \
-    \      if (node->size == 1) {\n            result.push_back(read_product(node,\
-    \ inherited));\n            return;\n        }\n        const auto state = descend(node,\
-    \ inherited);\n        const auto [left, right] = internal_persistent_dynamic_sequence::ordered_children(*node,\
-    \ state.reversed);\n        append_values(left.get(), state, result);\n      \
-    \  append_values(right.get(), state, result);\n    }\n\n   public:\n    using\
-    \ Split = internal_persistent_dynamic_sequence::Split<PersistentFoldableDynamicSequence>;\n\
-    \n    explicit PersistentFoldableDynamicSequence(M m = M()) : m(std::move(m))\
-    \ {}\n    explicit PersistentFoldableDynamicSequence(const std::vector<S>& values,\
-    \ M m = M())\n        : m(std::move(m)), root(Tree(*this).build(values, 0, static_cast<long\
-    \ long>(values.size()))) {}\n\n    long long size() const { return root ? root->size\
-    \ : 0; }\n    bool empty() const { return !root; }\n\n    S prod(long long l,\
-    \ long long r) const {\n        assert(0 <= l && l <= r && r <= size());\n   \
-    \     return l == r ? m.e() : prod_node(root.get(), l, r, {});\n    }\n    S all_prod()\
-    \ const { return root ? root->product : m.e(); }\n\n    template <typename Pred>\n\
-    \    long long max_right(long long l, Pred pred) const {\n        assert(0 <=\
-    \ l && l <= size());\n        S product = m.e();\n        assert(pred(product));\n\
-    \        if (l == size()) return l;\n        return max_right_node(root.get(),\
-    \ l, {}, pred, product);\n    }\n\n    template <typename Pred>\n    long long\
-    \ min_left(long long r, Pred pred) const {\n        assert(0 <= r && r <= size());\n\
-    \        S product = m.e();\n        assert(pred(product));\n        if (r ==\
-    \ 0) return 0;\n        return min_left_node(root.get(), r, {}, pred, product);\n\
-    \    }\n\n    S get(long long k) const {\n        assert(0 <= k && k < size());\n\
-    \        return prod_node(root.get(), k, k + 1, {});\n    }\n    S operator[](long\
-    \ long k) const { return get(k); }\n    S front() const { return get(0); }\n \
-    \   S back() const { return get(size() - 1); }\n\n    PersistentFoldableDynamicSequence\
-    \ set(long long k, const S& x) const {\n        assert(0 <= k && k < size());\n\
-    \        return PersistentFoldableDynamicSequence(m, Tree(*this).edit(root, k,\
-    \ std::make_shared<Node>(x), false));\n    }\n    PersistentFoldableDynamicSequence\
-    \ insert(long long k, const S& x) const {\n        assert(0 <= k && k <= size());\n\
-    \        assert(size() < std::numeric_limits<long long>::max());\n        return\
-    \ PersistentFoldableDynamicSequence(m, Tree(*this).edit(root, k, std::make_shared<Node>(x),\
-    \ true));\n    }\n    PersistentFoldableDynamicSequence erase(long long k) const\
-    \ {\n        assert(0 <= k && k < size());\n        return PersistentFoldableDynamicSequence(m,\
-    \ Tree(*this).edit(root, k, nullptr, false));\n    }\n    PersistentFoldableDynamicSequence\
-    \ push_front(const S& x) const { return insert(0, x); }\n    PersistentFoldableDynamicSequence\
-    \ push_back(const S& x) const { return insert(size(), x); }\n    PersistentFoldableDynamicSequence\
-    \ pop_front() const { return erase(0); }\n    PersistentFoldableDynamicSequence\
-    \ pop_back() const { return erase(size() - 1); }\n\n    PersistentFoldableDynamicSequence\
-    \ slice(long long l, long long r) const {\n        assert(0 <= l && l <= r &&\
-    \ r <= size());\n        return PersistentFoldableDynamicSequence(m, Tree(*this).slice(root,\
-    \ l, r));\n    }\n\n    Split split(long long k) const {\n        assert(0 <=\
-    \ k && k <= size());\n        auto [left, right] = Tree(*this).split(root, k);\n\
-    \        return {PersistentFoldableDynamicSequence(m, std::move(left)), PersistentFoldableDynamicSequence(m,\
-    \ std::move(right))};\n    }\n\n    PersistentFoldableDynamicSequence reverse(long\
-    \ long l, long long r) const {\n        assert(0 <= l && l <= r && r <= size());\n\
-    \        return PersistentFoldableDynamicSequence(m, Tree(*this).reverse(root,\
-    \ l, r));\n    }\n\n    // \u4E21\u65B9\u306E\u5217\u3067\u540C\u3058\u30E2\u30CE\
-    \u30A4\u30C9\u6F14\u7B97\u30FB\u4F5C\u7528\u3092\u4F7F\u3063\u3066\u3044\u308B\
-    \u3053\u3068\u304C\u524D\u63D0\u3002\n    PersistentFoldableDynamicSequence concat(const\
-    \ PersistentFoldableDynamicSequence& other) const {\n        assert(other.size()\
-    \ <= std::numeric_limits<long long>::max() - size());\n        if (empty()) return\
-    \ other;\n        if (other.empty()) return *this;\n        return PersistentFoldableDynamicSequence(m,\
-    \ Tree(*this).join(root, other.root));\n    }\n\n#if __cplusplus >= 202002L\n\
-    \    PersistentFoldableDynamicSequence apply(long long l, long long r, const F&\
-    \ f) const\n        requires(acted)\n    {\n#else\n    template <bool Enabled\
-    \ = acted, ENABLE_IF_T(Enabled&& acted)>\n    PersistentFoldableDynamicSequence\
-    \ apply(long long l, long long r, const F& f) const {\n#endif\n        assert(0\
-    \ <= l && l <= r && r <= size());\n    if (l == r) return *this;\n    return PersistentFoldableDynamicSequence(m,\
-    \ apply_node(root, l, r, Pending(f)));\n}\n\nstd::vector<S>\nto_vector() const\
-    \ {\n    std::vector<S> result;\n    if (root) {\n        result.reserve(size());\n\
-    \        append_values(root.get(), {}, result);\n    }\n    return result;\n}\n\
-    }\n;\n"
-  code: "#pragma once\n\n/**\n * @file persistent-foldable-dynamic-sequence.hpp\n\
-    \ * @brief \u533A\u9593\u96C6\u7D04\u4ED8\u304D\u6C38\u7D9A\u52D5\u7684\u5217\n\
-    \ */\n\n#include <algorithm>\n#include <cassert>\n#include <limits>\n#include\
-    \ <memory>\n#include <optional>\n#include <type_traits>\n#include <utility>\n\
-    #include <vector>\n\n#include \"../algebra/acted-monoid.hpp\"\n#include \"../utility/traits.hpp\"\
-    \n#include \"internal/persistent_dynamic_sequence.hpp\"\n\nnamespace internal_persistent_foldable_dynamic_sequence\
-    \ {\n#if __cplusplus < 202002L\ntemplate <typename M, typename = void>\nstruct\
-    \ has_action : std::false_type {};\ntemplate <typename M>\nstruct has_action<M,\
-    \ std::void_t<typename M::F>> : std::true_type {};\n#endif\n\nstruct NoAction\
-    \ {\n    using F = NoAction;\n};\n}  // namespace internal_persistent_foldable_dynamic_sequence\n\
-    \n/**\n * @brief \u533A\u9593\u96C6\u7D04\u30FB\u533A\u9593\u4F5C\u7528\u304C\u3067\
-    \u304D\u308B\u6C38\u7D9A\u52D5\u7684\u5217\n *\n * \u8981\u7D20\u9806\u306B\u30E2\
-    \u30CE\u30A4\u30C9\u3067\u96C6\u7D04\u3059\u308B\u3002\u4F5C\u7528\u7D20\u4ED8\
-    \u304D\u30E2\u30CE\u30A4\u30C9\u3092\u6E21\u3059\u3068\u533A\u9593\u4F5C\u7528\
-    \u3082\u3067\u304D\u308B\u3002\n * @tparam M \u30E2\u30CE\u30A4\u30C9\u304B\u4F5C\
-    \u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\n */\ntemplate <typename M>\n\
-    class PersistentFoldableDynamicSequence {\n   public:\n    using S = typename\
-    \ M::S;\n#if __cplusplus >= 202002L\n    static constexpr bool acted = requires\
-    \ { typename M::F; };\n#else\n    static constexpr bool acted = internal_persistent_foldable_dynamic_sequence::has_action<M>::value;\n\
-    #endif\n    using F = typename std::conditional_t<acted, M, internal_persistent_foldable_dynamic_sequence::NoAction>::F;\n\
-    \n   private:\n#if __cplusplus >= 202002L\n    static_assert(!acted || !requires(const\
-    \ M& m, const F& f, const S& x) { m.mapping(f, x, 0LL, 0LL); }, \"PersistentFoldableDynamicSequence:\
-    \ mapping(f, x, l, r) \u306F\u4F7F\u3048\u306A\u3044\");\n#else\n    static_assert(!acted\
-    \ || !internal_acted_monoid::has_mapping_lr<M>::value, \"PersistentFoldableDynamicSequence:\
-    \ mapping(f, x, l, r) \u306F\u4F7F\u3048\u306A\u3044\");\n#endif\n    using Pending\
-    \ = std::conditional_t<acted, std::optional<F>, internal_persistent_foldable_dynamic_sequence::NoAction>;\n\
-    \n    struct Traversal {\n        Pending action;\n        bool reversed = false;\n\
-    \    };\n\n    struct Node;\n    using Ptr = std::shared_ptr<const Node>;\n\n\
-    \    struct Node {\n        Ptr left, right;\n        S product, reverse_product;\n\
-    \        long long size;\n        int height;\n        Pending pending;\n    \
-    \    bool reversed = false;\n\n        explicit Node(const S& x) : product(x),\
-    \ reverse_product(x), size(1), height(1), pending() {}\n        Node(const Ptr&\
-    \ l, const Ptr& r, const S& x, const S& rx, const Pending& pending = {}, bool\
-    \ reversed = false)\n            : left(l), right(r), product(x), reverse_product(rx),\
-    \ size(l->size + r->size), height(1 + std::max(l->height, r->height)), pending(pending),\
-    \ reversed(reversed) {}\n    };\n\n    M m;\n    Ptr root;\n\n    using Tree =\
-    \ internal_persistent_dynamic_sequence::Tree<Node, PersistentFoldableDynamicSequence>;\n\
-    \    friend Tree;\n\n    PersistentFoldableDynamicSequence(const M& m, Ptr root)\
-    \ : m(m), root(std::move(root)) {}\n\n    Ptr branch(const Ptr& left, const Ptr&\
-    \ right) const {\n        return std::make_shared<Node>(left, right, m.op(left->product,\
-    \ right->product), m.op(right->reverse_product, left->reverse_product));\n   \
-    \ }\n\n    S read_product(const Node* node, const Traversal& inherited) const\
-    \ {\n        const S& product = inherited.reversed ? node->reverse_product : node->product;\n\
-    \        if constexpr (acted) {\n            if (inherited.action) return acted_monoid::apply_mapping(m,\
-    \ *inherited.action, product, 0, node->size);\n        }\n        return product;\n\
-    \    }\n\n    Pending compose(const Pending& newer, const Pending& older) const\
-    \ {\n        if constexpr (acted) {\n            if (!newer) return older;\n \
-    \           if (!older) return newer;\n            return m.composition(*newer,\
-    \ *older);\n        } else {\n            return {};\n        }\n    }\n\n   \
-    \ Traversal descend(const Node* node, const Traversal& inherited) const {\n  \
-    \      return {compose(inherited.action, node->pending), inherited.reversed !=\
-    \ node->reversed};\n    }\n\n    Ptr reversed_node(const Ptr& node) const {\n\
-    \        if (node->size == 1) return node;\n        return std::make_shared<Node>(node->left,\
-    \ node->right, node->reverse_product, node->product, node->pending, !node->reversed);\n\
-    \    }\n\n    Ptr transform(const Ptr& node, const Traversal& inherited) const\
-    \ {\n        if constexpr (acted) {\n            if (inherited.action) {\n   \
-    \             const S value = read_product(node.get(), inherited);\n         \
-    \       if (node->size == 1) return std::make_shared<Node>(value);\n         \
-    \       const S reverse_value = read_product(node.get(), {inherited.action, !inherited.reversed});\n\
-    \                const auto state = descend(node.get(), inherited);\n        \
-    \        return std::make_shared<Node>(node->left, node->right, value, reverse_value,\
-    \ state.action, state.reversed);\n            }\n        }\n        return inherited.reversed\
-    \ ? reversed_node(node) : node;\n    }\n\n    // \u6728\u306E\u5F62\u3092\u5909\
-    \u3048\u308B\u524D\u306B\u3001\u89AA\u306B\u6B8B\u3063\u3066\u3044\u308B\u4F5C\
-    \u7528\u3068\u53CD\u8EE2\u3092\u4E21\u65B9\u306E\u5B50\u3078\u6E21\u3059\u3002\
-    \n    std::pair<Ptr, Ptr> children(const Ptr& node) const {\n        const Traversal\
-    \ state{node->pending, node->reversed};\n        const auto [left, right] = internal_persistent_dynamic_sequence::ordered_children(*node,\
-    \ state.reversed);\n        return {transform(left, state), transform(right, state)};\n\
-    \    }\n\n    S prod_node(const Node* node, long long l, long long r, const Traversal&\
-    \ inherited) const {\n        if (l == 0 && r == node->size) return read_product(node,\
-    \ inherited);\n        const auto state = descend(node, inherited);\n        const\
-    \ auto [left, right] = internal_persistent_dynamic_sequence::ordered_children(*node,\
-    \ state.reversed);\n        const long long mid = left->size;\n        if (r <=\
-    \ mid) return prod_node(left.get(), l, r, state);\n        if (mid <= l) return\
-    \ prod_node(right.get(), l - mid, r - mid, state);\n        return m.op(prod_node(left.get(),\
-    \ l, mid, state), prod_node(right.get(), 0, r - mid, state));\n    }\n\n    template\
-    \ <typename Pred>\n    long long max_right_node(const Node* node, long long l,\
-    \ const Traversal& inherited, Pred& pred, S& product) const {\n        if (l ==\
-    \ 0) {\n            const S next = m.op(product, read_product(node, inherited));\n\
-    \            if (pred(next)) {\n                product = next;\n            \
-    \    return node->size;\n            }\n            if (node->size == 1) return\
-    \ 0;\n        }\n        const auto state = descend(node, inherited);\n      \
-    \  const auto [left, right] = internal_persistent_dynamic_sequence::ordered_children(*node,\
-    \ state.reversed);\n        const long long mid = left->size;\n        if (l <\
-    \ mid) {\n            const long long r = max_right_node(left.get(), l, state,\
-    \ pred, product);\n            if (r < mid) return r;\n        }\n        return\
-    \ mid + max_right_node(right.get(), std::max(0LL, l - mid), state, pred, product);\n\
-    \    }\n\n    template <typename Pred>\n    long long min_left_node(const Node*\
-    \ node, long long r, const Traversal& inherited, Pred& pred, S& product) const\
-    \ {\n        if (r == node->size) {\n            const S next = m.op(read_product(node,\
-    \ inherited), product);\n            if (pred(next)) {\n                product\
-    \ = next;\n                return 0;\n            }\n            if (node->size\
-    \ == 1) return 1;\n        }\n        const auto state = descend(node, inherited);\n\
-    \        const auto [left, right] = internal_persistent_dynamic_sequence::ordered_children(*node,\
-    \ state.reversed);\n        const long long mid = left->size;\n        if (mid\
-    \ < r) {\n            const long long l = min_left_node(right.get(), r - mid,\
-    \ state, pred, product);\n            if (l > 0) return mid + l;\n        }\n\
-    \        return min_left_node(left.get(), std::min(r, mid), state, pred, product);\n\
-    \    }\n\n    Ptr apply_node(const Ptr& node, long long l, long long r, const\
-    \ Pending& action) const {\n        if (l == 0 && r == node->size) return transform(node,\
-    \ {action});\n        const auto [left, right] = children(node);\n        const\
-    \ long long mid = left->size;\n        if (r <= mid) return branch(apply_node(left,\
-    \ l, r, action), right);\n        if (mid <= l) return branch(left, apply_node(right,\
-    \ l - mid, r - mid, action));\n        return branch(apply_node(left, l, mid,\
-    \ action), apply_node(right, 0, r - mid, action));\n    }\n\n    void append_values(const\
-    \ Node* node, const Traversal& inherited, std::vector<S>& result) const {\n  \
-    \      if (node->size == 1) {\n            result.push_back(read_product(node,\
-    \ inherited));\n            return;\n        }\n        const auto state = descend(node,\
-    \ inherited);\n        const auto [left, right] = internal_persistent_dynamic_sequence::ordered_children(*node,\
-    \ state.reversed);\n        append_values(left.get(), state, result);\n      \
-    \  append_values(right.get(), state, result);\n    }\n\n   public:\n    using\
-    \ Split = internal_persistent_dynamic_sequence::Split<PersistentFoldableDynamicSequence>;\n\
-    \n    explicit PersistentFoldableDynamicSequence(M m = M()) : m(std::move(m))\
-    \ {}\n    explicit PersistentFoldableDynamicSequence(const std::vector<S>& values,\
-    \ M m = M())\n        : m(std::move(m)), root(Tree(*this).build(values, 0, static_cast<long\
-    \ long>(values.size()))) {}\n\n    long long size() const { return root ? root->size\
-    \ : 0; }\n    bool empty() const { return !root; }\n\n    S prod(long long l,\
-    \ long long r) const {\n        assert(0 <= l && l <= r && r <= size());\n   \
-    \     return l == r ? m.e() : prod_node(root.get(), l, r, {});\n    }\n    S all_prod()\
-    \ const { return root ? root->product : m.e(); }\n\n    template <typename Pred>\n\
-    \    long long max_right(long long l, Pred pred) const {\n        assert(0 <=\
-    \ l && l <= size());\n        S product = m.e();\n        assert(pred(product));\n\
-    \        if (l == size()) return l;\n        return max_right_node(root.get(),\
-    \ l, {}, pred, product);\n    }\n\n    template <typename Pred>\n    long long\
-    \ min_left(long long r, Pred pred) const {\n        assert(0 <= r && r <= size());\n\
-    \        S product = m.e();\n        assert(pred(product));\n        if (r ==\
-    \ 0) return 0;\n        return min_left_node(root.get(), r, {}, pred, product);\n\
-    \    }\n\n    S get(long long k) const {\n        assert(0 <= k && k < size());\n\
-    \        return prod_node(root.get(), k, k + 1, {});\n    }\n    S operator[](long\
-    \ long k) const { return get(k); }\n    S front() const { return get(0); }\n \
-    \   S back() const { return get(size() - 1); }\n\n    PersistentFoldableDynamicSequence\
-    \ set(long long k, const S& x) const {\n        assert(0 <= k && k < size());\n\
-    \        return PersistentFoldableDynamicSequence(m, Tree(*this).edit(root, k,\
-    \ std::make_shared<Node>(x), false));\n    }\n    PersistentFoldableDynamicSequence\
-    \ insert(long long k, const S& x) const {\n        assert(0 <= k && k <= size());\n\
-    \        assert(size() < std::numeric_limits<long long>::max());\n        return\
-    \ PersistentFoldableDynamicSequence(m, Tree(*this).edit(root, k, std::make_shared<Node>(x),\
-    \ true));\n    }\n    PersistentFoldableDynamicSequence erase(long long k) const\
-    \ {\n        assert(0 <= k && k < size());\n        return PersistentFoldableDynamicSequence(m,\
-    \ Tree(*this).edit(root, k, nullptr, false));\n    }\n    PersistentFoldableDynamicSequence\
-    \ push_front(const S& x) const { return insert(0, x); }\n    PersistentFoldableDynamicSequence\
-    \ push_back(const S& x) const { return insert(size(), x); }\n    PersistentFoldableDynamicSequence\
-    \ pop_front() const { return erase(0); }\n    PersistentFoldableDynamicSequence\
-    \ pop_back() const { return erase(size() - 1); }\n\n    PersistentFoldableDynamicSequence\
-    \ slice(long long l, long long r) const {\n        assert(0 <= l && l <= r &&\
-    \ r <= size());\n        return PersistentFoldableDynamicSequence(m, Tree(*this).slice(root,\
-    \ l, r));\n    }\n\n    Split split(long long k) const {\n        assert(0 <=\
-    \ k && k <= size());\n        auto [left, right] = Tree(*this).split(root, k);\n\
-    \        return {PersistentFoldableDynamicSequence(m, std::move(left)), PersistentFoldableDynamicSequence(m,\
-    \ std::move(right))};\n    }\n\n    PersistentFoldableDynamicSequence reverse(long\
-    \ long l, long long r) const {\n        assert(0 <= l && l <= r && r <= size());\n\
-    \        return PersistentFoldableDynamicSequence(m, Tree(*this).reverse(root,\
-    \ l, r));\n    }\n\n    // \u4E21\u65B9\u306E\u5217\u3067\u540C\u3058\u30E2\u30CE\
-    \u30A4\u30C9\u6F14\u7B97\u30FB\u4F5C\u7528\u3092\u4F7F\u3063\u3066\u3044\u308B\
-    \u3053\u3068\u304C\u524D\u63D0\u3002\n    PersistentFoldableDynamicSequence concat(const\
-    \ PersistentFoldableDynamicSequence& other) const {\n        assert(other.size()\
-    \ <= std::numeric_limits<long long>::max() - size());\n        if (empty()) return\
-    \ other;\n        if (other.empty()) return *this;\n        return PersistentFoldableDynamicSequence(m,\
-    \ Tree(*this).join(root, other.root));\n    }\n\n#if __cplusplus >= 202002L\n\
-    \    PersistentFoldableDynamicSequence apply(long long l, long long r, const F&\
-    \ f) const\n        requires(acted)\n    {\n#else\n    template <bool Enabled\
-    \ = acted, ENABLE_IF_T(Enabled&& acted)>\n    PersistentFoldableDynamicSequence\
-    \ apply(long long l, long long r, const F& f) const {\n#endif\n        assert(0\
-    \ <= l && l <= r && r <= size());\n    if (l == r) return *this;\n    return PersistentFoldableDynamicSequence(m,\
-    \ apply_node(root, l, r, Pending(f)));\n}\n\nstd::vector<S>\nto_vector() const\
-    \ {\n    std::vector<S> result;\n    if (root) {\n        result.reserve(size());\n\
-    \        append_values(root.get(), {}, result);\n    }\n    return result;\n}\n\
-    }\n;\n"
+    #line 16 \"src/math/modint.hpp\"\n\nnamespace internal_modint {\n// clang-format\
+    \ off\nstatic constexpr std::uint16_t prime32_bases[] {\n    15591,  2018,  166,\
+    \ 7429,  8064, 16045, 10503,  4399,  1949,  1295, 2776,  3620,   560,  3128, \
+    \ 5212,  2657,\n     2300,  2021, 4652, 1471,  9336,  4018,  2398, 20462, 10277,\
+    \  8028, 2213,  6219,   620,  3763,  4852,  5012,\n     3185,  1333, 6227, 5298,\
+    \  1074,  2391,  5113,  7061,   803,  1269, 3875,   422,   751,   580,  4729,\
+    \ 10239,\n      746,  2951,  556, 2206,  3778,   481,  1522,  3476,   481,  2487,\
+    \ 3266,  5633,   488,  3373,  6441,  3344,\n       17, 15105, 1490, 4154,  2036,\
+    \  1882,  1813,   467,  3307, 14042, 6371,   658,  1005,   903,   737,  1887,\n\
+    \     7447,  1888, 2848, 1784,  7559,  3400,   951, 13969,  4304,   177,   41,\
+    \ 19875,  3110, 13221,  8726,   571,\n     7043,  6943, 1199,  352,  6435,   165,\
+    \  1169,  3315,   978,   233, 3003,  2562,  2994, 10587, 10030,  2377,\n     1902,\
+    \  5354, 4447, 1555,   263, 27027,  2283,   305,   669,  1912,  601,  6186,  \
+    \ 429,  1930, 14873,  1784,\n     1661,   524, 3577,  236,  2360,  6146,  2850,\
+    \ 55637,  1753,  4178, 8466,   222,  2579,  2743,  2031,  2226,\n     2276,  \
+    \ 374, 2132,  813, 23788,  1610,  4422,  5159,  1725,  3597, 3366, 14336,   579,\
+    \   165,  1375, 10018,\n    12616,  9816, 1371,  536,  1867, 10864,   857,  2206,\
+    \  5788,   434, 8085, 17618,   727,  3639,  1595,  4944,\n     2129,  2029, 8195,\
+    \ 8344,  6232,  9183,  8126,  1870,  3296,  7455, 8947, 25017,   541, 19115, \
+    \  368,   566,\n     5674,   411,  522, 1027,  8215,  2050,  6544, 10049,   614,\
+    \   774, 2333,  3007, 35201,  4706,  1152,  1785,\n     1028,  1540, 3743,  493,\
+    \  4474,  2521, 26845,  8354,   864, 18915, 5465,  2447,    42,  4511,  1660,\
+    \   166,\n     1249,  6259, 2553,  304,   272,  7286,    73,  6554,   899,  2816,\
+    \ 5197, 13330,  7054,  2818,  3199,   811,\n      922,   350, 7514, 4452,  3449,\
+    \  2663,  4708,   418,  1621,  1171, 3471,    88, 11345,   412,  1559,   194,\n\
+    };\n// clang-format on\n\nstatic constexpr bool is_SPRP(std::uint32_t n, std::uint32_t\
+    \ a) noexcept {\n    std::uint32_t d = n - 1;\n    std::uint32_t s = 0;\n    while\
+    \ ((d & 1) == 0) {\n        ++s;\n        d >>= 1;\n    }\n    std::uint64_t cur\
+    \ = 1;\n    std::uint64_t pw = d;\n    while (pw) {\n        if (pw & 1) cur =\
+    \ (cur * a) % n;\n        a = (static_cast<std::uint64_t>(a) * a) % n;\n     \
+    \   pw >>= 1;\n    }\n    if (cur == 1) return true;\n    for (std::uint32_t r\
+    \ = 0; r < s; ++r) {\n        if (cur == n - 1) return true;\n        cur = (cur\
+    \ * cur) % n;\n    }\n    return false;\n}\n\n// 32\u30D3\u30C3\u30C8\u7B26\u53F7\
+    \u306A\u3057\u6574\u6570\u306E\u7D20\u6570\u5224\u5B9A\n// \u53C2\u8003: M. Forisek\
+    \ and J. Jancina, \u201CFast Primality Testing for Integers That Fit into a Machine\
+    \ Word,\u201D presented at the Conference on Current Trends in Theory and Practice\
+    \ of Informatics, 2015.\n[[nodiscard]]\nstatic constexpr bool is_prime32(std::uint32_t\
+    \ x) noexcept {\n    if (x == 2 || x == 3 || x == 5 || x == 7) return true;\n\
+    \    if (x % 2 == 0 || x % 3 == 0 || x % 5 == 0 || x % 7 == 0) return false;\n\
+    \    if (x < 121) return (x > 1);\n    std::uint64_t h = x;\n    h = ((h >> 16)\
+    \ ^ h) * 0x45d9f3b;\n    h = ((h >> 16) ^ h) * 0x45d9f3b;\n    h = ((h >> 16)\
+    \ ^ h) & 0xff;\n    return is_SPRP(x, prime32_bases[h]);\n}\n}  // namespace internal_modint\n\
+    \n/// @brief static_modint \u3068 dynamic_modint \u306E\u5B9F\u88C5\u3092 CRTP\
+    \ \u306B\u3088\u3063\u3066\u884C\u3046\u305F\u3081\u306E\u30AF\u30E9\u30B9\u30C6\
+    \u30F3\u30D7\u30EC\u30FC\u30C8\n/// @tparam Modint \u3053\u306E\u30AF\u30E9\u30B9\
+    \u30C6\u30F3\u30D7\u30EC\u30FC\u30C8\u3092\u7D99\u627F\u3059\u308B\u30AF\u30E9\
+    \u30B9\ntemplate <class Modint>\nclass modint_base {\n   public:\n    /// @brief\
+    \ \u4FDD\u6301\u3059\u308B\u5024\u306E\u578B\n    using value_type = std::uint32_t;\n\
+    \n    /// @brief 0 \u3067\u521D\u671F\u5316\u3057\u307E\u3059\u3002\n    constexpr\
+    \ modint_base() noexcept\n        : m_value{0} {}\n\n    /// @brief @c value \u306E\
+    \u5270\u4F59\u3067\u521D\u671F\u5316\u3057\u307E\u3059\u3002\n    /// @param value\
+    \ \u521D\u671F\u5316\u306B\u4F7F\u3046\u5024\n    template <class SignedIntegral,\
+    \ ENABLE_IF_T((std::is_integral_v<SignedIntegral> && std::is_signed_v<SignedIntegral>))>\n\
+    \    constexpr modint_base(SignedIntegral value) noexcept\n        : m_value{static_cast<value_type>((static_cast<long\
+    \ long>(value) % Modint::mod() + Modint::mod()) % Modint::mod())} {}\n\n    ///\
+    \ @brief @c value \u306E\u5270\u4F59\u3067\u521D\u671F\u5316\u3057\u307E\u3059\
+    \u3002\n    /// @param value \u521D\u671F\u5316\u306B\u4F7F\u3046\u5024\n    template\
+    \ <class UnsignedIntegral, ENABLE_IF_T((std::is_integral_v<UnsignedIntegral> &&\
+    \ std::is_unsigned_v<UnsignedIntegral>))>\n    constexpr modint_base(UnsignedIntegral\
+    \ value) noexcept\n        : m_value{static_cast<value_type>(value % Modint::mod())}\
+    \ {}\n\n    /// @brief \u4FDD\u6301\u3057\u3066\u3044\u308B\u5024\u3092\u53D6\u5F97\
+    \u3057\u307E\u3059\u3002\n    /// @return \u4FDD\u6301\u3057\u3066\u3044\u308B\
+    \u5024\n    [[nodiscard]]\n    constexpr value_type val() const noexcept {\n \
+    \       return m_value;\n    }\n\n    /// @brief \u4FDD\u6301\u3057\u3066\u3044\
+    \u308B\u5024\u3092\u30A4\u30F3\u30AF\u30EA\u30E1\u30F3\u30C8\u3057\u3066\u3001\
+    \u5270\u4F59\u3092\u53D6\u308A\u307E\u3059\u3002\n    /// @return @c *this\n \
+    \   constexpr Modint& operator++() noexcept {\n        ++m_value;\n        if\
+    \ (m_value == Modint::mod()) {\n            m_value = 0;\n        }\n        return\
+    \ static_cast<Modint&>(*this);\n    }\n\n    /// @brief \u4FDD\u6301\u3057\u3066\
+    \u3044\u308B\u5024\u3092\u30A4\u30F3\u30AF\u30EA\u30E1\u30F3\u30C8\u3057\u3066\
+    \u3001\u5270\u4F59\u3092\u53D6\u308A\u307E\u3059\u3002\n    /// @return \u30A4\
+    \u30F3\u30AF\u30EA\u30E1\u30F3\u30C8\u3059\u308B\u524D\u306E\u5024\n    constexpr\
+    \ Modint operator++(int) noexcept {\n        auto x = static_cast<const Modint&>(*this);\n\
+    \        ++*this;\n        return x;\n    }\n\n    /// @brief \u4FDD\u6301\u3057\
+    \u3066\u3044\u308B\u5024\u3092\u30C7\u30AF\u30EA\u30E1\u30F3\u30C8\u3057\u3066\
+    \u3001\u5270\u4F59\u3092\u53D6\u308A\u307E\u3059\u3002\n    /// @return @c *this\n\
+    \    constexpr Modint& operator--() noexcept {\n        if (m_value == 0) {\n\
+    \            m_value = Modint::mod();\n        }\n        --m_value;\n       \
+    \ return static_cast<Modint&>(*this);\n    }\n\n    /// @brief \u4FDD\u6301\u3057\
+    \u3066\u3044\u308B\u5024\u3092\u30C7\u30AF\u30EA\u30E1\u30F3\u30C8\u3057\u3066\
+    \u3001\u5270\u4F59\u3092\u53D6\u308A\u307E\u3059\u3002\n    /// @return \u30C7\
+    \u30AF\u30EA\u30E1\u30F3\u30C8\u3059\u308B\u524D\u306E\u5024\n    constexpr Modint\
+    \ operator--(int) noexcept {\n        auto x = static_cast<const Modint&>(*this);\n\
+    \        --*this;\n        return x;\n    }\n\n    /// @brief \u4FDD\u6301\u3057\
+    \u3066\u3044\u308B\u5024\u306B @c x \u306E\u6301\u3064\u5024\u3092\u8DB3\u3057\
+    \u3066\u3001\u5270\u4F59\u3092\u53D6\u308A\u307E\u3059\u3002\n    /// @param x\
+    \ \u8DB3\u3059\u6570\n    /// @return @c *this\n    constexpr Modint& operator+=(const\
+    \ Modint& x) noexcept {\n        m_value += x.m_value;\n        if (m_value >=\
+    \ Modint::mod()) {\n            m_value -= Modint::mod();\n        }\n       \
+    \ return static_cast<Modint&>(*this);\n    }\n\n    /// @brief \u4FDD\u6301\u3057\
+    \u3066\u3044\u308B\u5024\u304B\u3089 @c x \u306E\u6301\u3064\u5024\u3092\u5F15\
+    \u3044\u3066\u3001\u5270\u4F59\u3092\u53D6\u308A\u307E\u3059\u3002\n    /// @param\
+    \ x \u5F15\u304F\u6570\n    /// @return @c *this\n    constexpr Modint& operator-=(const\
+    \ Modint& x) noexcept {\n        m_value -= x.m_value;\n        if (m_value >=\
+    \ Modint::mod()) {\n            m_value += Modint::mod();\n        }\n       \
+    \ return static_cast<Modint&>(*this);\n    }\n\n    /// @brief \u4FDD\u6301\u3057\
+    \u3066\u3044\u308B\u5024\u306B @c x \u306E\u6301\u3064\u5024\u3092\u639B\u3051\
+    \u3066\u3001\u5270\u4F59\u3092\u53D6\u308A\u307E\u3059\u3002\n    /// @param x\
+    \ \u639B\u3051\u308B\u6570\n    /// @return @c *this\n    constexpr Modint& operator*=(const\
+    \ Modint& x) noexcept {\n        m_value = static_cast<value_type>(static_cast<std::uint64_t>(m_value)\
+    \ * x.m_value % Modint::mod());\n        return static_cast<Modint&>(*this);\n\
+    \    }\n\n    /// @brief \u4FDD\u6301\u3057\u3066\u3044\u308B\u5024\u3092 @c x\
+    \ \u306E\u6301\u3064\u5024\u3067\u5272\u3063\u3066\u3001\u5270\u4F59\u3092\u53D6\
+    \u308A\u307E\u3059\u3002\n    /// @remark \u6642\u9593\u8A08\u7B97\u91CF\uFF1A\
+    \ @f$O(\\log x)@f$\n    /// @param x \u5272\u308B\u6570\n    /// @return @c *this\n\
+    \    constexpr Modint& operator/=(const Modint& x) noexcept {\n        return\
+    \ *this *= x.inv();\n    }\n\n    /// @brief \u81EA\u8EAB\u306E\u30B3\u30D4\u30FC\
+    \u3092\u8FD4\u3057\u307E\u3059\u3002\n    /// @return @c *this\n    [[nodiscard]]\n\
+    \    constexpr Modint operator+() const noexcept {\n        return static_cast<const\
+    \ Modint&>(*this);\n    }\n\n    /// @brief \u81EA\u8EAB\u306E\u53CD\u6570\u3092\
+    \u8FD4\u3057\u307E\u3059\u3002\n    /// @return \u81EA\u8EAB\u306E\u53CD\u6570\
+    \n    [[nodiscard]]\n    constexpr Modint operator-() const noexcept {\n     \
+    \   return 0 - static_cast<const Modint&>(*this);\n    }\n\n    /// @brief \u81EA\
+    \u8EAB\u306E @c n \u4E57\u3092\u8FD4\u3057\u307E\u3059\u3002\n    /// @remark\
+    \ \u6642\u9593\u8A08\u7B97\u91CF\uFF1A @f$O(\\log n)@f$\n    /// @param n \u6307\
+    \u6570\n    /// @return \u81EA\u8EAB\u306E @c n \u4E57\n    [[nodiscard]]\n  \
+    \  constexpr Modint pow(unsigned long long n) const noexcept {\n        Modint\
+    \ x = 1;\n        Modint y = static_cast<const Modint&>(*this);\n        while\
+    \ (n) {\n            if (n & 1) {\n                x *= y;\n            }\n  \
+    \          y *= y;\n            n >>= 1;\n        }\n        return x;\n    }\n\
+    \n    /// @brief \u81EA\u8EAB\u306E\u9006\u6570\u3092\u8FD4\u3057\u307E\u3059\u3002\
+    \n    /// @remark \u6642\u9593\u8A08\u7B97\u91CF\uFF1A @f$O(\\log value)@f$\n\
+    \    /// @return \u81EA\u8EAB\u306E\u9006\u6570\n    [[nodiscard]]\n    constexpr\
+    \ Modint inv() const noexcept {\n        long long a = Modint::mod();\n      \
+    \  long long b = m_value;\n        long long x = 0;\n        long long y = 1;\n\
+    \        while (b) {\n            auto t = a / b;\n            auto u = a - t\
+    \ * b;\n            a = b;\n            b = u;\n            u = x - t * y;\n \
+    \           x = y;\n            y = u;\n        }\n        assert(a == 1 && \"\
+    The inverse element does not exist.\");\n        x %= Modint::mod();\n       \
+    \ if (x < 0) {\n            x += Modint::mod();\n        }\n        return x;\n\
+    \    }\n\n    /// @brief @c x \u306B @c y \u3092\u8DB3\u3057\u305F\u30AA\u30D6\
+    \u30B8\u30A7\u30AF\u30C8\u3092\u8FD4\u3057\u307E\u3059\u3002\n    /// @param x\
+    \ \u8DB3\u3055\u308C\u308B\u6570\n    /// @param y \u8DB3\u3059\u6570\n    ///\
+    \ @return @c x \u306B @c y \u3092\u8DB3\u3057\u305F\u30AA\u30D6\u30B8\u30A7\u30AF\
+    \u30C8\n    [[nodiscard]]\n    friend constexpr Modint operator+(const Modint&\
+    \ x, const Modint& y) noexcept {\n        return std::move(Modint{x} += y);\n\
+    \    }\n\n    /// @brief @c x \u304B\u3089 @c y \u3092\u5F15\u3044\u305F\u30AA\
+    \u30D6\u30B8\u30A7\u30AF\u30C8\u3092\u8FD4\u3057\u307E\u3059\u3002\n    /// @param\
+    \ x \u5F15\u304B\u308C\u308B\u6570\n    /// @param y \u5F15\u304F\u6570\n    ///\
+    \ @return @c x \u304B\u3089 @c y \u3092\u5F15\u3044\u305F\u30AA\u30D6\u30B8\u30A7\
+    \u30AF\u30C8\n    [[nodiscard]]\n    friend constexpr Modint operator-(const Modint&\
+    \ x, const Modint& y) noexcept {\n        return std::move(Modint{x} -= y);\n\
+    \    }\n\n    /// @brief @c x \u306B @c y \u3092\u639B\u3051\u305F\u30AA\u30D6\
+    \u30B8\u30A7\u30AF\u30C8\u3092\u8FD4\u3057\u307E\u3059\u3002\n    /// @param x\
+    \ \u639B\u3051\u3089\u308C\u308B\u6570\n    /// @param y \u639B\u3051\u308B\u6570\
+    \n    /// @return @c x \u306B @c y \u3092\u639B\u3051\u305F\u30AA\u30D6\u30B8\u30A7\
+    \u30AF\u30C8\n    [[nodiscard]]\n    friend constexpr Modint operator*(const Modint&\
+    \ x, const Modint& y) noexcept {\n        return std::move(Modint{x} *= y);\n\
+    \    }\n\n    /// @brief @c x \u3092 @c y \u3067\u5272\u3063\u305F\u30AA\u30D6\
+    \u30B8\u30A7\u30AF\u30C8\u3092\u8FD4\u3057\u307E\u3059\u3002\n    /// @param x\
+    \ \u5272\u3089\u308C\u308B\u6570\n    /// @param y \u5272\u308B\u6570\n    ///\
+    \ @return @c x \u3092 @c y \u3067\u5272\u3063\u305F\u30AA\u30D6\u30B8\u30A7\u30AF\
+    \u30C8\n    [[nodiscard]]\n    friend constexpr Modint operator/(const Modint&\
+    \ x, const Modint& y) noexcept {\n        return std::move(Modint{x} /= y);\n\
+    \    }\n\n    /// @brief @c x \u3068 @c y \u306E\u4FDD\u6301\u3059\u308B\u5024\
+    \u304C\u7B49\u3057\u3044\u304B\u3069\u3046\u304B\u3092\u8ABF\u3079\u307E\u3059\
+    \u3002\n    /// @return @c x \u3068 @c y \u306E\u4FDD\u6301\u3059\u308B\u5024\u304C\
+    \u7B49\u3057\u3051\u308C\u3070 @c true \u3001\u305D\u3046\u3067\u306A\u3051\u308C\
+    \u3070 @c false\n    [[nodiscard]]\n    friend constexpr bool operator==(const\
+    \ Modint& x, const Modint& y) noexcept {\n        return x.m_value == y.m_value;\n\
+    \    }\n\n    /// @brief @c x \u3068 @c y \u306E\u4FDD\u6301\u3059\u308B\u5024\
+    \u304C\u7B49\u3057\u304F\u306A\u3044\u304B\u3069\u3046\u304B\u3092\u8ABF\u3079\
+    \u307E\u3059\u3002\n    /// @return @c x \u3068 @c y \u306E\u4FDD\u6301\u3059\u308B\
+    \u5024\u304C\u7B49\u3057\u3051\u308C\u3070 @c false \u3001\u305D\u3046\u3067\u306A\
+    \u3051\u308C\u3070 @c true\n    [[nodiscard]]\n    friend constexpr bool operator!=(const\
+    \ Modint& x, const Modint& y) noexcept {\n        return !(x == y);\n    }\n\n\
+    \    /// @brief \u5165\u529B\u30B9\u30C8\u30EA\u30FC\u30E0\u304B\u3089\u7B26\u53F7\
+    \u4ED8\u304D\u6574\u6570\u3092\u8AAD\u307F\u53D6\u308A\u3001 @c x \u306B\u683C\
+    \u7D0D\u3057\u307E\u3059\u3002\n    /// @tparam CharT \u5165\u529B\u30B9\u30C8\
+    \u30EA\u30FC\u30E0\u306E\u6587\u5B57\u578B\n    /// @tparam Traits \u5165\u529B\
+    \u30B9\u30C8\u30EA\u30FC\u30E0\u306E\u6587\u5B57\u30C8\u30EC\u30A4\u30C8\n   \
+    \ /// @param is \u5165\u529B\u30B9\u30C8\u30EA\u30FC\u30E0\n    /// @param x \u5165\
+    \u529B\u3092\u53D7\u3051\u53D6\u308B\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\n   \
+    \ /// @return @c is\n    template <class CharT, class Traits>\n    friend std::basic_istream<CharT,\
+    \ Traits>& operator>>(std::basic_istream<CharT, Traits>& is, Modint& x) {\n  \
+    \      long long tmp;\n        is >> tmp;\n        x = tmp;\n        return is;\n\
+    \    }\n\n    /// @brief \u51FA\u529B\u30B9\u30C8\u30EA\u30FC\u30E0\u306B @c x\
+    \ \u306E\u4FDD\u6301\u3059\u308B\u5024\u3092\u51FA\u529B\u3057\u307E\u3059\u3002\
+    \n    /// @tparam CharT \u51FA\u529B\u30B9\u30C8\u30EA\u30FC\u30E0\u306E\u6587\
+    \u5B57\u578B\n    /// @tparam Traits \u51FA\u529B\u30B9\u30C8\u30EA\u30FC\u30E0\
+    \u306E\u6587\u5B57\u30C8\u30EC\u30A4\u30C8\n    /// @param os \u51FA\u529B\u30B9\
+    \u30C8\u30EA\u30FC\u30E0\n    /// @param x \u51FA\u529B\u3059\u308B\u30AA\u30D6\
+    \u30B8\u30A7\u30AF\u30C8\n    /// @return @c os\n    template <class CharT, class\
+    \ Traits>\n    friend std::basic_ostream<CharT, Traits>& operator<<(std::basic_ostream<CharT,\
+    \ Traits>& os, const Modint& x) {\n        os << x.val();\n        return os;\n\
+    \    }\n\n   protected:\n    value_type m_value;\n};\n\n/// @brief \u30B3\u30F3\
+    \u30D1\u30A4\u30EB\u6642\u306B\u6CD5\u304C\u6C7A\u307E\u308B\u3068\u304D\u3001\
+    \u56DB\u5247\u6F14\u7B97\u306B\u304A\u3044\u3066\u81EA\u52D5\u3067 mod \u3092\u53D6\
+    \u308B\u30AF\u30E9\u30B9\n/// @tparam Mod \u6CD5\ntemplate <std::uint32_t Mod>\n\
+    class static_modint : public modint_base<static_modint<Mod>> {\n    static_assert(Mod\
+    \ > 0 && Mod <= std::numeric_limits<std::uint32_t>::max() / 2);\n\n   private:\n\
+    \    using base_type = modint_base<static_modint<Mod>>;\n\n   public:\n    using\
+    \ typename base_type::value_type;\n\n    /// @brief \u6CD5\u3092\u53D6\u5F97\u3057\
+    \u307E\u3059\u3002\n    /// @return \u6CD5\n    [[nodiscard]]\n    static constexpr\
+    \ value_type mod() noexcept {\n        return Mod;\n    }\n\n    /// @brief 0\
+    \ \u3067\u521D\u671F\u5316\u3057\u307E\u3059\u3002\n    constexpr static_modint()\
+    \ noexcept\n        : base_type{} {}\n\n    /// @brief @c value \u306E\u5270\u4F59\
+    \u3067\u521D\u671F\u5316\u3057\u307E\u3059\u3002\n    /// @param value \u521D\u671F\
+    \u5316\u306B\u4F7F\u3046\u5024\n    template <class SignedIntegral, ENABLE_IF_T(std::is_integral_v<SignedIntegral>)>\n\
+    \    constexpr static_modint(SignedIntegral value) noexcept\n        : base_type{value}\
+    \ {}\n\n    /// @brief \u81EA\u8EAB\u306E\u9006\u6570\u3092\u8FD4\u3057\u307E\u3059\
+    \u3002\n    /// @remark \u6642\u9593\u8A08\u7B97\u91CF\uFF1A @f$O(\\log value)@f$\n\
+    \    /// @return \u81EA\u8EAB\u306E\u9006\u6570\n    [[nodiscard]]\n    constexpr\
+    \ static_modint inv() const noexcept {\n        if constexpr (internal_modint::is_prime32(Mod))\
+    \ {\n            assert(this->m_value != 0 && \"The inverse element of zero does\
+    \ not exist.\");\n            return this->pow(Mod - 2);\n        } else {\n \
+    \           return base_type::inv();\n        }\n    }\n};\n\n/// @brief \u5B9F\
+    \u884C\u6642\u306B\u6CD5\u304C\u6C7A\u307E\u308B\u3068\u304D\u3001\u56DB\u5247\
+    \u6F14\u7B97\u306B\u304A\u3044\u3066\u81EA\u52D5\u3067 mod \u3092\u53D6\u308B\u30AF\
+    \u30E9\u30B9\n/// @tparam ID \u3053\u306EID\u3054\u3068\u306B\u6CD5\u3092\u8A2D\
+    \u5B9A\u3059\u308B\u3053\u3068\u304C\u3067\u304D\u307E\u3059\ntemplate <int ID>\n\
+    class dynamic_modint : public modint_base<dynamic_modint<ID>> {\n   private:\n\
+    \    using base_type = modint_base<dynamic_modint<ID>>;\n\n   public:\n    using\
+    \ typename base_type::value_type;\n\n    /// @brief \u6CD5\u3092\u53D6\u5F97\u3057\
+    \u307E\u3059\u3002\n    /// @return \u6CD5\n    [[nodiscard]]\n    static value_type\
+    \ mod() noexcept {\n        return modulus;\n    }\n\n    /// @brief \u6CD5\u3092\
+    \u8A2D\u5B9A\u3057\u307E\u3059\u3002\n    /// @param m \u65B0\u3057\u3044\u6CD5\
+    \n    static void set_mod(value_type m) noexcept {\n        assert(m > 0 && m\
+    \ <= std::numeric_limits<value_type>::max() / 2);\n        modulus = m;\n    }\n\
+    \n    /// @brief 0 \u3067\u521D\u671F\u5316\u3057\u307E\u3059\u3002\n    constexpr\
+    \ dynamic_modint() noexcept\n        : base_type{} {}\n\n    /// @brief @c value\
+    \ \u306E\u5270\u4F59\u3067\u521D\u671F\u5316\u3057\u307E\u3059\u3002\n    ///\
+    \ @param value \u521D\u671F\u5316\u306B\u4F7F\u3046\u5024\n    template <class\
+    \ SignedIntegral, ENABLE_IF_T(std::is_integral_v<SignedIntegral>)>\n    constexpr\
+    \ dynamic_modint(SignedIntegral value) noexcept\n        : base_type{value} {}\n\
+    \n   private:\n    inline static value_type modulus = 998244353;\n};\n\nusing\
+    \ modint998244353 = static_modint<998244353>;\nusing modint1000000007 = static_modint<1000000007>;\n\
+    using modint = dynamic_modint<-1>;\n#line 18 \"test/unittest/data_structures/sparse-act-fold-array.test.cpp\"\
+    \n\nusing mint = modint998244353;\n\n// l \u4EE5\u4E0A r \u672A\u6E80\u306E\u6574\
+    \u6570\u306E\u548C\nmint index_sum(long long l, long long r) {\n    if (l >= r)\
+    \ return 0;\n    mint a = l, b = r - 1, c = r - l;\n    return (a + b) * c / 2;\n\
+    }\n\nint main() {\n    std::mt19937_64 rng(314);\n    bool ok = true;\n\n    //\
+    \ \u8981\u7D20\u6570\u304C\u5C0F\u3055\u3044\u5834\u5408: \u30A2\u30D5\u30A3\u30F3\
+    \u5909\u63DB\u3068\u533A\u9593\u548C\u3092\u3001\u3059\u3079\u3066\u306E\u64CD\
+    \u4F5C\u3067\u611A\u76F4\u306A\u914D\u5217\u3068\u6BD4\u3079\u308B\n    using\
+    \ Seg = SparseActFoldArray<acted_monoid::AffineSum<mint>>;\n    for (int rep =\
+    \ 0; rep < 2000 && ok; rep++) {\n        int n = rng() % 12 + 1;\n        Seg\
+    \ seg;\n        seg = Seg(n);\n        std::vector<mint> v(n);\n        auto naive_prod\
+    \ = [&](int l, int r) {\n            mint s = 0;\n            for (int i = l;\
+    \ i < r; i++) s += v[i];\n            return s;\n        };\n        if (seg.size()\
+    \ != n) ok = false;\n        for (int t = 0; t < 40; t++) {\n            int op\
+    \ = rng() % 7;\n            int l = rng() % (n + 1), r = rng() % (n + 1);\n  \
+    \          if (l > r) std::swap(l, r);\n            Affine<mint> f{mint(rng()\
+    \ % 5), mint(rng() % 5)};\n            if (op == 0) {\n                seg.act(l,\
+    \ r, f);\n                for (int i = l; i < r; i++) v[i] = f(v[i]);\n      \
+    \      } else if (op == 1) {\n                int k = rng() % n;\n           \
+    \     seg.act(k, f);\n                v[k] = f(v[k]);\n            } else if (op\
+    \ == 2) {\n                int k = rng() % n;\n                mint x = rng()\
+    \ % 10;\n                if (rng() % 2)\n                    seg.set(k, x);\n\
+    \                else\n                    seg[k] = x;\n                v[k] =\
+    \ x;\n            } else if (op == 3) {\n                if (seg.fold(l, r) !=\
+    \ naive_prod(l, r)) ok = false;\n            } else if (op == 4) {\n         \
+    \       // g \u304C\u5358\u8ABF\u3067\u306A\u304F\u3066\u3082\u3001\u5B9A\u7FA9\
+    \u306E\u6761\u4EF6\u3092\u6E80\u305F\u3059 r \u3092\u8FD4\u3059\u304B\n      \
+    \          mint c = rng() % 10;\n                auto g = [&](mint s) { return\
+    \ s == 0 || s != c; };\n                long long r2 = seg.max_right(l, g);\n\
+    \                if (!(l <= r2 && r2 <= n))\n                    ok = false;\n\
+    \                else if (r2 != l && !g(naive_prod(l, r2)))\n                \
+    \    ok = false;\n                else if (r2 != n && g(naive_prod(l, r2 + 1)))\n\
+    \                    ok = false;\n            } else if (op == 5) {\n        \
+    \        mint c = rng() % 10;\n                auto g = [&](mint s) { return s\
+    \ == 0 || s != c; };\n                long long l2 = seg.min_left(r, g);\n   \
+    \             if (!(0 <= l2 && l2 <= r))\n                    ok = false;\n  \
+    \              else if (l2 != r && !g(naive_prod(l2, r)))\n                  \
+    \  ok = false;\n                else if (l2 != 0 && g(naive_prod(l2 - 1, r)))\n\
+    \                    ok = false;\n            } else {\n                int k\
+    \ = rng() % n;\n                const auto& cseg = seg;\n                if (seg.get(k)\
+    \ != v[k] || cseg[k] != v[k] || mint(seg[k]) != v[k]) ok = false;\n          \
+    \  }\n        }\n        if (seg.fold() != naive_prod(0, n)) ok = false;\n   \
+    \ }\n\n    // \u8981\u7D20\u6570\u304C\u5927\u304D\u3044\u5834\u5408: a_i \u306B\
+    \ f * i \u3092\u8DB3\u3059\u4F5C\u7528\u3068\u533A\u9593\u548C (mapping \u304C\
+    \u533A\u9593\u306E\u4F4D\u7F6E [l, r) \u3092\u4F7F\u3046)\n    // \u4F5C\u7528\
+    \u306E\u5217\u3092\u6301\u3063\u3066\u304A\u304D\u3001\u533A\u9593\u548C\u306F\
+    \u5404\u4F5C\u7528\u3068\u306E\u5171\u901A\u90E8\u5206\u304B\u3089\u6C42\u3081\
+    \u308B\n    auto am = ActedMonoid(\n        [](mint a, mint b) { return a + b;\
+    \ }, mint(0),\n        [](mint f, mint x, long long l, long long r) { return x\
+    \ + f * index_sum(l, r); },\n        [](mint f, mint g) { return f + g; }, mint(0));\n\
+    \    for (int rep = 0; rep < 300 && ok; rep++) {\n        long long n = rep %\
+    \ 2 ? static_cast<long long>(rng() % 1000000000000000000ULL) + 1 : 1000000000000000000LL;\n\
+    \        SparseActFoldArray seg(n, am);\n        std::vector<std::array<long long,\
+    \ 3>> ops;  // l, r, f\n        auto naive_prod = [&](long long l, long long r)\
+    \ {\n            mint s = 0;\n            for (auto [a, b, f] : ops) s += mint(f)\
+    \ * index_sum(std::max(a, l), std::min(b, r));\n            return s;\n      \
+    \  };\n        auto random_pos = [&]() { return static_cast<long long>(rng() %\
+    \ n); };\n        for (int t = 0; t < 40; t++) {\n            long long l = random_pos(),\
+    \ r = random_pos();\n            if (l > r) std::swap(l, r);\n            if (rng()\
+    \ % 4 == 0) r = n;\n            int op = rng() % 4;\n            if (op == 0)\
+    \ {\n                long long f = rng() % 5;\n                seg.act(l, r, f);\n\
+    \                ops.push_back({l, r, f});\n            } else if (op == 1) {\n\
+    \                if (seg.fold(l, r) != naive_prod(l, r)) ok = false;\n       \
+    \     } else if (op == 2) {\n                long long k = random_pos();\n   \
+    \             if (seg.get(k) != naive_prod(k, k + 1)) ok = false;\n          \
+    \  } else {\n                long long k = random_pos();\n                long\
+    \ long f = rng() % 5;\n                seg.act(k, f);\n                ops.push_back({k,\
+    \ k + 1, f});\n            }\n        }\n        if (seg.fold() != naive_prod(0,\
+    \ n) || seg.size() != n) ok = false;\n    }\n\n    // \u8981\u7D20\u6570\u304C\
+    \u5927\u304D\u3044\u5834\u5408\u306E max_right / min_left: \u533A\u9593\u52A0\u7B97\
+    \u3068\u533A\u9593\u548C (\u52A0\u3048\u308B\u5024\u306F 0 \u4EE5\u4E0A\u306A\u306E\
+    \u3067\u548C\u306F\u5358\u8ABF)\n    for (int rep = 0; rep < 300 && ok; rep++)\
+    \ {\n        long long n = 1000000000000000000LL;\n        SparseActFoldArray<acted_monoid::AddSum<long\
+    \ long>> seg(n);\n        // \u533A\u9593\u306B 1 \u3092\u8DB3\u3059\u3068\u548C\
+    \u304C\u3059\u3050\u5927\u304D\u304F\u306A\u308B\u306E\u3067\u3001\u77ED\u3044\
+    \u533A\u9593\u3060\u3051\u306B\u8DB3\u3059\n        std::vector<std::array<long\
+    \ long, 3>> ops;\n        for (int t = 0; t < 10; t++) {\n            long long\
+    \ l = rng() % n, len = rng() % 5 + 1, f = rng() % 3;\n            long long r\
+    \ = std::min(n, l + len);\n            seg.act(l, r, f);\n            ops.push_back({l,\
+    \ r, f});\n        }\n        long long l = rng() % 2 ? 0 : static_cast<long long>(rng()\
+    \ % n);\n        long long lim = rng() % 10;\n        // \u548C\u304C lim \u3092\
+    \u8D85\u3048\u308B\u6700\u521D\u306E\u4F4D\u7F6E\u3092\u3001\u4F5C\u7528\u306E\
+    \u7AEF\u70B9\u3092\u9806\u306B\u898B\u3066\u6C42\u3081\u308B\n        std::vector<long\
+    \ long> pts;\n        for (auto [a, b, f] : ops) {\n            for (long long\
+    \ p = std::max(a, l); p < b; p++) pts.push_back(p);\n        }\n        std::sort(pts.begin(),\
+    \ pts.end());\n        pts.erase(std::unique(pts.begin(), pts.end()), pts.end());\n\
+    \        long long s = 0, expect = n;\n        for (long long p : pts) {\n   \
+    \         long long x = 0;\n            for (auto [a, b, f] : ops) {\n       \
+    \         if (a <= p && p < b) x += f;\n            }\n            if (s + x >\
+    \ lim) {\n                expect = p;\n                break;\n            }\n\
+    \            s += x;\n        }\n        if (seg.max_right(l, [&](long long x)\
+    \ { return x <= lim; }) != expect) ok = false;\n        // min_left \u306F\u3001\
+    max_right \u306E\u7D50\u679C\u306E\u53F3\u7AEF\u304B\u3089\u623B\u308B\u3068 l\
+    \ \u4EE5\u4E0B\u306E\u4F4D\u7F6E\u306B\u306A\u308B\u304B\u3001\n        // \u3042\
+    \u308B\u3044\u306F\u548C\u304C lim \u3092\u8D85\u3048\u308B\u4F4D\u7F6E\u306E\u76F4\
+    \u5F8C\u306B\u306A\u308B\n        long long r = expect;\n        long long l2\
+    \ = seg.min_left(r, [&](long long x) { return x <= lim; });\n        if (!(0 <=\
+    \ l2 && l2 <= r) || seg.fold(l2, r) > lim || (l2 > 0 && seg.fold(l2 - 1, r) <=\
+    \ lim)) ok = false;\n    }\n\n    // \u8981\u7D20\u6570 0\n    {\n        SparseActFoldArray<acted_monoid::AddSum<long\
+    \ long>> empty;\n        if (empty.size() != 0 || empty.fold(0, 0) != 0 || empty.fold()\
+    \ != 0) ok = false;\n        if (empty.max_right(0, [](long long) { return true;\
+    \ }) != 0 || empty.min_left(0, [](long long) { return true; }) != 0) ok = false;\n\
+    \    }\n\n    if (ok) std::cout << \"Hello World\" << std::endl;\n}\n"
+  code: "#define PROBLEM \"https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A\"\
+    \n\n// SparseActFoldArray \u3092\u611A\u76F4\u306A\u5B9F\u88C5\u3068\u30E9\u30F3\
+    \u30C0\u30E0\u306B\u6BD4\u8F03\u3059\u308B\n// \u5408\u6210\u304C\u53EF\u63DB\u3067\
+    \u306A\u3044\u4F5C\u7528 (\u30A2\u30D5\u30A3\u30F3\u5909\u63DB) \u3068\u3001\u533A\
+    \u9593\u306E\u4F4D\u7F6E\u3092\u4F7F\u3046\u4F5C\u7528 (a_i \u306B f * i \u3092\
+    \u8DB3\u3059) \u3092\u4F7F\u3044\u3001\n// \u8981\u7D20\u6570\u304C int \u306B\
+    \u53CE\u307E\u3089\u306A\u3044\u307B\u3069\u5927\u304D\u3044\u5834\u5408\u3082\
+    \u78BA\u304B\u3081\u308B\n// \u554F\u984C\u306E\u5165\u529B\u306F\u4F7F\u308F\u305A\
+    \u3001\u3059\u3079\u3066\u4E00\u81F4\u3057\u305F\u3089 Hello World \u3092\u51FA\
+    \u529B\u3059\u308B\n\n#include \"../../../src/data_structures/sparse-act-fold-array.hpp\"\
+    \n\n#include <algorithm>\n#include <array>\n#include <iostream>\n#include <random>\n\
+    #include <utility>\n#include <vector>\n\n#include \"../../../src/math/modint.hpp\"\
+    \n\nusing mint = modint998244353;\n\n// l \u4EE5\u4E0A r \u672A\u6E80\u306E\u6574\
+    \u6570\u306E\u548C\nmint index_sum(long long l, long long r) {\n    if (l >= r)\
+    \ return 0;\n    mint a = l, b = r - 1, c = r - l;\n    return (a + b) * c / 2;\n\
+    }\n\nint main() {\n    std::mt19937_64 rng(314);\n    bool ok = true;\n\n    //\
+    \ \u8981\u7D20\u6570\u304C\u5C0F\u3055\u3044\u5834\u5408: \u30A2\u30D5\u30A3\u30F3\
+    \u5909\u63DB\u3068\u533A\u9593\u548C\u3092\u3001\u3059\u3079\u3066\u306E\u64CD\
+    \u4F5C\u3067\u611A\u76F4\u306A\u914D\u5217\u3068\u6BD4\u3079\u308B\n    using\
+    \ Seg = SparseActFoldArray<acted_monoid::AffineSum<mint>>;\n    for (int rep =\
+    \ 0; rep < 2000 && ok; rep++) {\n        int n = rng() % 12 + 1;\n        Seg\
+    \ seg;\n        seg = Seg(n);\n        std::vector<mint> v(n);\n        auto naive_prod\
+    \ = [&](int l, int r) {\n            mint s = 0;\n            for (int i = l;\
+    \ i < r; i++) s += v[i];\n            return s;\n        };\n        if (seg.size()\
+    \ != n) ok = false;\n        for (int t = 0; t < 40; t++) {\n            int op\
+    \ = rng() % 7;\n            int l = rng() % (n + 1), r = rng() % (n + 1);\n  \
+    \          if (l > r) std::swap(l, r);\n            Affine<mint> f{mint(rng()\
+    \ % 5), mint(rng() % 5)};\n            if (op == 0) {\n                seg.act(l,\
+    \ r, f);\n                for (int i = l; i < r; i++) v[i] = f(v[i]);\n      \
+    \      } else if (op == 1) {\n                int k = rng() % n;\n           \
+    \     seg.act(k, f);\n                v[k] = f(v[k]);\n            } else if (op\
+    \ == 2) {\n                int k = rng() % n;\n                mint x = rng()\
+    \ % 10;\n                if (rng() % 2)\n                    seg.set(k, x);\n\
+    \                else\n                    seg[k] = x;\n                v[k] =\
+    \ x;\n            } else if (op == 3) {\n                if (seg.fold(l, r) !=\
+    \ naive_prod(l, r)) ok = false;\n            } else if (op == 4) {\n         \
+    \       // g \u304C\u5358\u8ABF\u3067\u306A\u304F\u3066\u3082\u3001\u5B9A\u7FA9\
+    \u306E\u6761\u4EF6\u3092\u6E80\u305F\u3059 r \u3092\u8FD4\u3059\u304B\n      \
+    \          mint c = rng() % 10;\n                auto g = [&](mint s) { return\
+    \ s == 0 || s != c; };\n                long long r2 = seg.max_right(l, g);\n\
+    \                if (!(l <= r2 && r2 <= n))\n                    ok = false;\n\
+    \                else if (r2 != l && !g(naive_prod(l, r2)))\n                \
+    \    ok = false;\n                else if (r2 != n && g(naive_prod(l, r2 + 1)))\n\
+    \                    ok = false;\n            } else if (op == 5) {\n        \
+    \        mint c = rng() % 10;\n                auto g = [&](mint s) { return s\
+    \ == 0 || s != c; };\n                long long l2 = seg.min_left(r, g);\n   \
+    \             if (!(0 <= l2 && l2 <= r))\n                    ok = false;\n  \
+    \              else if (l2 != r && !g(naive_prod(l2, r)))\n                  \
+    \  ok = false;\n                else if (l2 != 0 && g(naive_prod(l2 - 1, r)))\n\
+    \                    ok = false;\n            } else {\n                int k\
+    \ = rng() % n;\n                const auto& cseg = seg;\n                if (seg.get(k)\
+    \ != v[k] || cseg[k] != v[k] || mint(seg[k]) != v[k]) ok = false;\n          \
+    \  }\n        }\n        if (seg.fold() != naive_prod(0, n)) ok = false;\n   \
+    \ }\n\n    // \u8981\u7D20\u6570\u304C\u5927\u304D\u3044\u5834\u5408: a_i \u306B\
+    \ f * i \u3092\u8DB3\u3059\u4F5C\u7528\u3068\u533A\u9593\u548C (mapping \u304C\
+    \u533A\u9593\u306E\u4F4D\u7F6E [l, r) \u3092\u4F7F\u3046)\n    // \u4F5C\u7528\
+    \u306E\u5217\u3092\u6301\u3063\u3066\u304A\u304D\u3001\u533A\u9593\u548C\u306F\
+    \u5404\u4F5C\u7528\u3068\u306E\u5171\u901A\u90E8\u5206\u304B\u3089\u6C42\u3081\
+    \u308B\n    auto am = ActedMonoid(\n        [](mint a, mint b) { return a + b;\
+    \ }, mint(0),\n        [](mint f, mint x, long long l, long long r) { return x\
+    \ + f * index_sum(l, r); },\n        [](mint f, mint g) { return f + g; }, mint(0));\n\
+    \    for (int rep = 0; rep < 300 && ok; rep++) {\n        long long n = rep %\
+    \ 2 ? static_cast<long long>(rng() % 1000000000000000000ULL) + 1 : 1000000000000000000LL;\n\
+    \        SparseActFoldArray seg(n, am);\n        std::vector<std::array<long long,\
+    \ 3>> ops;  // l, r, f\n        auto naive_prod = [&](long long l, long long r)\
+    \ {\n            mint s = 0;\n            for (auto [a, b, f] : ops) s += mint(f)\
+    \ * index_sum(std::max(a, l), std::min(b, r));\n            return s;\n      \
+    \  };\n        auto random_pos = [&]() { return static_cast<long long>(rng() %\
+    \ n); };\n        for (int t = 0; t < 40; t++) {\n            long long l = random_pos(),\
+    \ r = random_pos();\n            if (l > r) std::swap(l, r);\n            if (rng()\
+    \ % 4 == 0) r = n;\n            int op = rng() % 4;\n            if (op == 0)\
+    \ {\n                long long f = rng() % 5;\n                seg.act(l, r, f);\n\
+    \                ops.push_back({l, r, f});\n            } else if (op == 1) {\n\
+    \                if (seg.fold(l, r) != naive_prod(l, r)) ok = false;\n       \
+    \     } else if (op == 2) {\n                long long k = random_pos();\n   \
+    \             if (seg.get(k) != naive_prod(k, k + 1)) ok = false;\n          \
+    \  } else {\n                long long k = random_pos();\n                long\
+    \ long f = rng() % 5;\n                seg.act(k, f);\n                ops.push_back({k,\
+    \ k + 1, f});\n            }\n        }\n        if (seg.fold() != naive_prod(0,\
+    \ n) || seg.size() != n) ok = false;\n    }\n\n    // \u8981\u7D20\u6570\u304C\
+    \u5927\u304D\u3044\u5834\u5408\u306E max_right / min_left: \u533A\u9593\u52A0\u7B97\
+    \u3068\u533A\u9593\u548C (\u52A0\u3048\u308B\u5024\u306F 0 \u4EE5\u4E0A\u306A\u306E\
+    \u3067\u548C\u306F\u5358\u8ABF)\n    for (int rep = 0; rep < 300 && ok; rep++)\
+    \ {\n        long long n = 1000000000000000000LL;\n        SparseActFoldArray<acted_monoid::AddSum<long\
+    \ long>> seg(n);\n        // \u533A\u9593\u306B 1 \u3092\u8DB3\u3059\u3068\u548C\
+    \u304C\u3059\u3050\u5927\u304D\u304F\u306A\u308B\u306E\u3067\u3001\u77ED\u3044\
+    \u533A\u9593\u3060\u3051\u306B\u8DB3\u3059\n        std::vector<std::array<long\
+    \ long, 3>> ops;\n        for (int t = 0; t < 10; t++) {\n            long long\
+    \ l = rng() % n, len = rng() % 5 + 1, f = rng() % 3;\n            long long r\
+    \ = std::min(n, l + len);\n            seg.act(l, r, f);\n            ops.push_back({l,\
+    \ r, f});\n        }\n        long long l = rng() % 2 ? 0 : static_cast<long long>(rng()\
+    \ % n);\n        long long lim = rng() % 10;\n        // \u548C\u304C lim \u3092\
+    \u8D85\u3048\u308B\u6700\u521D\u306E\u4F4D\u7F6E\u3092\u3001\u4F5C\u7528\u306E\
+    \u7AEF\u70B9\u3092\u9806\u306B\u898B\u3066\u6C42\u3081\u308B\n        std::vector<long\
+    \ long> pts;\n        for (auto [a, b, f] : ops) {\n            for (long long\
+    \ p = std::max(a, l); p < b; p++) pts.push_back(p);\n        }\n        std::sort(pts.begin(),\
+    \ pts.end());\n        pts.erase(std::unique(pts.begin(), pts.end()), pts.end());\n\
+    \        long long s = 0, expect = n;\n        for (long long p : pts) {\n   \
+    \         long long x = 0;\n            for (auto [a, b, f] : ops) {\n       \
+    \         if (a <= p && p < b) x += f;\n            }\n            if (s + x >\
+    \ lim) {\n                expect = p;\n                break;\n            }\n\
+    \            s += x;\n        }\n        if (seg.max_right(l, [&](long long x)\
+    \ { return x <= lim; }) != expect) ok = false;\n        // min_left \u306F\u3001\
+    max_right \u306E\u7D50\u679C\u306E\u53F3\u7AEF\u304B\u3089\u623B\u308B\u3068 l\
+    \ \u4EE5\u4E0B\u306E\u4F4D\u7F6E\u306B\u306A\u308B\u304B\u3001\n        // \u3042\
+    \u308B\u3044\u306F\u548C\u304C lim \u3092\u8D85\u3048\u308B\u4F4D\u7F6E\u306E\u76F4\
+    \u5F8C\u306B\u306A\u308B\n        long long r = expect;\n        long long l2\
+    \ = seg.min_left(r, [&](long long x) { return x <= lim; });\n        if (!(0 <=\
+    \ l2 && l2 <= r) || seg.fold(l2, r) > lim || (l2 > 0 && seg.fold(l2 - 1, r) <=\
+    \ lim)) ok = false;\n    }\n\n    // \u8981\u7D20\u6570 0\n    {\n        SparseActFoldArray<acted_monoid::AddSum<long\
+    \ long>> empty;\n        if (empty.size() != 0 || empty.fold(0, 0) != 0 || empty.fold()\
+    \ != 0) ok = false;\n        if (empty.max_right(0, [](long long) { return true;\
+    \ }) != 0 || empty.min_left(0, [](long long) { return true; }) != 0) ok = false;\n\
+    \    }\n\n    if (ok) std::cout << \"Hello World\" << std::endl;\n}\n"
   dependsOn:
+  - src/data_structures/sparse-act-fold-array.hpp
   - src/algebra/acted-monoid.hpp
   - src/algebra/monoid.hpp
+  - src/math/modint.hpp
   - src/utility/traits.hpp
-  - src/data_structures/internal/persistent_dynamic_sequence.hpp
-  isVerificationFile: false
-  path: src/data_structures/persistent-foldable-dynamic-sequence.hpp
+  isVerificationFile: true
+  path: test/unittest/data_structures/sparse-act-fold-array.test.cpp
   requiredBy: []
-  timestamp: '2026-12-22 23:29:09+09:00'
-  verificationStatus: LIBRARY_ALL_AC
-  verifiedWith:
-  - test/unittest/data_structures/persistent-foldable-dynamic-sequence.test.cpp
-documentation_of: src/data_structures/persistent-foldable-dynamic-sequence.hpp
+  timestamp: '2027-01-01 02:05:31+09:00'
+  verificationStatus: TEST_ACCEPTED
+  verifiedWith: []
+documentation_of: test/unittest/data_structures/sparse-act-fold-array.test.cpp
 layout: document
-title: "\u533A\u9593\u96C6\u7D04\u4ED8\u304D\u6C38\u7D9A\u52D5\u7684\u5217"
+redirect_from:
+- /verify/test/unittest/data_structures/sparse-act-fold-array.test.cpp
+- /verify/test/unittest/data_structures/sparse-act-fold-array.test.cpp.html
+title: test/unittest/data_structures/sparse-act-fold-array.test.cpp
 ---
-
-任意の位置への挿入・削除、区間の切り出し・反転、列の連結ができる永続列です。[モノイド](../algebra/monoid.hpp) による区間集約ができ、[作用素付きモノイド](../algebra/acted-monoid.hpp) を渡すと区間作用も使えます。
-
-~~~cpp
-using Seq = PersistentFoldableDynamicSequence<acted_monoid::AddSum<long long>>;
-Seq a(std::vector<long long>{1, 2, 3, 4});
-auto b = a.apply(1, 3, 10);            // [1, 12, 13, 4]
-auto c = b.slice(1, 3).concat(a);      // [12, 13, 1, 2, 3, 4]
-auto d = c.insert(2, 9).erase(0);      // [13, 9, 1, 2, 3, 4]
-long long sum = d.prod(0, 3);          // 23
-~~~
-
-添字は 0 始まりで区間は半開区間です。`prod` は要素を左から順に集約し、空区間では単位元を返します。更新操作は元の版を保持し、結果を新しい版として返します。
-
-`max_right` と `min_left` には、単位元で真になり、区間を広げるにつれて真から偽にだけ変化する述語を渡します。たとえば値がすべて非負なら、`d.max_right(l, [](long long sum) { return sum <= 100; })` で、区間和が 100 以下に収まる右端を求められます。
-
-作用の `mapping` は `mapping(f, x)` または `mapping(f, x, sz)` の形で指定します。挿入・削除や連結で位置が変わるため、絶対位置を使う `mapping(f, x, l, r)` は使えません。
-
-`concat` の両辺には、同じ演算・単位元・作用を使っている列を渡します。モノイドが状態を持つ場合は、その状態も演算が一致するように揃えてください。空の列と連結した結果は、もう一方の版を共有します。挿入・連結後の要素数は `long long` の範囲内とします。
-
-AVL 木の葉に要素を持ち、内部ノードには部分木の順方向・逆方向の集約値を持ちます。区間作用と反転は遅延伝搬し、読み取りは新しいノードを確保せずに行います。変更に関係しない部分木は版の間で共有し、参照がなくなったノードは解放します。
-
-## メンバ関数
-
-| 関数 | 説明 | 計算量 |
-|---|---|---|
-| `PersistentFoldableDynamicSequence(m = M())` | 空の列 | $O(1)$ |
-| `PersistentFoldableDynamicSequence(v, m = M())` | `std::vector<S>` から構築 | $O(n)$ |
-| `size()` / `empty()` | 要素数 / 空か | $O(1)$ |
-| `get(k)` / `d[k]` | `k` 番目の要素 | $O(\log(n+1))$ |
-| `front()` / `back()` | 先頭・末尾の要素 | $O(\log(n+1))$ |
-| `set(k, x)` | `k` 番目を `x` にした版 | $O(\log(n+1))$ |
-| `insert(k, x)` | `k` 番目の手前に挿入した版。末尾には `k = size()` で挿入 | $O(\log(n+2))$ |
-| `erase(k)` | `k` 番目を削除した版 | $O(\log(n+1))$ |
-| `push_front(x)` / `push_back(x)` | 先頭・末尾に挿入した版 | $O(\log(n+2))$ |
-| `pop_front()` / `pop_back()` | 先頭・末尾を削除した版 | $O(\log(n+1))$ |
-| `slice(l, r)` | 区間 $[l, r)$ を取り出した版 | $O(\log(n+2))$ |
-| `split(k)` | 先頭 `k` 要素と残りを `Split {left, right}` で返す。$0 \le k \le n$ | $O(\log(n+2))$ |
-| `reverse(l, r)` | 区間 $[l, r)$ の順序を反転した版 | $O(\log(n+2))$ |
-| `concat(other)` | 末尾に `other` を連結した版 | $O(1+\lvert h_1-h_2\rvert)$ |
-| `prod(l, r)` | 区間 $[l, r)$ の集約 | $O(\log(n+2))$ |
-| `all_prod()` | 全体の集約 | $O(1)$ |
-| `max_right(l, pred)` | `pred(prod(l, r))` が真になる最大の `r` | $O(\log(n+2))$ |
-| `min_left(r, pred)` | `pred(prod(l, r))` が真になる最小の `l` | $O(\log(n+2))$ |
-| `apply(l, r, f)` | 区間 $[l, r)$ に `f` を作用させた版。作用素付きモノイドで使用可能 | $O(\log(n+2))$ |
-| `to_vector()` | 全要素を先頭から順に並べた列 | $O(n+1)$ |
-
-計算量はモノイド・作用の演算、コピー、述語の評価を定数時間として見積もっています。連結の $h_1, h_2$ はそれぞれの AVL 木の高さです。
-
-## 関連
-
-- [永続動的列](persistent-dynamic-sequence.hpp)
-- [区間集約付き動的列](foldable-dynamic-sequence.hpp)
-- 固定長なら [永続区間集約付き配列](persistent-foldable-array.hpp) と [永続遅延伝搬セグメント木](persistent-lazy-foldable-array.hpp)

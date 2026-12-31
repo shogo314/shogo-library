@@ -158,8 +158,8 @@ data:
     \u9069\u7528\u3059\u308B)\u3002\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_l(...f_{r-1}(x))\
     \ \u3092\u8868\u3059\n * \u5DE6\u304B\u3089\u9806\u306B\u9069\u7528\u3057\u305F\
     \u3044\u5834\u5408\u306F monoid::Reverse<monoid::Mapping<N>> \u3092\u4F7F\u3046\
-    \n * \u4F8B: FoldableArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n\
-    \ * swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
+    \n * \u4F8B: FoldArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n *\
+    \ swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
     \u3092\u4F5C\u308C\u308B\n *\n * @tparam N \u5199\u50CF\u306E\u5B9A\u7FA9\u57DF\
     \u30FB\u5024\u57DF\u306E\u5927\u304D\u3055\n */\ntemplate <std::size_t N>\nstruct\
     \ Mapping {\n    using S = std::array<int, N>;\n    static constexpr S op(const\
@@ -347,7 +347,7 @@ data:
     \ + b.sum),\n                 std::max({a.best, b.best, a.suffix + b.prefix}));\n\
     \    }\n    static constexpr S e() { return S(); }\n};\n\n/**\n * @brief \u7A4D\
     \u306E\u9806\u5E8F\u3092\u9006\u306B\u3057\u305F\u30E2\u30CE\u30A4\u30C9 op(a,\
-    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldableArray<monoid::Reverse<monoid::Composite<mint>>>\
+    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldArray<monoid::Reverse<monoid::Composite<mint>>>\
     \ seg(v); \u306E\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_{r-1}(...f_l(x))\n *\n\
     \ * @tparam M \u3082\u3068\u306E\u30E2\u30CE\u30A4\u30C9\n */\ntemplate <typename\
     \ M>\nstruct Reverse {\n    using S = typename M::S;\n    M m;\n    constexpr\
@@ -356,16 +356,16 @@ data:
     \ constexpr S e() const { return m.e(); }\n};\n\n}  // namespace monoid\n\n/**\n\
     \ * @brief \u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u3068\u5358\u4F4D\u5143\
     \u304B\u3089\u5B9F\u884C\u6642\u306B\u4F5C\u308B\u30E2\u30CE\u30A4\u30C9\n * \u30E9\
-    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldableArray seg(v,\
-    \ Monoid([](int a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T\
-    \ \u8981\u7D20\u306E\u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\
-    \u30B8\u30A7\u30AF\u30C8\u306E\u578B\n */\ntemplate <typename T, typename Op>\n\
-    struct Monoid {\n    using S = T;\n    Op op_object;\n    S identity;\n    Monoid()\
-    \ = default;\n    constexpr Monoid(Op op, const S& e) : op_object(std::move(op)),\
-    \ identity(e) {}\n    constexpr S op(const S& a, const S& b) const { return op_object(a,\
-    \ b); }\n    constexpr S e() const { return identity; }\n};\ntemplate <typename\
-    \ Op, typename T>\nMonoid(Op, T) -> Monoid<T, Op>;\n#line 2 \"src/data_structures/sparse-table.hpp\"\
-    \n\n/**\n * @file sparse-table.hpp\n * @brief Sparse Table\n */\n\n#include <cassert>\n\
+    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldArray seg(v, Monoid([](int\
+    \ a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T \u8981\u7D20\u306E\
+    \u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\
+    \u306E\u578B\n */\ntemplate <typename T, typename Op>\nstruct Monoid {\n    using\
+    \ S = T;\n    Op op_object;\n    S identity;\n    Monoid() = default;\n    constexpr\
+    \ Monoid(Op op, const S& e) : op_object(std::move(op)), identity(e) {}\n    constexpr\
+    \ S op(const S& a, const S& b) const { return op_object(a, b); }\n    constexpr\
+    \ S e() const { return identity; }\n};\ntemplate <typename Op, typename T>\nMonoid(Op,\
+    \ T) -> Monoid<T, Op>;\n#line 2 \"src/data_structures/sparse-table.hpp\"\n\n/**\n\
+    \ * @file sparse-table.hpp\n * @brief Sparse Table\n */\n\n#include <cassert>\n\
     #include <initializer_list>\n#line 13 \"src/data_structures/sparse-table.hpp\"\
     \n\n#line 2 \"src/utility/traits.hpp\"\n\n/**\n * @file traits.hpp\n * @brief\
     \ \u578B\u7279\u6027\n */\n\n#line 9 \"src/utility/traits.hpp\"\n#include <functional>\n\
@@ -469,7 +469,7 @@ data:
     #line 16 \"src/data_structures/sparse-table.hpp\"\n\n/**\n * @brief Sparse Table\n\
     \ *\n * \u9759\u7684\u306A\u5217\u306E\u533A\u9593\u7A4D\u3092\u3001\u524D\u8A08\
     \u7B97 O(n log n)\u3001\u30AF\u30A8\u30EA O(1) \u3067\u6C42\u3081\u308B\n * \u4F8B\
-    :\n * SparseTable<monoid::Min<int>> st(v);\n * st.prod(l, r);  // min(v[l], ...,\
+    :\n * SparseTable<monoid::Min<int>> st(v);\n * st.fold(l, r);  // min(v[l], ...,\
     \ v[r-1])\n *\n * @tparam M \u51AA\u7B49\u306A\u30E2\u30CE\u30A4\u30C9 (op(x,\
     \ x) = x \u3068\u306A\u308B\u3082\u306E\u3002monoid::Min\u3001Max\u3001Gcd\u3001\
     And\u3001Or \u306A\u3069)\n */\ntemplate <typename M>\nclass SparseTable {\n \
@@ -492,16 +492,16 @@ data:
     \     */\n    S get(long long k) const {\n        assert(0 <= k && k < n);\n \
     \       return table[0][k];\n    }\n    /**\n     * @brief v[l] \u304B\u3089 v[r-1]\
     \ \u307E\u3067\u306E\u7A4D O(1)\u3002l = r \u306A\u3089\u5358\u4F4D\u5143\n  \
-    \   */\n    S prod(long long l, long long r) const {\n        assert(0 <= l &&\
+    \   */\n    S fold(long long l, long long r) const {\n        assert(0 <= l &&\
     \ l <= r && r <= n);\n        if (l == r) return e();\n        int k = lg[r -\
     \ l];\n        return op(table[k][l], table[k][r - (1LL << k)]);\n    }\n    S\
-    \ all_prod() const { return prod(0, n); }\n};\n\ntemplate <class R, typename M>\n\
+    \ fold() const { return fold(0, n); }\n};\n\ntemplate <class R, typename M>\n\
     SparseTable(R&&, M) -> SparseTable<M>;\ntemplate <typename M>\nSparseTable(std::initializer_list<typename\
     \ M::S>, M) -> SparseTable<M>;\n#line 8 \"test/yosupo/data_structure/staticrmq.test.cpp\"\
     \n\nint main() {\n    std::cin.tie(nullptr);\n    std::ios::sync_with_stdio(false);\n\
     \    int n, q;\n    std::cin >> n >> q;\n    std::vector<int> a(n);\n    for (auto&\
     \ x : a) std::cin >> x;\n    SparseTable<monoid::Min<int>> st(a);\n    while (q--)\
-    \ {\n        int l, r;\n        std::cin >> l >> r;\n        std::cout << st.prod(l,\
+    \ {\n        int l, r;\n        std::cin >> l >> r;\n        std::cout << st.fold(l,\
     \ r) << '\\n';\n    }\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/staticrmq\"\n\n#include\
     \ <iostream>\n#include <vector>\n\n#include \"../../../src/algebra/monoid.hpp\"\
@@ -509,7 +509,7 @@ data:
     \    std::cin.tie(nullptr);\n    std::ios::sync_with_stdio(false);\n    int n,\
     \ q;\n    std::cin >> n >> q;\n    std::vector<int> a(n);\n    for (auto& x :\
     \ a) std::cin >> x;\n    SparseTable<monoid::Min<int>> st(a);\n    while (q--)\
-    \ {\n        int l, r;\n        std::cin >> l >> r;\n        std::cout << st.prod(l,\
+    \ {\n        int l, r;\n        std::cin >> l >> r;\n        std::cout << st.fold(l,\
     \ r) << '\\n';\n    }\n}\n"
   dependsOn:
   - src/algebra/monoid.hpp
@@ -518,7 +518,7 @@ data:
   isVerificationFile: true
   path: test/yosupo/data_structure/staticrmq.test.cpp
   requiredBy: []
-  timestamp: '2026-12-22 13:49:10+09:00'
+  timestamp: '2027-01-01 02:05:31+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/yosupo/data_structure/staticrmq.test.cpp

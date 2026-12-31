@@ -8,7 +8,7 @@ data:
     path: src/algebra/monoid.hpp
     title: "\u30E2\u30CE\u30A4\u30C9\u306E\u5B9A\u7FA9"
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/dual-segtree.hpp
+    path: src/data_structures/act-array.hpp
     title: "\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728 (\u533A\u9593\u4F5C\u7528\
       \u30011\u70B9\u53D6\u5F97)"
   - icon: ':heavy_check_mark:'
@@ -25,26 +25,26 @@ data:
     links:
     - https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=DSL_2_E
   bundledCode: "#line 1 \"test/aoj/dsl/dsl-2-e.test.cpp\"\n#define PROBLEM \"https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=DSL_2_E\"\
-    \n\n#include <iostream>\n\n#line 2 \"src/data_structures/dual-segtree.hpp\"\n\n\
-    /**\n * @file dual-segtree.hpp\n * @brief \u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\
-    \u30C8\u6728 (\u533A\u9593\u4F5C\u7528\u30011\u70B9\u53D6\u5F97)\n */\n\n#include\
-    \ <cassert>\n#include <initializer_list>\n#include <type_traits>\n#include <utility>\n\
-    #include <vector>\n\n#line 2 \"src/algebra/acted-monoid.hpp\"\n\n/**\n * @file\
-    \ acted-monoid.hpp\n * @brief \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\
-    \u30C9\u306E\u5B9A\u7FA9\n *\n * \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\
-    \u30C9\u306F\u30E2\u30CE\u30A4\u30C9 (algebra/monoid.hpp) \u306E\u30E1\u30F3\u30D0\
-    \u306B\u52A0\u3048\u3066\u6B21\u306E\u30E1\u30F3\u30D0\u3092\u6301\u3064\u578B\
-    \u3068\u3057\u3066\u8868\u3059\n * - using F: \u4F5C\u7528\u7D20\u306E\u578B\n\
-    \ * - S mapping(const F& f, const S& x): \u4F5C\u7528\u7D20\u306E\u9069\u7528\
-    \ f(x)\n *   \u533A\u9593\u306E\u60C5\u5831\u304C\u5FC5\u8981\u306A\u5834\u5408\
-    \u306F mapping(f, x, sz) (sz \u306F\u533A\u9593\u306E\u9577\u3055) \u3084 mapping(f,\
-    \ x, l, r) (\u533A\u9593 [l, r)) \u3067\u3082\u3088\u3044\n *   sz, l, r \u306F\
-    \ long long \u3067\u6E21\u3059 (\u52D5\u7684\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\
-    \u3067\u306F int \u306B\u53CE\u307E\u3089\u306A\u3044\u3053\u3068\u304C\u3042\u308B\
-    )\n * - F composition(const F& f, const F& g): \u4F5C\u7528\u7D20\u306E\u5408\u6210\
-    \ f\u2218g (g\u3092\u9069\u7528\u3057\u305F\u5F8C\u306Bf\u3092\u9069\u7528\u3059\
-    \u308B)\n * - F id(): \u6052\u7B49\u5199\u50CF\n * \u4F5C\u7528\u7D20\u304C\u7FA4\
-    \u3092\u306A\u3059\u5834\u5408 (imos.hpp \u3067\u4F7F\u3046) \u306F\n * - F inv(const\
+    \n\n#include <iostream>\n\n#line 2 \"src/data_structures/act-array.hpp\"\n\n/**\n\
+    \ * @file act-array.hpp\n * @brief \u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\
+    \ (\u533A\u9593\u4F5C\u7528\u30011\u70B9\u53D6\u5F97)\n */\n\n#include <cassert>\n\
+    #include <initializer_list>\n#include <type_traits>\n#include <utility>\n#include\
+    \ <vector>\n\n#line 2 \"src/algebra/acted-monoid.hpp\"\n\n/**\n * @file acted-monoid.hpp\n\
+    \ * @brief \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\u306E\u5B9A\u7FA9\
+    \n *\n * \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\u306F\u30E2\u30CE\
+    \u30A4\u30C9 (algebra/monoid.hpp) \u306E\u30E1\u30F3\u30D0\u306B\u52A0\u3048\u3066\
+    \u6B21\u306E\u30E1\u30F3\u30D0\u3092\u6301\u3064\u578B\u3068\u3057\u3066\u8868\
+    \u3059\n * - using F: \u4F5C\u7528\u7D20\u306E\u578B\n * - S mapping(const F&\
+    \ f, const S& x): \u4F5C\u7528\u7D20\u306E\u9069\u7528 f(x)\n *   \u533A\u9593\
+    \u306E\u60C5\u5831\u304C\u5FC5\u8981\u306A\u5834\u5408\u306F mapping(f, x, sz)\
+    \ (sz \u306F\u533A\u9593\u306E\u9577\u3055) \u3084 mapping(f, x, l, r) (\u533A\
+    \u9593 [l, r)) \u3067\u3082\u3088\u3044\n *   sz, l, r \u306F long long \u3067\
+    \u6E21\u3059 (\u52D5\u7684\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\u3067\u306F int\
+    \ \u306B\u53CE\u307E\u3089\u306A\u3044\u3053\u3068\u304C\u3042\u308B)\n * - F\
+    \ composition(const F& f, const F& g): \u4F5C\u7528\u7D20\u306E\u5408\u6210 f\u2218\
+    g (g\u3092\u9069\u7528\u3057\u305F\u5F8C\u306Bf\u3092\u9069\u7528\u3059\u308B\
+    )\n * - F id(): \u6052\u7B49\u5199\u50CF\n * \u4F5C\u7528\u7D20\u304C\u7FA4\u3092\
+    \u306A\u3059\u5834\u5408 (imos.hpp \u3067\u4F7F\u3046) \u306F\n * - F inv(const\
     \ F& f): \u9006\u4F5C\u7528\u7D20\n */\n\n#include <algorithm>\n#include <array>\n\
     #line 21 \"src/algebra/acted-monoid.hpp\"\n#include <cstddef>\n#include <limits>\n\
     #include <numeric>\n#include <optional>\n#line 27 \"src/algebra/acted-monoid.hpp\"\
@@ -183,8 +183,8 @@ data:
     \u9069\u7528\u3059\u308B)\u3002\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_l(...f_{r-1}(x))\
     \ \u3092\u8868\u3059\n * \u5DE6\u304B\u3089\u9806\u306B\u9069\u7528\u3057\u305F\
     \u3044\u5834\u5408\u306F monoid::Reverse<monoid::Mapping<N>> \u3092\u4F7F\u3046\
-    \n * \u4F8B: FoldableArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n\
-    \ * swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
+    \n * \u4F8B: FoldArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n *\
+    \ swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
     \u3092\u4F5C\u308C\u308B\n *\n * @tparam N \u5199\u50CF\u306E\u5B9A\u7FA9\u57DF\
     \u30FB\u5024\u57DF\u306E\u5927\u304D\u3055\n */\ntemplate <std::size_t N>\nstruct\
     \ Mapping {\n    using S = std::array<int, N>;\n    static constexpr S op(const\
@@ -372,7 +372,7 @@ data:
     \ + b.sum),\n                 std::max({a.best, b.best, a.suffix + b.prefix}));\n\
     \    }\n    static constexpr S e() { return S(); }\n};\n\n/**\n * @brief \u7A4D\
     \u306E\u9806\u5E8F\u3092\u9006\u306B\u3057\u305F\u30E2\u30CE\u30A4\u30C9 op(a,\
-    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldableArray<monoid::Reverse<monoid::Composite<mint>>>\
+    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldArray<monoid::Reverse<monoid::Composite<mint>>>\
     \ seg(v); \u306E\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_{r-1}(...f_l(x))\n *\n\
     \ * @tparam M \u3082\u3068\u306E\u30E2\u30CE\u30A4\u30C9\n */\ntemplate <typename\
     \ M>\nstruct Reverse {\n    using S = typename M::S;\n    M m;\n    constexpr\
@@ -381,18 +381,18 @@ data:
     \ constexpr S e() const { return m.e(); }\n};\n\n}  // namespace monoid\n\n/**\n\
     \ * @brief \u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u3068\u5358\u4F4D\u5143\
     \u304B\u3089\u5B9F\u884C\u6642\u306B\u4F5C\u308B\u30E2\u30CE\u30A4\u30C9\n * \u30E9\
-    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldableArray seg(v,\
-    \ Monoid([](int a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T\
-    \ \u8981\u7D20\u306E\u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\
-    \u30B8\u30A7\u30AF\u30C8\u306E\u578B\n */\ntemplate <typename T, typename Op>\n\
-    struct Monoid {\n    using S = T;\n    Op op_object;\n    S identity;\n    Monoid()\
-    \ = default;\n    constexpr Monoid(Op op, const S& e) : op_object(std::move(op)),\
-    \ identity(e) {}\n    constexpr S op(const S& a, const S& b) const { return op_object(a,\
-    \ b); }\n    constexpr S e() const { return identity; }\n};\ntemplate <typename\
-    \ Op, typename T>\nMonoid(Op, T) -> Monoid<T, Op>;\n#line 29 \"src/algebra/acted-monoid.hpp\"\
-    \n\n#if __cplusplus < 202002L\nnamespace internal_acted_monoid {\ntemplate <typename\
-    \ A, typename = void>\nstruct has_mapping_lr : std::false_type {};\ntemplate <typename\
-    \ A>\nstruct has_mapping_lr<A, std::void_t<decltype(std::declval<const A&>().mapping(std::declval<const\
+    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldArray seg(v, Monoid([](int\
+    \ a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T \u8981\u7D20\u306E\
+    \u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\
+    \u306E\u578B\n */\ntemplate <typename T, typename Op>\nstruct Monoid {\n    using\
+    \ S = T;\n    Op op_object;\n    S identity;\n    Monoid() = default;\n    constexpr\
+    \ Monoid(Op op, const S& e) : op_object(std::move(op)), identity(e) {}\n    constexpr\
+    \ S op(const S& a, const S& b) const { return op_object(a, b); }\n    constexpr\
+    \ S e() const { return identity; }\n};\ntemplate <typename Op, typename T>\nMonoid(Op,\
+    \ T) -> Monoid<T, Op>;\n#line 29 \"src/algebra/acted-monoid.hpp\"\n\n#if __cplusplus\
+    \ < 202002L\nnamespace internal_acted_monoid {\ntemplate <typename A, typename\
+    \ = void>\nstruct has_mapping_lr : std::false_type {};\ntemplate <typename A>\n\
+    struct has_mapping_lr<A, std::void_t<decltype(std::declval<const A&>().mapping(std::declval<const\
     \ typename A::F&>(), std::declval<const typename A::S&>(), 0, 0))>> : std::true_type\
     \ {};\ntemplate <typename A, typename = void>\nstruct has_mapping_sz : std::false_type\
     \ {};\ntemplate <typename A>\nstruct has_mapping_sz<A, std::void_t<decltype(std::declval<const\
@@ -834,46 +834,45 @@ data:
     \ {};\n}  // namespace internal_traits\ntemplate <class T>\nstruct is_sorted_container\
     \ : internal_traits::is_sorted_container_impl<T>::type {};\ntemplate <class T>\n\
     inline constexpr bool is_sorted_container_v = is_sorted_container<T>::value;\n\
-    #line 16 \"src/data_structures/dual-segtree.hpp\"\n\n/**\n * @brief \u53CC\u5BFE\
-    \u30BB\u30B0\u30E1\u30F3\u30C8\u6728 (\u533A\u9593\u4F5C\u7528\u30011\u70B9\u53D6\
-    \u5F97)\n *\n * \u533A\u9593\u3078\u306E\u4F5C\u7528\u7D20\u306E\u9069\u7528\u3068\
-    1\u70B9\u306E\u53D6\u5F97\u3092 O(log n) \u3067\u884C\u3046\u3002\u4F5C\u7528\u7D20\
-    \u306F\u53EF\u63DB\u3067\u306A\u304F\u3066\u3082\u3088\u3044\n * \u9045\u5EF6\u4F1D\
-    \u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\u3068\u9055\u3044\u3001\u5024\u306E\
-    \u30E2\u30CE\u30A4\u30C9\u306E\u6F14\u7B97 (op\u3001e) \u306F\u4F7F\u308F\u306A\
-    \u3044\n * \u4F8B:\n * DualSegTree<acted_monoid::AffineSum<mint>> seg(v);\n *\
-    \ seg.apply(l, r, Affine<mint>{b, c});\n * mint x = seg.get(i);\n *\n * @tparam\
-    \ A \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9 (algebra/acted-monoid.hpp)\n\
-    \ */\ntemplate <typename A>\nclass DualSegTree {\n   public:\n    using S = typename\
-    \ A::S;\n    using F = typename A::F;\n\n   private:\n    A a;\n    long long\
-    \ n, sz;\n    int height;\n    std::vector<S> data;  // \u8449\u306E\u5024 (\u4F5C\
-    \u7528\u7D20\u3092\u307E\u3060\u9069\u7528\u3057\u3066\u3044\u306A\u3044\u3082\
-    \u306E)\n    std::vector<F> lazy;  // \u5404\u30CE\u30FC\u30C9\u306E\u533A\u9593\
-    \u306B\u3001\u307E\u3060\u4E0B\u3078\u4F1D\u3048\u3066\u3044\u306A\u3044\u4F5C\
-    \u7528\u7D20\n\n    S mapping(const F& f, const S& x, long long k) const { return\
-    \ acted_monoid::apply_mapping(a, f, x, k, k + 1); }\n    F composition(const F&\
-    \ f, const F& g) const { return a.composition(f, g); }\n    F id() const { return\
-    \ a.id(); }\n\n    void apply_node(long long k, const F& f) { lazy[k] = composition(f,\
-    \ lazy[k]); }\n    void push(long long k) {\n        apply_node(2 * k, lazy[k]);\n\
-    \        apply_node(2 * k + 1, lazy[k]);\n        lazy[k] = id();\n    }\n   \
-    \ // \u8449 k \u306E\u7956\u5148\u306E\u4F5C\u7528\u7D20\u3092\u3059\u3079\u3066\
-    \u4E0B\u3078\u4F1D\u3048\u308B\n    void push_ancestors(long long k) {\n     \
-    \   for (int h = height; h > 0; h--) push(k >> h);\n    }\n\n    void construct()\
-    \ {\n        sz = 1;\n        height = 0;\n        while (sz < n) {\n        \
-    \    sz <<= 1;\n            height++;\n        }\n        lazy.assign(2 * sz,\
-    \ id());\n    }\n\n   public:\n    /**\n     * @param n \u8981\u7D20\u6570 \u5404\
-    \u8981\u7D20\u306F S() \u3067\u521D\u671F\u5316\u3059\u308B\n     * @param a \u4F5C\
-    \u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\n     */\n    explicit DualSegTree(long\
-    \ long n = 0, A a = A()) : DualSegTree(n, S(), std::move(a)) {}\n    /**\n   \
-    \  * @param n \u8981\u7D20\u6570\n     * @param value \u5404\u8981\u7D20\u306E\
-    \u521D\u671F\u5024\n     * @param a \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\
-    \u30A4\u30C9\n     */\n    DualSegTree(long long n, const S& value, A a = A())\
+    #line 16 \"src/data_structures/act-array.hpp\"\n\n/**\n * @brief \u53CC\u5BFE\u30BB\
+    \u30B0\u30E1\u30F3\u30C8\u6728 (\u533A\u9593\u4F5C\u7528\u30011\u70B9\u53D6\u5F97\
+    )\n *\n * \u533A\u9593\u3078\u306E\u4F5C\u7528\u7D20\u306E\u9069\u7528\u30681\u70B9\
+    \u306E\u53D6\u5F97\u3092 O(log n) \u3067\u884C\u3046\u3002\u4F5C\u7528\u7D20\u306F\
+    \u53EF\u63DB\u3067\u306A\u304F\u3066\u3082\u3088\u3044\n * \u9045\u5EF6\u4F1D\u642C\
+    \u30BB\u30B0\u30E1\u30F3\u30C8\u6728\u3068\u9055\u3044\u3001\u5024\u306E\u30E2\
+    \u30CE\u30A4\u30C9\u306E\u6F14\u7B97 (op\u3001e) \u306F\u4F7F\u308F\u306A\u3044\
+    \n * \u4F8B:\n * ActArray<acted_monoid::AffineSum<mint>> seg(v);\n * seg.act(l,\
+    \ r, Affine<mint>{b, c});\n * mint x = seg.get(i);\n *\n * @tparam A \u4F5C\u7528\
+    \u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9 (algebra/acted-monoid.hpp)\n */\ntemplate\
+    \ <typename A>\nclass ActArray {\n   public:\n    using S = typename A::S;\n \
+    \   using F = typename A::F;\n\n   private:\n    A a;\n    long long n, sz;\n\
+    \    int height;\n    std::vector<S> data;  // \u8449\u306E\u5024 (\u4F5C\u7528\
+    \u7D20\u3092\u307E\u3060\u9069\u7528\u3057\u3066\u3044\u306A\u3044\u3082\u306E\
+    )\n    std::vector<F> lazy;  // \u5404\u30CE\u30FC\u30C9\u306E\u533A\u9593\u306B\
+    \u3001\u307E\u3060\u4E0B\u3078\u4F1D\u3048\u3066\u3044\u306A\u3044\u4F5C\u7528\
+    \u7D20\n\n    S mapping(const F& f, const S& x, long long k) const { return acted_monoid::apply_mapping(a,\
+    \ f, x, k, k + 1); }\n    F composition(const F& f, const F& g) const { return\
+    \ a.composition(f, g); }\n    F id() const { return a.id(); }\n\n    void act_node(long\
+    \ long k, const F& f) { lazy[k] = composition(f, lazy[k]); }\n    void push(long\
+    \ long k) {\n        act_node(2 * k, lazy[k]);\n        act_node(2 * k + 1, lazy[k]);\n\
+    \        lazy[k] = id();\n    }\n    // \u8449 k \u306E\u7956\u5148\u306E\u4F5C\
+    \u7528\u7D20\u3092\u3059\u3079\u3066\u4E0B\u3078\u4F1D\u3048\u308B\n    void push_ancestors(long\
+    \ long k) {\n        for (int h = height; h > 0; h--) push(k >> h);\n    }\n\n\
+    \    void construct() {\n        sz = 1;\n        height = 0;\n        while (sz\
+    \ < n) {\n            sz <<= 1;\n            height++;\n        }\n        lazy.assign(2\
+    \ * sz, id());\n    }\n\n   public:\n    /**\n     * @param n \u8981\u7D20\u6570\
+    \ \u5404\u8981\u7D20\u306F S() \u3067\u521D\u671F\u5316\u3059\u308B\n     * @param\
+    \ a \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\n     */\n    explicit\
+    \ ActArray(long long n = 0, A a = A()) : ActArray(n, S(), std::move(a)) {}\n \
+    \   /**\n     * @param n \u8981\u7D20\u6570\n     * @param value \u5404\u8981\u7D20\
+    \u306E\u521D\u671F\u5024\n     * @param a \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\
+    \u30CE\u30A4\u30C9\n     */\n    ActArray(long long n, const S& value, A a = A())\
     \ : a(std::move(a)), n(n), data(n, value) { construct(); }\n    /**\n     * @param\
     \ v \u521D\u671F\u306E\u8981\u7D20\n     * @param a \u4F5C\u7528\u7D20\u4ED8\u304D\
     \u30E2\u30CE\u30A4\u30C9\n     */\n#if __cplusplus >= 202002L\n    template <class\
     \ R = std::initializer_list<S>>\n        requires internal_traits::sized_constructible_range<R,\
     \ S>\n#else\n    template <class R = std::initializer_list<S>, ENABLE_IF_T(internal_traits::is_sized_constructible_range<R,\
-    \ S>::value)>\n#endif\n    explicit DualSegTree(R&& v, A a = A()) : a(std::move(a)),\
+    \ S>::value)>\n#endif\n    explicit ActArray(R&& v, A a = A()) : a(std::move(a)),\
     \ n(internal_traits::range_size(v)) {\n        data.reserve(n);\n        for (auto&&\
     \ x : v) data.emplace_back(std::forward<decltype(x)>(x));\n        construct();\n\
     \    }\n\n    /**\n     * @brief \u8981\u7D20\u6570\u3092\u8FD4\u3059\n     */\n\
@@ -893,65 +892,64 @@ data:
     \    void set(long long k, const S& x) {\n        assert(0 <= k && k < n);\n \
     \       push_ancestors(k + sz);\n        data[k] = x;\n        lazy[k + sz] =\
     \ id();\n    }\n\n    /**\n     * @brief 1\u70B9\u4F5C\u7528 O(log n)\n     */\n\
-    \    void apply(long long k, const F& f) {\n        assert(0 <= k && k < n);\n\
-    \        push_ancestors(k + sz);\n        apply_node(k + sz, f);\n    }\n    /**\n\
+    \    void act(long long k, const F& f) {\n        assert(0 <= k && k < n);\n \
+    \       push_ancestors(k + sz);\n        act_node(k + sz, f);\n    }\n    /**\n\
     \     * @brief [l, r) \u306E\u533A\u9593\u306E\u5024\u306B f \u3092\u4F5C\u7528\
-    \u3055\u305B\u308B O(log n)\n     */\n    void apply(long long l, long long r,\
-    \ const F& f) {\n        assert(0 <= l && l <= r && r <= n);\n        if (l ==\
-    \ r) return;\n        l += sz;\n        r += sz;\n        // \u4F5C\u7528\u3059\
-    \u308B\u533A\u9593\u306E\u5883\u754C\u306E\u7956\u5148\u306B\u6B8B\u3063\u3066\
-    \u3044\u308B\u4F5C\u7528\u7D20\u3092\u5148\u306B\u4E0B\u3078\u4F1D\u3048\u308B\
-    \ (\u4F5C\u7528\u7D20\u304C\u53EF\u63DB\u3067\u306A\u304F\u3066\u3082\u9806\u5E8F\
-    \u3092\u4FDD\u3064\u305F\u3081)\n        for (int h = height; h > 0; h--) {\n\
-    \            if (((l >> h) << h) != l) push(l >> h);\n            if (((r >> h)\
-    \ << h) != r) push((r - 1) >> h);\n        }\n        for (; l < r; l >>= 1, r\
-    \ >>= 1) {\n            if (l & 1) apply_node(l++, f);\n            if (r & 1)\
-    \ apply_node(--r, f);\n        }\n    }\n};\n\ntemplate <typename A>\nDualSegTree(long\
-    \ long, A) -> DualSegTree<A>;\ntemplate <typename A>\nDualSegTree(long long, typename\
-    \ A::S, A) -> DualSegTree<A>;\ntemplate <class R, typename A>\nDualSegTree(R&&,\
-    \ A) -> DualSegTree<A>;\ntemplate <typename A>\nDualSegTree(std::initializer_list<typename\
-    \ A::S>, A) -> DualSegTree<A>;\n\n// \u5225\u540D \u53CC\u5BFE\u30BB\u30B0\u30E1\
-    \u30F3\u30C8\u6728\u306F op, e \u3092\u4F7F\u308F\u306A\u3044\u306E\u3067\u3001\
-    \u53D6\u5F97\u306E\u90E8\u5206\u3092\u540D\u524D\u306B\u542B\u3081\u306A\u3044\
-    \n// mapping \u304C\u533A\u9593\u306E\u9577\u3055\u3092\u4F7F\u308F\u306A\u3044\
-    \ Min \u7CFB\u3092\u5B9F\u4F53\u306B\u3059\u308B (\u5024\u306E\u578B\u306B S(sz)\
-    \ \u3084\u639B\u3051\u7B97\u3092\u6C42\u3081\u306A\u3044)\n\n/**\n * @brief \u533A\
-    \u9593\u52A0\u7B97\u30011\u70B9\u53D6\u5F97\n *\n * @tparam S \u578B\n */\ntemplate\
-    \ <typename S>\nusing RAddQ = DualSegTree<acted_monoid::AddMin<S>>;\n/**\n * @brief\
-    \ \u533A\u9593\u4EE3\u5165\u30011\u70B9\u53D6\u5F97\n *\n * @tparam S \u578B\n\
-    \ */\ntemplate <typename S>\nusing RUpdateQ = DualSegTree<acted_monoid::UpdateMin<S>>;\n\
+    \u3055\u305B\u308B O(log n)\n     */\n    void act(long long l, long long r, const\
+    \ F& f) {\n        assert(0 <= l && l <= r && r <= n);\n        if (l == r) return;\n\
+    \        l += sz;\n        r += sz;\n        // \u4F5C\u7528\u3059\u308B\u533A\
+    \u9593\u306E\u5883\u754C\u306E\u7956\u5148\u306B\u6B8B\u3063\u3066\u3044\u308B\
+    \u4F5C\u7528\u7D20\u3092\u5148\u306B\u4E0B\u3078\u4F1D\u3048\u308B (\u4F5C\u7528\
+    \u7D20\u304C\u53EF\u63DB\u3067\u306A\u304F\u3066\u3082\u9806\u5E8F\u3092\u4FDD\
+    \u3064\u305F\u3081)\n        for (int h = height; h > 0; h--) {\n            if\
+    \ (((l >> h) << h) != l) push(l >> h);\n            if (((r >> h) << h) != r)\
+    \ push((r - 1) >> h);\n        }\n        for (; l < r; l >>= 1, r >>= 1) {\n\
+    \            if (l & 1) act_node(l++, f);\n            if (r & 1) act_node(--r,\
+    \ f);\n        }\n    }\n};\n\ntemplate <typename A>\nActArray(long long, A) ->\
+    \ ActArray<A>;\ntemplate <typename A>\nActArray(long long, typename A::S, A) ->\
+    \ ActArray<A>;\ntemplate <class R, typename A>\nActArray(R&&, A) -> ActArray<A>;\n\
+    template <typename A>\nActArray(std::initializer_list<typename A::S>, A) -> ActArray<A>;\n\
+    \n// \u5225\u540D \u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\u306F op, e\
+    \ \u3092\u4F7F\u308F\u306A\u3044\u306E\u3067\u3001\u53D6\u5F97\u306E\u90E8\u5206\
+    \u3092\u540D\u524D\u306B\u542B\u3081\u306A\u3044\n// mapping \u304C\u533A\u9593\
+    \u306E\u9577\u3055\u3092\u4F7F\u308F\u306A\u3044 Min \u7CFB\u3092\u5B9F\u4F53\u306B\
+    \u3059\u308B (\u5024\u306E\u578B\u306B S(sz) \u3084\u639B\u3051\u7B97\u3092\u6C42\
+    \u3081\u306A\u3044)\n\n/**\n * @brief \u533A\u9593\u52A0\u7B97\u30011\u70B9\u53D6\
+    \u5F97\n *\n * @tparam S \u578B\n */\ntemplate <typename S>\nusing RAddQ = ActArray<acted_monoid::AddMin<S>>;\n\
+    /**\n * @brief \u533A\u9593\u4EE3\u5165\u30011\u70B9\u53D6\u5F97\n *\n * @tparam\
+    \ S \u578B\n */\ntemplate <typename S>\nusing RUpdateQ = ActArray<acted_monoid::UpdateMin<S>>;\n\
     /**\n * @brief \u533A\u9593 chmin\u30011\u70B9\u53D6\u5F97\n *\n * @tparam S \u578B\
-    \n */\ntemplate <typename S>\nusing RChminQ = DualSegTree<acted_monoid::ChminMin<S>>;\n\
+    \n */\ntemplate <typename S>\nusing RChminQ = ActArray<acted_monoid::ChminMin<S>>;\n\
     /**\n * @brief \u533A\u9593 chmax\u30011\u70B9\u53D6\u5F97\n *\n * @tparam S \u578B\
-    \n */\ntemplate <typename S>\nusing RChmaxQ = DualSegTree<acted_monoid::ChmaxMax<S>>;\n\
+    \n */\ntemplate <typename S>\nusing RChmaxQ = ActArray<acted_monoid::ChmaxMax<S>>;\n\
     /**\n * @brief \u533A\u9593\u30A2\u30D5\u30A3\u30F3\u5909\u63DB x <- a * x + b\
     \ (Affine)\u30011\u70B9\u53D6\u5F97\n *\n * @tparam S \u578B\n */\ntemplate <typename\
-    \ S>\nusing RAffineQ = DualSegTree<acted_monoid::AffineSum<S>>;\n#line 6 \"test/aoj/dsl/dsl-2-e.test.cpp\"\
+    \ S>\nusing RAffineQ = ActArray<acted_monoid::AffineSum<S>>;\n#line 6 \"test/aoj/dsl/dsl-2-e.test.cpp\"\
     \n\nint main() {\n    std::cin.tie(nullptr);\n    std::ios::sync_with_stdio(false);\n\
-    \    int n, q;\n    std::cin >> n >> q;\n    DualSegTree<acted_monoid::AddSum<long\
+    \    int n, q;\n    std::cin >> n >> q;\n    ActArray<acted_monoid::AddSum<long\
     \ long>> seg(n);\n    while (q--) {\n        int t;\n        std::cin >> t;\n\
     \        if (t == 0) {\n            int s, u;\n            long long x;\n    \
-    \        std::cin >> s >> u >> x;\n            seg.apply(s - 1, u, x);\n     \
-    \   } else {\n            int i;\n            std::cin >> i;\n            std::cout\
+    \        std::cin >> s >> u >> x;\n            seg.act(s - 1, u, x);\n       \
+    \ } else {\n            int i;\n            std::cin >> i;\n            std::cout\
     \ << seg.get(i - 1) << '\\n';\n        }\n    }\n}\n"
   code: "#define PROBLEM \"https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=DSL_2_E\"\
-    \n\n#include <iostream>\n\n#include \"../../../src/data_structures/dual-segtree.hpp\"\
+    \n\n#include <iostream>\n\n#include \"../../../src/data_structures/act-array.hpp\"\
     \n\nint main() {\n    std::cin.tie(nullptr);\n    std::ios::sync_with_stdio(false);\n\
-    \    int n, q;\n    std::cin >> n >> q;\n    DualSegTree<acted_monoid::AddSum<long\
+    \    int n, q;\n    std::cin >> n >> q;\n    ActArray<acted_monoid::AddSum<long\
     \ long>> seg(n);\n    while (q--) {\n        int t;\n        std::cin >> t;\n\
     \        if (t == 0) {\n            int s, u;\n            long long x;\n    \
-    \        std::cin >> s >> u >> x;\n            seg.apply(s - 1, u, x);\n     \
-    \   } else {\n            int i;\n            std::cin >> i;\n            std::cout\
+    \        std::cin >> s >> u >> x;\n            seg.act(s - 1, u, x);\n       \
+    \ } else {\n            int i;\n            std::cin >> i;\n            std::cout\
     \ << seg.get(i - 1) << '\\n';\n        }\n    }\n}\n"
   dependsOn:
-  - src/data_structures/dual-segtree.hpp
+  - src/data_structures/act-array.hpp
   - src/algebra/acted-monoid.hpp
   - src/algebra/monoid.hpp
   - src/utility/traits.hpp
   isVerificationFile: true
   path: test/aoj/dsl/dsl-2-e.test.cpp
   requiredBy: []
-  timestamp: '2026-12-22 13:49:10+09:00'
+  timestamp: '2027-01-01 02:05:31+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/aoj/dsl/dsl-2-e.test.cpp

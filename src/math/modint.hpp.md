@@ -80,32 +80,32 @@ data:
     path: test/unittest/algebra/beats-acted-monoid-extended.test.cpp
     title: test/unittest/algebra/beats-acted-monoid-extended.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/unittest/data_structures/act-array.test.cpp
+    title: test/unittest/data_structures/act-array.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/disjoint-sparse-table.test.cpp
     title: test/unittest/data_structures/disjoint-sparse-table.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/dual-segtree.test.cpp
-    title: test/unittest/data_structures/dual-segtree.test.cpp
-  - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/foldable-dynamic-sequence.test.cpp
-    title: test/unittest/data_structures/foldable-dynamic-sequence.test.cpp
+    path: test/unittest/data_structures/fold-dynamic-sequence.test.cpp
+    title: test/unittest/data_structures/fold-dynamic-sequence.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/link-cut-tree.test.cpp
     title: test/unittest/data_structures/link-cut-tree.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/persistent-foldable-array.test.cpp
-    title: test/unittest/data_structures/persistent-foldable-array.test.cpp
+    path: test/unittest/data_structures/persistent-act-fold-array.test.cpp
+    title: test/unittest/data_structures/persistent-act-fold-array.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/persistent-lazy-foldable-array.test.cpp
-    title: test/unittest/data_structures/persistent-lazy-foldable-array.test.cpp
+    path: test/unittest/data_structures/persistent-fold-array.test.cpp
+    title: test/unittest/data_structures/persistent-fold-array.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/sliding-window-aggregation.test.cpp
     title: test/unittest/data_structures/sliding-window-aggregation.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/sparse-foldable-array.test.cpp
-    title: test/unittest/data_structures/sparse-foldable-array.test.cpp
+    path: test/unittest/data_structures/sparse-act-fold-array.test.cpp
+    title: test/unittest/data_structures/sparse-act-fold-array.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/sparse-lazy-foldable-array.test.cpp
-    title: test/unittest/data_structures/sparse-lazy-foldable-array.test.cpp
+    path: test/unittest/data_structures/sparse-fold-array.test.cpp
+    title: test/unittest/data_structures/sparse-fold-array.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/unittest/dp/subset-sum.test.cpp
     title: test/unittest/dp/subset-sum.test.cpp
@@ -1044,15 +1044,15 @@ data:
   - test/aoj/dpl/dpl-5-b.1.test.cpp
   - test/aoj/dpl/dpl-5-b.2.test.cpp
   - test/unittest/string/wildcard-matching.test.cpp
-  - test/unittest/data_structures/persistent-foldable-array.test.cpp
-  - test/unittest/data_structures/foldable-dynamic-sequence.test.cpp
-  - test/unittest/data_structures/sparse-lazy-foldable-array.test.cpp
   - test/unittest/data_structures/disjoint-sparse-table.test.cpp
-  - test/unittest/data_structures/sparse-foldable-array.test.cpp
-  - test/unittest/data_structures/dual-segtree.test.cpp
+  - test/unittest/data_structures/sparse-fold-array.test.cpp
+  - test/unittest/data_structures/persistent-fold-array.test.cpp
   - test/unittest/data_structures/link-cut-tree.test.cpp
-  - test/unittest/data_structures/persistent-lazy-foldable-array.test.cpp
+  - test/unittest/data_structures/persistent-act-fold-array.test.cpp
   - test/unittest/data_structures/sliding-window-aggregation.test.cpp
+  - test/unittest/data_structures/act-array.test.cpp
+  - test/unittest/data_structures/fold-dynamic-sequence.test.cpp
+  - test/unittest/data_structures/sparse-act-fold-array.test.cpp
   - test/unittest/dp/subset-sum.test.cpp
   - test/unittest/offline/static-rectangle-add-rectangle-sum.test.cpp
   - test/unittest/math/modint.test.cpp

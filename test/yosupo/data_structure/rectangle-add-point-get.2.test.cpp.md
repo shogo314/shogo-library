@@ -8,7 +8,7 @@ data:
     path: src/algebra/monoid.hpp
     title: "\u30E2\u30CE\u30A4\u30C9\u306E\u5B9A\u7FA9"
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/dual-segtree-2d.hpp
+    path: src/data_structures/act-point-set-2d.hpp
     title: "2\u6B21\u5143\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728 (\u9577\u65B9\
       \u5F62\u4F5C\u7528\u30011\u70B9\u53D6\u5F97)"
   - icon: ':heavy_check_mark:'
@@ -32,11 +32,11 @@ data:
     - https://judge.yosupo.jp/problem/rectangle_add_point_get
   bundledCode: "#line 1 \"test/yosupo/data_structure/rectangle-add-point-get.2.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/rectangle_add_point_get\"\n\
-    \n#include <iostream>\n#include <utility>\n#include <vector>\n\n#line 2 \"src/data_structures/dual-segtree-2d.hpp\"\
-    \n\n/**\n * @file dual-segtree-2d.hpp\n * @brief 2\u6B21\u5143\u53CC\u5BFE\u30BB\
+    \n#include <iostream>\n#include <utility>\n#include <vector>\n\n#line 2 \"src/data_structures/act-point-set-2d.hpp\"\
+    \n\n/**\n * @file act-point-set-2d.hpp\n * @brief 2\u6B21\u5143\u53CC\u5BFE\u30BB\
     \u30B0\u30E1\u30F3\u30C8\u6728 (\u9577\u65B9\u5F62\u4F5C\u7528\u30011\u70B9\u53D6\
     \u5F97)\n */\n\n#include <algorithm>\n#include <cassert>\n#include <iterator>\n\
-    #line 13 \"src/data_structures/dual-segtree-2d.hpp\"\n\n#line 2 \"src/algebra/acted-monoid.hpp\"\
+    #line 13 \"src/data_structures/act-point-set-2d.hpp\"\n\n#line 2 \"src/algebra/acted-monoid.hpp\"\
     \n\n/**\n * @file acted-monoid.hpp\n * @brief \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\
     \u30CE\u30A4\u30C9\u306E\u5B9A\u7FA9\n *\n * \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\
     \u30CE\u30A4\u30C9\u306F\u30E2\u30CE\u30A4\u30C9 (algebra/monoid.hpp) \u306E\u30E1\
@@ -190,8 +190,8 @@ data:
     \u9069\u7528\u3059\u308B)\u3002\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_l(...f_{r-1}(x))\
     \ \u3092\u8868\u3059\n * \u5DE6\u304B\u3089\u9806\u306B\u9069\u7528\u3057\u305F\
     \u3044\u5834\u5408\u306F monoid::Reverse<monoid::Mapping<N>> \u3092\u4F7F\u3046\
-    \n * \u4F8B: FoldableArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n\
-    \ * swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
+    \n * \u4F8B: FoldArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n *\
+    \ swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
     \u3092\u4F5C\u308C\u308B\n *\n * @tparam N \u5199\u50CF\u306E\u5B9A\u7FA9\u57DF\
     \u30FB\u5024\u57DF\u306E\u5927\u304D\u3055\n */\ntemplate <std::size_t N>\nstruct\
     \ Mapping {\n    using S = std::array<int, N>;\n    static constexpr S op(const\
@@ -379,7 +379,7 @@ data:
     \ + b.sum),\n                 std::max({a.best, b.best, a.suffix + b.prefix}));\n\
     \    }\n    static constexpr S e() { return S(); }\n};\n\n/**\n * @brief \u7A4D\
     \u306E\u9806\u5E8F\u3092\u9006\u306B\u3057\u305F\u30E2\u30CE\u30A4\u30C9 op(a,\
-    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldableArray<monoid::Reverse<monoid::Composite<mint>>>\
+    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldArray<monoid::Reverse<monoid::Composite<mint>>>\
     \ seg(v); \u306E\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_{r-1}(...f_l(x))\n *\n\
     \ * @tparam M \u3082\u3068\u306E\u30E2\u30CE\u30A4\u30C9\n */\ntemplate <typename\
     \ M>\nstruct Reverse {\n    using S = typename M::S;\n    M m;\n    constexpr\
@@ -388,18 +388,18 @@ data:
     \ constexpr S e() const { return m.e(); }\n};\n\n}  // namespace monoid\n\n/**\n\
     \ * @brief \u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u3068\u5358\u4F4D\u5143\
     \u304B\u3089\u5B9F\u884C\u6642\u306B\u4F5C\u308B\u30E2\u30CE\u30A4\u30C9\n * \u30E9\
-    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldableArray seg(v,\
-    \ Monoid([](int a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T\
-    \ \u8981\u7D20\u306E\u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\
-    \u30B8\u30A7\u30AF\u30C8\u306E\u578B\n */\ntemplate <typename T, typename Op>\n\
-    struct Monoid {\n    using S = T;\n    Op op_object;\n    S identity;\n    Monoid()\
-    \ = default;\n    constexpr Monoid(Op op, const S& e) : op_object(std::move(op)),\
-    \ identity(e) {}\n    constexpr S op(const S& a, const S& b) const { return op_object(a,\
-    \ b); }\n    constexpr S e() const { return identity; }\n};\ntemplate <typename\
-    \ Op, typename T>\nMonoid(Op, T) -> Monoid<T, Op>;\n#line 29 \"src/algebra/acted-monoid.hpp\"\
-    \n\n#if __cplusplus < 202002L\nnamespace internal_acted_monoid {\ntemplate <typename\
-    \ A, typename = void>\nstruct has_mapping_lr : std::false_type {};\ntemplate <typename\
-    \ A>\nstruct has_mapping_lr<A, std::void_t<decltype(std::declval<const A&>().mapping(std::declval<const\
+    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldArray seg(v, Monoid([](int\
+    \ a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T \u8981\u7D20\u306E\
+    \u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\
+    \u306E\u578B\n */\ntemplate <typename T, typename Op>\nstruct Monoid {\n    using\
+    \ S = T;\n    Op op_object;\n    S identity;\n    Monoid() = default;\n    constexpr\
+    \ Monoid(Op op, const S& e) : op_object(std::move(op)), identity(e) {}\n    constexpr\
+    \ S op(const S& a, const S& b) const { return op_object(a, b); }\n    constexpr\
+    \ S e() const { return identity; }\n};\ntemplate <typename Op, typename T>\nMonoid(Op,\
+    \ T) -> Monoid<T, Op>;\n#line 29 \"src/algebra/acted-monoid.hpp\"\n\n#if __cplusplus\
+    \ < 202002L\nnamespace internal_acted_monoid {\ntemplate <typename A, typename\
+    \ = void>\nstruct has_mapping_lr : std::false_type {};\ntemplate <typename A>\n\
+    struct has_mapping_lr<A, std::void_t<decltype(std::declval<const A&>().mapping(std::declval<const\
     \ typename A::F&>(), std::declval<const typename A::S&>(), 0, 0))>> : std::true_type\
     \ {};\ntemplate <typename A, typename = void>\nstruct has_mapping_sz : std::false_type\
     \ {};\ntemplate <typename A>\nstruct has_mapping_sz<A, std::void_t<decltype(std::declval<const\
@@ -1013,7 +1013,7 @@ data:
     \ rhs.right >> rhs.top) {\n            assert(rhs.left <= rhs.right && rhs.bottom\
     \ <= rhs.top);\n        }\n        return is;\n    }\n};\n\ntemplate <typename\
     \ A, typename B, typename C, typename D>\nRectangle(A, B, C, D) -> Rectangle<std::common_type_t<A,\
-    \ B, C, D>>;\n#line 16 \"src/data_structures/dual-segtree-2d.hpp\"\n\n/**\n *\
+    \ B, C, D>>;\n#line 16 \"src/data_structures/act-point-set-2d.hpp\"\n\n/**\n *\
     \ @brief 2\u6B21\u5143\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728 (\u53D6\
     \u5F97\u3059\u308B\u70B9\u3092\u5148\u8AAD\u307F\u3059\u308B)\n *\n * x \u5EA7\
     \u6A19\u306E\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\u306E\u5404\u30CE\u30FC\u30C9\
@@ -1024,7 +1024,7 @@ data:
     \u306E\u5408\u6210\u306F\u53EF\u63DB\u3067\u306A\u3051\u308C\u3070\u306A\u3089\
     \u306A\u3044\n *\n * @tparam A \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\
     \u30C9 (algebra/acted-monoid.hpp)\u3002composition \u306F\u53EF\u63DB\n */\ntemplate\
-    \ <typename A>\nclass DualSegTree2D {\n   public:\n    using S = typename A::S;\n\
+    \ <typename A>\nclass ActPointSet2D {\n   public:\n    using S = typename A::S;\n\
     \    using F = typename A::F;\n\n   private:\n    A a;\n    F composition(const\
     \ F& f, const F& g) const { return a.composition(f, g); }\n    F id() const {\
     \ return a.id(); }\n\n    int n;                                  // x \u5EA7\u6A19\
@@ -1055,32 +1055,32 @@ data:
     \ get \u3059\u308B\u70B9 (x, y) \u306E\u5217 (\u91CD\u8907\u3057\u3066\u3088\u3044\
     )\u3002\u5404\u70B9\u306F S() \u3067\u521D\u671F\u5316\u3059\u308B\n     * @param\
     \ a \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\n     */\n    explicit\
-    \ DualSegTree2D(const std::vector<std::pair<long long, long long>>& points = {},\
-    \ A a = A()) : DualSegTree2D(points, S(), std::move(a)) {}\n    /**\n     * @param\
+    \ ActPointSet2D(const std::vector<std::pair<long long, long long>>& points = {},\
+    \ A a = A()) : ActPointSet2D(points, S(), std::move(a)) {}\n    /**\n     * @param\
     \ points get \u3059\u308B\u70B9 (x, y) \u306E\u5217 (\u91CD\u8907\u3057\u3066\u3088\
     \u3044)\n     * @param value \u5404\u70B9\u306E\u521D\u671F\u5024\n     * @param\
-    \ a \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\n     */\n    DualSegTree2D(const\
+    \ a \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\n     */\n    ActPointSet2D(const\
     \ std::vector<std::pair<long long, long long>>& points, const S& value, A a =\
     \ A()) : a(std::move(a)), init(value) { construct(points); }\n\n    /**\n    \
     \ * @brief [lx, rx) x [ly, ry) \u306B\u3042\u308B\u70B9\u306E\u5024\u306B f \u3092\
-    \u4F5C\u7528\u3055\u305B\u308B O(log^2 P)\n     */\n    void apply(const Rectangle<long\
+    \u4F5C\u7528\u3055\u305B\u308B O(log^2 P)\n     */\n    void act(const Rectangle<long\
     \ long>& rect, const F& f) {\n        const auto& [lx, ly, rx, ry] = rect;\n \
     \       assert(lx <= rx && ly <= ry);\n        int l = static_cast<int>(std::lower_bound(xs.begin(),\
     \ xs.end(), lx) - xs.begin()) + n;\n        int r = static_cast<int>(std::lower_bound(xs.begin(),\
     \ xs.end(), rx) - xs.begin()) + n;\n        int lyi = static_cast<int>(std::lower_bound(ys.begin(),\
     \ ys.end(), ly) - ys.begin());\n        int ryi = static_cast<int>(std::lower_bound(ys.begin(),\
-    \ ys.end(), ry) - ys.begin());\n        auto apply_node = [&](int k) {\n     \
-    \       int len = static_cast<int>(node_ys[k].size());\n            for (int i\
-    \ = lower(k, lyi) + len, j = lower(k, ryi) + len; i < j; i >>= 1, j >>= 1) {\n\
-    \                if (i & 1) lazy[k][i] = composition(f, lazy[k][i]), i++;\n  \
-    \              if (j & 1) --j, lazy[k][j] = composition(f, lazy[k][j]);\n    \
-    \        }\n        };\n        for (; l < r; l >>= 1, r >>= 1) {\n          \
-    \  if (l & 1) apply_node(l++);\n            if (r & 1) apply_node(--r);\n    \
-    \    }\n    }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\u70B9\u306E\
-    \u5024\u3092\u8FD4\u3059 (\u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\u3067\u6E21\
-    \u3057\u305F\u70B9\u306E\u307F) O(log^2 P)\n     */\n    S get(long long x, long\
-    \ long y) const {\n        auto ix = std::lower_bound(xs.begin(), xs.end(), x);\n\
-    \        auto iy = std::lower_bound(ys.begin(), ys.end(), y);\n        assert(ix\
+    \ ys.end(), ry) - ys.begin());\n        auto act_node = [&](int k) {\n       \
+    \     int len = static_cast<int>(node_ys[k].size());\n            for (int i =\
+    \ lower(k, lyi) + len, j = lower(k, ryi) + len; i < j; i >>= 1, j >>= 1) {\n \
+    \               if (i & 1) lazy[k][i] = composition(f, lazy[k][i]), i++;\n   \
+    \             if (j & 1) --j, lazy[k][j] = composition(f, lazy[k][j]);\n     \
+    \       }\n        };\n        for (; l < r; l >>= 1, r >>= 1) {\n           \
+    \ if (l & 1) act_node(l++);\n            if (r & 1) act_node(--r);\n        }\n\
+    \    }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\u70B9\u306E\u5024\
+    \u3092\u8FD4\u3059 (\u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\u3067\u6E21\u3057\
+    \u305F\u70B9\u306E\u307F) O(log^2 P)\n     */\n    S get(long long x, long long\
+    \ y) const {\n        auto ix = std::lower_bound(xs.begin(), xs.end(), x);\n \
+    \       auto iy = std::lower_bound(ys.begin(), ys.end(), y);\n        assert(ix\
     \ != xs.end() && *ix == x && iy != ys.end() && *iy == y);\n        int yi = static_cast<int>(iy\
     \ - ys.begin());\n        F f = id();\n        for (int k = n + static_cast<int>(ix\
     \ - xs.begin()); k >= 1; k >>= 1) {\n            int p = lower(k, yi);\n     \
@@ -1088,17 +1088,17 @@ data:
     \  // \u6E21\u3057\u305F\u70B9\u304B\n            for (p += static_cast<int>(node_ys[k].size());\
     \ p >= 1; p >>= 1) f = composition(lazy[k][p], f);\n        }\n        return\
     \ acted_monoid::apply_mapping(a, f, init, 0, 1);\n    }\n};\n\ntemplate <typename\
-    \ A>\nDualSegTree2D(std::vector<std::pair<long long, long long>>, A) -> DualSegTree2D<A>;\n\
-    template <typename A>\nDualSegTree2D(std::vector<std::pair<long long, long long>>,\
-    \ typename A::S, A) -> DualSegTree2D<A>;\n\n// \u5225\u540D (\u4F5C\u7528\u7D20\
-    \u306E\u5408\u6210\u304C\u53EF\u63DB\u306A\u3082\u306E\u3060\u3051\u3002DualSegTree\
+    \ A>\nActPointSet2D(std::vector<std::pair<long long, long long>>, A) -> ActPointSet2D<A>;\n\
+    template <typename A>\nActPointSet2D(std::vector<std::pair<long long, long long>>,\
+    \ typename A::S, A) -> ActPointSet2D<A>;\n\n// \u5225\u540D (\u4F5C\u7528\u7D20\
+    \u306E\u5408\u6210\u304C\u53EF\u63DB\u306A\u3082\u306E\u3060\u3051\u3002ActArray\
     \ \u306E\u5225\u540D\u3068\u540C\u3058\u304F Min \u7CFB\u3092\u5B9F\u4F53\u306B\
     \u3059\u308B)\n\n/**\n * @brief \u9577\u65B9\u5F62\u52A0\u7B97\u30011\u70B9\u53D6\
-    \u5F97\n *\n * @tparam S \u578B\n */\ntemplate <typename S>\nusing RAddQ2D = DualSegTree2D<acted_monoid::AddMin<S>>;\n\
+    \u5F97\n *\n * @tparam S \u578B\n */\ntemplate <typename S>\nusing RAddQ2D = ActPointSet2D<acted_monoid::AddMin<S>>;\n\
     /**\n * @brief \u9577\u65B9\u5F62 chmin\u30011\u70B9\u53D6\u5F97\n *\n * @tparam\
-    \ S \u578B\n */\ntemplate <typename S>\nusing RChminQ2D = DualSegTree2D<acted_monoid::ChminMin<S>>;\n\
+    \ S \u578B\n */\ntemplate <typename S>\nusing RChminQ2D = ActPointSet2D<acted_monoid::ChminMin<S>>;\n\
     /**\n * @brief \u9577\u65B9\u5F62 chmax\u30011\u70B9\u53D6\u5F97\n *\n * @tparam\
-    \ S \u578B\n */\ntemplate <typename S>\nusing RChmaxQ2D = DualSegTree2D<acted_monoid::ChmaxMax<S>>;\n\
+    \ S \u578B\n */\ntemplate <typename S>\nusing RChmaxQ2D = ActPointSet2D<acted_monoid::ChmaxMax<S>>;\n\
     #line 8 \"test/yosupo/data_structure/rectangle-add-point-get.2.test.cpp\"\n\n\
     int main() {\n    std::cin.tie(nullptr);\n    std::ios::sync_with_stdio(false);\n\
     \    int n, q;\n    std::cin >> n >> q;\n    // \u5024\u3092\u805E\u304B\u308C\
@@ -1115,12 +1115,12 @@ data:
     \ w});\n        } else {\n            long long x, y;\n            std::cin >>\
     \ x >> y;\n            qs.push_back({1, {}, x, y, 0});\n            points.emplace_back(x,\
     \ y);\n        }\n    }\n    RAddQ2D<long long> seg(points);\n    for (const auto&\
-    \ c : qs) {\n        if (c.type == 0) {\n            seg.apply(c.rect, c.w);\n\
-    \        } else {\n            std::cout << seg.get(c.x, c.y) << '\\n';\n    \
-    \    }\n    }\n}\n"
+    \ c : qs) {\n        if (c.type == 0) {\n            seg.act(c.rect, c.w);\n \
+    \       } else {\n            std::cout << seg.get(c.x, c.y) << '\\n';\n     \
+    \   }\n    }\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/rectangle_add_point_get\"\
     \n\n#include <iostream>\n#include <utility>\n#include <vector>\n\n#include \"\
-    ../../../src/data_structures/dual-segtree-2d.hpp\"\n\nint main() {\n    std::cin.tie(nullptr);\n\
+    ../../../src/data_structures/act-point-set-2d.hpp\"\n\nint main() {\n    std::cin.tie(nullptr);\n\
     \    std::ios::sync_with_stdio(false);\n    int n, q;\n    std::cin >> n >> q;\n\
     \    // \u5024\u3092\u805E\u304B\u308C\u308B\u70B9\u3092\u5148\u8AAD\u307F\u3057\
     \u3001\u9577\u65B9\u5F62\u3078\u306E\u52A0\u7B97\u3092\u305D\u306E\u307E\u307E\
@@ -1136,10 +1136,10 @@ data:
     \      std::cin >> x >> y;\n            qs.push_back({1, {}, x, y, 0});\n    \
     \        points.emplace_back(x, y);\n        }\n    }\n    RAddQ2D<long long>\
     \ seg(points);\n    for (const auto& c : qs) {\n        if (c.type == 0) {\n \
-    \           seg.apply(c.rect, c.w);\n        } else {\n            std::cout <<\
+    \           seg.act(c.rect, c.w);\n        } else {\n            std::cout <<\
     \ seg.get(c.x, c.y) << '\\n';\n        }\n    }\n}\n"
   dependsOn:
-  - src/data_structures/dual-segtree-2d.hpp
+  - src/data_structures/act-point-set-2d.hpp
   - src/algebra/acted-monoid.hpp
   - src/algebra/monoid.hpp
   - src/geometry/rectangle.hpp
@@ -1148,7 +1148,7 @@ data:
   isVerificationFile: true
   path: test/yosupo/data_structure/rectangle-add-point-get.2.test.cpp
   requiredBy: []
-  timestamp: '2026-12-22 13:49:10+09:00'
+  timestamp: '2027-01-01 02:05:31+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/yosupo/data_structure/rectangle-add-point-get.2.test.cpp

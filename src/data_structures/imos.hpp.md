@@ -190,8 +190,8 @@ data:
     \u9069\u7528\u3059\u308B)\u3002\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_l(...f_{r-1}(x))\
     \ \u3092\u8868\u3059\n * \u5DE6\u304B\u3089\u9806\u306B\u9069\u7528\u3057\u305F\
     \u3044\u5834\u5408\u306F monoid::Reverse<monoid::Mapping<N>> \u3092\u4F7F\u3046\
-    \n * \u4F8B: FoldableArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n\
-    \ * swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
+    \n * \u4F8B: FoldArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n *\
+    \ swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
     \u3092\u4F5C\u308C\u308B\n *\n * @tparam N \u5199\u50CF\u306E\u5B9A\u7FA9\u57DF\
     \u30FB\u5024\u57DF\u306E\u5927\u304D\u3055\n */\ntemplate <std::size_t N>\nstruct\
     \ Mapping {\n    using S = std::array<int, N>;\n    static constexpr S op(const\
@@ -379,7 +379,7 @@ data:
     \ + b.sum),\n                 std::max({a.best, b.best, a.suffix + b.prefix}));\n\
     \    }\n    static constexpr S e() { return S(); }\n};\n\n/**\n * @brief \u7A4D\
     \u306E\u9806\u5E8F\u3092\u9006\u306B\u3057\u305F\u30E2\u30CE\u30A4\u30C9 op(a,\
-    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldableArray<monoid::Reverse<monoid::Composite<mint>>>\
+    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldArray<monoid::Reverse<monoid::Composite<mint>>>\
     \ seg(v); \u306E\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_{r-1}(...f_l(x))\n *\n\
     \ * @tparam M \u3082\u3068\u306E\u30E2\u30CE\u30A4\u30C9\n */\ntemplate <typename\
     \ M>\nstruct Reverse {\n    using S = typename M::S;\n    M m;\n    constexpr\
@@ -388,18 +388,18 @@ data:
     \ constexpr S e() const { return m.e(); }\n};\n\n}  // namespace monoid\n\n/**\n\
     \ * @brief \u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u3068\u5358\u4F4D\u5143\
     \u304B\u3089\u5B9F\u884C\u6642\u306B\u4F5C\u308B\u30E2\u30CE\u30A4\u30C9\n * \u30E9\
-    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldableArray seg(v,\
-    \ Monoid([](int a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T\
-    \ \u8981\u7D20\u306E\u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\
-    \u30B8\u30A7\u30AF\u30C8\u306E\u578B\n */\ntemplate <typename T, typename Op>\n\
-    struct Monoid {\n    using S = T;\n    Op op_object;\n    S identity;\n    Monoid()\
-    \ = default;\n    constexpr Monoid(Op op, const S& e) : op_object(std::move(op)),\
-    \ identity(e) {}\n    constexpr S op(const S& a, const S& b) const { return op_object(a,\
-    \ b); }\n    constexpr S e() const { return identity; }\n};\ntemplate <typename\
-    \ Op, typename T>\nMonoid(Op, T) -> Monoid<T, Op>;\n#line 29 \"src/algebra/acted-monoid.hpp\"\
-    \n\n#if __cplusplus < 202002L\nnamespace internal_acted_monoid {\ntemplate <typename\
-    \ A, typename = void>\nstruct has_mapping_lr : std::false_type {};\ntemplate <typename\
-    \ A>\nstruct has_mapping_lr<A, std::void_t<decltype(std::declval<const A&>().mapping(std::declval<const\
+    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldArray seg(v, Monoid([](int\
+    \ a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T \u8981\u7D20\u306E\
+    \u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\
+    \u306E\u578B\n */\ntemplate <typename T, typename Op>\nstruct Monoid {\n    using\
+    \ S = T;\n    Op op_object;\n    S identity;\n    Monoid() = default;\n    constexpr\
+    \ Monoid(Op op, const S& e) : op_object(std::move(op)), identity(e) {}\n    constexpr\
+    \ S op(const S& a, const S& b) const { return op_object(a, b); }\n    constexpr\
+    \ S e() const { return identity; }\n};\ntemplate <typename Op, typename T>\nMonoid(Op,\
+    \ T) -> Monoid<T, Op>;\n#line 29 \"src/algebra/acted-monoid.hpp\"\n\n#if __cplusplus\
+    \ < 202002L\nnamespace internal_acted_monoid {\ntemplate <typename A, typename\
+    \ = void>\nstruct has_mapping_lr : std::false_type {};\ntemplate <typename A>\n\
+    struct has_mapping_lr<A, std::void_t<decltype(std::declval<const A&>().mapping(std::declval<const\
     \ typename A::F&>(), std::declval<const typename A::S&>(), 0, 0))>> : std::true_type\
     \ {};\ntemplate <typename A, typename = void>\nstruct has_mapping_sz : std::false_type\
     \ {};\ntemplate <typename A>\nstruct has_mapping_sz<A, std::void_t<decltype(std::declval<const\
@@ -872,21 +872,21 @@ data:
     \      data.reserve(_n);\n        for (auto&& x : value) data.emplace_back(std::forward<decltype(x)>(x));\n\
     \    }\n\n    /**\n     * @brief 1\u70B9\u4F5C\u7528\n     * @param k \u30A4\u30F3\
     \u30C7\u30C3\u30AF\u30B9\n     * @param f \u4F5C\u7528\u7D20\n     */\n    void\
-    \ apply(long long k, const F& f) {\n        assert(0 <= k && k < _n);\n      \
-    \  data[k] = mapping(f, data[k], k);\n    }\n    /**\n     * @brief [l, r)\u306E\
-    \u533A\u9593\u306E\u5024\u306Bf\u3092\u4F5C\u7528\u3055\u305B\u308B\n     * @param\
-    \ l \u534A\u958B\u533A\u9593\u306E\u958B\u59CB\n     * @param r \u534A\u958B\u533A\
-    \u9593\u306E\u7D42\u7AEF 0<=l<=r<=n\n     * @param f \u4F5C\u7528\u7D20\n    \
-    \ */\n    void apply(long long l, long long r, const F& f) {\n        assert(0\
-    \ <= l && l <= r && r <= _n);\n        if (l < _n) lazy[l] = composition(lazy[l],\
-    \ f);\n        if (r < _n) lazy[r] = composition(lazy[r], inv(f));\n        if\
-    \ (t > l) t = l;\n    }\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\
-    \u8981\u7D20\u306E\u5024\u3092\u8FD4\u3059\n     * @param k \u30A4\u30F3\u30C7\
-    \u30C3\u30AF\u30B9\n     * @return const S& \u5024\n     */\n    const S& get(long\
-    \ long k) {\n        assert(0 <= k && k < _n);\n        while (t <= k) {\n   \
-    \         data[t] = mapping(lazy[t], data[t], t);\n            if (t + 1 < _n)\
-    \ {\n                lazy[t + 1] = composition(lazy[t], lazy[t + 1]);\n      \
-    \      }\n            lazy[t] = id();\n            t++;\n        }\n        return\
+    \ act(long long k, const F& f) {\n        assert(0 <= k && k < _n);\n        data[k]\
+    \ = mapping(f, data[k], k);\n    }\n    /**\n     * @brief [l, r)\u306E\u533A\u9593\
+    \u306E\u5024\u306Bf\u3092\u4F5C\u7528\u3055\u305B\u308B\n     * @param l \u534A\
+    \u958B\u533A\u9593\u306E\u958B\u59CB\n     * @param r \u534A\u958B\u533A\u9593\
+    \u306E\u7D42\u7AEF 0<=l<=r<=n\n     * @param f \u4F5C\u7528\u7D20\n     */\n \
+    \   void act(long long l, long long r, const F& f) {\n        assert(0 <= l &&\
+    \ l <= r && r <= _n);\n        if (l < _n) lazy[l] = composition(lazy[l], f);\n\
+    \        if (r < _n) lazy[r] = composition(lazy[r], inv(f));\n        if (t >\
+    \ l) t = l;\n    }\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\u8981\
+    \u7D20\u306E\u5024\u3092\u8FD4\u3059\n     * @param k \u30A4\u30F3\u30C7\u30C3\
+    \u30AF\u30B9\n     * @return const S& \u5024\n     */\n    const S& get(long long\
+    \ k) {\n        assert(0 <= k && k < _n);\n        while (t <= k) {\n        \
+    \    data[t] = mapping(lazy[t], data[t], t);\n            if (t + 1 < _n) {\n\
+    \                lazy[t + 1] = composition(lazy[t], lazy[t + 1]);\n          \
+    \  }\n            lazy[t] = id();\n            t++;\n        }\n        return\
     \ data[k];\n    }\n};\n\ntemplate <typename A>\nImos(long long, A) -> Imos<A>;\n\
     template <typename A>\nImos(long long, typename A::S, A) -> Imos<A>;\ntemplate\
     \ <class R, typename A>\nImos(R&&, A) -> Imos<A>;\ntemplate <typename A>\nImos(std::initializer_list<typename\
@@ -924,21 +924,21 @@ data:
     \      data.reserve(_n);\n        for (auto&& x : value) data.emplace_back(std::forward<decltype(x)>(x));\n\
     \    }\n\n    /**\n     * @brief 1\u70B9\u4F5C\u7528\n     * @param k \u30A4\u30F3\
     \u30C7\u30C3\u30AF\u30B9\n     * @param f \u4F5C\u7528\u7D20\n     */\n    void\
-    \ apply(long long k, const F& f) {\n        assert(0 <= k && k < _n);\n      \
-    \  data[k] = mapping(f, data[k], k);\n    }\n    /**\n     * @brief [l, r)\u306E\
-    \u533A\u9593\u306E\u5024\u306Bf\u3092\u4F5C\u7528\u3055\u305B\u308B\n     * @param\
-    \ l \u534A\u958B\u533A\u9593\u306E\u958B\u59CB\n     * @param r \u534A\u958B\u533A\
-    \u9593\u306E\u7D42\u7AEF 0<=l<=r<=n\n     * @param f \u4F5C\u7528\u7D20\n    \
-    \ */\n    void apply(long long l, long long r, const F& f) {\n        assert(0\
-    \ <= l && l <= r && r <= _n);\n        if (l < _n) lazy[l] = composition(lazy[l],\
-    \ f);\n        if (r < _n) lazy[r] = composition(lazy[r], inv(f));\n        if\
-    \ (t > l) t = l;\n    }\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\
-    \u8981\u7D20\u306E\u5024\u3092\u8FD4\u3059\n     * @param k \u30A4\u30F3\u30C7\
-    \u30C3\u30AF\u30B9\n     * @return const S& \u5024\n     */\n    const S& get(long\
-    \ long k) {\n        assert(0 <= k && k < _n);\n        while (t <= k) {\n   \
-    \         data[t] = mapping(lazy[t], data[t], t);\n            if (t + 1 < _n)\
-    \ {\n                lazy[t + 1] = composition(lazy[t], lazy[t + 1]);\n      \
-    \      }\n            lazy[t] = id();\n            t++;\n        }\n        return\
+    \ act(long long k, const F& f) {\n        assert(0 <= k && k < _n);\n        data[k]\
+    \ = mapping(f, data[k], k);\n    }\n    /**\n     * @brief [l, r)\u306E\u533A\u9593\
+    \u306E\u5024\u306Bf\u3092\u4F5C\u7528\u3055\u305B\u308B\n     * @param l \u534A\
+    \u958B\u533A\u9593\u306E\u958B\u59CB\n     * @param r \u534A\u958B\u533A\u9593\
+    \u306E\u7D42\u7AEF 0<=l<=r<=n\n     * @param f \u4F5C\u7528\u7D20\n     */\n \
+    \   void act(long long l, long long r, const F& f) {\n        assert(0 <= l &&\
+    \ l <= r && r <= _n);\n        if (l < _n) lazy[l] = composition(lazy[l], f);\n\
+    \        if (r < _n) lazy[r] = composition(lazy[r], inv(f));\n        if (t >\
+    \ l) t = l;\n    }\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\u8981\
+    \u7D20\u306E\u5024\u3092\u8FD4\u3059\n     * @param k \u30A4\u30F3\u30C7\u30C3\
+    \u30AF\u30B9\n     * @return const S& \u5024\n     */\n    const S& get(long long\
+    \ k) {\n        assert(0 <= k && k < _n);\n        while (t <= k) {\n        \
+    \    data[t] = mapping(lazy[t], data[t], t);\n            if (t + 1 < _n) {\n\
+    \                lazy[t + 1] = composition(lazy[t], lazy[t + 1]);\n          \
+    \  }\n            lazy[t] = id();\n            t++;\n        }\n        return\
     \ data[k];\n    }\n};\n\ntemplate <typename A>\nImos(long long, A) -> Imos<A>;\n\
     template <typename A>\nImos(long long, typename A::S, A) -> Imos<A>;\ntemplate\
     \ <class R, typename A>\nImos(R&&, A) -> Imos<A>;\ntemplate <typename A>\nImos(std::initializer_list<typename\
@@ -950,7 +950,7 @@ data:
   isVerificationFile: false
   path: src/data_structures/imos.hpp
   requiredBy: []
-  timestamp: '2026-12-22 13:49:10+09:00'
+  timestamp: '2027-01-01 02:05:31+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/aoj/dsl/dsl-5-a.test.cpp
@@ -967,8 +967,8 @@ title: "imos\u6CD5\u3067\u533A\u9593\u4F5C\u7528\u30011\u70B9\u53D6\u5F97"
 
 ```cpp
 Imos<acted_monoid::AddSum<long long>> imos(5);
-imos.apply(1, 4, 10);
-imos.apply(2, 5, 1);
+imos.act(1, 4, 10);
+imos.act(2, 5, 1);
 imos.get(2);  // 11
 Imos imos2(5, acted_monoid::AddSum<long long>());  // 作用素付きモノイドの値から型を推論する
 ```
@@ -986,14 +986,14 @@ Imos imos2(5, acted_monoid::AddSum<long long>());  // 作用素付きモノイ�
 | `Imos(n, a = A())` | 要素数 `n`、各要素は `S()` で初期化 | $O(n)$ |
 | `Imos(n, value, a = A())` | 要素数 `n`、各要素は `value` | $O(n)$ |
 | `Imos(v, a = A())` | `v` で初期化 | $O(n)$ |
-| `apply(k, f)` | `k` 番目に `f` を作用 | $O(1)$ |
-| `apply(l, r, f)` | 区間 $[l, r)$ に `f` を作用 | $O(1)$ |
+| `act(k, f)` | `k` 番目に `f` を作用 | $O(1)$ |
+| `act(l, r, f)` | 区間 $[l, r)$ に `f` を作用 | $O(1)$ |
 | `get(k)` | `k` 番目の値 | 下を参照 |
 
 `get(k)` は、まだ反映していない作用を左から `k` 番目まで反映します。`get` の添字が増えていく間は全体で $O(n)$ です。区間作用で左端 `l` より右がすでに反映済みだった場合は、次の `get` で `l` から反映し直すので、最悪 $O(n)$ かかります。
 
 ## 関連
 
-- 区間取得も必要なら [遅延伝搬セグメント木](lazy-foldable-array.hpp)
-- 作用素が逆元を持たない (区間 chmin、区間代入など) ときは [双対セグメント木](dual-segtree.hpp)
+- 区間取得も必要なら [遅延伝搬セグメント木](act-fold-array.hpp)
+- 作用素が逆元を持たない (区間 chmin、区間代入など) ときは [双対セグメント木](act-array.hpp)
 - 2 次元は [2 次元のいもす法](imos-2d.hpp)

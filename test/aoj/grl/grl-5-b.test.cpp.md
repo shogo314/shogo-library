@@ -144,23 +144,23 @@ data:
     \    /**\n     * @brief \u6839\u4ED8\u304D\u6728\u306B\u3059\u308B\n     *\n \
     \    * @param root \u6839\n     * @return RootedTree<Cost> \u6839\u4ED8\u304D\u6728\
     \u306E\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\n     */\n    [[nodiscard]]\n    RootedTree<Cost>\
-    \ set_root(long long root) const& {\n        return RootedTree<Cost>(*this, root);\n\
+    \ rooted(long long root) const& {\n        return RootedTree<Cost>(*this, root);\n\
     \    }\n    /**\n     * @brief \u6839\u4ED8\u304D\u6728\u306B\u3057\u3066\u8FD4\
     \u3059\n     *\n     * @param root \u6839\n     * @return RootedTree<Cost> \u6839\
     \u4ED8\u304D\u6728\u306E\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\n     */\n    [[nodiscard]]\n\
-    \    RootedTree<Cost> set_root(long long root) && {\n        return RootedTree<Cost>(std::move(*this),\
+    \    RootedTree<Cost> rooted(long long root) && {\n        return RootedTree<Cost>(std::move(*this),\
     \ root);\n    }\n\n    /**\n     * @brief \u30C0\u30D6\u30EA\u30F3\u30B0LCA\u304C\
     \u4F7F\u3048\u308B\u6839\u4ED8\u304D\u6728\u3092\u8FD4\u3059\n     *\n     * @param\
     \ root \u6839\n     * @return DoublingClimbTree<Cost> \u30C0\u30D6\u30EA\u30F3\
     \u30B0\u6E08\u307F\u6839\u4ED8\u304D\u6728\u306E\u30AA\u30D6\u30B8\u30A7\u30AF\
-    \u30C8\n     */\n    [[nodiscard]]\n    DoublingClimbTree<Cost> build_lca(long\
+    \u30C8\n     */\n    [[nodiscard]]\n    DoublingClimbTree<Cost> binary_lifting(long\
     \ long root) const& {\n        RootedTree rooted_tree(*this, root);\n        return\
     \ DoublingClimbTree<Cost>(std::move(rooted_tree));\n    }\n    /**\n     * @brief\
     \ \u30C0\u30D6\u30EA\u30F3\u30B0LCA\u304C\u4F7F\u3048\u308B\u6839\u4ED8\u304D\u6728\
     \u3092\u8FD4\u3059\n     *\n     * @param root \u6839\n     * @return DoublingClimbTree<Cost>\
     \ \u30C0\u30D6\u30EA\u30F3\u30B0\u6E08\u307F\u6839\u4ED8\u304D\u6728\u306E\u30AA\
     \u30D6\u30B8\u30A7\u30AF\u30C8\n     */\n    [[nodiscard]]\n    DoublingClimbTree<Cost>\
-    \ build_lca(long long root) && {\n        RootedTree rooted_tree(std::move(*this),\
+    \ binary_lifting(long long root) && {\n        RootedTree rooted_tree(std::move(*this),\
     \ root);\n        return DoublingClimbTree<Cost>(std::move(rooted_tree));\n  \
     \  }\n};\n\n/**\n * @brief \u6839\u4ED8\u304D\u6728\n *\n * @tparam Cost = long\
     \ long \u8FBA\u306E\u30B3\u30B9\u30C8\n */\ntemplate <typename Cost = long long>\n\
@@ -238,13 +238,13 @@ data:
     \u30EA\u30F3\u30B0LCA\u304C\u4F7F\u3048\u308B\u6839\u4ED8\u304D\u6728\u3092\u5F97\
     \u308B\n     *\n     * @return DoublingClimbTree<Cost> \u30C0\u30D6\u30EA\u30F3\
     \u30B0\u6E08\u307F\u6839\u4ED8\u304D\u6728\u306E\u30AA\u30D6\u30B8\u30A7\u30AF\
-    \u30C8\n     */\n    [[nodiscard]]\n    DoublingClimbTree<Cost> build_lca() const&\
-    \ {\n        return DoublingClimbTree<Cost>(*this);\n    }\n\n    /**\n     *\
-    \ @brief \u30C0\u30D6\u30EA\u30F3\u30B0LCA\u304C\u4F7F\u3048\u308B\u6839\u4ED8\
-    \u304D\u6728\u3092\u5F97\u308B\n     *\n     * @return DoublingClimbTree<Cost>\
+    \u30C8\n     */\n    [[nodiscard]]\n    DoublingClimbTree<Cost> binary_lifting()\
+    \ const& {\n        return DoublingClimbTree<Cost>(*this);\n    }\n\n    /**\n\
+    \     * @brief \u30C0\u30D6\u30EA\u30F3\u30B0LCA\u304C\u4F7F\u3048\u308B\u6839\
+    \u4ED8\u304D\u6728\u3092\u5F97\u308B\n     *\n     * @return DoublingClimbTree<Cost>\
     \ \u30C0\u30D6\u30EA\u30F3\u30B0\u6E08\u307F\u6839\u4ED8\u304D\u6728\u306E\u30AA\
     \u30D6\u30B8\u30A7\u30AF\u30C8\n     */\n    [[nodiscard]]\n    DoublingClimbTree<Cost>\
-    \ build_lca() && {\n        return DoublingClimbTree<Cost>(std::move(*this));\n\
+    \ binary_lifting() && {\n        return DoublingClimbTree<Cost>(std::move(*this));\n\
     \    }\n\n   private:\n    void build() {\n        long long n = this->size();\n\
     \        assert(n > 0);\n        assert(0 <= _root && _root < n);\n        _par.resize(n);\n\
     \        _par[_root] = {_root, -1, 0, -1};\n        _child.resize(n);\n      \
@@ -347,7 +347,7 @@ data:
     \              doubling_par[i + 1][j] = doubling_par[i][doubling_par[i][j]];\n\
     \                }\n            }\n        }\n    }\n};\n#line 6 \"test/aoj/grl/grl-5-b.test.cpp\"\
     \n\nint main(void) {\n    int n;\n    std::cin >> n;\n    Tree<int> tree(n);\n\
-    \    tree.read(0, true);\n    RootedTree<int> rooted_tree = tree.set_root(0);\n\
+    \    tree.read(0, true);\n    RootedTree<int> rooted_tree = tree.rooted(0);\n\
     \    std::vector<int> dp(n);\n    std::vector<int> ans(n);\n    for (int i = 0;\
     \ i < n; i++) {\n        int u = rooted_tree.preorder()[i];\n        ans[u] =\
     \ std::max(dp[u], rooted_tree.height(u));\n        auto& child = rooted_tree.children(u);\n\
@@ -364,7 +364,7 @@ data:
   code: "#define PROBLEM \"https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=GRL_5_B\"\
     \n\n#include <iostream>\n\n#include \"../../../src/graph/tree.hpp\"\n\nint main(void)\
     \ {\n    int n;\n    std::cin >> n;\n    Tree<int> tree(n);\n    tree.read(0,\
-    \ true);\n    RootedTree<int> rooted_tree = tree.set_root(0);\n    std::vector<int>\
+    \ true);\n    RootedTree<int> rooted_tree = tree.rooted(0);\n    std::vector<int>\
     \ dp(n);\n    std::vector<int> ans(n);\n    for (int i = 0; i < n; i++) {\n  \
     \      int u = rooted_tree.preorder()[i];\n        ans[u] = std::max(dp[u], rooted_tree.height(u));\n\
     \        auto& child = rooted_tree.children(u);\n        int s = child.size();\n\
@@ -383,7 +383,7 @@ data:
   isVerificationFile: true
   path: test/aoj/grl/grl-5-b.test.cpp
   requiredBy: []
-  timestamp: '2026-11-09 05:14:57+09:00'
+  timestamp: '2027-01-01 02:05:31+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/aoj/grl/grl-5-b.test.cpp

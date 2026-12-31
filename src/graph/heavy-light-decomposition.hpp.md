@@ -175,23 +175,23 @@ data:
     \    /**\n     * @brief \u6839\u4ED8\u304D\u6728\u306B\u3059\u308B\n     *\n \
     \    * @param root \u6839\n     * @return RootedTree<Cost> \u6839\u4ED8\u304D\u6728\
     \u306E\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\n     */\n    [[nodiscard]]\n    RootedTree<Cost>\
-    \ set_root(long long root) const& {\n        return RootedTree<Cost>(*this, root);\n\
+    \ rooted(long long root) const& {\n        return RootedTree<Cost>(*this, root);\n\
     \    }\n    /**\n     * @brief \u6839\u4ED8\u304D\u6728\u306B\u3057\u3066\u8FD4\
     \u3059\n     *\n     * @param root \u6839\n     * @return RootedTree<Cost> \u6839\
     \u4ED8\u304D\u6728\u306E\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\n     */\n    [[nodiscard]]\n\
-    \    RootedTree<Cost> set_root(long long root) && {\n        return RootedTree<Cost>(std::move(*this),\
+    \    RootedTree<Cost> rooted(long long root) && {\n        return RootedTree<Cost>(std::move(*this),\
     \ root);\n    }\n\n    /**\n     * @brief \u30C0\u30D6\u30EA\u30F3\u30B0LCA\u304C\
     \u4F7F\u3048\u308B\u6839\u4ED8\u304D\u6728\u3092\u8FD4\u3059\n     *\n     * @param\
     \ root \u6839\n     * @return DoublingClimbTree<Cost> \u30C0\u30D6\u30EA\u30F3\
     \u30B0\u6E08\u307F\u6839\u4ED8\u304D\u6728\u306E\u30AA\u30D6\u30B8\u30A7\u30AF\
-    \u30C8\n     */\n    [[nodiscard]]\n    DoublingClimbTree<Cost> build_lca(long\
+    \u30C8\n     */\n    [[nodiscard]]\n    DoublingClimbTree<Cost> binary_lifting(long\
     \ long root) const& {\n        RootedTree rooted_tree(*this, root);\n        return\
     \ DoublingClimbTree<Cost>(std::move(rooted_tree));\n    }\n    /**\n     * @brief\
     \ \u30C0\u30D6\u30EA\u30F3\u30B0LCA\u304C\u4F7F\u3048\u308B\u6839\u4ED8\u304D\u6728\
     \u3092\u8FD4\u3059\n     *\n     * @param root \u6839\n     * @return DoublingClimbTree<Cost>\
     \ \u30C0\u30D6\u30EA\u30F3\u30B0\u6E08\u307F\u6839\u4ED8\u304D\u6728\u306E\u30AA\
     \u30D6\u30B8\u30A7\u30AF\u30C8\n     */\n    [[nodiscard]]\n    DoublingClimbTree<Cost>\
-    \ build_lca(long long root) && {\n        RootedTree rooted_tree(std::move(*this),\
+    \ binary_lifting(long long root) && {\n        RootedTree rooted_tree(std::move(*this),\
     \ root);\n        return DoublingClimbTree<Cost>(std::move(rooted_tree));\n  \
     \  }\n};\n\n/**\n * @brief \u6839\u4ED8\u304D\u6728\n *\n * @tparam Cost = long\
     \ long \u8FBA\u306E\u30B3\u30B9\u30C8\n */\ntemplate <typename Cost = long long>\n\
@@ -269,13 +269,13 @@ data:
     \u30EA\u30F3\u30B0LCA\u304C\u4F7F\u3048\u308B\u6839\u4ED8\u304D\u6728\u3092\u5F97\
     \u308B\n     *\n     * @return DoublingClimbTree<Cost> \u30C0\u30D6\u30EA\u30F3\
     \u30B0\u6E08\u307F\u6839\u4ED8\u304D\u6728\u306E\u30AA\u30D6\u30B8\u30A7\u30AF\
-    \u30C8\n     */\n    [[nodiscard]]\n    DoublingClimbTree<Cost> build_lca() const&\
-    \ {\n        return DoublingClimbTree<Cost>(*this);\n    }\n\n    /**\n     *\
-    \ @brief \u30C0\u30D6\u30EA\u30F3\u30B0LCA\u304C\u4F7F\u3048\u308B\u6839\u4ED8\
-    \u304D\u6728\u3092\u5F97\u308B\n     *\n     * @return DoublingClimbTree<Cost>\
+    \u30C8\n     */\n    [[nodiscard]]\n    DoublingClimbTree<Cost> binary_lifting()\
+    \ const& {\n        return DoublingClimbTree<Cost>(*this);\n    }\n\n    /**\n\
+    \     * @brief \u30C0\u30D6\u30EA\u30F3\u30B0LCA\u304C\u4F7F\u3048\u308B\u6839\
+    \u4ED8\u304D\u6728\u3092\u5F97\u308B\n     *\n     * @return DoublingClimbTree<Cost>\
     \ \u30C0\u30D6\u30EA\u30F3\u30B0\u6E08\u307F\u6839\u4ED8\u304D\u6728\u306E\u30AA\
     \u30D6\u30B8\u30A7\u30AF\u30C8\n     */\n    [[nodiscard]]\n    DoublingClimbTree<Cost>\
-    \ build_lca() && {\n        return DoublingClimbTree<Cost>(std::move(*this));\n\
+    \ binary_lifting() && {\n        return DoublingClimbTree<Cost>(std::move(*this));\n\
     \    }\n\n   private:\n    void build() {\n        long long n = this->size();\n\
     \        assert(n > 0);\n        assert(0 <= _root && _root < n);\n        _par.resize(n);\n\
     \        _par[_root] = {_root, -1, 0, -1};\n        _child.resize(n);\n      \
@@ -387,7 +387,7 @@ data:
     \u3078\u306E\u30AF\u30A8\u30EA\u3092\u884C\u3046\n * \u524D\u8A08\u7B97 O(n)\u3002\
     DFS \u306F\u518D\u5E30\u3092\u4F7F\u308F\u306A\u3044\n * \u4F8B:\n * HeavyLightDecomposition\
     \ hld(tree, root);  // tree \u306F Tree<Cost>\n * for (auto [l, r, reverse] :\
-    \ hld.path(u, v)) sum += seg.prod(l, r);\n * auto [l, r] = hld.subtree(v);  //\
+    \ hld.path(u, v)) sum += seg.fold(l, r);\n * auto [l, r] = hld.subtree(v);  //\
     \ \u90E8\u5206\u6728\u306F\u533A\u9593 [l, r)\n */\nclass HeavyLightDecomposition\
     \ {\n    long long n, root;\n    // \u5185\u90E8\u306E\u914D\u5217\u306F int \u3067\
     \u6301\u3061\u3001\u516C\u958B\u3059\u308B\u95A2\u6570\u3067 long long \u306B\u3059\
@@ -559,7 +559,7 @@ data:
     \u3078\u306E\u30AF\u30A8\u30EA\u3092\u884C\u3046\n * \u524D\u8A08\u7B97 O(n)\u3002\
     DFS \u306F\u518D\u5E30\u3092\u4F7F\u308F\u306A\u3044\n * \u4F8B:\n * HeavyLightDecomposition\
     \ hld(tree, root);  // tree \u306F Tree<Cost>\n * for (auto [l, r, reverse] :\
-    \ hld.path(u, v)) sum += seg.prod(l, r);\n * auto [l, r] = hld.subtree(v);  //\
+    \ hld.path(u, v)) sum += seg.fold(l, r);\n * auto [l, r] = hld.subtree(v);  //\
     \ \u90E8\u5206\u6728\u306F\u533A\u9593 [l, r)\n */\nclass HeavyLightDecomposition\
     \ {\n    long long n, root;\n    // \u5185\u90E8\u306E\u914D\u5217\u306F int \u3067\
     \u6301\u3061\u3001\u516C\u958B\u3059\u308B\u95A2\u6570\u3067 long long \u306B\u3059\
@@ -724,7 +724,7 @@ data:
   path: src/graph/heavy-light-decomposition.hpp
   requiredBy:
   - src/graph/auxiliary-tree.hpp
-  timestamp: '2026-11-10 03:47:45+09:00'
+  timestamp: '2027-01-01 02:05:31+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/aoj/grl/grl-5-d.test.cpp
@@ -741,7 +741,7 @@ layout: document
 title: "HL \u5206\u89E3 (Heavy-Light Decomposition)"
 ---
 
-木の頂点を一列に並べ替えて、どのパスも $O(\log n)$ 個の区間に、どの部分木も 1 つの区間になるようにします。頂点 `v` は列の `index(v)` 番目に対応します。[セグメント木](../data_structures/foldable-array.hpp)・[遅延伝搬セグメント木](../data_structures/lazy-foldable-array.hpp)・[Fenwick Tree](../data_structures/fenwick-tree.hpp) と組み合わせて、パスや部分木への更新とクエリを行います。前計算は $O(n)$ で、DFS は再帰を使いません。
+木の頂点を一列に並べ替えて、どのパスも $O(\log n)$ 個の区間に、どの部分木も 1 つの区間になるようにします。頂点 `v` は列の `index(v)` 番目に対応します。[セグメント木](../data_structures/fold-array.hpp)・[遅延伝搬セグメント木](../data_structures/act-fold-array.hpp)・[Fenwick Tree](../data_structures/fenwick-tree.hpp) と組み合わせて、パスや部分木への更新とクエリを行います。前計算は $O(n)$ で、DFS は再帰を使いません。
 
 ```cpp
 HeavyLightDecomposition hld(tree, root);  // tree は Tree<Cost>
@@ -749,10 +749,10 @@ std::vector<long long> init(n);
 for (int v = 0; v < n; v++) init[hld.index(v)] = a[v];
 FenwickTree<group::Sum<long long>> ft(init);
 
-ft.apply(hld.index(v), x);             // 頂点 v に x を足す
+ft.act(hld.index(v), x);             // 頂点 v に x を足す
 long long sum = 0;                     // u から v へのパスの和
-for (auto [l, r, reverse] : hld.path(u, v)) sum += ft.prod(l, r);
-auto [l, r] = hld.subtree(v);          // 部分木の和は ft.prod(l, r)
+for (auto [l, r, reverse] : hld.path(u, v)) sum += ft.fold(l, r);
+auto [l, r] = hld.subtree(v);          // 部分木の和は ft.fold(l, r)
 ```
 
 ## パスの分解 `path(u, v, edge = false)`
@@ -773,9 +773,9 @@ std::vector<HeavyLightDecomposition::PathSegment> saved(segments.begin(), segmen
 1 次関数の合成のように交換法則が成り立たない演算では、向きを区別します。index の昇順に適用するセグメント木と、降順に適用するセグメント木の 2 本を用意します。`monoid::Composite` の積は $f \circ g$ ($g$ を先に適用) なので、昇順に適用する側は積の順序を逆にした `monoid::Reverse` を使います。
 
 ```cpp
-FoldableArray<monoid::Reverse<monoid::Composite<mint>>> forward(init);
-FoldableArray<monoid::Composite<mint>> backward(init);
-for (auto [l, r, reverse] : hld.path(u, v)) x = reverse ? backward.prod(l, r)(x) : forward.prod(l, r)(x);
+FoldArray<monoid::Reverse<monoid::Composite<mint>>> forward(init);
+FoldArray<monoid::Composite<mint>> backward(init);
+for (auto [l, r, reverse] : hld.path(u, v)) x = reverse ? backward.fold(l, r)(x) : forward.fold(l, r)(x);
 ```
 
 `edge = true` にすると辺についてのパスになります。辺 (`parent(v)`, `v`) の値を `index(v)` 番目に置き、`lca` の位置を含めません。

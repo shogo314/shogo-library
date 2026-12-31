@@ -6,12 +6,12 @@ data:
     path: src/data_structures/persistent-dynamic-sequence.hpp
     title: "\u6C38\u7D9A\u5217"
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/persistent-foldable-dynamic-sequence.hpp
+    path: src/data_structures/persistent-fold-dynamic-sequence.hpp
     title: "\u533A\u9593\u96C6\u7D04\u4ED8\u304D\u6C38\u7D9A\u52D5\u7684\u5217"
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/persistent-foldable-dynamic-sequence.test.cpp
-    title: test/unittest/data_structures/persistent-foldable-dynamic-sequence.test.cpp
+    path: test/unittest/data_structures/persistent-fold-dynamic-sequence.test.cpp
+    title: test/unittest/data_structures/persistent-fold-dynamic-sequence.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -145,12 +145,12 @@ data:
   isVerificationFile: false
   path: src/data_structures/internal/persistent_dynamic_sequence.hpp
   requiredBy:
-  - src/data_structures/persistent-foldable-dynamic-sequence.hpp
+  - src/data_structures/persistent-fold-dynamic-sequence.hpp
   - src/data_structures/persistent-dynamic-sequence.hpp
   timestamp: '2026-12-22 23:29:09+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/data_structures/persistent-foldable-dynamic-sequence.test.cpp
+  - test/unittest/data_structures/persistent-fold-dynamic-sequence.test.cpp
 documentation_of: src/data_structures/internal/persistent_dynamic_sequence.hpp
 layout: document
 redirect_from:

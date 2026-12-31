@@ -179,8 +179,8 @@ data:
     \u9069\u7528\u3059\u308B)\u3002\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_l(...f_{r-1}(x))\
     \ \u3092\u8868\u3059\n * \u5DE6\u304B\u3089\u9806\u306B\u9069\u7528\u3057\u305F\
     \u3044\u5834\u5408\u306F monoid::Reverse<monoid::Mapping<N>> \u3092\u4F7F\u3046\
-    \n * \u4F8B: FoldableArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n\
-    \ * swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
+    \n * \u4F8B: FoldArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n *\
+    \ swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
     \u3092\u4F5C\u308C\u308B\n *\n * @tparam N \u5199\u50CF\u306E\u5B9A\u7FA9\u57DF\
     \u30FB\u5024\u57DF\u306E\u5927\u304D\u3055\n */\ntemplate <std::size_t N>\nstruct\
     \ Mapping {\n    using S = std::array<int, N>;\n    static constexpr S op(const\
@@ -368,7 +368,7 @@ data:
     \ + b.sum),\n                 std::max({a.best, b.best, a.suffix + b.prefix}));\n\
     \    }\n    static constexpr S e() { return S(); }\n};\n\n/**\n * @brief \u7A4D\
     \u306E\u9806\u5E8F\u3092\u9006\u306B\u3057\u305F\u30E2\u30CE\u30A4\u30C9 op(a,\
-    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldableArray<monoid::Reverse<monoid::Composite<mint>>>\
+    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldArray<monoid::Reverse<monoid::Composite<mint>>>\
     \ seg(v); \u306E\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_{r-1}(...f_l(x))\n *\n\
     \ * @tparam M \u3082\u3068\u306E\u30E2\u30CE\u30A4\u30C9\n */\ntemplate <typename\
     \ M>\nstruct Reverse {\n    using S = typename M::S;\n    M m;\n    constexpr\
@@ -377,47 +377,46 @@ data:
     \ constexpr S e() const { return m.e(); }\n};\n\n}  // namespace monoid\n\n/**\n\
     \ * @brief \u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u3068\u5358\u4F4D\u5143\
     \u304B\u3089\u5B9F\u884C\u6642\u306B\u4F5C\u308B\u30E2\u30CE\u30A4\u30C9\n * \u30E9\
-    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldableArray seg(v,\
-    \ Monoid([](int a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T\
-    \ \u8981\u7D20\u306E\u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\
-    \u30B8\u30A7\u30AF\u30C8\u306E\u578B\n */\ntemplate <typename T, typename Op>\n\
-    struct Monoid {\n    using S = T;\n    Op op_object;\n    S identity;\n    Monoid()\
-    \ = default;\n    constexpr Monoid(Op op, const S& e) : op_object(std::move(op)),\
-    \ identity(e) {}\n    constexpr S op(const S& a, const S& b) const { return op_object(a,\
-    \ b); }\n    constexpr S e() const { return identity; }\n};\ntemplate <typename\
-    \ Op, typename T>\nMonoid(Op, T) -> Monoid<T, Op>;\n#line 22 \"src/algebra/beats-acted-monoid.hpp\"\
-    \n\nnamespace beats_acted_monoid {\n\n/**\n * @brief \u533A\u9593 chmin\u3001\u533A\
-    \u9593\u548C\u30FB\u6700\u5927\u5024\n *\n * \u4F5C\u7528\u7D20\u306F chmin \u3059\
-    \u308B\u5024 (x <- min(x, f))\n * S(x) \u3067\u5024 x \u306E1\u8981\u7D20\u304B\
-    \u3089\u4F5C\u308A\u3001sum, max1 \u3067\u533A\u9593\u548C\u30FB\u6700\u5927\u5024\
-    \u3092\u53D6\u5F97\u3059\u308B\n * \u7A7A\u306E\u533A\u9593\u3067\u306F max1 =\
-    \ numeric_limits<T>::lowest()\n * ChminChmaxAddSum \u3088\u308A\u8EFD\u3044\n\
-    \ *\n * @tparam T \u5024\u306E\u578B\n */\ntemplate <typename T>\nstruct ChminSum\
-    \ {\n    static constexpr T lowest = std::numeric_limits<T>::lowest();\n\n   \
-    \ struct S {\n        T sum;\n        T max1, max2;       // \u6700\u5927\u5024\
-    \u30012\u756A\u76EE\u306E\u6700\u5927\u5024 (\u306A\u3051\u308C\u3070 lowest)\n\
-    \        long long max_cnt;  // \u6700\u5927\u5024\u306E\u500B\u6570\n       \
-    \ constexpr S() : sum(0), max1(lowest), max2(lowest), max_cnt(0) {}\n        constexpr\
-    \ S(const T& x) : sum(x), max1(x), max2(lowest), max_cnt(1) {}\n    };\n    using\
-    \ F = T;\n\n    static constexpr S op(const S& a, const S& b) {\n        S res;\n\
-    \        res.sum = a.sum + b.sum;\n        if (a.max1 == b.max1) {\n         \
-    \   res.max1 = a.max1;\n            res.max_cnt = a.max_cnt + b.max_cnt;\n   \
-    \         res.max2 = std::max(a.max2, b.max2);\n        } else if (a.max1 > b.max1)\
-    \ {\n            res.max1 = a.max1;\n            res.max_cnt = a.max_cnt;\n  \
-    \          res.max2 = std::max(a.max2, b.max1);\n        } else {\n          \
-    \  res.max1 = b.max1;\n            res.max_cnt = b.max_cnt;\n            res.max2\
-    \ = std::max(a.max1, b.max2);\n        }\n        return res;\n    }\n    static\
-    \ constexpr S e() { return S(); }\n    static constexpr std::pair<bool, S> mapping(const\
-    \ F& f, const S& x) {\n        if (x.max1 <= f) return {false, x};\n        //\
-    \ \u6700\u5927\u5024\u3060\u3051\u304C\u5909\u308F\u308B (\u5024\u304C 1 \u7A2E\
-    \u985E\u306A\u3089 f = lowest \u3067\u3082\u6210\u529F\u3055\u305B\u308B)\n  \
-    \      if (x.max2 < f || x.max2 == lowest) {\n            S res = x;\n       \
-    \     res.sum -= (x.max1 - f) * T(x.max_cnt);\n            res.max1 = f;\n   \
-    \         return {false, res};\n        }\n        return {true, x};\n    }\n\
-    \    static constexpr F composition(const F& f, const F& g) { return std::min(f,\
-    \ g); }\n    static constexpr F id() { return std::numeric_limits<T>::max(); }\n\
-    };\n\n/**\n * @brief \u533A\u9593 chmax\u3001\u533A\u9593\u548C\u30FB\u6700\u5C0F\
-    \u5024\n *\n * \u4F5C\u7528\u7D20\u306F chmax \u3059\u308B\u5024 (x <- max(x,\
+    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldArray seg(v, Monoid([](int\
+    \ a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T \u8981\u7D20\u306E\
+    \u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\
+    \u306E\u578B\n */\ntemplate <typename T, typename Op>\nstruct Monoid {\n    using\
+    \ S = T;\n    Op op_object;\n    S identity;\n    Monoid() = default;\n    constexpr\
+    \ Monoid(Op op, const S& e) : op_object(std::move(op)), identity(e) {}\n    constexpr\
+    \ S op(const S& a, const S& b) const { return op_object(a, b); }\n    constexpr\
+    \ S e() const { return identity; }\n};\ntemplate <typename Op, typename T>\nMonoid(Op,\
+    \ T) -> Monoid<T, Op>;\n#line 22 \"src/algebra/beats-acted-monoid.hpp\"\n\nnamespace\
+    \ beats_acted_monoid {\n\n/**\n * @brief \u533A\u9593 chmin\u3001\u533A\u9593\u548C\
+    \u30FB\u6700\u5927\u5024\n *\n * \u4F5C\u7528\u7D20\u306F chmin \u3059\u308B\u5024\
+    \ (x <- min(x, f))\n * S(x) \u3067\u5024 x \u306E1\u8981\u7D20\u304B\u3089\u4F5C\
+    \u308A\u3001sum, max1 \u3067\u533A\u9593\u548C\u30FB\u6700\u5927\u5024\u3092\u53D6\
+    \u5F97\u3059\u308B\n * \u7A7A\u306E\u533A\u9593\u3067\u306F max1 = numeric_limits<T>::lowest()\n\
+    \ * ChminChmaxAddSum \u3088\u308A\u8EFD\u3044\n *\n * @tparam T \u5024\u306E\u578B\
+    \n */\ntemplate <typename T>\nstruct ChminSum {\n    static constexpr T lowest\
+    \ = std::numeric_limits<T>::lowest();\n\n    struct S {\n        T sum;\n    \
+    \    T max1, max2;       // \u6700\u5927\u5024\u30012\u756A\u76EE\u306E\u6700\u5927\
+    \u5024 (\u306A\u3051\u308C\u3070 lowest)\n        long long max_cnt;  // \u6700\
+    \u5927\u5024\u306E\u500B\u6570\n        constexpr S() : sum(0), max1(lowest),\
+    \ max2(lowest), max_cnt(0) {}\n        constexpr S(const T& x) : sum(x), max1(x),\
+    \ max2(lowest), max_cnt(1) {}\n    };\n    using F = T;\n\n    static constexpr\
+    \ S op(const S& a, const S& b) {\n        S res;\n        res.sum = a.sum + b.sum;\n\
+    \        if (a.max1 == b.max1) {\n            res.max1 = a.max1;\n           \
+    \ res.max_cnt = a.max_cnt + b.max_cnt;\n            res.max2 = std::max(a.max2,\
+    \ b.max2);\n        } else if (a.max1 > b.max1) {\n            res.max1 = a.max1;\n\
+    \            res.max_cnt = a.max_cnt;\n            res.max2 = std::max(a.max2,\
+    \ b.max1);\n        } else {\n            res.max1 = b.max1;\n            res.max_cnt\
+    \ = b.max_cnt;\n            res.max2 = std::max(a.max1, b.max2);\n        }\n\
+    \        return res;\n    }\n    static constexpr S e() { return S(); }\n    static\
+    \ constexpr std::pair<bool, S> mapping(const F& f, const S& x) {\n        if (x.max1\
+    \ <= f) return {false, x};\n        // \u6700\u5927\u5024\u3060\u3051\u304C\u5909\
+    \u308F\u308B (\u5024\u304C 1 \u7A2E\u985E\u306A\u3089 f = lowest \u3067\u3082\u6210\
+    \u529F\u3055\u305B\u308B)\n        if (x.max2 < f || x.max2 == lowest) {\n   \
+    \         S res = x;\n            res.sum -= (x.max1 - f) * T(x.max_cnt);\n  \
+    \          res.max1 = f;\n            return {false, res};\n        }\n      \
+    \  return {true, x};\n    }\n    static constexpr F composition(const F& f, const\
+    \ F& g) { return std::min(f, g); }\n    static constexpr F id() { return std::numeric_limits<T>::max();\
+    \ }\n};\n\n/**\n * @brief \u533A\u9593 chmax\u3001\u533A\u9593\u548C\u30FB\u6700\
+    \u5C0F\u5024\n *\n * \u4F5C\u7528\u7D20\u306F chmax \u3059\u308B\u5024 (x <- max(x,\
     \ f))\n * S(x) \u3067\u5024 x \u306E1\u8981\u7D20\u304B\u3089\u4F5C\u308A\u3001\
     sum, min1 \u3067\u533A\u9593\u548C\u30FB\u6700\u5C0F\u5024\u3092\u53D6\u5F97\u3059\
     \u308B\n * \u7A7A\u306E\u533A\u9593\u3067\u306F min1 = numeric_limits<T>::max()\n\
@@ -1133,7 +1132,7 @@ data:
     \ g); }\n    F id() const { return a.id(); }\n\n    long long n, sz;\n    int\
     \ height;\n    std::vector<S> data;\n    std::vector<int> fail;\n    std::vector<F>\
     \ lazy;\n\n    void update(long long k) {\n        data[k] = op(data[2 * k], data[2\
-    \ * k + 1]);\n        fail[k] = false;\n    }\n    void apply_node(long long k,\
+    \ * k + 1]);\n        fail[k] = false;\n    }\n    void act_node(long long k,\
     \ int h, const F& f) {\n        // \u672B\u5C3E\u306E\u8981\u7D20\u6570\u3092\
     \ 2 \u3079\u304D\u306B\u305D\u308D\u3048\u308B\u305F\u3081\u306E\u4F59\u308A\u306E\
     \u90E8\u5206\u306F\u533A\u9593\u306B\u542B\u3081\u306A\u3044\n        long long\
@@ -1142,8 +1141,8 @@ data:
     \ data[k], l, r);\n        if (k < sz) {\n            lazy[k] = composition(f,\
     \ lazy[k]);\n            if (fail[k]) {\n                push(k, h);\n       \
     \         update(k);\n            }\n        }\n    }\n    void push(long long\
-    \ k, int h) {\n        apply_node(2 * k, h - 1, lazy[k]);\n        apply_node(2\
-    \ * k + 1, h - 1, lazy[k]);\n        lazy[k] = id();\n    }\n\n    class SegTreeBeatsReference\
+    \ k, int h) {\n        act_node(2 * k, h - 1, lazy[k]);\n        act_node(2 *\
+    \ k + 1, h - 1, lazy[k]);\n        lazy[k] = id();\n    }\n\n    class SegTreeBeatsReference\
     \ {\n        SegTreeBeats& segtree;\n        long long k;\n\n       public:\n\
     \        SegTreeBeatsReference(SegTreeBeats& segtree, long long k) : segtree(segtree),\
     \ k(k) {}\n        SegTreeBeatsReference& operator=(const S& x) {\n          \
@@ -1172,7 +1171,7 @@ data:
     \        k += sz;\n        for (int h = height; h > 0; h--) {\n            push(k\
     \ >> h, h);\n        }\n        return data[k];\n    }\n    /**\n     * @brief\
     \ \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u3078\u306E\u53C2\u7167\u3092\u8FD4\
-    \u3059\n     *\n     * @param k\n     * @return FoldableArrayReference \u8981\u7D20\
+    \u3059\n     *\n     * @param k\n     * @return FoldArrayReference \u8981\u7D20\
     \u3078\u306E\u53C2\u7167 \u4EE3\u5165\u3055\u308C\u308B\u3068set()\u304C\u547C\
     \u3070\u308C\u308B\n     */\n    SegTreeBeatsReference operator[](long long k)\
     \ { return SegTreeBeatsReference(*this, k); }\n\n    /**\n     * @brief \u5185\
@@ -1194,75 +1193,75 @@ data:
     \       while (k >>= 1) update(k);\n    }\n\n    /**\n     * @brief [l, r)\u306E\
     \u533A\u9593\u306E\u7DCF\u7A4D\u3092\u8FD4\u3059\n     *\n     * @param l \u534A\
     \u958B\u533A\u9593\u306E\u958B\u59CB\n     * @param r \u534A\u958B\u533A\u9593\
-    \u306E\u7D42\u7AEF\n     * @return S \u7DCF\u7A4D\n     */\n    S prod(long long\
+    \u306E\u7D42\u7AEF\n     * @return S \u7DCF\u7A4D\n     */\n    S fold(long long\
     \ l, long long r) {\n        assert(0 <= l && l <= r && r <= n);\n        l +=\
     \ sz;\n        r += sz;\n        for (int h = height; h > 0; h--) {\n        \
     \    if (((l >> h) << h) != l) push(l >> h, h);\n            if (((r >> h) <<\
-    \ h) != r) push(r >> h, h);\n        }\n        S left_prod = e(), right_prod\
-    \ = e();\n        while (l < r) {\n            if (l & 1) left_prod = op(left_prod,\
-    \ data[l++]);\n            if (r & 1) right_prod = op(data[--r], right_prod);\n\
-    \            l >>= 1;\n            r >>= 1;\n        }\n        return op(left_prod,\
-    \ right_prod);\n    }\n    /**\n     * @brief \u3059\u3079\u3066\u306E\u8981\u7D20\
+    \ h) != r) push(r >> h, h);\n        }\n        S left_fold = e(), right_fold\
+    \ = e();\n        while (l < r) {\n            if (l & 1) left_fold = op(left_fold,\
+    \ data[l++]);\n            if (r & 1) right_fold = op(data[--r], right_fold);\n\
+    \            l >>= 1;\n            r >>= 1;\n        }\n        return op(left_fold,\
+    \ right_fold);\n    }\n    /**\n     * @brief \u3059\u3079\u3066\u306E\u8981\u7D20\
     \u306E\u7DCF\u7A4D\u3092\u8FD4\u3059\n     *\n     * @return S \u7DCF\u7A4D\n\
-    \     */\n    S all_prod() const { return data[1]; }\n\n    /**\n     * @brief\
-    \ \u6307\u5B9A\u3055\u308C\u305F\u8981\u7D20\u306E\u5024\u306Bx\u3092\u4F5C\u7528\
-    \u3055\u305B\u308B\n     *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\
-    \n     * @param x \u4F5C\u7528\u7D20\n     */\n    void apply(long long k, const\
-    \ F& f) {\n        assert(0 <= k && k < n);\n        k += sz;\n        for (int\
-    \ h = height; h > 0; h--) {\n            push(k >> h, h);\n        }\n       \
-    \ data[k] = mapping(f, data[k], k - sz, k - sz + 1).second;\n        while (k\
-    \ >>= 1) update(k);\n    }\n    /**\n     * @brief [l, r)\u306E\u533A\u9593\u306E\
-    \u5024\u306Bx\u3092\u4F5C\u7528\u3055\u305B\u308B\n     *\n     * @param l \u534A\
-    \u958B\u533A\u9593\u306E\u958B\u59CB\n     * @param r \u534A\u958B\u533A\u9593\
-    \u306E\u7D42\u7AEF\n     * @param f \u4F5C\u7528\u7D20\n     */\n    void apply(long\
-    \ long l, long long r, const F& f) {\n        assert(0 <= l && l <= r && r <=\
-    \ n);\n        if (l == r) return;\n        l += sz;\n        r += sz;\n     \
-    \   for (int h = height; h > 0; h--) {\n            if (((l >> h) << h) != l)\
-    \ push(l >> h, h);\n            if (((r >> h) << h) != r) push(r >> h, h);\n \
-    \       }\n        {\n            long long l2 = l, r2 = r;\n            int h\
-    \ = 0;\n            while (l < r) {\n                if (l & 1) apply_node(l++,\
-    \ h, f);\n                if (r & 1) apply_node(--r, h, f);\n                l\
-    \ >>= 1;\n                r >>= 1;\n                h++;\n            }\n    \
-    \        l = l2;\n            r = r2;\n        }\n        for (int h = 1; h <=\
-    \ height; h++) {\n            if (((l >> h) << h) != l) update(l >> h);\n    \
-    \        if (((r >> h) << h) != r) update((r - 1) >> h);\n        }\n    }\n\n\
-    \    /**\n     * @brief (r = l or g(prod([l, r))) = true) and (r = n or g(prod([l,\
-    \ r+1))) = false)\u3068\u306A\u308Br\u3092\u8FD4\u3059\n     * g\u304C\u5358\u8ABF\
-    \u306A\u3089\u3001g(prod([l, r))) = true\u3068\u306A\u308B\u6700\u5927\u306Er\n\
-    \     *\n     * @tparam G\n     * @param l \u534A\u958B\u533A\u9593\u306E\u958B\
-    \u59CB\n     * @param g \u5224\u5B9A\u95A2\u6570 g(e) = true\n     * @return long\
-    \ long\n     */\n    template <typename G>\n    long long max_right(long long\
-    \ l, G g) {\n        assert(g(e()));\n        assert(0 <= l && l <= n);\n    \
-    \    if (l == n) return n;\n        l += sz;\n        for (int h = height; h >\
-    \ 0; h--) {\n            push(l >> h, h);\n        }\n        int h = 0;\n   \
-    \     while (l % 2 == 0) {\n            l >>= 1;\n            h++;\n        }\n\
-    \        S sum = e();\n        while (g(op(sum, data[l]))) {\n            sum\
-    \ = op(sum, data[l]);\n            l++;\n            while (l % 2 == 0) {\n  \
-    \              l >>= 1;\n                h++;\n            }\n            if (l\
-    \ == 1) return n;\n        }\n        while (l < sz) {\n            push(l, h);\n\
-    \            if (!g(op(sum, data[l * 2]))) {\n                l = l * 2;\n   \
-    \         } else {\n                sum = op(sum, data[l * 2]);\n            \
-    \    l = l * 2 + 1;\n            }\n            h--;\n        }\n        return\
-    \ l - sz;\n    }\n    /**\n     * @brief (l = 0 or g(prod([l, r))) = true) and\
-    \ (l = r or g(prod([l-1, r))) = false)\u3068\u306A\u308Bl\u3092\u8FD4\u3059\n\
-    \     * g\u304C\u5358\u8ABF\u306A\u3089\u3001g(prod([l, r))) = true\u3068\u306A\
-    \u308B\u6700\u5C0F\u306El\n     *\n     * @tparam G\n     * @param r \u534A\u958B\
-    \u533A\u9593\u306E\u7D42\u7AEF\n     * @param g \u5224\u5B9A\u95A2\u6570 g(e)\
-    \ = true\n     * @return long long\n     */\n    template <typename G>\n    long\
-    \ long min_left(long long r, G g) {\n        assert(g(e()));\n        assert(0\
-    \ <= r && r <= n);\n        if (r == 0) return 0;\n        r += sz;\n        for\
-    \ (int h = height; h > 0; h--) {\n            push((r - 1) >> h, h);\n       \
-    \ }\n        int h = 0;\n        S sum = e();\n        do {\n            r--;\n\
-    \            while (r > 1 && r % 2 == 1) {\n                r >>= 1;\n       \
-    \         h++;\n            }\n            if (!g(op(data[r], sum))) {\n     \
-    \           while (r < sz) {\n                    push(r, h);\n              \
-    \      r = r * 2 + 1;\n                    h--;\n                    if (g(op(data[r],\
-    \ sum))) {\n                        sum = op(data[r], sum);\n                \
-    \        r--;\n                    }\n                }\n                return\
-    \ r + 1 - sz;\n            }\n            sum = op(data[r], sum);\n        } while\
-    \ ((r & -r) != r);\n        return 0;\n    }\n};\n\ntemplate <typename A>\nSegTreeBeats(long\
-    \ long, A) -> SegTreeBeats<A>;\ntemplate <class R, typename A>\nSegTreeBeats(R&&,\
-    \ A) -> SegTreeBeats<A>;\ntemplate <typename A>\nSegTreeBeats(std::initializer_list<typename\
+    \     */\n    S fold() const { return data[1]; }\n\n    /**\n     * @brief \u6307\
+    \u5B9A\u3055\u308C\u305F\u8981\u7D20\u306E\u5024\u306Bx\u3092\u4F5C\u7528\u3055\
+    \u305B\u308B\n     *\n     * @param k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\n \
+    \    * @param x \u4F5C\u7528\u7D20\n     */\n    void act(long long k, const F&\
+    \ f) {\n        assert(0 <= k && k < n);\n        k += sz;\n        for (int h\
+    \ = height; h > 0; h--) {\n            push(k >> h, h);\n        }\n        data[k]\
+    \ = mapping(f, data[k], k - sz, k - sz + 1).second;\n        while (k >>= 1) update(k);\n\
+    \    }\n    /**\n     * @brief [l, r)\u306E\u533A\u9593\u306E\u5024\u306Bx\u3092\
+    \u4F5C\u7528\u3055\u305B\u308B\n     *\n     * @param l \u534A\u958B\u533A\u9593\
+    \u306E\u958B\u59CB\n     * @param r \u534A\u958B\u533A\u9593\u306E\u7D42\u7AEF\
+    \n     * @param f \u4F5C\u7528\u7D20\n     */\n    void act(long long l, long\
+    \ long r, const F& f) {\n        assert(0 <= l && l <= r && r <= n);\n       \
+    \ if (l == r) return;\n        l += sz;\n        r += sz;\n        for (int h\
+    \ = height; h > 0; h--) {\n            if (((l >> h) << h) != l) push(l >> h,\
+    \ h);\n            if (((r >> h) << h) != r) push(r >> h, h);\n        }\n   \
+    \     {\n            long long l2 = l, r2 = r;\n            int h = 0;\n     \
+    \       while (l < r) {\n                if (l & 1) act_node(l++, h, f);\n   \
+    \             if (r & 1) act_node(--r, h, f);\n                l >>= 1;\n    \
+    \            r >>= 1;\n                h++;\n            }\n            l = l2;\n\
+    \            r = r2;\n        }\n        for (int h = 1; h <= height; h++) {\n\
+    \            if (((l >> h) << h) != l) update(l >> h);\n            if (((r >>\
+    \ h) << h) != r) update((r - 1) >> h);\n        }\n    }\n\n    /**\n     * @brief\
+    \ (r = l or g(fold([l, r))) = true) and (r = n or g(fold([l, r+1))) = false)\u3068\
+    \u306A\u308Br\u3092\u8FD4\u3059\n     * g\u304C\u5358\u8ABF\u306A\u3089\u3001\
+    g(fold([l, r))) = true\u3068\u306A\u308B\u6700\u5927\u306Er\n     *\n     * @tparam\
+    \ G\n     * @param l \u534A\u958B\u533A\u9593\u306E\u958B\u59CB\n     * @param\
+    \ g \u5224\u5B9A\u95A2\u6570 g(e) = true\n     * @return long long\n     */\n\
+    \    template <typename G>\n    long long max_right(long long l, G g) {\n    \
+    \    assert(g(e()));\n        assert(0 <= l && l <= n);\n        if (l == n) return\
+    \ n;\n        l += sz;\n        for (int h = height; h > 0; h--) {\n         \
+    \   push(l >> h, h);\n        }\n        int h = 0;\n        while (l % 2 == 0)\
+    \ {\n            l >>= 1;\n            h++;\n        }\n        S sum = e();\n\
+    \        while (g(op(sum, data[l]))) {\n            sum = op(sum, data[l]);\n\
+    \            l++;\n            while (l % 2 == 0) {\n                l >>= 1;\n\
+    \                h++;\n            }\n            if (l == 1) return n;\n    \
+    \    }\n        while (l < sz) {\n            push(l, h);\n            if (!g(op(sum,\
+    \ data[l * 2]))) {\n                l = l * 2;\n            } else {\n       \
+    \         sum = op(sum, data[l * 2]);\n                l = l * 2 + 1;\n      \
+    \      }\n            h--;\n        }\n        return l - sz;\n    }\n    /**\n\
+    \     * @brief (l = 0 or g(fold([l, r))) = true) and (l = r or g(fold([l-1, r)))\
+    \ = false)\u3068\u306A\u308Bl\u3092\u8FD4\u3059\n     * g\u304C\u5358\u8ABF\u306A\
+    \u3089\u3001g(fold([l, r))) = true\u3068\u306A\u308B\u6700\u5C0F\u306El\n    \
+    \ *\n     * @tparam G\n     * @param r \u534A\u958B\u533A\u9593\u306E\u7D42\u7AEF\
+    \n     * @param g \u5224\u5B9A\u95A2\u6570 g(e) = true\n     * @return long long\n\
+    \     */\n    template <typename G>\n    long long min_left(long long r, G g)\
+    \ {\n        assert(g(e()));\n        assert(0 <= r && r <= n);\n        if (r\
+    \ == 0) return 0;\n        r += sz;\n        for (int h = height; h > 0; h--)\
+    \ {\n            push((r - 1) >> h, h);\n        }\n        int h = 0;\n     \
+    \   S sum = e();\n        do {\n            r--;\n            while (r > 1 &&\
+    \ r % 2 == 1) {\n                r >>= 1;\n                h++;\n            }\n\
+    \            if (!g(op(data[r], sum))) {\n                while (r < sz) {\n \
+    \                   push(r, h);\n                    r = r * 2 + 1;\n        \
+    \            h--;\n                    if (g(op(data[r], sum))) {\n          \
+    \              sum = op(data[r], sum);\n                        r--;\n       \
+    \             }\n                }\n                return r + 1 - sz;\n     \
+    \       }\n            sum = op(data[r], sum);\n        } while ((r & -r) != r);\n\
+    \        return 0;\n    }\n};\n\ntemplate <typename A>\nSegTreeBeats(long long,\
+    \ A) -> SegTreeBeats<A>;\ntemplate <class R, typename A>\nSegTreeBeats(R&&, A)\
+    \ -> SegTreeBeats<A>;\ntemplate <typename A>\nSegTreeBeats(std::initializer_list<typename\
     \ A::S>, A) -> SegTreeBeats<A>;\n\n/**\n * @brief \u533A\u9593 chmin\u3001\u533A\
     \u9593\u548C\u30FB\u6700\u5927\u5024\n *\n * @tparam S \u578B\n */\ntemplate <typename\
     \ S>\nusing RChminSumQ = SegTreeBeats<beats_acted_monoid::ChminSum<S>>;\n/**\n\
@@ -1514,11 +1513,11 @@ data:
     \            if (type < 4) {\n                auto f = type == 0 ? A::chmin(b)\
     \ : type == 1 ? A::chmax(b)\n                                               :\
     \ type == 2   ? A::add(b)\n                                                  \
-    \           : A::update(b);\n                seg.apply(l, r, f);\n           \
-    \     for (int i = l; i < r; ++i) values[i] = f(values[i]);\n            } else\
+    \           : A::update(b);\n                seg.act(l, r, f);\n             \
+    \   for (int i = l; i < r; ++i) values[i] = f(values[i]);\n            } else\
     \ if (type == 4 && l < n) {\n                seg.set(l, typename A::S(b));\n \
     \               values[l] = b;\n            } else {\n                auto s =\
-    \ seg.prod(l, r);\n                std::array<U, K + 1> expected{};\n        \
+    \ seg.fold(l, r);\n                std::array<U, K + 1> expected{};\n        \
     \        long long lo = A::highest, hi = A::lowest;\n                for (int\
     \ i = l; i < r; ++i) {\n                    lo = std::min(lo, values[i]);\n  \
     \                  hi = std::max(hi, values[i]);\n                    U p(1);\n\
@@ -1537,14 +1536,14 @@ data:
     \ step < 300; ++step) {\n            int l = rng() % (n + 1), r = rng() % (n +\
     \ 1);\n            if (l > r) std::swap(l, r);\n            T b = static_cast<T>(rng())\
     \ & A::mask;\n            int type = rng() % 5;\n            if (type < 2) {\n\
-    \                seg.apply(l, r, type == 0 ? A::bit_and(b) : A::bit_or(b));\n\
-    \                for (int i = l; i < r; ++i) values[i] = type == 0 ? values[i]\
-    \ & b : values[i] | b;\n            } else if (type == 2 && l < n) {\n       \
-    \         seg.set(l, typename A::S(b));\n                values[l] = b;\n    \
-    \        } else {\n                auto s = seg.prod(l, r);\n                T\
-    \ lo = A::mask, hi = 0, ba = A::mask, bo = 0;\n                for (int i = l;\
-    \ i < r; ++i) {\n                    lo = std::min(lo, values[i]);\n         \
-    \           hi = std::max(hi, values[i]);\n                    ba &= values[i];\n\
+    \                seg.act(l, r, type == 0 ? A::bit_and(b) : A::bit_or(b));\n  \
+    \              for (int i = l; i < r; ++i) values[i] = type == 0 ? values[i] &\
+    \ b : values[i] | b;\n            } else if (type == 2 && l < n) {\n         \
+    \       seg.set(l, typename A::S(b));\n                values[l] = b;\n      \
+    \      } else {\n                auto s = seg.fold(l, r);\n                T lo\
+    \ = A::mask, hi = 0, ba = A::mask, bo = 0;\n                for (int i = l; i\
+    \ < r; ++i) {\n                    lo = std::min(lo, values[i]);\n           \
+    \         hi = std::max(hi, values[i]);\n                    ba &= values[i];\n\
     \                    bo |= values[i];\n                }\n                assert(s.min\
     \ == lo && s.max == hi && s.bit_and == ba && s.bit_or == bo && s.size == r - l);\n\
     \            }\n        }\n    }\n}\n\ntemplate <typename A, bool is_div>\nvoid\
@@ -1554,19 +1553,19 @@ data:
     \    for (int step = 0; step < 300; ++step) {\n            int l = rng() % (n\
     \ + 1), r = rng() % (n + 1);\n            if (l > r) std::swap(l, r);\n      \
     \      long long b = rng() % 100000;\n            int type = rng() % 6;\n    \
-    \        if (type == 0) {\n                seg.apply(l, r, A::update(b));\n  \
-    \              for (int i = l; i < r; ++i) values[i] = b;\n            } else\
-    \ if (type < 4) {\n                if constexpr (is_div) {\n                 \
-    \   b = rng() % 20 + 1;\n                    seg.apply(l, r, A::div(b));\n   \
-    \                 for (int i = l; i < r; ++i) values[i] /= b;\n              \
-    \  } else {\n                    // 0 \u3068 1 \u3082\u6DF7\u305C\u3001\u6052\u7B49\
-    \u4F5C\u7528\u30FB0 \u304B\u3089\u306E\u5897\u52A0\u30FB\u591A\u7A2E\u985E\u304B\
-    \u3089\u306E\u4E00\u69D8\u5316\u3092\u78BA\u304B\u3081\u308B\u3002\n         \
-    \           if (type == 1) b = rng() % 2;\n                    seg.apply(l, r,\
-    \ A::gcd(b));\n                    for (int i = l; i < r; ++i) values[i] = std::gcd(values[i],\
+    \        if (type == 0) {\n                seg.act(l, r, A::update(b));\n    \
+    \            for (int i = l; i < r; ++i) values[i] = b;\n            } else if\
+    \ (type < 4) {\n                if constexpr (is_div) {\n                    b\
+    \ = rng() % 20 + 1;\n                    seg.act(l, r, A::div(b));\n         \
+    \           for (int i = l; i < r; ++i) values[i] /= b;\n                } else\
+    \ {\n                    // 0 \u3068 1 \u3082\u6DF7\u305C\u3001\u6052\u7B49\u4F5C\
+    \u7528\u30FB0 \u304B\u3089\u306E\u5897\u52A0\u30FB\u591A\u7A2E\u985E\u304B\u3089\
+    \u306E\u4E00\u69D8\u5316\u3092\u78BA\u304B\u3081\u308B\u3002\n               \
+    \     if (type == 1) b = rng() % 2;\n                    seg.act(l, r, A::gcd(b));\n\
+    \                    for (int i = l; i < r; ++i) values[i] = std::gcd(values[i],\
     \ b);\n                }\n            } else if (type == 4 && l < n) {\n     \
     \           seg.set(l, typename A::S(b));\n                values[l] = b;\n  \
-    \          } else {\n                auto s = seg.prod(l, r);\n              \
+    \          } else {\n                auto s = seg.fold(l, r);\n              \
     \  long long sum = 0, lo = std::numeric_limits<long long>::max(), hi = 0;\n  \
     \              for (int i = l; i < r; ++i) {\n                    sum += values[i];\n\
     \                    lo = std::min(lo, values[i]);\n                    hi = std::max(hi,\
@@ -1578,21 +1577,21 @@ data:
     \ D = beats_acted_monoid::DivUpdateSum<long long, __int128_t>;\n    // \u9664\u6570\
     \u306E\u7A4D\u304C\u578B\u306E\u4E0A\u9650\u3092\u8D8A\u3048\u308B\u5408\u6210\
     \u3068\u30010 \u306E\u4EE3\u5165\u3092\u533A\u5225\u3059\u308B\u3002\n    SegTreeBeats<D>\
-    \ div(std::vector<long long>(8, m));\n    div.apply(0, 8, D::div(m));\n    div.apply(0,\
-    \ 8, D::div(2));\n    assert(div.prod(1, 7).sum == 0);\n    div.apply(0, 8, D::update(m));\n\
-    \    div.apply(0, 8, D::div(1));\n    assert(div.prod(1, 7).sum == static_cast<__int128_t>(m)\
+    \ div(std::vector<long long>(8, m));\n    div.act(0, 8, D::div(m));\n    div.act(0,\
+    \ 8, D::div(2));\n    assert(div.fold(1, 7).sum == 0);\n    div.act(0, 8, D::update(m));\n\
+    \    div.act(0, 8, D::div(1));\n    assert(div.fold(1, 7).sum == static_cast<__int128_t>(m)\
     \ * 6);\n    using G = beats_acted_monoid::GcdUpdateSum<long long, __int128_t>;\n\
-    \    SegTreeBeats<G> gcd({G::S(m), G::S(m - 1), G::S(0)});\n    assert(gcd.prod(0,\
-    \ 2).lcm_overflow);\n    gcd.apply(0, 3, G::gcd(6));\n    assert(gcd.get(0).sum\
-    \ == 1 && gcd.get(1).sum == 6 && gcd.get(2).sum == 6);\n    gcd.apply(0, 3, G::update(0));\n\
-    \    gcd.apply(0, 3, G::gcd(m));\n    assert(gcd.prod(1, 3).sum == static_cast<__int128_t>(m)\
+    \    SegTreeBeats<G> gcd({G::S(m), G::S(m - 1), G::S(0)});\n    assert(gcd.fold(0,\
+    \ 2).lcm_overflow);\n    gcd.act(0, 3, G::gcd(6));\n    assert(gcd.get(0).sum\
+    \ == 1 && gcd.get(1).sum == 6 && gcd.get(2).sum == 6);\n    gcd.act(0, 3, G::update(0));\n\
+    \    gcd.act(0, 3, G::gcd(m));\n    assert(gcd.fold(1, 3).sum == static_cast<__int128_t>(m)\
     \ * 2);\n    using B = beats_acted_monoid::BitwiseAndOrMinMax<unsigned long long>;\n\
-    \    SegTreeBeats<B> bits({B::S(0), B::S(B::mask)});\n    bits.apply(0, 2, B::bit_or(B::mask));\n\
-    \    assert(bits.get(0).min == B::mask);\n    bits.apply(0, 2, B::bit_and(0));\n\
+    \    SegTreeBeats<B> bits({B::S(0), B::S(B::mask)});\n    bits.act(0, 2, B::bit_or(B::mask));\n\
+    \    assert(bits.get(0).min == B::mask);\n    bits.act(0, 2, B::bit_and(0));\n\
     \    assert(bits.get(1).max == 0);\n    using P = beats_acted_monoid::ChminChmaxAddPowerSum<long\
     \ long, 4, modint998244353>;\n    SegTreeBeats<P> power({P::S(-1000000000LL),\
-    \ P::S(1000000000LL), P::S(3)});\n    power.apply(0, 3, P::update(-1000000000LL));\n\
-    \    modint998244353 v(-1000000000LL);\n    assert(power.prod(1, 3)[4] == v *\
+    \ P::S(1000000000LL), P::S(3)});\n    power.act(0, 3, P::update(-1000000000LL));\n\
+    \    modint998244353 v(-1000000000LL);\n    assert(power.fold(1, 3)[4] == v *\
     \ v * v * v * modint998244353(2));\n}\n\n// \u9664\u6570\u306E\u7A4D\u304C\u578B\
     \u306E\u4E0A\u9650\u3092\u8D85\u3048\u308B\u5408\u6210\u3082\u3001\u5404\u66F4\
     \u65B0\u3092\u9806\u306B\u9069\u7528\u3057\u305F\u5024\u3068\u6BD4\u8F03\u3059\
@@ -1636,11 +1635,11 @@ data:
     \            if (type < 4) {\n                auto f = type == 0 ? A::chmin(b)\
     \ : type == 1 ? A::chmax(b)\n                                               :\
     \ type == 2   ? A::add(b)\n                                                  \
-    \           : A::update(b);\n                seg.apply(l, r, f);\n           \
-    \     for (int i = l; i < r; ++i) values[i] = f(values[i]);\n            } else\
+    \           : A::update(b);\n                seg.act(l, r, f);\n             \
+    \   for (int i = l; i < r; ++i) values[i] = f(values[i]);\n            } else\
     \ if (type == 4 && l < n) {\n                seg.set(l, typename A::S(b));\n \
     \               values[l] = b;\n            } else {\n                auto s =\
-    \ seg.prod(l, r);\n                std::array<U, K + 1> expected{};\n        \
+    \ seg.fold(l, r);\n                std::array<U, K + 1> expected{};\n        \
     \        long long lo = A::highest, hi = A::lowest;\n                for (int\
     \ i = l; i < r; ++i) {\n                    lo = std::min(lo, values[i]);\n  \
     \                  hi = std::max(hi, values[i]);\n                    U p(1);\n\
@@ -1659,14 +1658,14 @@ data:
     \ step < 300; ++step) {\n            int l = rng() % (n + 1), r = rng() % (n +\
     \ 1);\n            if (l > r) std::swap(l, r);\n            T b = static_cast<T>(rng())\
     \ & A::mask;\n            int type = rng() % 5;\n            if (type < 2) {\n\
-    \                seg.apply(l, r, type == 0 ? A::bit_and(b) : A::bit_or(b));\n\
-    \                for (int i = l; i < r; ++i) values[i] = type == 0 ? values[i]\
-    \ & b : values[i] | b;\n            } else if (type == 2 && l < n) {\n       \
-    \         seg.set(l, typename A::S(b));\n                values[l] = b;\n    \
-    \        } else {\n                auto s = seg.prod(l, r);\n                T\
-    \ lo = A::mask, hi = 0, ba = A::mask, bo = 0;\n                for (int i = l;\
-    \ i < r; ++i) {\n                    lo = std::min(lo, values[i]);\n         \
-    \           hi = std::max(hi, values[i]);\n                    ba &= values[i];\n\
+    \                seg.act(l, r, type == 0 ? A::bit_and(b) : A::bit_or(b));\n  \
+    \              for (int i = l; i < r; ++i) values[i] = type == 0 ? values[i] &\
+    \ b : values[i] | b;\n            } else if (type == 2 && l < n) {\n         \
+    \       seg.set(l, typename A::S(b));\n                values[l] = b;\n      \
+    \      } else {\n                auto s = seg.fold(l, r);\n                T lo\
+    \ = A::mask, hi = 0, ba = A::mask, bo = 0;\n                for (int i = l; i\
+    \ < r; ++i) {\n                    lo = std::min(lo, values[i]);\n           \
+    \         hi = std::max(hi, values[i]);\n                    ba &= values[i];\n\
     \                    bo |= values[i];\n                }\n                assert(s.min\
     \ == lo && s.max == hi && s.bit_and == ba && s.bit_or == bo && s.size == r - l);\n\
     \            }\n        }\n    }\n}\n\ntemplate <typename A, bool is_div>\nvoid\
@@ -1676,19 +1675,19 @@ data:
     \    for (int step = 0; step < 300; ++step) {\n            int l = rng() % (n\
     \ + 1), r = rng() % (n + 1);\n            if (l > r) std::swap(l, r);\n      \
     \      long long b = rng() % 100000;\n            int type = rng() % 6;\n    \
-    \        if (type == 0) {\n                seg.apply(l, r, A::update(b));\n  \
-    \              for (int i = l; i < r; ++i) values[i] = b;\n            } else\
-    \ if (type < 4) {\n                if constexpr (is_div) {\n                 \
-    \   b = rng() % 20 + 1;\n                    seg.apply(l, r, A::div(b));\n   \
-    \                 for (int i = l; i < r; ++i) values[i] /= b;\n              \
-    \  } else {\n                    // 0 \u3068 1 \u3082\u6DF7\u305C\u3001\u6052\u7B49\
-    \u4F5C\u7528\u30FB0 \u304B\u3089\u306E\u5897\u52A0\u30FB\u591A\u7A2E\u985E\u304B\
-    \u3089\u306E\u4E00\u69D8\u5316\u3092\u78BA\u304B\u3081\u308B\u3002\n         \
-    \           if (type == 1) b = rng() % 2;\n                    seg.apply(l, r,\
-    \ A::gcd(b));\n                    for (int i = l; i < r; ++i) values[i] = std::gcd(values[i],\
+    \        if (type == 0) {\n                seg.act(l, r, A::update(b));\n    \
+    \            for (int i = l; i < r; ++i) values[i] = b;\n            } else if\
+    \ (type < 4) {\n                if constexpr (is_div) {\n                    b\
+    \ = rng() % 20 + 1;\n                    seg.act(l, r, A::div(b));\n         \
+    \           for (int i = l; i < r; ++i) values[i] /= b;\n                } else\
+    \ {\n                    // 0 \u3068 1 \u3082\u6DF7\u305C\u3001\u6052\u7B49\u4F5C\
+    \u7528\u30FB0 \u304B\u3089\u306E\u5897\u52A0\u30FB\u591A\u7A2E\u985E\u304B\u3089\
+    \u306E\u4E00\u69D8\u5316\u3092\u78BA\u304B\u3081\u308B\u3002\n               \
+    \     if (type == 1) b = rng() % 2;\n                    seg.act(l, r, A::gcd(b));\n\
+    \                    for (int i = l; i < r; ++i) values[i] = std::gcd(values[i],\
     \ b);\n                }\n            } else if (type == 4 && l < n) {\n     \
     \           seg.set(l, typename A::S(b));\n                values[l] = b;\n  \
-    \          } else {\n                auto s = seg.prod(l, r);\n              \
+    \          } else {\n                auto s = seg.fold(l, r);\n              \
     \  long long sum = 0, lo = std::numeric_limits<long long>::max(), hi = 0;\n  \
     \              for (int i = l; i < r; ++i) {\n                    sum += values[i];\n\
     \                    lo = std::min(lo, values[i]);\n                    hi = std::max(hi,\
@@ -1700,21 +1699,21 @@ data:
     \ D = beats_acted_monoid::DivUpdateSum<long long, __int128_t>;\n    // \u9664\u6570\
     \u306E\u7A4D\u304C\u578B\u306E\u4E0A\u9650\u3092\u8D8A\u3048\u308B\u5408\u6210\
     \u3068\u30010 \u306E\u4EE3\u5165\u3092\u533A\u5225\u3059\u308B\u3002\n    SegTreeBeats<D>\
-    \ div(std::vector<long long>(8, m));\n    div.apply(0, 8, D::div(m));\n    div.apply(0,\
-    \ 8, D::div(2));\n    assert(div.prod(1, 7).sum == 0);\n    div.apply(0, 8, D::update(m));\n\
-    \    div.apply(0, 8, D::div(1));\n    assert(div.prod(1, 7).sum == static_cast<__int128_t>(m)\
+    \ div(std::vector<long long>(8, m));\n    div.act(0, 8, D::div(m));\n    div.act(0,\
+    \ 8, D::div(2));\n    assert(div.fold(1, 7).sum == 0);\n    div.act(0, 8, D::update(m));\n\
+    \    div.act(0, 8, D::div(1));\n    assert(div.fold(1, 7).sum == static_cast<__int128_t>(m)\
     \ * 6);\n    using G = beats_acted_monoid::GcdUpdateSum<long long, __int128_t>;\n\
-    \    SegTreeBeats<G> gcd({G::S(m), G::S(m - 1), G::S(0)});\n    assert(gcd.prod(0,\
-    \ 2).lcm_overflow);\n    gcd.apply(0, 3, G::gcd(6));\n    assert(gcd.get(0).sum\
-    \ == 1 && gcd.get(1).sum == 6 && gcd.get(2).sum == 6);\n    gcd.apply(0, 3, G::update(0));\n\
-    \    gcd.apply(0, 3, G::gcd(m));\n    assert(gcd.prod(1, 3).sum == static_cast<__int128_t>(m)\
+    \    SegTreeBeats<G> gcd({G::S(m), G::S(m - 1), G::S(0)});\n    assert(gcd.fold(0,\
+    \ 2).lcm_overflow);\n    gcd.act(0, 3, G::gcd(6));\n    assert(gcd.get(0).sum\
+    \ == 1 && gcd.get(1).sum == 6 && gcd.get(2).sum == 6);\n    gcd.act(0, 3, G::update(0));\n\
+    \    gcd.act(0, 3, G::gcd(m));\n    assert(gcd.fold(1, 3).sum == static_cast<__int128_t>(m)\
     \ * 2);\n    using B = beats_acted_monoid::BitwiseAndOrMinMax<unsigned long long>;\n\
-    \    SegTreeBeats<B> bits({B::S(0), B::S(B::mask)});\n    bits.apply(0, 2, B::bit_or(B::mask));\n\
-    \    assert(bits.get(0).min == B::mask);\n    bits.apply(0, 2, B::bit_and(0));\n\
+    \    SegTreeBeats<B> bits({B::S(0), B::S(B::mask)});\n    bits.act(0, 2, B::bit_or(B::mask));\n\
+    \    assert(bits.get(0).min == B::mask);\n    bits.act(0, 2, B::bit_and(0));\n\
     \    assert(bits.get(1).max == 0);\n    using P = beats_acted_monoid::ChminChmaxAddPowerSum<long\
     \ long, 4, modint998244353>;\n    SegTreeBeats<P> power({P::S(-1000000000LL),\
-    \ P::S(1000000000LL), P::S(3)});\n    power.apply(0, 3, P::update(-1000000000LL));\n\
-    \    modint998244353 v(-1000000000LL);\n    assert(power.prod(1, 3)[4] == v *\
+    \ P::S(1000000000LL), P::S(3)});\n    power.act(0, 3, P::update(-1000000000LL));\n\
+    \    modint998244353 v(-1000000000LL);\n    assert(power.fold(1, 3)[4] == v *\
     \ v * v * v * modint998244353(2));\n}\n\n// \u9664\u6570\u306E\u7A4D\u304C\u578B\
     \u306E\u4E0A\u9650\u3092\u8D85\u3048\u308B\u5408\u6210\u3082\u3001\u5404\u66F4\
     \u65B0\u3092\u9806\u306B\u9069\u7528\u3057\u305F\u5024\u3068\u6BD4\u8F03\u3059\
@@ -1753,7 +1752,7 @@ data:
   isVerificationFile: true
   path: test/unittest/algebra/beats-acted-monoid-extended.test.cpp
   requiredBy: []
-  timestamp: '2026-12-22 13:49:10+09:00'
+  timestamp: '2027-01-01 02:05:31+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/unittest/algebra/beats-acted-monoid-extended.test.cpp

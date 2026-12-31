@@ -9,15 +9,15 @@ data:
     title: "\u578B\u7279\u6027"
   _extendedRequiredBy:
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/dual-segtree-2d.hpp
+    path: src/data_structures/act-point-set-2d.hpp
     title: "2\u6B21\u5143\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728 (\u9577\u65B9\
       \u5F62\u4F5C\u7528\u30011\u70B9\u53D6\u5F97)"
   - icon: ':heavy_check_mark:'
+    path: src/data_structures/fold-point-set-2d.hpp
+    title: "2\u6B21\u5143\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
+  - icon: ':heavy_check_mark:'
     path: src/data_structures/kd-tree.hpp
     title: kd-tree
-  - icon: ':heavy_check_mark:'
-    path: src/data_structures/segtree-2d.hpp
-    title: "2\u6B21\u5143\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
   - icon: ':heavy_check_mark:'
     path: src/geometry/rectangle-union.hpp
     title: "\u9577\u65B9\u5F62\u306E\u548C\u96C6\u5408\u306E\u9762\u7A4D"
@@ -39,14 +39,14 @@ data:
     path: test/aoj/dsl/dsl-4-a.3.test.cpp
     title: test/aoj/dsl/dsl-4-a.3.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/dual-segtree-2d.test.cpp
-    title: test/unittest/data_structures/dual-segtree-2d.test.cpp
+    path: test/unittest/data_structures/act-point-set-2d.test.cpp
+    title: test/unittest/data_structures/act-point-set-2d.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/unittest/data_structures/fold-point-set-2d.test.cpp
+    title: test/unittest/data_structures/fold-point-set-2d.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/kd-tree.test.cpp
     title: test/unittest/data_structures/kd-tree.test.cpp
-  - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/segtree-2d.test.cpp
-    title: test/unittest/data_structures/segtree-2d.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/unittest/geometry/rectangle-union.test.cpp
     title: test/unittest/geometry/rectangle-union.test.cpp
@@ -393,9 +393,9 @@ data:
   isVerificationFile: false
   path: src/geometry/rectangle.hpp
   requiredBy:
-  - src/data_structures/dual-segtree-2d.hpp
-  - src/data_structures/segtree-2d.hpp
+  - src/data_structures/fold-point-set-2d.hpp
   - src/data_structures/kd-tree.hpp
+  - src/data_structures/act-point-set-2d.hpp
   - src/offline/static-rectangle-add-rectangle-sum.hpp
   - src/geometry/rectangle-union.hpp
   timestamp: '2026-11-10 04:55:25+09:00'
@@ -406,8 +406,8 @@ data:
   - test/aoj/dsl/dsl-4-a.3.test.cpp
   - test/aoj/dsl/dsl-4-a.1.test.cpp
   - test/unittest/data_structures/kd-tree.test.cpp
-  - test/unittest/data_structures/dual-segtree-2d.test.cpp
-  - test/unittest/data_structures/segtree-2d.test.cpp
+  - test/unittest/data_structures/fold-point-set-2d.test.cpp
+  - test/unittest/data_structures/act-point-set-2d.test.cpp
   - test/unittest/offline/static-rectangle-add-rectangle-sum.test.cpp
   - test/unittest/geometry/rectangle.test.cpp
   - test/unittest/geometry/rectangle-union.test.cpp
@@ -461,5 +461,5 @@ Rectangle r(0.5, -1.0, 2.0, 1.5);   // Rectangle<double>
 
 - 複数の長方形の面積は [長方形の和集合の面積](rectangle-union.hpp)
 - 長方形内の点の列挙・個数は [kd-tree](../data_structures/kd-tree.hpp)
-- 長方形内の値の積は [2次元セグメント木](../data_structures/segtree-2d.hpp)、長方形への作用は [2次元双対セグメント木](../data_structures/dual-segtree-2d.hpp)
+- 長方形内の値の積は [2次元セグメント木](../data_structures/fold-point-set-2d.hpp)、長方形への作用は [2次元双対セグメント木](../data_structures/act-point-set-2d.hpp)
 - 格子の行・列の範囲は [Range と Grid](../utility/range.hpp)

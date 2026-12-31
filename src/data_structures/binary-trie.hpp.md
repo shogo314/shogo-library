@@ -81,7 +81,7 @@ data:
     \    }\n        cur_ptr->subcnt -= cnt;\n    }\n\n    /**\n     * @brief \u96C6\
     \u5408\u304B\u3089n\u3092\u4E00\u3064\u3060\u3051\u524A\u9664 (O(d))\n     * @note\
     \ \u5B58\u5728\u3057\u306A\u3044\u8981\u7D20\u3092\u6307\u5B9A\u3057\u305F\u3068\
-    \u304D\u3001\u4F55\u3082\u8D77\u3053\u3089\u306A\u3044\n     */\n    void erase_one_element(T\
+    \u304D\u3001\u4F55\u3082\u8D77\u3053\u3089\u306A\u3044\n     */\n    void erase_one(T\
     \ n) {\n        if (count(n) == 0)\n            return;\n        NodePtr cur_ptr\
     \ = root_ptr;\n        while (!cur_ptr->is_leaf()) {\n            cur_ptr->affect_xor();\n\
     \            cur_ptr->subcnt -= 1;\n            NodePtr& nxt_ptr = cur_ptr->children[cur_ptr->get_bit(n)];\n\
@@ -90,11 +90,11 @@ data:
     \    }\n        cur_ptr->subcnt -= 1;\n    }\n\n    /**\n     * @brief \u6607\u9806\
     \u3067n\u756A\u76EE\u306E\u8981\u7D20\u3092\u63A2\u7D22 (O(d))\n     * @note n\u304C\
     trie\u6728\u306E\u30B5\u30A4\u30BA\u4EE5\u4E0A\u306A\u5834\u5408\u3001assert\n\
-    \     */\n    T nth_element(long long n) const {\n        assert(0 <= n && n <\
-    \ size());\n        T ret = 0;\n        NodePtr cur_ptr = root_ptr;\n        while\
-    \ (!cur_ptr->is_leaf()) {\n            cur_ptr->affect_xor();\n            ret\
-    \ <<= 1;\n            int state = cur_ptr->state_children();\n            NodePtr&\
-    \ z_ptr = cur_ptr->children[0];\n            NodePtr& o_ptr = cur_ptr->children[1];\n\
+    \     */\n    T kth_smallest(long long n) const {\n        assert(0 <= n && n\
+    \ < size());\n        T ret = 0;\n        NodePtr cur_ptr = root_ptr;\n      \
+    \  while (!cur_ptr->is_leaf()) {\n            cur_ptr->affect_xor();\n       \
+    \     ret <<= 1;\n            int state = cur_ptr->state_children();\n       \
+    \     NodePtr& z_ptr = cur_ptr->children[0];\n            NodePtr& o_ptr = cur_ptr->children[1];\n\
     \            assert(state > 0);\n            if (state == 1 || (state == 3 &&\
     \ n < static_cast<long long>(z_ptr->subcnt))) {\n                cur_ptr = z_ptr;\n\
     \            } else {\n                n -= (state & 1 ? z_ptr->subcnt : 0);\n\
@@ -119,7 +119,7 @@ data:
     \u30A4\u30BA\u304C\u8FD4\u308B\n     */\n    long long bisect_right(T n) const\
     \ {\n        return (n < std::numeric_limits<T>::max() ? bisect_left(n + 1) :\
     \ size());\n    }\n\n    /**\n     * @brief \u96C6\u5408\u306E\u3059\u3079\u3066\
-    \u306E\u8981\u7D20\u306Bxor\u3092\u4F5C\u7528\n     */\n    void apply_xor(T n)\
+    \u306E\u8981\u7D20\u306Bxor\u3092\u4F5C\u7528\n     */\n    void xor_all(T n)\
     \ {\n        if constexpr (d < std::numeric_limits<T>::digits) assert((n >> d)\
     \ == 0);\n        root_ptr->xval ^= n;\n    }\n\n    /**\n     * @brief \u8981\
     \u7D20\u3092\u3059\u3079\u3066\u524A\u9664\u3059\u308B\u3002\u78BA\u4FDD\u3057\
@@ -186,7 +186,7 @@ data:
     \    }\n        cur_ptr->subcnt -= cnt;\n    }\n\n    /**\n     * @brief \u96C6\
     \u5408\u304B\u3089n\u3092\u4E00\u3064\u3060\u3051\u524A\u9664 (O(d))\n     * @note\
     \ \u5B58\u5728\u3057\u306A\u3044\u8981\u7D20\u3092\u6307\u5B9A\u3057\u305F\u3068\
-    \u304D\u3001\u4F55\u3082\u8D77\u3053\u3089\u306A\u3044\n     */\n    void erase_one_element(T\
+    \u304D\u3001\u4F55\u3082\u8D77\u3053\u3089\u306A\u3044\n     */\n    void erase_one(T\
     \ n) {\n        if (count(n) == 0)\n            return;\n        NodePtr cur_ptr\
     \ = root_ptr;\n        while (!cur_ptr->is_leaf()) {\n            cur_ptr->affect_xor();\n\
     \            cur_ptr->subcnt -= 1;\n            NodePtr& nxt_ptr = cur_ptr->children[cur_ptr->get_bit(n)];\n\
@@ -195,11 +195,11 @@ data:
     \    }\n        cur_ptr->subcnt -= 1;\n    }\n\n    /**\n     * @brief \u6607\u9806\
     \u3067n\u756A\u76EE\u306E\u8981\u7D20\u3092\u63A2\u7D22 (O(d))\n     * @note n\u304C\
     trie\u6728\u306E\u30B5\u30A4\u30BA\u4EE5\u4E0A\u306A\u5834\u5408\u3001assert\n\
-    \     */\n    T nth_element(long long n) const {\n        assert(0 <= n && n <\
-    \ size());\n        T ret = 0;\n        NodePtr cur_ptr = root_ptr;\n        while\
-    \ (!cur_ptr->is_leaf()) {\n            cur_ptr->affect_xor();\n            ret\
-    \ <<= 1;\n            int state = cur_ptr->state_children();\n            NodePtr&\
-    \ z_ptr = cur_ptr->children[0];\n            NodePtr& o_ptr = cur_ptr->children[1];\n\
+    \     */\n    T kth_smallest(long long n) const {\n        assert(0 <= n && n\
+    \ < size());\n        T ret = 0;\n        NodePtr cur_ptr = root_ptr;\n      \
+    \  while (!cur_ptr->is_leaf()) {\n            cur_ptr->affect_xor();\n       \
+    \     ret <<= 1;\n            int state = cur_ptr->state_children();\n       \
+    \     NodePtr& z_ptr = cur_ptr->children[0];\n            NodePtr& o_ptr = cur_ptr->children[1];\n\
     \            assert(state > 0);\n            if (state == 1 || (state == 3 &&\
     \ n < static_cast<long long>(z_ptr->subcnt))) {\n                cur_ptr = z_ptr;\n\
     \            } else {\n                n -= (state & 1 ? z_ptr->subcnt : 0);\n\
@@ -224,7 +224,7 @@ data:
     \u30A4\u30BA\u304C\u8FD4\u308B\n     */\n    long long bisect_right(T n) const\
     \ {\n        return (n < std::numeric_limits<T>::max() ? bisect_left(n + 1) :\
     \ size());\n    }\n\n    /**\n     * @brief \u96C6\u5408\u306E\u3059\u3079\u3066\
-    \u306E\u8981\u7D20\u306Bxor\u3092\u4F5C\u7528\n     */\n    void apply_xor(T n)\
+    \u306E\u8981\u7D20\u306Bxor\u3092\u4F5C\u7528\n     */\n    void xor_all(T n)\
     \ {\n        if constexpr (d < std::numeric_limits<T>::digits) assert((n >> d)\
     \ == 0);\n        root_ptr->xval ^= n;\n    }\n\n    /**\n     * @brief \u8981\
     \u7D20\u3092\u3059\u3079\u3066\u524A\u9664\u3059\u308B\u3002\u78BA\u4FDD\u3057\
@@ -235,7 +235,7 @@ data:
   isVerificationFile: false
   path: src/data_structures/binary-trie.hpp
   requiredBy: []
-  timestamp: '2026-11-08 23:03:03+09:00'
+  timestamp: '2027-01-01 02:05:31+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/unittest/data_structures/binary-trie.2.test.cpp
@@ -247,7 +247,7 @@ layout: document
 title: Binary Trie
 ---
 
-$d$ ビットの符号なし整数の多重集合を管理する Binary Trie `BinaryTrie<d, T = unsigned long long>` です。全要素への xor の作用ができます。`0 <= d <= T のビット幅` で、`d = 0` では値 0 だけを扱います。`insert(x)` と `apply_xor(x)` の引数は d ビットに収まること。範囲外の値の `count(x)` は 0 です。
+$d$ ビットの符号なし整数の多重集合を管理する Binary Trie `BinaryTrie<d, T = unsigned long long>` です。全要素への xor の作用ができます。`0 <= d <= T のビット幅` で、`d = 0` では値 0 だけを扱います。`insert(x)` と `xor_all(x)` の引数は d ビットに収まること。範囲外の値の `count(x)` は 0 です。
 
 コピーはノードを複製するので、コピー元とコピー先は独立して更新できます。コピーの時間・追加メモリはノード数に比例し、ムーブは $O(1)$ です。
 
@@ -255,9 +255,9 @@ $d$ ビットの符号なし整数の多重集合を管理する Binary Trie `Bi
 BinaryTrie<30> bt;
 bt.insert(5); bt.insert(3); bt.insert(3); bt.insert(10);
 bt.count(3);         // 2
-bt.nth_element(0);   // 3 (最小値)
-bt.apply_xor(6);     // {5, 5, 3, 12}
-bt.nth_element(0);   // 3 (x との xor の最小値は apply_xor(x) してから nth_element(0))
+bt.kth_smallest(0);  // 3 (最小値)
+bt.xor_all(6);       // {5, 5, 3, 12}
+bt.kth_smallest(0);  // 3 (x との xor の最小値は xor_all(x) してから kth_smallest(0))
 ```
 
 ## メンバ関数
@@ -266,13 +266,13 @@ bt.nth_element(0);   // 3 (x との xor の最小値は apply_xor(x) してか�
 |---|---|---|
 | `insert(x)` | `x` を 1 個追加 | $O(d)$ |
 | `erase(x)` | `x` をすべて削除 (なければ何もしない) | $O(d)$ |
-| `erase_one_element(x)` | `x` を 1 個削除 (なければ何もしない) | $O(d)$ |
+| `erase_one(x)` | `x` を 1 個削除 (なければ何もしない) | $O(d)$ |
 | `count(x)` | `x` の個数 | $O(d)$ |
 | `size()` | 要素数 | $O(1)$ |
-| `nth_element(k)` | 小さい方から `k` 番目 (0-indexed) の値。`0 <= k < size()` であること | $O(d)$ |
+| `kth_smallest(k)` | 小さい方から `k` 番目 (0-indexed) の値。`0 <= k < size()` であること | $O(d)$ |
 | `bisect_left(x)` | `x` 未満の要素の個数 (`x` 以上の最小の要素が何番目か。なければ `size()`) | $O(d)$ |
 | `bisect_right(x)` | `x` 以下の要素の個数 (`x` より大きい最小の要素が何番目か。なければ `size()`) | $O(d)$ |
-| `apply_xor(x)` | 全要素を `x` と xor する | $O(1)$ |
+| `xor_all(x)` | 全要素を `x` と xor する | $O(1)$ |
 | `clear()` | 全要素を削除してメモリを解放 | ノード数に比例 |
 
 ## 関連

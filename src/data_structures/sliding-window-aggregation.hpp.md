@@ -167,8 +167,8 @@ data:
     \u9069\u7528\u3059\u308B)\u3002\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_l(...f_{r-1}(x))\
     \ \u3092\u8868\u3059\n * \u5DE6\u304B\u3089\u9806\u306B\u9069\u7528\u3057\u305F\
     \u3044\u5834\u5408\u306F monoid::Reverse<monoid::Mapping<N>> \u3092\u4F7F\u3046\
-    \n * \u4F8B: FoldableArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n\
-    \ * swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
+    \n * \u4F8B: FoldArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n *\
+    \ swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
     \u3092\u4F5C\u308C\u308B\n *\n * @tparam N \u5199\u50CF\u306E\u5B9A\u7FA9\u57DF\
     \u30FB\u5024\u57DF\u306E\u5927\u304D\u3055\n */\ntemplate <std::size_t N>\nstruct\
     \ Mapping {\n    using S = std::array<int, N>;\n    static constexpr S op(const\
@@ -356,7 +356,7 @@ data:
     \ + b.sum),\n                 std::max({a.best, b.best, a.suffix + b.prefix}));\n\
     \    }\n    static constexpr S e() { return S(); }\n};\n\n/**\n * @brief \u7A4D\
     \u306E\u9806\u5E8F\u3092\u9006\u306B\u3057\u305F\u30E2\u30CE\u30A4\u30C9 op(a,\
-    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldableArray<monoid::Reverse<monoid::Composite<mint>>>\
+    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldArray<monoid::Reverse<monoid::Composite<mint>>>\
     \ seg(v); \u306E\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_{r-1}(...f_l(x))\n *\n\
     \ * @tparam M \u3082\u3068\u306E\u30E2\u30CE\u30A4\u30C9\n */\ntemplate <typename\
     \ M>\nstruct Reverse {\n    using S = typename M::S;\n    M m;\n    constexpr\
@@ -365,87 +365,86 @@ data:
     \ constexpr S e() const { return m.e(); }\n};\n\n}  // namespace monoid\n\n/**\n\
     \ * @brief \u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u3068\u5358\u4F4D\u5143\
     \u304B\u3089\u5B9F\u884C\u6642\u306B\u4F5C\u308B\u30E2\u30CE\u30A4\u30C9\n * \u30E9\
-    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldableArray seg(v,\
-    \ Monoid([](int a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T\
-    \ \u8981\u7D20\u306E\u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\
-    \u30B8\u30A7\u30AF\u30C8\u306E\u578B\n */\ntemplate <typename T, typename Op>\n\
-    struct Monoid {\n    using S = T;\n    Op op_object;\n    S identity;\n    Monoid()\
-    \ = default;\n    constexpr Monoid(Op op, const S& e) : op_object(std::move(op)),\
-    \ identity(e) {}\n    constexpr S op(const S& a, const S& b) const { return op_object(a,\
-    \ b); }\n    constexpr S e() const { return identity; }\n};\ntemplate <typename\
-    \ Op, typename T>\nMonoid(Op, T) -> Monoid<T, Op>;\n#line 15 \"src/data_structures/sliding-window-aggregation.hpp\"\
+    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldArray seg(v, Monoid([](int\
+    \ a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T \u8981\u7D20\u306E\
+    \u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\
+    \u306E\u578B\n */\ntemplate <typename T, typename Op>\nstruct Monoid {\n    using\
+    \ S = T;\n    Op op_object;\n    S identity;\n    Monoid() = default;\n    constexpr\
+    \ Monoid(Op op, const S& e) : op_object(std::move(op)), identity(e) {}\n    constexpr\
+    \ S op(const S& a, const S& b) const { return op_object(a, b); }\n    constexpr\
+    \ S e() const { return identity; }\n};\ntemplate <typename Op, typename T>\nMonoid(Op,\
+    \ T) -> Monoid<T, Op>;\n#line 15 \"src/data_structures/sliding-window-aggregation.hpp\"\
     \n\n/**\n * @brief Sliding Window Aggregation (\u30E2\u30CE\u30A4\u30C9\u3092\u4E57\
     \u305B\u305F\u30AD\u30E5\u30FC)\n *\n * \u672B\u5C3E\u3078\u306E\u8FFD\u52A0\u3001\
     \u5148\u982D\u306E\u524A\u9664\u3001\u5168\u4F53\u306E\u7A4D\u3092\u511F\u5374\
     \ O(1) \u3067\u884C\u3046\u3002\u30E2\u30CE\u30A4\u30C9\u306F\u53EF\u63DB\u3067\
-    \u306A\u304F\u3066\u3082\u3088\u3044\n * \u4F8B:\n * SlidingWindowAggregation<monoid::Reverse<monoid::Composite<mint>>>\
+    \u306A\u304F\u3066\u3082\u3088\u3044\n * \u4F8B:\n * FoldQueue<monoid::Reverse<monoid::Composite<mint>>>\
     \ swag;  // \u5148\u982D\u304B\u3089\u9806\u306B\u9069\u7528\n * swag.push(f);\
-    \ swag.pop(); swag.prod();\n *\n * @tparam M \u30E2\u30CE\u30A4\u30C9 (algebra/monoid.hpp)\n\
-    \ */\ntemplate <typename M>\nclass SlidingWindowAggregation {\n   public:\n  \
-    \  using S = typename M::S;\n\n   private:\n    M m;\n    // \u30AD\u30E5\u30FC\
-    \u306E\u524D\u534A\u3092\u30B9\u30BF\u30C3\u30AF front_vals (\u672B\u5C3E\u304C\
-    \u30AD\u30E5\u30FC\u306E\u5148\u982D) \u3067\u3001\u5F8C\u534A\u3092 back_vals\
-    \ (\u672B\u5C3E\u304C\u30AD\u30E5\u30FC\u306E\u672B\u5C3E) \u3067\u6301\u3064\n\
-    \    std::vector<S> front_vals, front_prod;  // front_prod[i] \u306F front_vals[i],\
-    \ front_vals[i - 1], ..., front_vals[0] \u306E\u7A4D\n    std::vector<S> back_vals;\n\
-    \    S back_prod;  // back_vals \u306E\u5148\u982D\u304B\u3089\u306E\u7A4D\n\n\
-    \    S op(const S& x, const S& y) const { return m.op(x, y); }\n    S e() const\
-    \ { return m.e(); }\n\n   public:\n    explicit SlidingWindowAggregation(M m =\
-    \ M()) : m(std::move(m)), back_prod(this->m.e()) {}\n\n    /**\n     * @brief\
-    \ \u8981\u7D20\u6570\n     */\n    long long size() const { return front_vals.size()\
-    \ + back_vals.size(); }\n    bool empty() const { return size() == 0; }\n\n  \
-    \  /**\n     * @brief \u672B\u5C3E\u306B x \u3092\u8FFD\u52A0\u3059\u308B O(1)\n\
-    \     */\n    void push(const S& x) {\n        back_vals.push_back(x);\n     \
-    \   back_prod = op(back_prod, x);\n    }\n    /**\n     * @brief \u5148\u982D\u306E\
-    \u8981\u7D20\u3092\u524A\u9664\u3059\u308B \u511F\u5374 O(1)\n     */\n    void\
-    \ pop() {\n        assert(!empty());\n        if (front_vals.empty()) {\n    \
-    \        // \u5F8C\u534A\u3092\u3059\u3079\u3066\u524D\u534A\u3078\u79FB\u3059\
-    \n            while (!back_vals.empty()) {\n                S x = std::move(back_vals.back());\n\
-    \                back_vals.pop_back();\n                front_prod.push_back(front_vals.empty()\
-    \ ? x : op(x, front_prod.back()));\n                front_vals.push_back(std::move(x));\n\
-    \            }\n            back_prod = e();\n        }\n        front_vals.pop_back();\n\
-    \        front_prod.pop_back();\n    }\n    /**\n     * @brief \u5148\u982D\u306E\
+    \ swag.pop(); swag.fold();\n *\n * @tparam M \u30E2\u30CE\u30A4\u30C9 (algebra/monoid.hpp)\n\
+    \ */\ntemplate <typename M>\nclass FoldQueue {\n   public:\n    using S = typename\
+    \ M::S;\n\n   private:\n    M m;\n    // \u30AD\u30E5\u30FC\u306E\u524D\u534A\u3092\
+    \u30B9\u30BF\u30C3\u30AF front_vals (\u672B\u5C3E\u304C\u30AD\u30E5\u30FC\u306E\
+    \u5148\u982D) \u3067\u3001\u5F8C\u534A\u3092 back_vals (\u672B\u5C3E\u304C\u30AD\
+    \u30E5\u30FC\u306E\u672B\u5C3E) \u3067\u6301\u3064\n    std::vector<S> front_vals,\
+    \ front_fold;  // front_fold[i] \u306F front_vals[i], front_vals[i - 1], ...,\
+    \ front_vals[0] \u306E\u7A4D\n    std::vector<S> back_vals;\n    S back_fold;\
+    \  // back_vals \u306E\u5148\u982D\u304B\u3089\u306E\u7A4D\n\n    S op(const S&\
+    \ x, const S& y) const { return m.op(x, y); }\n    S e() const { return m.e();\
+    \ }\n\n   public:\n    explicit FoldQueue(M m = M()) : m(std::move(m)), back_fold(this->m.e())\
+    \ {}\n\n    /**\n     * @brief \u8981\u7D20\u6570\n     */\n    long long size()\
+    \ const { return front_vals.size() + back_vals.size(); }\n    bool empty() const\
+    \ { return size() == 0; }\n\n    /**\n     * @brief \u672B\u5C3E\u306B x \u3092\
+    \u8FFD\u52A0\u3059\u308B O(1)\n     */\n    void push(const S& x) {\n        back_vals.push_back(x);\n\
+    \        back_fold = op(back_fold, x);\n    }\n    /**\n     * @brief \u5148\u982D\
+    \u306E\u8981\u7D20\u3092\u524A\u9664\u3059\u308B \u511F\u5374 O(1)\n     */\n\
+    \    void pop() {\n        assert(!empty());\n        if (front_vals.empty())\
+    \ {\n            // \u5F8C\u534A\u3092\u3059\u3079\u3066\u524D\u534A\u3078\u79FB\
+    \u3059\n            while (!back_vals.empty()) {\n                S x = std::move(back_vals.back());\n\
+    \                back_vals.pop_back();\n                front_fold.push_back(front_vals.empty()\
+    \ ? x : op(x, front_fold.back()));\n                front_vals.push_back(std::move(x));\n\
+    \            }\n            back_fold = e();\n        }\n        front_vals.pop_back();\n\
+    \        front_fold.pop_back();\n    }\n    /**\n     * @brief \u5148\u982D\u306E\
     \u8981\u7D20 O(1)\n     */\n    const S& front() const {\n        assert(!empty());\n\
     \        return front_vals.empty() ? back_vals.front() : front_vals.back();\n\
     \    }\n    /**\n     * @brief \u5148\u982D\u304B\u3089\u672B\u5C3E\u307E\u3067\
-    \u306E\u7A4D (\u7A7A\u306A\u3089\u5358\u4F4D\u5143) O(1)\n     */\n    S prod()\
-    \ const {\n        if (front_vals.empty()) return back_prod;\n        return op(front_prod.back(),\
-    \ back_prod);\n    }\n    /**\n     * @brief \u3059\u3079\u3066\u306E\u8981\u7D20\
+    \u306E\u7A4D (\u7A7A\u306A\u3089\u5358\u4F4D\u5143) O(1)\n     */\n    S fold()\
+    \ const {\n        if (front_vals.empty()) return back_fold;\n        return op(front_fold.back(),\
+    \ back_fold);\n    }\n    /**\n     * @brief \u3059\u3079\u3066\u306E\u8981\u7D20\
     \u3092\u524A\u9664\u3059\u308B\n     */\n    void clear() {\n        front_vals.clear();\n\
-    \        front_prod.clear();\n        back_vals.clear();\n        back_prod =\
-    \ e();\n    }\n};\n\ntemplate <typename M>\nSlidingWindowAggregation(M) -> SlidingWindowAggregation<M>;\n\
-    \n/**\n * @brief \u30E2\u30CE\u30A4\u30C9\u3092\u4E57\u305B\u305F\u4E21\u7AEF\u30AD\
+    \        front_fold.clear();\n        back_vals.clear();\n        back_fold =\
+    \ e();\n    }\n};\n\ntemplate <typename M>\nFoldQueue(M) -> FoldQueue<M>;\n\n\
+    /**\n * @brief \u30E2\u30CE\u30A4\u30C9\u3092\u4E57\u305B\u305F\u4E21\u7AEF\u30AD\
     \u30E5\u30FC\n *\n * \u5148\u982D\u3068\u672B\u5C3E\u3078\u306E\u8FFD\u52A0\u30FB\
     \u524A\u9664\u3001\u5168\u4F53\u306E\u7A4D\u3092\u511F\u5374 O(1) \u3067\u884C\
     \u3046\u3002\u30E2\u30CE\u30A4\u30C9\u306F\u53EF\u63DB\u3067\u306A\u304F\u3066\
     \u3082\u3088\u3044\n * \u524D\u534A\u3068\u5F8C\u534A\u3092 2 \u3064\u306E\u30B9\
     \u30BF\u30C3\u30AF\u3067\u6301\u3061\u3001\u7A7A\u306E\u5074\u304B\u3089\u53D6\
     \u308A\u51FA\u3059\u3068\u304D\u306F\u3001\u3082\u3046\u4E00\u65B9\u3092\u534A\
-    \u5206\u306B\u5206\u3051\u3066\u4F5C\u308A\u76F4\u3059\n * \u4F8B:\n * DequeAggregation<monoid::Reverse<monoid::Composite<mint>>>\
+    \u5206\u306B\u5206\u3051\u3066\u4F5C\u308A\u76F4\u3059\n * \u4F8B:\n * FoldDeque<monoid::Reverse<monoid::Composite<mint>>>\
     \ dq;  // \u5148\u982D\u304B\u3089\u9806\u306B\u9069\u7528\n * dq.push_front(f);\
-    \ dq.push_back(g); dq.pop_front(); dq.prod();\n *\n * @tparam M \u30E2\u30CE\u30A4\
-    \u30C9 (algebra/monoid.hpp)\n */\ntemplate <typename M>\nclass DequeAggregation\
-    \ {\n   public:\n    using S = typename M::S;\n\n   private:\n    M m;\n    //\
-    \ front_vals \u306F\u672B\u5C3E\u304C\u4E21\u7AEF\u30AD\u30E5\u30FC\u306E\u5148\
-    \u982D\u3001back_vals \u306F\u672B\u5C3E\u304C\u4E21\u7AEF\u30AD\u30E5\u30FC\u306E\
-    \u672B\u5C3E\n    // front_prod[i] \u306F front_vals[i], front_vals[i - 1], ...,\
-    \ front_vals[0] \u306E\u7A4D\u3001back_prod[i] \u306F back_vals[0], ..., back_vals[i]\
-    \ \u306E\u7A4D\n    std::vector<S> front_vals, front_prod, back_vals, back_prod;\n\
-    \n    S op(const S& x, const S& y) const { return m.op(x, y); }\n    void push_front_stack(const\
-    \ S& x) {\n        front_prod.push_back(front_vals.empty() ? x : op(x, front_prod.back()));\n\
+    \ dq.push_back(g); dq.pop_front(); dq.fold();\n *\n * @tparam M \u30E2\u30CE\u30A4\
+    \u30C9 (algebra/monoid.hpp)\n */\ntemplate <typename M>\nclass FoldDeque {\n \
+    \  public:\n    using S = typename M::S;\n\n   private:\n    M m;\n    // front_vals\
+    \ \u306F\u672B\u5C3E\u304C\u4E21\u7AEF\u30AD\u30E5\u30FC\u306E\u5148\u982D\u3001\
+    back_vals \u306F\u672B\u5C3E\u304C\u4E21\u7AEF\u30AD\u30E5\u30FC\u306E\u672B\u5C3E\
+    \n    // front_fold[i] \u306F front_vals[i], front_vals[i - 1], ..., front_vals[0]\
+    \ \u306E\u7A4D\u3001back_fold[i] \u306F back_vals[0], ..., back_vals[i] \u306E\
+    \u7A4D\n    std::vector<S> front_vals, front_fold, back_vals, back_fold;\n\n \
+    \   S op(const S& x, const S& y) const { return m.op(x, y); }\n    void push_front_stack(const\
+    \ S& x) {\n        front_fold.push_back(front_vals.empty() ? x : op(x, front_fold.back()));\n\
     \        front_vals.push_back(x);\n    }\n    void push_back_stack(const S& x)\
-    \ {\n        back_prod.push_back(back_vals.empty() ? x : op(back_prod.back(),\
+    \ {\n        back_fold.push_back(back_vals.empty() ? x : op(back_fold.back(),\
     \ x));\n        back_vals.push_back(x);\n    }\n    // \u4E21\u7AEF\u30AD\u30E5\
     \u30FC\u306E\u9806\u306B\u4E26\u3079\u305F\u5217 v \u306E\u5148\u982D k \u500B\
     \u3092\u524D\u534A\u3001\u6B8B\u308A\u3092\u5F8C\u534A\u306B\u3059\u308B\n   \
     \ void rebuild(const std::vector<S>& v, size_t k) {\n        front_vals.clear(),\
-    \ front_prod.clear(), back_vals.clear(), back_prod.clear();\n        for (size_t\
+    \ front_fold.clear(), back_vals.clear(), back_fold.clear();\n        for (size_t\
     \ i = k; i-- > 0;) push_front_stack(v[i]);\n        for (size_t i = k; i < v.size();\
     \ i++) push_back_stack(v[i]);\n    }\n    std::vector<S> to_vector() const {\n\
     \        std::vector<S> v(front_vals.rbegin(), front_vals.rend());\n        v.insert(v.end(),\
     \ back_vals.begin(), back_vals.end());\n        return v;\n    }\n\n   public:\n\
-    \    explicit DequeAggregation(M m = M()) : m(std::move(m)) {}\n    /**\n    \
-    \ * @brief \u8981\u7D20\u6570\n     */\n    long long size() const { return front_vals.size()\
+    \    explicit FoldDeque(M m = M()) : m(std::move(m)) {}\n    /**\n     * @brief\
+    \ \u8981\u7D20\u6570\n     */\n    long long size() const { return front_vals.size()\
     \ + back_vals.size(); }\n    bool empty() const { return size() == 0; }\n    /**\n\
     \     * @brief \u5148\u982D\u306B x \u3092\u8FFD\u52A0\u3059\u308B O(1)\n    \
     \ */\n    void push_front(const S& x) { push_front_stack(x); }\n    /**\n    \
@@ -454,24 +453,24 @@ data:
     \ \u5148\u982D\u306E\u8981\u7D20\u3092\u524A\u9664\u3059\u308B \u511F\u5374 O(1)\n\
     \     */\n    void pop_front() {\n        assert(!empty());\n        if (front_vals.empty())\
     \ {\n            auto v = to_vector();\n            rebuild(v, (v.size() + 1)\
-    \ / 2);\n        }\n        front_vals.pop_back(), front_prod.pop_back();\n  \
+    \ / 2);\n        }\n        front_vals.pop_back(), front_fold.pop_back();\n  \
     \  }\n    /**\n     * @brief \u672B\u5C3E\u306E\u8981\u7D20\u3092\u524A\u9664\u3059\
     \u308B \u511F\u5374 O(1)\n     */\n    void pop_back() {\n        assert(!empty());\n\
     \        if (back_vals.empty()) {\n            auto v = to_vector();\n       \
-    \     rebuild(v, v.size() / 2);\n        }\n        back_vals.pop_back(), back_prod.pop_back();\n\
+    \     rebuild(v, v.size() / 2);\n        }\n        back_vals.pop_back(), back_fold.pop_back();\n\
     \    }\n    /**\n     * @brief \u5148\u982D\u306E\u8981\u7D20 O(1)\n     */\n\
     \    const S& front() const {\n        assert(!empty());\n        return front_vals.empty()\
     \ ? back_vals.front() : front_vals.back();\n    }\n    /**\n     * @brief \u672B\
     \u5C3E\u306E\u8981\u7D20 O(1)\n     */\n    const S& back() const {\n        assert(!empty());\n\
     \        return back_vals.empty() ? front_vals.front() : back_vals.back();\n \
     \   }\n    /**\n     * @brief \u5148\u982D\u304B\u3089\u672B\u5C3E\u307E\u3067\
-    \u306E\u7A4D (\u7A7A\u306A\u3089\u5358\u4F4D\u5143) O(1)\n     */\n    S prod()\
+    \u306E\u7A4D (\u7A7A\u306A\u3089\u5358\u4F4D\u5143) O(1)\n     */\n    S fold()\
     \ const {\n        if (front_vals.empty()) return back_vals.empty() ? m.e() :\
-    \ back_prod.back();\n        if (back_vals.empty()) return front_prod.back();\n\
-    \        return op(front_prod.back(), back_prod.back());\n    }\n    /**\n   \
+    \ back_fold.back();\n        if (back_vals.empty()) return front_fold.back();\n\
+    \        return op(front_fold.back(), back_fold.back());\n    }\n    /**\n   \
     \  * @brief \u3059\u3079\u3066\u306E\u8981\u7D20\u3092\u524A\u9664\u3059\u308B\
-    \n     */\n    void clear() { front_vals.clear(), front_prod.clear(), back_vals.clear(),\
-    \ back_prod.clear(); }\n};\n\ntemplate <typename M>\nDequeAggregation(M) -> DequeAggregation<M>;\n\
+    \n     */\n    void clear() { front_vals.clear(), front_fold.clear(), back_vals.clear(),\
+    \ back_fold.clear(); }\n};\n\ntemplate <typename M>\nFoldDeque(M) -> FoldDeque<M>;\n\
     \n/**\n * @brief \u9577\u3055 k \u306E\u5404\u533A\u9593 [i, i + k) \u306E\u6700\
     \u5C0F\u5024\u3092\u4E26\u3079\u305F\u3082\u306E (\u9577\u3055 n - k + 1) O(n)\n\
     \ *\n * \u5358\u8ABF\u306A deque \u3092\u4F7F\u3046\n * @param comp \u5927\u5C0F\
@@ -500,74 +499,73 @@ data:
     \u305B\u305F\u30AD\u30E5\u30FC)\n *\n * \u672B\u5C3E\u3078\u306E\u8FFD\u52A0\u3001\
     \u5148\u982D\u306E\u524A\u9664\u3001\u5168\u4F53\u306E\u7A4D\u3092\u511F\u5374\
     \ O(1) \u3067\u884C\u3046\u3002\u30E2\u30CE\u30A4\u30C9\u306F\u53EF\u63DB\u3067\
-    \u306A\u304F\u3066\u3082\u3088\u3044\n * \u4F8B:\n * SlidingWindowAggregation<monoid::Reverse<monoid::Composite<mint>>>\
+    \u306A\u304F\u3066\u3082\u3088\u3044\n * \u4F8B:\n * FoldQueue<monoid::Reverse<monoid::Composite<mint>>>\
     \ swag;  // \u5148\u982D\u304B\u3089\u9806\u306B\u9069\u7528\n * swag.push(f);\
-    \ swag.pop(); swag.prod();\n *\n * @tparam M \u30E2\u30CE\u30A4\u30C9 (algebra/monoid.hpp)\n\
-    \ */\ntemplate <typename M>\nclass SlidingWindowAggregation {\n   public:\n  \
-    \  using S = typename M::S;\n\n   private:\n    M m;\n    // \u30AD\u30E5\u30FC\
-    \u306E\u524D\u534A\u3092\u30B9\u30BF\u30C3\u30AF front_vals (\u672B\u5C3E\u304C\
-    \u30AD\u30E5\u30FC\u306E\u5148\u982D) \u3067\u3001\u5F8C\u534A\u3092 back_vals\
-    \ (\u672B\u5C3E\u304C\u30AD\u30E5\u30FC\u306E\u672B\u5C3E) \u3067\u6301\u3064\n\
-    \    std::vector<S> front_vals, front_prod;  // front_prod[i] \u306F front_vals[i],\
-    \ front_vals[i - 1], ..., front_vals[0] \u306E\u7A4D\n    std::vector<S> back_vals;\n\
-    \    S back_prod;  // back_vals \u306E\u5148\u982D\u304B\u3089\u306E\u7A4D\n\n\
-    \    S op(const S& x, const S& y) const { return m.op(x, y); }\n    S e() const\
-    \ { return m.e(); }\n\n   public:\n    explicit SlidingWindowAggregation(M m =\
-    \ M()) : m(std::move(m)), back_prod(this->m.e()) {}\n\n    /**\n     * @brief\
-    \ \u8981\u7D20\u6570\n     */\n    long long size() const { return front_vals.size()\
-    \ + back_vals.size(); }\n    bool empty() const { return size() == 0; }\n\n  \
-    \  /**\n     * @brief \u672B\u5C3E\u306B x \u3092\u8FFD\u52A0\u3059\u308B O(1)\n\
-    \     */\n    void push(const S& x) {\n        back_vals.push_back(x);\n     \
-    \   back_prod = op(back_prod, x);\n    }\n    /**\n     * @brief \u5148\u982D\u306E\
-    \u8981\u7D20\u3092\u524A\u9664\u3059\u308B \u511F\u5374 O(1)\n     */\n    void\
-    \ pop() {\n        assert(!empty());\n        if (front_vals.empty()) {\n    \
-    \        // \u5F8C\u534A\u3092\u3059\u3079\u3066\u524D\u534A\u3078\u79FB\u3059\
-    \n            while (!back_vals.empty()) {\n                S x = std::move(back_vals.back());\n\
-    \                back_vals.pop_back();\n                front_prod.push_back(front_vals.empty()\
-    \ ? x : op(x, front_prod.back()));\n                front_vals.push_back(std::move(x));\n\
-    \            }\n            back_prod = e();\n        }\n        front_vals.pop_back();\n\
-    \        front_prod.pop_back();\n    }\n    /**\n     * @brief \u5148\u982D\u306E\
+    \ swag.pop(); swag.fold();\n *\n * @tparam M \u30E2\u30CE\u30A4\u30C9 (algebra/monoid.hpp)\n\
+    \ */\ntemplate <typename M>\nclass FoldQueue {\n   public:\n    using S = typename\
+    \ M::S;\n\n   private:\n    M m;\n    // \u30AD\u30E5\u30FC\u306E\u524D\u534A\u3092\
+    \u30B9\u30BF\u30C3\u30AF front_vals (\u672B\u5C3E\u304C\u30AD\u30E5\u30FC\u306E\
+    \u5148\u982D) \u3067\u3001\u5F8C\u534A\u3092 back_vals (\u672B\u5C3E\u304C\u30AD\
+    \u30E5\u30FC\u306E\u672B\u5C3E) \u3067\u6301\u3064\n    std::vector<S> front_vals,\
+    \ front_fold;  // front_fold[i] \u306F front_vals[i], front_vals[i - 1], ...,\
+    \ front_vals[0] \u306E\u7A4D\n    std::vector<S> back_vals;\n    S back_fold;\
+    \  // back_vals \u306E\u5148\u982D\u304B\u3089\u306E\u7A4D\n\n    S op(const S&\
+    \ x, const S& y) const { return m.op(x, y); }\n    S e() const { return m.e();\
+    \ }\n\n   public:\n    explicit FoldQueue(M m = M()) : m(std::move(m)), back_fold(this->m.e())\
+    \ {}\n\n    /**\n     * @brief \u8981\u7D20\u6570\n     */\n    long long size()\
+    \ const { return front_vals.size() + back_vals.size(); }\n    bool empty() const\
+    \ { return size() == 0; }\n\n    /**\n     * @brief \u672B\u5C3E\u306B x \u3092\
+    \u8FFD\u52A0\u3059\u308B O(1)\n     */\n    void push(const S& x) {\n        back_vals.push_back(x);\n\
+    \        back_fold = op(back_fold, x);\n    }\n    /**\n     * @brief \u5148\u982D\
+    \u306E\u8981\u7D20\u3092\u524A\u9664\u3059\u308B \u511F\u5374 O(1)\n     */\n\
+    \    void pop() {\n        assert(!empty());\n        if (front_vals.empty())\
+    \ {\n            // \u5F8C\u534A\u3092\u3059\u3079\u3066\u524D\u534A\u3078\u79FB\
+    \u3059\n            while (!back_vals.empty()) {\n                S x = std::move(back_vals.back());\n\
+    \                back_vals.pop_back();\n                front_fold.push_back(front_vals.empty()\
+    \ ? x : op(x, front_fold.back()));\n                front_vals.push_back(std::move(x));\n\
+    \            }\n            back_fold = e();\n        }\n        front_vals.pop_back();\n\
+    \        front_fold.pop_back();\n    }\n    /**\n     * @brief \u5148\u982D\u306E\
     \u8981\u7D20 O(1)\n     */\n    const S& front() const {\n        assert(!empty());\n\
     \        return front_vals.empty() ? back_vals.front() : front_vals.back();\n\
     \    }\n    /**\n     * @brief \u5148\u982D\u304B\u3089\u672B\u5C3E\u307E\u3067\
-    \u306E\u7A4D (\u7A7A\u306A\u3089\u5358\u4F4D\u5143) O(1)\n     */\n    S prod()\
-    \ const {\n        if (front_vals.empty()) return back_prod;\n        return op(front_prod.back(),\
-    \ back_prod);\n    }\n    /**\n     * @brief \u3059\u3079\u3066\u306E\u8981\u7D20\
+    \u306E\u7A4D (\u7A7A\u306A\u3089\u5358\u4F4D\u5143) O(1)\n     */\n    S fold()\
+    \ const {\n        if (front_vals.empty()) return back_fold;\n        return op(front_fold.back(),\
+    \ back_fold);\n    }\n    /**\n     * @brief \u3059\u3079\u3066\u306E\u8981\u7D20\
     \u3092\u524A\u9664\u3059\u308B\n     */\n    void clear() {\n        front_vals.clear();\n\
-    \        front_prod.clear();\n        back_vals.clear();\n        back_prod =\
-    \ e();\n    }\n};\n\ntemplate <typename M>\nSlidingWindowAggregation(M) -> SlidingWindowAggregation<M>;\n\
-    \n/**\n * @brief \u30E2\u30CE\u30A4\u30C9\u3092\u4E57\u305B\u305F\u4E21\u7AEF\u30AD\
+    \        front_fold.clear();\n        back_vals.clear();\n        back_fold =\
+    \ e();\n    }\n};\n\ntemplate <typename M>\nFoldQueue(M) -> FoldQueue<M>;\n\n\
+    /**\n * @brief \u30E2\u30CE\u30A4\u30C9\u3092\u4E57\u305B\u305F\u4E21\u7AEF\u30AD\
     \u30E5\u30FC\n *\n * \u5148\u982D\u3068\u672B\u5C3E\u3078\u306E\u8FFD\u52A0\u30FB\
     \u524A\u9664\u3001\u5168\u4F53\u306E\u7A4D\u3092\u511F\u5374 O(1) \u3067\u884C\
     \u3046\u3002\u30E2\u30CE\u30A4\u30C9\u306F\u53EF\u63DB\u3067\u306A\u304F\u3066\
     \u3082\u3088\u3044\n * \u524D\u534A\u3068\u5F8C\u534A\u3092 2 \u3064\u306E\u30B9\
     \u30BF\u30C3\u30AF\u3067\u6301\u3061\u3001\u7A7A\u306E\u5074\u304B\u3089\u53D6\
     \u308A\u51FA\u3059\u3068\u304D\u306F\u3001\u3082\u3046\u4E00\u65B9\u3092\u534A\
-    \u5206\u306B\u5206\u3051\u3066\u4F5C\u308A\u76F4\u3059\n * \u4F8B:\n * DequeAggregation<monoid::Reverse<monoid::Composite<mint>>>\
+    \u5206\u306B\u5206\u3051\u3066\u4F5C\u308A\u76F4\u3059\n * \u4F8B:\n * FoldDeque<monoid::Reverse<monoid::Composite<mint>>>\
     \ dq;  // \u5148\u982D\u304B\u3089\u9806\u306B\u9069\u7528\n * dq.push_front(f);\
-    \ dq.push_back(g); dq.pop_front(); dq.prod();\n *\n * @tparam M \u30E2\u30CE\u30A4\
-    \u30C9 (algebra/monoid.hpp)\n */\ntemplate <typename M>\nclass DequeAggregation\
-    \ {\n   public:\n    using S = typename M::S;\n\n   private:\n    M m;\n    //\
-    \ front_vals \u306F\u672B\u5C3E\u304C\u4E21\u7AEF\u30AD\u30E5\u30FC\u306E\u5148\
-    \u982D\u3001back_vals \u306F\u672B\u5C3E\u304C\u4E21\u7AEF\u30AD\u30E5\u30FC\u306E\
-    \u672B\u5C3E\n    // front_prod[i] \u306F front_vals[i], front_vals[i - 1], ...,\
-    \ front_vals[0] \u306E\u7A4D\u3001back_prod[i] \u306F back_vals[0], ..., back_vals[i]\
-    \ \u306E\u7A4D\n    std::vector<S> front_vals, front_prod, back_vals, back_prod;\n\
-    \n    S op(const S& x, const S& y) const { return m.op(x, y); }\n    void push_front_stack(const\
-    \ S& x) {\n        front_prod.push_back(front_vals.empty() ? x : op(x, front_prod.back()));\n\
+    \ dq.push_back(g); dq.pop_front(); dq.fold();\n *\n * @tparam M \u30E2\u30CE\u30A4\
+    \u30C9 (algebra/monoid.hpp)\n */\ntemplate <typename M>\nclass FoldDeque {\n \
+    \  public:\n    using S = typename M::S;\n\n   private:\n    M m;\n    // front_vals\
+    \ \u306F\u672B\u5C3E\u304C\u4E21\u7AEF\u30AD\u30E5\u30FC\u306E\u5148\u982D\u3001\
+    back_vals \u306F\u672B\u5C3E\u304C\u4E21\u7AEF\u30AD\u30E5\u30FC\u306E\u672B\u5C3E\
+    \n    // front_fold[i] \u306F front_vals[i], front_vals[i - 1], ..., front_vals[0]\
+    \ \u306E\u7A4D\u3001back_fold[i] \u306F back_vals[0], ..., back_vals[i] \u306E\
+    \u7A4D\n    std::vector<S> front_vals, front_fold, back_vals, back_fold;\n\n \
+    \   S op(const S& x, const S& y) const { return m.op(x, y); }\n    void push_front_stack(const\
+    \ S& x) {\n        front_fold.push_back(front_vals.empty() ? x : op(x, front_fold.back()));\n\
     \        front_vals.push_back(x);\n    }\n    void push_back_stack(const S& x)\
-    \ {\n        back_prod.push_back(back_vals.empty() ? x : op(back_prod.back(),\
+    \ {\n        back_fold.push_back(back_vals.empty() ? x : op(back_fold.back(),\
     \ x));\n        back_vals.push_back(x);\n    }\n    // \u4E21\u7AEF\u30AD\u30E5\
     \u30FC\u306E\u9806\u306B\u4E26\u3079\u305F\u5217 v \u306E\u5148\u982D k \u500B\
     \u3092\u524D\u534A\u3001\u6B8B\u308A\u3092\u5F8C\u534A\u306B\u3059\u308B\n   \
     \ void rebuild(const std::vector<S>& v, size_t k) {\n        front_vals.clear(),\
-    \ front_prod.clear(), back_vals.clear(), back_prod.clear();\n        for (size_t\
+    \ front_fold.clear(), back_vals.clear(), back_fold.clear();\n        for (size_t\
     \ i = k; i-- > 0;) push_front_stack(v[i]);\n        for (size_t i = k; i < v.size();\
     \ i++) push_back_stack(v[i]);\n    }\n    std::vector<S> to_vector() const {\n\
     \        std::vector<S> v(front_vals.rbegin(), front_vals.rend());\n        v.insert(v.end(),\
     \ back_vals.begin(), back_vals.end());\n        return v;\n    }\n\n   public:\n\
-    \    explicit DequeAggregation(M m = M()) : m(std::move(m)) {}\n    /**\n    \
-    \ * @brief \u8981\u7D20\u6570\n     */\n    long long size() const { return front_vals.size()\
+    \    explicit FoldDeque(M m = M()) : m(std::move(m)) {}\n    /**\n     * @brief\
+    \ \u8981\u7D20\u6570\n     */\n    long long size() const { return front_vals.size()\
     \ + back_vals.size(); }\n    bool empty() const { return size() == 0; }\n    /**\n\
     \     * @brief \u5148\u982D\u306B x \u3092\u8FFD\u52A0\u3059\u308B O(1)\n    \
     \ */\n    void push_front(const S& x) { push_front_stack(x); }\n    /**\n    \
@@ -576,24 +574,24 @@ data:
     \ \u5148\u982D\u306E\u8981\u7D20\u3092\u524A\u9664\u3059\u308B \u511F\u5374 O(1)\n\
     \     */\n    void pop_front() {\n        assert(!empty());\n        if (front_vals.empty())\
     \ {\n            auto v = to_vector();\n            rebuild(v, (v.size() + 1)\
-    \ / 2);\n        }\n        front_vals.pop_back(), front_prod.pop_back();\n  \
+    \ / 2);\n        }\n        front_vals.pop_back(), front_fold.pop_back();\n  \
     \  }\n    /**\n     * @brief \u672B\u5C3E\u306E\u8981\u7D20\u3092\u524A\u9664\u3059\
     \u308B \u511F\u5374 O(1)\n     */\n    void pop_back() {\n        assert(!empty());\n\
     \        if (back_vals.empty()) {\n            auto v = to_vector();\n       \
-    \     rebuild(v, v.size() / 2);\n        }\n        back_vals.pop_back(), back_prod.pop_back();\n\
+    \     rebuild(v, v.size() / 2);\n        }\n        back_vals.pop_back(), back_fold.pop_back();\n\
     \    }\n    /**\n     * @brief \u5148\u982D\u306E\u8981\u7D20 O(1)\n     */\n\
     \    const S& front() const {\n        assert(!empty());\n        return front_vals.empty()\
     \ ? back_vals.front() : front_vals.back();\n    }\n    /**\n     * @brief \u672B\
     \u5C3E\u306E\u8981\u7D20 O(1)\n     */\n    const S& back() const {\n        assert(!empty());\n\
     \        return back_vals.empty() ? front_vals.front() : back_vals.back();\n \
     \   }\n    /**\n     * @brief \u5148\u982D\u304B\u3089\u672B\u5C3E\u307E\u3067\
-    \u306E\u7A4D (\u7A7A\u306A\u3089\u5358\u4F4D\u5143) O(1)\n     */\n    S prod()\
+    \u306E\u7A4D (\u7A7A\u306A\u3089\u5358\u4F4D\u5143) O(1)\n     */\n    S fold()\
     \ const {\n        if (front_vals.empty()) return back_vals.empty() ? m.e() :\
-    \ back_prod.back();\n        if (back_vals.empty()) return front_prod.back();\n\
-    \        return op(front_prod.back(), back_prod.back());\n    }\n    /**\n   \
+    \ back_fold.back();\n        if (back_vals.empty()) return front_fold.back();\n\
+    \        return op(front_fold.back(), back_fold.back());\n    }\n    /**\n   \
     \  * @brief \u3059\u3079\u3066\u306E\u8981\u7D20\u3092\u524A\u9664\u3059\u308B\
-    \n     */\n    void clear() { front_vals.clear(), front_prod.clear(), back_vals.clear(),\
-    \ back_prod.clear(); }\n};\n\ntemplate <typename M>\nDequeAggregation(M) -> DequeAggregation<M>;\n\
+    \n     */\n    void clear() { front_vals.clear(), front_fold.clear(), back_vals.clear(),\
+    \ back_fold.clear(); }\n};\n\ntemplate <typename M>\nFoldDeque(M) -> FoldDeque<M>;\n\
     \n/**\n * @brief \u9577\u3055 k \u306E\u5404\u533A\u9593 [i, i + k) \u306E\u6700\
     \u5C0F\u5024\u3092\u4E26\u3079\u305F\u3082\u306E (\u9577\u3055 n - k + 1) O(n)\n\
     \ *\n * \u5358\u8ABF\u306A deque \u3092\u4F7F\u3046\n * @param comp \u5927\u5C0F\
@@ -618,7 +616,7 @@ data:
   isVerificationFile: false
   path: src/data_structures/sliding-window-aggregation.hpp
   requiredBy: []
-  timestamp: '2026-12-22 13:49:10+09:00'
+  timestamp: '2027-01-01 02:05:31+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/aoj/dsl/dsl-3-d.test.cpp
@@ -637,12 +635,12 @@ title: "Sliding Window Aggregation (\u30AD\u30E5\u30FC\u3068\u4E21\u7AEF\u30AD\u
 
 ```cpp
 // Composite の積は f∘g なので、先頭から順に適用するには Reverse で積の順序を逆にする
-SlidingWindowAggregation<monoid::Reverse<monoid::Composite<mint>>> swag;
+FoldQueue<monoid::Reverse<monoid::Composite<mint>>> swag;
 swag.push(Affine<mint>{2, 3});
 swag.push(Affine<mint>{1, 5});
-mint y = swag.prod()(x);  // 先頭から順に適用した結果 (2x + 3) + 5
+mint y = swag.fold()(x);  // 先頭から順に適用した結果 (2x + 3) + 5
 swag.pop();               // 先頭を削除
-SlidingWindowAggregation swag2(Monoid([](int a, int b) { return std::min(a, b); }, INF));  // ラムダ式から作る
+FoldQueue swag2(Monoid([](int a, int b) { return std::min(a, b); }, INF));  // ラムダ式から作る
 ```
 
 キューを 2 つのスタックで表し、前半のスタックには先頭側からの積を持たせます。前半が空のときに `pop` すると、後半をまとめて前半へ移します。
@@ -651,23 +649,23 @@ SlidingWindowAggregation swag2(Monoid([](int a, int b) { return std::min(a, b); 
 
 | 関数 | 説明 | 計算量 |
 |---|---|---|
-| `SlidingWindowAggregation<M>()` | 空のキュー | $O(1)$ |
+| `FoldQueue<M>()` | 空のキュー | $O(1)$ |
 | `push(x)` | 末尾に `x` を追加 | $O(1)$ |
 | `pop()` | 先頭を削除 | 償却 $O(1)$ |
 | `front()` | 先頭の要素 | $O(1)$ |
-| `prod()` | 先頭から末尾までの積 (空なら単位元) | $O(1)$ |
+| `fold()` | 先頭から末尾までの積 (空なら単位元) | $O(1)$ |
 | `size()`、`empty()` | 要素数、空か | $O(1)$ |
 | `clear()` | すべて削除 | $O(n)$ |
 
-## 両端キュー (DequeAggregation)
+## 両端キュー (FoldDeque)
 
 モノイドを乗せた両端キューです。先頭と末尾への追加・削除、全体の積の取得を償却 $O(1)$ で行います。
 
 ```cpp
-DequeAggregation<monoid::Reverse<monoid::Composite<mint>>> dq;
+FoldDeque<monoid::Reverse<monoid::Composite<mint>>> dq;
 dq.push_front(Affine<mint>{2, 3});
 dq.push_back(Affine<mint>{1, 5});
-mint y = dq.prod()(x);  // 先頭から順に適用した結果
+mint y = dq.fold()(x);  // 先頭から順に適用した結果
 dq.pop_back();
 ```
 
@@ -675,11 +673,11 @@ dq.pop_back();
 
 | 関数 | 説明 | 計算量 |
 |---|---|---|
-| `DequeAggregation<M>()` | 空の両端キュー | $O(1)$ |
+| `FoldDeque<M>()` | 空の両端キュー | $O(1)$ |
 | `push_front(x)`、`push_back(x)` | 先頭、末尾に `x` を追加 | $O(1)$ |
 | `pop_front()`、`pop_back()` | 先頭、末尾を削除 | 償却 $O(1)$ |
 | `front()`、`back()` | 先頭、末尾の要素 | $O(1)$ |
-| `prod()` | 先頭から末尾までの積 (空なら単位元) | $O(1)$ |
+| `fold()` | 先頭から末尾までの積 (空なら単位元) | $O(1)$ |
 | `size()`、`empty()` | 要素数、空か | $O(1)$ |
 | `clear()` | すべて削除 | $O(n)$ |
 
@@ -702,4 +700,4 @@ auto mx = sliding_window_max(a, 3);  // {7, 7, 8, 8, 8}
 
 ## 関連
 
-- 区間が自由に動くなら [Sparse Table](sparse-table.hpp) や [セグメント木](foldable-array.hpp)
+- 区間が自由に動くなら [Sparse Table](sparse-table.hpp) や [セグメント木](fold-array.hpp)

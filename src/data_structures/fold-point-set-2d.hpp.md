@@ -2,15 +2,8 @@
 data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
-    path: src/algebra/acted-monoid.hpp
-    title: "\u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\u306E\u5B9A\u7FA9"
-  - icon: ':heavy_check_mark:'
     path: src/algebra/monoid.hpp
     title: "\u30E2\u30CE\u30A4\u30C9\u306E\u5B9A\u7FA9"
-  - icon: ':heavy_check_mark:'
-    path: src/data_structures/dual-segtree-2d.hpp
-    title: "2\u6B21\u5143\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728 (\u9577\u65B9\
-      \u5F62\u4F5C\u7528\u30011\u70B9\u53D6\u5F97)"
   - icon: ':heavy_check_mark:'
     path: src/geometry/rectangle.hpp
     title: "\u8EF8\u306B\u5E73\u884C\u306A\u9577\u65B9\u5F62"
@@ -21,55 +14,36 @@ data:
     path: src/utility/traits.hpp
     title: "\u578B\u7279\u6027"
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/unittest/data_structures/fold-point-set-2d.test.cpp
+    title: test/unittest/data_structures/fold-point-set-2d.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/yosupo/data_structure/point-add-rectangle-sum.test.cpp
+    title: test/yosupo/data_structure/point-add-rectangle-sum.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/yosupo/data_structure/rectangle-add-point-get.1.test.cpp
+    title: test/yosupo/data_structure/rectangle-add-point-get.1.test.cpp
   _isVerificationFailed: false
-  _pathExtension: cpp
+  _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
-    '*NOT_SPECIAL_COMMENTS*': ''
-    PROBLEM: https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A
-    links:
-    - https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A
-  bundledCode: "#line 1 \"test/unittest/data_structures/dual-segtree-2d.test.cpp\"\
-    \n#define PROBLEM \"https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A\"\
-    \n\n// DualSegTree2D \u306E apply\u30FBget \u3092\u3001\u8CA0\u306E\u5EA7\u6A19\
-    \u30FB\u91CD\u8907\u3057\u305F\u70B9\u30FB\u52A0\u7B97\u3068 chmin \u3068\u521D\
-    \u671F\u5024\u3067\u611A\u76F4\u306A\u5B9F\u88C5\u3068\u6BD4\u8F03\u3059\u308B\
-    \n// \u554F\u984C\u306E\u5165\u529B\u306F\u4F7F\u308F\u305A\u3001\u3059\u3079\u3066\
-    \u4E00\u81F4\u3057\u305F\u3089 Hello World \u3092\u51FA\u529B\u3059\u308B\n\n\
-    #line 2 \"src/data_structures/dual-segtree-2d.hpp\"\n\n/**\n * @file dual-segtree-2d.hpp\n\
-    \ * @brief 2\u6B21\u5143\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728 (\u9577\
-    \u65B9\u5F62\u4F5C\u7528\u30011\u70B9\u53D6\u5F97)\n */\n\n#include <algorithm>\n\
-    #include <cassert>\n#include <iterator>\n#include <utility>\n#include <vector>\n\
-    \n#line 2 \"src/algebra/acted-monoid.hpp\"\n\n/**\n * @file acted-monoid.hpp\n\
-    \ * @brief \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\u306E\u5B9A\u7FA9\
-    \n *\n * \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\u306F\u30E2\u30CE\
-    \u30A4\u30C9 (algebra/monoid.hpp) \u306E\u30E1\u30F3\u30D0\u306B\u52A0\u3048\u3066\
-    \u6B21\u306E\u30E1\u30F3\u30D0\u3092\u6301\u3064\u578B\u3068\u3057\u3066\u8868\
-    \u3059\n * - using F: \u4F5C\u7528\u7D20\u306E\u578B\n * - S mapping(const F&\
-    \ f, const S& x): \u4F5C\u7528\u7D20\u306E\u9069\u7528 f(x)\n *   \u533A\u9593\
-    \u306E\u60C5\u5831\u304C\u5FC5\u8981\u306A\u5834\u5408\u306F mapping(f, x, sz)\
-    \ (sz \u306F\u533A\u9593\u306E\u9577\u3055) \u3084 mapping(f, x, l, r) (\u533A\
-    \u9593 [l, r)) \u3067\u3082\u3088\u3044\n *   sz, l, r \u306F long long \u3067\
-    \u6E21\u3059 (\u52D5\u7684\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\u3067\u306F int\
-    \ \u306B\u53CE\u307E\u3089\u306A\u3044\u3053\u3068\u304C\u3042\u308B)\n * - F\
-    \ composition(const F& f, const F& g): \u4F5C\u7528\u7D20\u306E\u5408\u6210 f\u2218\
-    g (g\u3092\u9069\u7528\u3057\u305F\u5F8C\u306Bf\u3092\u9069\u7528\u3059\u308B\
-    )\n * - F id(): \u6052\u7B49\u5199\u50CF\n * \u4F5C\u7528\u7D20\u304C\u7FA4\u3092\
-    \u306A\u3059\u5834\u5408 (imos.hpp \u3067\u4F7F\u3046) \u306F\n * - F inv(const\
-    \ F& f): \u9006\u4F5C\u7528\u7D20\n */\n\n#line 19 \"src/algebra/acted-monoid.hpp\"\
-    \n#include <array>\n#line 21 \"src/algebra/acted-monoid.hpp\"\n#include <cstddef>\n\
-    #include <limits>\n#include <numeric>\n#include <optional>\n#include <type_traits>\n\
-    #line 27 \"src/algebra/acted-monoid.hpp\"\n\n#line 2 \"src/algebra/monoid.hpp\"\
-    \n\n/**\n * @file monoid.hpp\n * @brief \u30E2\u30CE\u30A4\u30C9\u306E\u5B9A\u7FA9\
+    document_title: "2\u6B21\u5143\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
+    links: []
+  bundledCode: "#line 2 \"src/data_structures/fold-point-set-2d.hpp\"\n\n/**\n * @file\
+    \ fold-point-set-2d.hpp\n * @brief 2\u6B21\u5143\u30BB\u30B0\u30E1\u30F3\u30C8\
+    \u6728\n */\n\n#include <algorithm>\n#include <cassert>\n#include <iterator>\n\
+    #include <utility>\n#include <vector>\n\n#line 2 \"src/algebra/monoid.hpp\"\n\n\
+    /**\n * @file monoid.hpp\n * @brief \u30E2\u30CE\u30A4\u30C9\u306E\u5B9A\u7FA9\
     \n *\n * \u30E2\u30CE\u30A4\u30C9\u306F\u6B21\u306E\u30E1\u30F3\u30D0\u3092\u6301\
     \u3064\u578B\u3068\u3057\u3066\u8868\u3059\n * - using S: \u8981\u7D20\u306E\u578B\
     \n * - S op(const S& a, const S& b): \u7A4D (\u7D50\u5408\u7684)\n * - S e():\
     \ \u5358\u4F4D\u5143\n * op, e \u306F static \u3067\u3082\u975E static \u3067\u3082\
     \u3088\u3044 (\u30C7\u30FC\u30BF\u69CB\u9020\u306F\u30E2\u30CE\u30A4\u30C9\u306E\
     \u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u3092\u4FDD\u6301\u3057\u3066\u547C\u3073\
-    \u51FA\u3059)\n */\n\n#line 17 \"src/algebra/monoid.hpp\"\n#include <istream>\n\
-    #line 21 \"src/algebra/monoid.hpp\"\n#include <ostream>\n#line 24 \"src/algebra/monoid.hpp\"\
+    \u51FA\u3059)\n */\n\n#line 15 \"src/algebra/monoid.hpp\"\n#include <array>\n\
+    #include <cstddef>\n#include <istream>\n#include <limits>\n#include <numeric>\n\
+    #include <optional>\n#include <ostream>\n#include <type_traits>\n#line 24 \"src/algebra/monoid.hpp\"\
     \n\n/**\n * @brief 1\u6B21\u95A2\u6570 f(x) = a * x + b\n *\n * monoid::Composite\
     \ \u306E\u8981\u7D20\u3084 acted_monoid::AffineSum \u306E\u4F5C\u7528\u7D20\u306B\
     \u4F7F\u3046\n * \u4F8B: Affine<mint> f{2, 3}; f(x) \u306F 2x + 3\u3002\u7701\u7565\
@@ -195,8 +169,8 @@ data:
     \u9069\u7528\u3059\u308B)\u3002\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_l(...f_{r-1}(x))\
     \ \u3092\u8868\u3059\n * \u5DE6\u304B\u3089\u9806\u306B\u9069\u7528\u3057\u305F\
     \u3044\u5834\u5408\u306F monoid::Reverse<monoid::Mapping<N>> \u3092\u4F7F\u3046\
-    \n * \u4F8B: FoldableArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n\
-    \ * swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
+    \n * \u4F8B: FoldArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n *\
+    \ swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
     \u3092\u4F5C\u308C\u308B\n *\n * @tparam N \u5199\u50CF\u306E\u5B9A\u7FA9\u57DF\
     \u30FB\u5024\u57DF\u306E\u5927\u304D\u3055\n */\ntemplate <std::size_t N>\nstruct\
     \ Mapping {\n    using S = std::array<int, N>;\n    static constexpr S op(const\
@@ -384,7 +358,7 @@ data:
     \ + b.sum),\n                 std::max({a.best, b.best, a.suffix + b.prefix}));\n\
     \    }\n    static constexpr S e() { return S(); }\n};\n\n/**\n * @brief \u7A4D\
     \u306E\u9806\u5E8F\u3092\u9006\u306B\u3057\u305F\u30E2\u30CE\u30A4\u30C9 op(a,\
-    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldableArray<monoid::Reverse<monoid::Composite<mint>>>\
+    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldArray<monoid::Reverse<monoid::Composite<mint>>>\
     \ seg(v); \u306E\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_{r-1}(...f_l(x))\n *\n\
     \ * @tparam M \u3082\u3068\u306E\u30E2\u30CE\u30A4\u30C9\n */\ntemplate <typename\
     \ M>\nstruct Reverse {\n    using S = typename M::S;\n    M m;\n    constexpr\
@@ -393,373 +367,28 @@ data:
     \ constexpr S e() const { return m.e(); }\n};\n\n}  // namespace monoid\n\n/**\n\
     \ * @brief \u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u3068\u5358\u4F4D\u5143\
     \u304B\u3089\u5B9F\u884C\u6642\u306B\u4F5C\u308B\u30E2\u30CE\u30A4\u30C9\n * \u30E9\
-    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldableArray seg(v,\
-    \ Monoid([](int a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T\
-    \ \u8981\u7D20\u306E\u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\
-    \u30B8\u30A7\u30AF\u30C8\u306E\u578B\n */\ntemplate <typename T, typename Op>\n\
-    struct Monoid {\n    using S = T;\n    Op op_object;\n    S identity;\n    Monoid()\
-    \ = default;\n    constexpr Monoid(Op op, const S& e) : op_object(std::move(op)),\
-    \ identity(e) {}\n    constexpr S op(const S& a, const S& b) const { return op_object(a,\
-    \ b); }\n    constexpr S e() const { return identity; }\n};\ntemplate <typename\
-    \ Op, typename T>\nMonoid(Op, T) -> Monoid<T, Op>;\n#line 29 \"src/algebra/acted-monoid.hpp\"\
-    \n\n#if __cplusplus < 202002L\nnamespace internal_acted_monoid {\ntemplate <typename\
-    \ A, typename = void>\nstruct has_mapping_lr : std::false_type {};\ntemplate <typename\
-    \ A>\nstruct has_mapping_lr<A, std::void_t<decltype(std::declval<const A&>().mapping(std::declval<const\
-    \ typename A::F&>(), std::declval<const typename A::S&>(), 0, 0))>> : std::true_type\
-    \ {};\ntemplate <typename A, typename = void>\nstruct has_mapping_sz : std::false_type\
-    \ {};\ntemplate <typename A>\nstruct has_mapping_sz<A, std::void_t<decltype(std::declval<const\
-    \ A&>().mapping(std::declval<const typename A::F&>(), std::declval<const typename\
-    \ A::S&>(), 0))>> : std::true_type {};\n}  // namespace internal_acted_monoid\n\
-    #endif\n\nnamespace acted_monoid {\n\n/**\n * @brief \u533A\u9593 [l, r) \u3092\
-    \u8868\u3059\u8981\u7D20\u306B\u4F5C\u7528\u7D20\u3092\u9069\u7528\u3059\u308B\
-    \n * mapping \u306E\u5F15\u6570\u306E\u5F62\u306E\u9055\u3044\u3092\u5438\u53CE\
-    \u3059\u308B\n */\ntemplate <typename A>\nconstexpr auto apply_mapping(const A&\
-    \ a, const typename A::F& f, const typename A::S& x, long long l, long long r)\
-    \ {\n#if __cplusplus >= 202002L\n    if constexpr (requires { a.mapping(f, x,\
-    \ l, r); }) {\n#else\n    if constexpr (internal_acted_monoid::has_mapping_lr<A>::value)\
-    \ {\n#endif\n        return a.mapping(f, x, l, r);\n#if __cplusplus >= 202002L\n\
-    \    } else if constexpr (requires { a.mapping(f, x, r - l); }) {\n#else\n   \
-    \ } else if constexpr (internal_acted_monoid::has_mapping_sz<A>::value) {\n#endif\n\
-    \        return a.mapping(f, x, r - l);\n    } else {\n        return a.mapping(f,\
-    \ x);\n    }\n}\n\n/**\n * @brief \u533A\u9593\u52A0\u7B97\u3001\u533A\u9593\u548C\
-    \n */\ntemplate <typename T>\nstruct AddSum : monoid::Sum<T> {\n    using S =\
-    \ T;\n    using F = T;\n    static constexpr S mapping(const F& f, const S& x,\
-    \ long long sz) { return x + f * S(sz); }\n    static constexpr F composition(const\
-    \ F& f, const F& g) { return f + g; }\n    static constexpr F id() { return F(0);\
-    \ }\n    static constexpr F inv(const F& f) { return -f; }\n};\n\n/**\n * @brief\
-    \ \u533A\u9593\u306E\u4F4D\u7F6E i \u306B constant + slope * i \u3092\u52A0\u7B97\
-    \u3001\u533A\u9593\u548C\n * arithmetic_progression(l, first, step) \u3067\u5DE6\
-    \u7AEF l \u306E\u521D\u9805 first\u3001\u516C\u5DEE step \u3092\u6307\u5B9A\u3059\
-    \u308B\n */\ntemplate <typename T = long long>\nstruct LinearAddSum : monoid::Sum<T>\
-    \ {\n    using S = T;\n    struct F {\n        T constant = T(0), slope = T(0);\n\
-    \    };\n    static constexpr F arithmetic_progression(long long l, const T& first,\
-    \ const T& step) {\n        assert(l >= 0);\n        return {first - step * T(l),\
-    \ step};\n    }\n    static constexpr S mapping(const F& f, const S& x, long long\
-    \ l, long long r) {\n        assert(0 <= l && l <= r);\n        const long long\
-    \ n = r - l;\n        if (n == 0) return x;\n        // sum i = l*n + n*(n-1)/2\u3002\
-    \u6574\u6570\u5074\u3067 2 \u3067\u5272\u308A\u3001\u548C\u30FB\u7A4D\u306F T\
-    \ \u3067\u8A08\u7B97\u3059\u308B\u3002\n        const T offset = n % 2 == 0 ?\
-    \ T(n / 2) * T(n - 1) : T(n) * T((n - 1) / 2);\n        return x + f.constant\
-    \ * T(n) + f.slope * (T(l) * T(n) + offset);\n    }\n    static constexpr F composition(const\
-    \ F& f, const F& g) { return {f.constant + g.constant, f.slope + g.slope}; }\n\
-    \    static constexpr F id() { return F(); }\n    static constexpr F inv(const\
-    \ F& f) { return {-f.constant, -f.slope}; }\n};\n\n/**\n * @brief \u533A\u9593\
-    \u4E57\u7B97\u3001\u533A\u9593\u548C\n */\ntemplate <typename T>\nstruct MulSum\
-    \ : monoid::Sum<T> {\n    using S = T;\n    using F = T;\n    static constexpr\
-    \ S mapping(const F& f, const S& x) { return f * x; }\n    static constexpr F\
-    \ composition(const F& f, const F& g) { return f * g; }\n    static constexpr\
-    \ F id() { return F(1); }\n    static constexpr F inv(const F& f) { return F(1)\
-    \ / f; }\n};\n\n/**\n * @brief \u533A\u9593\u52A0\u7B97\u3001\u533A\u9593\u6700\
-    \u5C0F\u5024\n */\ntemplate <typename T>\nstruct AddMin : monoid::Min<T> {\n \
-    \   using S = T;\n    using F = T;\n    static constexpr S mapping(const F& f,\
-    \ const S& x) { return x + f; }\n    static constexpr F composition(const F& f,\
-    \ const F& g) { return f + g; }\n    static constexpr F id() { return F(0); }\n\
-    };\n\n/**\n * @brief \u533A\u9593\u52A0\u7B97\u3001\u533A\u9593\u6700\u5927\u5024\
-    \n */\ntemplate <typename T>\nstruct AddMax : monoid::Max<T> {\n    using S =\
-    \ T;\n    using F = T;\n    static constexpr S mapping(const F& f, const S& x)\
-    \ { return x + f; }\n    static constexpr F composition(const F& f, const F& g)\
-    \ { return f + g; }\n    static constexpr F id() { return F(0); }\n};\n\n/**\n\
-    \ * @brief \u533A\u9593\u4EE3\u5165\u3001\u533A\u9593\u548C\n */\ntemplate <typename\
-    \ T>\nstruct UpdateSum : monoid::Sum<T> {\n    using S = T;\n    using F = std::optional<T>;\n\
-    \    static constexpr S mapping(const F& f, const S& x, long long sz) { return\
-    \ f ? *f * S(sz) : x; }\n    static constexpr F composition(const F& f, const\
-    \ F& g) { return f ? f : g; }\n    static constexpr F id() { return std::nullopt;\
-    \ }\n};\n\n/**\n * @brief \u533A\u9593\u4EE3\u5165\u3001\u533A\u9593\u6700\u5C0F\
-    \u5024\n */\ntemplate <typename T>\nstruct UpdateMin : monoid::Min<T> {\n    using\
-    \ S = T;\n    using F = std::optional<T>;\n    static constexpr S mapping(const\
-    \ F& f, const S& x) { return f ? *f : x; }\n    static constexpr F composition(const\
-    \ F& f, const F& g) { return f ? f : g; }\n    static constexpr F id() { return\
-    \ std::nullopt; }\n};\n\n/**\n * @brief \u533A\u9593\u4EE3\u5165\u3001\u533A\u9593\
-    \u6700\u5927\u5024\n */\ntemplate <typename T>\nstruct UpdateMax : monoid::Max<T>\
-    \ {\n    using S = T;\n    using F = std::optional<T>;\n    static constexpr S\
-    \ mapping(const F& f, const S& x) { return f ? *f : x; }\n    static constexpr\
-    \ F composition(const F& f, const F& g) { return f ? f : g; }\n    static constexpr\
-    \ F id() { return std::nullopt; }\n};\n\n/**\n * @brief \u533A\u9593chmin\u3001\
-    \u533A\u9593\u6700\u5C0F\u5024\n */\ntemplate <typename T>\nstruct ChminMin :\
-    \ monoid::Min<T> {\n    using S = T;\n    using F = T;\n    static constexpr S\
-    \ mapping(const F& f, const S& x) { return std::min(f, x); }\n    static constexpr\
-    \ F composition(const F& f, const F& g) { return std::min(f, g); }\n    static\
-    \ constexpr F id() { return std::numeric_limits<F>::max(); }\n};\n\n/**\n * @brief\
-    \ \u533A\u9593chmax\u3001\u533A\u9593\u6700\u5927\u5024\n */\ntemplate <typename\
-    \ T>\nstruct ChmaxMax : monoid::Max<T> {\n    using S = T;\n    using F = T;\n\
-    \    static constexpr S mapping(const F& f, const S& x) { return std::max(f, x);\
-    \ }\n    static constexpr F composition(const F& f, const F& g) { return std::max(f,\
-    \ g); }\n    static constexpr F id() { return std::numeric_limits<F>::lowest();\
-    \ }\n};\n\n/**\n * @brief \u533A\u9593 clamp x <- min(max(x, lb), ub) (Clamp)\u3001\
-    \u533A\u9593\u6700\u5C0F\u5024\n * clamp \u306F\u5358\u8ABF\u975E\u6E1B\u5C11\u306A\
-    \u306E\u3067\u3001\u6700\u5C0F\u5024\u306B\u9069\u7528\u3059\u308C\u3070\u3088\
-    \u3044\n */\ntemplate <typename T>\nstruct ClampMin : monoid::Min<T> {\n    using\
-    \ S = T;\n    using F = Clamp<T>;\n    static constexpr S mapping(const F& f,\
-    \ const S& x) { return f(x); }\n    static constexpr F composition(const F& f,\
-    \ const F& g) { return monoid::ClampComposite<T>::op(f, g); }\n    static constexpr\
-    \ F id() { return {}; }\n};\n\n/**\n * @brief \u533A\u9593 clamp x <- min(max(x,\
-    \ lb), ub) (Clamp)\u3001\u533A\u9593\u6700\u5927\u5024\n */\ntemplate <typename\
-    \ T>\nstruct ClampMax : monoid::Max<T> {\n    using S = T;\n    using F = Clamp<T>;\n\
-    \    static constexpr S mapping(const F& f, const S& x) { return f(x); }\n   \
-    \ static constexpr F composition(const F& f, const F& g) { return monoid::ClampComposite<T>::op(f,\
-    \ g); }\n    static constexpr F id() { return {}; }\n};\n\n/**\n * @brief \u533A\
-    \u9593 clamp x <- min(max(x, lb), ub) (Clamp)\u3001\u533A\u9593\u6700\u5C0F\u5024\
-    \u3068\u6700\u5927\u5024\u306E\u7D44 {min, max} (monoid::MinMax)\n */\ntemplate\
-    \ <typename T>\nstruct ClampMinMax : monoid::MinMax<T> {\n    using S = typename\
-    \ monoid::MinMax<T>::S;\n    using F = Clamp<T>;\n    static constexpr S mapping(const\
-    \ F& f, const S& x) {\n        if (x.min > x.max) return x;\n        return {f(x.min),\
-    \ f(x.max)};\n    }\n    static constexpr F composition(const F& f, const F& g)\
-    \ { return monoid::ClampComposite<T>::op(f, g); }\n    static constexpr F id()\
-    \ { return {}; }\n};\n\n/**\n * @brief \u533A\u9593 \u52A0\u7B97\u3068 clamp x\
-    \ <- min(max(x + add, lb), ub) (ClampAdd)\u3001\u533A\u9593\u6700\u5C0F\u5024\n\
-    \ * \u533A\u9593\u52A0\u7B97\u30FBchmin\u30FBchmax\u30FB\u4EE3\u5165\u3092\u307E\
-    \u3068\u3081\u3066\u6271\u3048\u308B\u3002\u5358\u8ABF\u975E\u6E1B\u5C11\u306A\
-    \u306E\u3067\u3001\u6700\u5C0F\u5024\u306B\u9069\u7528\u3059\u308C\u3070\u3088\
-    \u3044\n */\ntemplate <typename T>\nstruct ClampAddMin : monoid::Min<T> {\n  \
-    \  using S = T;\n    using F = ClampAdd<T>;\n    static constexpr S mapping(const\
-    \ F& f, const S& x) { return f(x); }\n    static constexpr F composition(const\
-    \ F& f, const F& g) { return monoid::ClampAddComposite<T>::op(f, g); }\n    static\
-    \ constexpr F id() { return {}; }\n};\n\n/**\n * @brief \u533A\u9593 \u52A0\u7B97\
-    \u3068 clamp x <- min(max(x + add, lb), ub) (ClampAdd)\u3001\u533A\u9593\u6700\
-    \u5927\u5024\n */\ntemplate <typename T>\nstruct ClampAddMax : monoid::Max<T>\
-    \ {\n    using S = T;\n    using F = ClampAdd<T>;\n    static constexpr S mapping(const\
-    \ F& f, const S& x) { return f(x); }\n    static constexpr F composition(const\
-    \ F& f, const F& g) { return monoid::ClampAddComposite<T>::op(f, g); }\n    static\
-    \ constexpr F id() { return {}; }\n};\n\n/**\n * @brief \u533A\u9593 \u52A0\u7B97\
-    \u3068 clamp x <- min(max(x + add, lb), ub) (ClampAdd)\u3001\u533A\u9593\u6700\
-    \u5C0F\u5024\u3068\u6700\u5927\u5024\u306E\u7D44 {min, max} (monoid::MinMax)\n\
-    \ */\ntemplate <typename T>\nstruct ClampAddMinMax : monoid::MinMax<T> {\n   \
-    \ using S = typename monoid::MinMax<T>::S;\n    using F = ClampAdd<T>;\n    static\
-    \ constexpr S mapping(const F& f, const S& x) {\n        if (x.min > x.max) return\
-    \ x;\n        return {f(x.min), f(x.max)};\n    }\n    static constexpr F composition(const\
-    \ F& f, const F& g) { return monoid::ClampAddComposite<T>::op(f, g); }\n    static\
-    \ constexpr F id() { return {}; }\n};\n\n/**\n * @brief \u533A\u9593\u30A2\u30D5\
-    \u30A3\u30F3\u5909\u63DB x <- a * x + b (Affine)\u3001\u533A\u9593\u548C\n */\n\
-    template <typename T>\nstruct AffineSum : monoid::Sum<T> {\n    using S = T;\n\
-    \    using F = Affine<T>;\n    static constexpr S mapping(const F& f, const S&\
-    \ x, long long sz) { return f.a * x + f.b * S(sz); }\n    static constexpr F composition(const\
-    \ F& f, const F& g) { return {f.a * g.a, f.a * g.b + f.b}; }\n    static constexpr\
-    \ F id() { return {T(1), T(0)}; }\n};\n\n/**\n * @brief \u533A\u9593\u4EE3\u5165\
-    \u30011\u6B21\u95A2\u6570\u306E\u5408\u6210 (monoid::Composite)\n */\ntemplate\
-    \ <typename T>\nstruct UpdateComposite : monoid::Composite<T> {\n    using S =\
-    \ Affine<T>;\n    using F = std::optional<S>;\n    static constexpr S mapping(const\
-    \ F& f, const S& x, long long sz) {\n        if (!f) return x;\n        // f \u3092\
-    \ sz \u56DE\u5408\u6210\u3059\u308B\n        S ret = monoid::Composite<T>::e(),\
-    \ p = *f;\n        for (; sz > 0; sz >>= 1) {\n            if (sz & 1) ret = monoid::Composite<T>::op(ret,\
-    \ p);\n            p = monoid::Composite<T>::op(p, p);\n        }\n        return\
-    \ ret;\n    }\n    static constexpr F composition(const F& f, const F& g) { return\
-    \ f ? f : g; }\n    static constexpr F id() { return std::nullopt; }\n};\n\n/**\n\
-    \ * @brief \u533A\u9593\u52A0\u7B97\u3001\u533A\u9593\u6700\u5C0F\u5024\u3068\u305D\
-    \u306E\u4F4D\u7F6E (monoid::MinWith)\n */\ntemplate <typename T, typename U =\
-    \ long long>\nstruct AddMinWith : monoid::MinWith<T, U> {\n    using S = std::pair<T,\
-    \ U>;\n    using F = T;\n    // \u5358\u4F4D\u5143 (\u4F4D\u7F6E\u304C -1) \u306F\
-    \u5358\u4F4D\u5143\u306E\u307E\u307E (\u578B\u306E\u6700\u5927\u5024\u30FB\u6700\
-    \u5C0F\u5024\u306B\u8DB3\u3057\u3066\u3042\u3075\u308C\u306A\u3044\u3088\u3046\
-    \u306B)\n    static constexpr S mapping(const F& f, const S& x) {\n        if\
-    \ (internal_monoid::with_is_e(x.second)) return x;\n        return {x.first +\
-    \ f, x.second};\n    }\n    static constexpr F composition(const F& f, const F&\
-    \ g) { return f + g; }\n    static constexpr F id() { return F(0); }\n};\n\n/**\n\
-    \ * @brief \u533A\u9593\u52A0\u7B97\u3001\u533A\u9593\u6700\u5927\u5024\u3068\u305D\
-    \u306E\u4F4D\u7F6E (monoid::MaxWith)\n */\ntemplate <typename T, typename U =\
-    \ long long>\nstruct AddMaxWith : monoid::MaxWith<T, U> {\n    using S = std::pair<T,\
-    \ U>;\n    using F = T;\n    // \u5358\u4F4D\u5143 (\u4F4D\u7F6E\u304C -1) \u306F\
-    \u5358\u4F4D\u5143\u306E\u307E\u307E (\u578B\u306E\u6700\u5927\u5024\u30FB\u6700\
-    \u5C0F\u5024\u306B\u8DB3\u3057\u3066\u3042\u3075\u308C\u306A\u3044\u3088\u3046\
-    \u306B)\n    static constexpr S mapping(const F& f, const S& x) {\n        if\
-    \ (internal_monoid::with_is_e(x.second)) return x;\n        return {x.first +\
-    \ f, x.second};\n    }\n    static constexpr F composition(const F& f, const F&\
-    \ g) { return f + g; }\n    static constexpr F id() { return F(0); }\n};\n\n/**\n\
-    \ * @brief \u533A\u9593\u52A0\u7B97\u3001\u533A\u9593\u6700\u5C0F\u5024\u3068\u305D\
-    \u306E\u500B\u6570 (monoid::MinCount)\n */\ntemplate <typename T, typename U =\
-    \ long long>\nstruct AddMinCount : monoid::MinCount<T, U> {\n    using S = std::pair<T,\
-    \ U>;\n    using F = T;\n    static constexpr S mapping(const F& f, const S& x)\
-    \ { return {x.first + f, x.second}; }\n    static constexpr F composition(const\
-    \ F& f, const F& g) { return f + g; }\n    static constexpr F id() { return F(0);\
-    \ }\n};\n\n/**\n * @brief \u533A\u9593\u52A0\u7B97\u3001\u533A\u9593\u6700\u5927\
-    \u5024\u3068\u305D\u306E\u500B\u6570 (monoid::MaxCount)\n */\ntemplate <typename\
-    \ T, typename U = long long>\nstruct AddMaxCount : monoid::MaxCount<T, U> {\n\
-    \    using S = std::pair<T, U>;\n    using F = T;\n    static constexpr S mapping(const\
-    \ F& f, const S& x) { return {x.first + f, x.second}; }\n    static constexpr\
-    \ F composition(const F& f, const F& g) { return f + g; }\n    static constexpr\
-    \ F id() { return F(0); }\n};\n\n/**\n * @brief \u533A\u9593\u52A0\u7B97\u3001\
-    \u533A\u9593\u306E0\u4E57\u548C\u304B\u3089K\u4E57\u548C\n *\n * S(x) \u3067\u5024\
-    \ x \u306E1\u8981\u7D20\u3092\u8868\u3059\u8981\u7D20\u3092\u4F5C\u308B\u3002\
-    S::operator[](i) \u3067 i \u4E57\u548C\u3092\u53D6\u5F97\u3059\u308B\n */\ntemplate\
-    \ <typename T, int K>\nstruct AddPowerSum {\n    struct S {\n        std::array<T,\
-    \ K + 1> val;\n        constexpr S() : val{} {}\n        constexpr S(const T&\
-    \ x) : val{} {\n            val[0] = T(1);\n            for (int i = 1; i <= K;\
-    \ i++) val[i] = val[i - 1] * x;\n        }\n        constexpr const T& operator[](long\
-    \ long i) const { return val[i]; }\n    };\n    using F = T;\n    static constexpr\
-    \ S op(const S& a, const S& b) {\n        S ret;\n        for (int i = 0; i <=\
-    \ K; i++) ret.val[i] = a.val[i] + b.val[i];\n        return ret;\n    }\n    static\
-    \ constexpr S e() { return S(); }\n    static S mapping(const F& f, const S& x)\
-    \ {\n        // sum (x+f)^i = sum_j binom(i, j) f^j x^(i-j)\n        static const\
-    \ auto binom = [] {\n            std::array<std::array<T, K + 1>, K + 1> c{};\n\
-    \            for (int i = 0; i <= K; i++) {\n                c[i][0] = c[i][i]\
-    \ = T(1);\n                for (int j = 1; j < i; j++) c[i][j] = c[i - 1][j -\
-    \ 1] + c[i - 1][j];\n            }\n            return c;\n        }();\n    \
-    \    std::array<T, K + 1> pw{};\n        pw[0] = T(1);\n        for (int i = 1;\
-    \ i <= K; i++) pw[i] = pw[i - 1] * f;\n        S ret;\n        for (int i = 0;\
-    \ i <= K; i++) {\n            for (int j = 0; j <= i; j++) ret.val[i] += binom[i][j]\
-    \ * pw[j] * x.val[i - j];\n        }\n        return ret;\n    }\n    static constexpr\
-    \ F composition(const F& f, const F& g) { return f + g; }\n    static constexpr\
-    \ F id() { return F(0); }\n};\n\n/** @brief \u533A\u9593\u30A2\u30D5\u30A3\u30F3\
-    \u5909\u63DB\u3001\u533A\u9593\u6700\u5C0F\u5024\u30FB\u6700\u5927\u5024 (\u8CA0\
-    \u306E\u500D\u7387\u3082\u8A31\u3059) */\ntemplate <typename T = long long>\n\
-    struct AffineMinMax : monoid::MinMax<T> {\n    using S = typename monoid::MinMax<T>::S;\n\
-    \    using F = Affine<T>;\n    static constexpr S mapping(const F& f, const S&\
-    \ x) {\n        if (x.min > x.max) return x;\n        if (f.a < T(0)) return {f(x.max),\
-    \ f(x.min)};\n        return {f(x.min), f(x.max)};\n    }\n    static constexpr\
-    \ F composition(const F& f, const F& g) { return monoid::Composite<T>::op(f, g);\
-    \ }\n    static constexpr F id() { return F(); }\n};\n\n/** @brief \u533A\u9593\
-    \u30A2\u30D5\u30A3\u30F3\u5909\u63DB\u3001\u533A\u9593\u306E 0 \u4E57\u548C\u304B\
-    \u3089 K \u4E57\u548C */\ntemplate <typename T = long long, long long K = 2>\n\
-    struct AffinePowerSum : AddPowerSum<T, K> {\n    static_assert(K >= 0);\n    using\
-    \ S = typename AddPowerSum<T, K>::S;\n    using F = Affine<T>;\n    static S mapping(const\
-    \ F& f, const S& x) {\n        std::array<T, K + 1> pa{}, pb{}, binom{};\n   \
-    \     pa[0] = pb[0] = binom[0] = T(1);\n        for (long long i = 1; i <= K;\
-    \ ++i) {\n            pa[i] = pa[i - 1] * f.a;\n            pb[i] = pb[i - 1]\
-    \ * f.b;\n        }\n        S res;\n        for (long long i = 0; i <= K; ++i)\
-    \ {\n            for (long long j = 0; j <= i; ++j) res.val[i] += binom[j] * pa[j]\
-    \ * pb[i - j] * x[j];\n            if (i < K)\n                for (long long\
-    \ j = i + 1; j >= 1; --j) binom[j] += binom[j - 1];\n        }\n        return\
-    \ res;\n    }\n    static constexpr F composition(const F& f, const F& g) { return\
-    \ monoid::Composite<T>::op(f, g); }\n    static constexpr F id() { return F();\
-    \ }\n};\n\n/** @brief \u533A\u9593\u52A0\u7B97\u3001\u533A\u9593 gcd\u3002S::val()\
-    \ \u3067 gcd \u3092\u53D6\u5F97\u3059\u308B */\ntemplate <typename T = long long>\n\
-    struct AddGcd {\n    static_assert(std::is_integral_v<T> && std::is_signed_v<T>);\n\
-    \    struct S {\n        T first = T(0), last = T(0), differences_gcd = T(0);\n\
-    \        long long size = 0;\n        constexpr S() = default;\n        constexpr\
-    \ S(const T& x) : first(x), last(x), size(1) {}\n        constexpr T val() const\
-    \ { return std::gcd(first, differences_gcd); }\n    };\n    using F = T;\n   \
-    \ static constexpr S op(const S& a, const S& b) {\n        if (a.size == 0) return\
-    \ b;\n        if (b.size == 0) return a;\n        S res;\n        res.first =\
-    \ a.first;\n        res.last = b.last;\n        res.differences_gcd = std::gcd(std::gcd(a.differences_gcd,\
-    \ b.differences_gcd), b.first - a.last);\n        res.size = a.size + b.size;\n\
-    \        return res;\n    }\n    static constexpr S e() { return S(); }\n    static\
-    \ constexpr S mapping(const F& f, const S& x) {\n        S res = x;\n        if\
-    \ (res.size != 0) {\n            res.first += f;\n            res.last += f;\n\
-    \        }\n        return res;\n    }\n    static constexpr F composition(const\
-    \ F& f, const F& g) { return f + g; }\n    static constexpr F id() { return T(0);\
-    \ }\n    static constexpr F inv(const F& f) { return -f; }\n};\n\n/** @brief 2\
-    \ \u5217\u3078\u306E\u533A\u9593\u52A0\u7B97\u3001\u5404\u5217\u306E\u548C\u3068\
-    \u8981\u7D20\u3054\u3068\u306E\u7A4D\u306E\u548C */\ntemplate <typename T = long\
-    \ long>\nstruct AddProductSum {\n    struct S {\n        T sum_a = T(0), sum_b\
-    \ = T(0), product_sum = T(0);\n        constexpr S() = default;\n        constexpr\
-    \ S(const T& a, const T& b) : sum_a(a), sum_b(b), product_sum(a * b) {}\n    \
-    \    constexpr S(const std::array<T, 2>& x) : S(x[0], x[1]) {}\n    };\n    using\
-    \ F = std::array<T, 2>;\n    static constexpr S op(const S& a, const S& b) {\n\
-    \        S res;\n        res.sum_a = a.sum_a + b.sum_a;\n        res.sum_b = a.sum_b\
-    \ + b.sum_b;\n        res.product_sum = a.product_sum + b.product_sum;\n     \
-    \   return res;\n    }\n    static constexpr S e() { return S(); }\n    static\
-    \ constexpr S mapping(const F& f, const S& x, long long sz) {\n        S res;\n\
-    \        res.sum_a = x.sum_a + f[0] * T(sz);\n        res.sum_b = x.sum_b + f[1]\
-    \ * T(sz);\n        res.product_sum = x.product_sum + f[0] * x.sum_b + f[1] *\
-    \ x.sum_a + f[0] * f[1] * T(sz);\n        return res;\n    }\n    static constexpr\
-    \ F composition(const F& f, const F& g) { return {f[0] + g[0], f[1] + g[1]}; }\n\
-    \    static constexpr F id() { return {T(0), T(0)}; }\n    static constexpr F\
-    \ inv(const F& f) { return {-f[0], -f[1]}; }\n};\n\n/**\n * @brief \u533A\u9593\
-    \u306E\u4F4D\u7F6E i \u306B f[0] + f[1]*i + ... + f[K]*i^K \u3092\u52A0\u7B97\u3001\
-    \u533A\u9593\u548C\n * \u6574\u6570\u306E\u56E0\u5B50\u3092\u7D04\u5206\u3057\u3066\
-    \u4E8C\u9805\u4FC2\u6570\u3092\u6C42\u3081\u308B\u306E\u3067\u3001\u5076\u6570\
-    \u306E\u6CD5\u306E modint \u3067\u3082\u4F7F\u3048\u308B\n */\ntemplate <typename\
-    \ T = long long, long long K = 2>\nstruct PolynomialAddSum : monoid::Sum<T> {\n\
-    \    static_assert(K >= 0);\n    using S = T;\n    using F = std::array<T, K +\
-    \ 1>;\n\n   private:\n    // [0, n) \u306E\u6DFB\u5B57\u306E 0 \u4E57\u548C\u304B\
-    \u3089 K \u4E57\u548C\u3002\u6574\u6570\u306E\u5927\u304D\u306A\u7A4D\u3084 T\
-    \ \u3067\u306E\u9664\u7B97\u306F\u4F7F\u308F\u306A\u3044\u3002\n    static std::array<T,\
-    \ K + 1> index_power_sums(long long n, long long degree) {\n        assert(0 <=\
-    \ degree && degree <= K);\n        std::array<T, K + 2> binom{};\n        std::array<long\
-    \ long, K + 1> factors{};\n        for (long long k = 1; k <= K + 1 && k <= degree\
-    \ + 1 && k <= n; ++k) {\n            factors[k - 1] = n - k + 1;\n           \
-    \ long long divisor = k;\n            for (long long j = 0; j < k && divisor >\
-    \ 1; ++j) {\n                long long g = std::gcd(factors[j], divisor);\n  \
-    \              factors[j] /= g;\n                divisor /= g;\n            }\n\
-    \            assert(divisor == 1);\n            T value(1);\n            for (long\
-    \ long j = 0; j < k; ++j) value *= T(factors[j]);\n            binom[k] = value;\n\
-    \        }\n        // i^k = sum_j Stirling2(k, j) * j! * C(i, j)\n        //\
-    \ sum_{i=0}^{n-1} C(i, j) = C(n, j+1)\n        std::array<T, K + 1> stirling{},\
-    \ factorial{}, sums{};\n        stirling[0] = factorial[0] = T(1);\n        for\
-    \ (long long j = 1; j <= K && j <= degree; ++j) factorial[j] = factorial[j - 1]\
-    \ * T(j);\n        for (long long k = 0; k <= K && k <= degree; ++k) {\n     \
-    \       for (long long j = 0; j <= k; ++j) sums[k] += stirling[j] * factorial[j]\
-    \ * binom[j + 1];\n            if (k < K && k < degree) {\n                for\
-    \ (long long j = k + 1; j >= 1; --j) stirling[j] = T(j) * stirling[j] + stirling[j\
-    \ - 1];\n                stirling[0] = T(0);\n            }\n        }\n     \
-    \   return sums;\n    }\n\n   public:\n    static S mapping(const F& f, const\
-    \ S& x, long long l, long long r) {\n        assert(0 <= l && l <= r);\n     \
-    \   if (l == r) return x;\n        long long degree = K;\n        while (degree\
-    \ >= 0 && f[degree] == T(0)) --degree;\n        if (degree < 0) return x;\n  \
-    \      auto left = index_power_sums(l, degree), right = index_power_sums(r, degree);\n\
-    \        S res = x;\n        for (long long k = 0; k <= degree; ++k) res += f[k]\
-    \ * (right[k] - left[k]);\n        return res;\n    }\n    static constexpr F\
-    \ composition(const F& f, const F& g) {\n        F res{};\n        for (long long\
-    \ k = 0; k <= K; ++k) res[k] = f[k] + g[k];\n        return res;\n    }\n    static\
-    \ constexpr F id() { return F{}; }\n    static constexpr F inv(const F& f) {\n\
-    \        F res{};\n        for (long long k = 0; k <= K; ++k) res[k] = -f[k];\n\
-    \        return res;\n    }\n};\n\n/**\n * @brief \u6210\u5206\u306E\u4E26\u3079\
-    \u66FF\u3048 (monoid::Mapping)\u3001\u30E2\u30CE\u30A4\u30C9 M \u306E N \u500B\
-    \u306E\u76F4\u7A4D\n *\n * \u8981\u7D20\u306F M \u306E\u8981\u7D20\u3092 N \u500B\
-    \u4E26\u3079\u305F std::array \u3067\u3001\u7A4D\u306F\u6210\u5206\u3054\u3068\
-    \u306B M::op \u3092\u3068\u308B\n * \u4F5C\u7528\u7D20 f \u306F monoid::Mapping<N>\
-    \ \u306E\u8981\u7D20\u3067\u3001mapping(f, x)[i] = x[f[i]] (\u6210\u5206 i \u306B\
-    \ x \u306E\u6210\u5206 f[i] \u3092\u6301\u3063\u3066\u304F\u308B)\n * f \u306F\
-    \u5168\u5358\u5C04\u3067\u306A\u304F\u3066\u3088\u3044\u3002\u4F8B\u3048\u3070\
-    \ N = 3 \u3067 f = {1, 1, 2} \u306F\u6210\u5206 0 \u3092\u6210\u5206 1 \u3067\u4E0A\
-    \u66F8\u304D\u3059\u308B\n * \u7A4D\u304C\u6210\u5206\u3054\u3068\u306A\u306E\u3067\
-    \u3001M \u306B\u3088\u3089\u305A\u4F5C\u7528\u306F\u7A4D\u3068\u53EF\u63DB\u306B\
-    \u306A\u308B\n *\n * @tparam M static \u306A op, e \u3092\u6301\u3064\u30E2\u30CE\
-    \u30A4\u30C9\n * @tparam N \u6210\u5206\u306E\u500B\u6570\n */\ntemplate <typename\
-    \ M, std::size_t N>\nstruct Rearrange {\n    using S = std::array<typename M::S,\
-    \ N>;\n    using F = typename monoid::Mapping<N>::S;\n    static constexpr S op(const\
-    \ S& a, const S& b) {\n        S res{};\n        for (std::size_t i = 0; i < N;\
-    \ i++) res[i] = M::op(a[i], b[i]);\n        return res;\n    }\n    static constexpr\
-    \ S e() {\n        S res{};\n        for (std::size_t i = 0; i < N; i++) res[i]\
-    \ = M::e();\n        return res;\n    }\n    static constexpr S mapping(const\
-    \ F& f, const S& x) {\n        S res{};\n        for (std::size_t i = 0; i < N;\
-    \ i++) res[i] = x[f[i]];\n        return res;\n    }\n    // mapping(f, mapping(g,\
-    \ x))[i] = x[g[f[i]]] \u306A\u306E\u3067\u3001Mapping \u306E\u7A4D\u3068\u3057\
-    \u3066\u306F g\u2218f \u306B\u306A\u308B\n    static constexpr F composition(const\
-    \ F& f, const F& g) { return monoid::Mapping<N>::op(g, f); }\n    static constexpr\
-    \ F id() { return monoid::Mapping<N>::e(); }\n    // \u6210\u5206 i \u3068 j \u3092\
-    \u5165\u308C\u66FF\u3048\u308B\u4F5C\u7528\u7D20\n    static constexpr F swap(long\
-    \ long i, long long j) { return monoid::Mapping<N>::swap(i, j); }\n};\n\n}  //\
-    \ namespace acted_monoid\n\n/**\n * @brief \u95A2\u6570\u30AA\u30D6\u30B8\u30A7\
-    \u30AF\u30C8\u304B\u3089\u5B9F\u884C\u6642\u306B\u4F5C\u308B\u4F5C\u7528\u7D20\
-    \u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\n * \u30E9\u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\
-    \u308B\n *\n * @tparam T \u8981\u7D20\u306E\u578B\n * @tparam Op \u7A4D\u306E\u95A2\
-    \u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u306E\u578B\n * @tparam U \u4F5C\u7528\
-    \u7D20\u306E\u578B\n * @tparam Mapping \u4F5C\u7528\u7D20\u3092\u9069\u7528\u3059\
-    \u308B\u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u306E\u578B \u5F15\u6570\
-    \u306F (f, x), (f, x, sz), (f, x, l, r) \u306E\u3044\u305A\u308C\u304B\n * @tparam\
-    \ Composition \u4F5C\u7528\u7D20\u306E\u5408\u6210\u306E\u95A2\u6570\u30AA\u30D6\
-    \u30B8\u30A7\u30AF\u30C8\u306E\u578B\n */\ntemplate <typename T, typename Op,\
-    \ typename U, typename Mapping, typename Composition>\nstruct ActedMonoid {\n\
-    \    using S = T;\n    using F = U;\n    Op op_object;\n    S identity;\n    Mapping\
-    \ mapping_object;\n    Composition composition_object;\n    F lazy_identity;\n\
-    \    ActedMonoid() = default;\n    constexpr ActedMonoid(Op op, const S& e, Mapping\
-    \ mapping, Composition composition, const F& id)\n        : op_object(std::move(op)),\
-    \ identity(e), mapping_object(std::move(mapping)), composition_object(std::move(composition)),\
-    \ lazy_identity(id) {}\n    constexpr S op(const S& a, const S& b) const { return\
-    \ op_object(a, b); }\n    constexpr S e() const { return identity; }\n    constexpr\
-    \ auto mapping(const F& f, const S& x, long long l, long long r) const {\n   \
-    \     if constexpr (std::is_invocable_v<const Mapping&, const F&, const S&, long\
-    \ long, long long>) {\n            return mapping_object(f, x, l, r);\n      \
-    \  } else if constexpr (std::is_invocable_v<const Mapping&, const F&, const S&,\
-    \ long long>) {\n            return mapping_object(f, x, r - l);\n        } else\
-    \ {\n            return mapping_object(f, x);\n        }\n    }\n    constexpr\
-    \ F composition(const F& f, const F& g) const { return composition_object(f, g);\
-    \ }\n    constexpr F id() const { return lazy_identity; }\n};\ntemplate <typename\
-    \ Op, typename T, typename Mapping, typename Composition, typename U>\nActedMonoid(Op,\
-    \ T, Mapping, Composition, U) -> ActedMonoid<T, Op, U, Mapping, Composition>;\n\
-    #line 2 \"src/geometry/rectangle.hpp\"\n\n/**\n * @file rectangle.hpp\n * @brief\
-    \ \u8EF8\u306B\u5E73\u884C\u306A\u9577\u65B9\u5F62\n */\n\n#line 11 \"src/geometry/rectangle.hpp\"\
-    \n\n#line 2 \"src/geometry/vector.hpp\"\n\n/**\n * @file vector.hpp\n * @brief\
-    \ \u5E7E\u4F55\u30D9\u30AF\u30C8\u30EB\n */\n\n#line 10 \"src/geometry/vector.hpp\"\
-    \n#include <cmath>\n#line 15 \"src/geometry/vector.hpp\"\n\n#line 2 \"src/utility/traits.hpp\"\
-    \n\n/**\n * @file traits.hpp\n * @brief \u578B\u7279\u6027\n */\n\n#line 9 \"\
-    src/utility/traits.hpp\"\n#include <functional>\n#line 11 \"src/utility/traits.hpp\"\
-    \n#include <set>\n#line 14 \"src/utility/traits.hpp\"\n\n#if __cplusplus >= 202002L\n\
-    #include <concepts>\n#include <ranges>\n#endif\n\nnamespace internal_traits {\n\
-    using std::begin, std::end;\n\n#if __cplusplus >= 202002L\ntemplate <class T>\n\
-    \    struct is_range_impl : std::bool_constant < requires(T& t) {\n    begin(t);\n\
-    \    end(t);\n}>{};\n#else\ntemplate <class T, class = void>\nstruct is_range_impl\
-    \ : std::false_type {};\ntemplate <class T>\nstruct is_range_impl<T, std::void_t<decltype(begin(std::declval<T&>()),\
+    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldArray seg(v, Monoid([](int\
+    \ a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T \u8981\u7D20\u306E\
+    \u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\
+    \u306E\u578B\n */\ntemplate <typename T, typename Op>\nstruct Monoid {\n    using\
+    \ S = T;\n    Op op_object;\n    S identity;\n    Monoid() = default;\n    constexpr\
+    \ Monoid(Op op, const S& e) : op_object(std::move(op)), identity(e) {}\n    constexpr\
+    \ S op(const S& a, const S& b) const { return op_object(a, b); }\n    constexpr\
+    \ S e() const { return identity; }\n};\ntemplate <typename Op, typename T>\nMonoid(Op,\
+    \ T) -> Monoid<T, Op>;\n#line 2 \"src/geometry/rectangle.hpp\"\n\n/**\n * @file\
+    \ rectangle.hpp\n * @brief \u8EF8\u306B\u5E73\u884C\u306A\u9577\u65B9\u5F62\n\
+    \ */\n\n#line 11 \"src/geometry/rectangle.hpp\"\n\n#line 2 \"src/geometry/vector.hpp\"\
+    \n\n/**\n * @file vector.hpp\n * @brief \u5E7E\u4F55\u30D9\u30AF\u30C8\u30EB\n\
+    \ */\n\n#line 10 \"src/geometry/vector.hpp\"\n#include <cmath>\n#line 15 \"src/geometry/vector.hpp\"\
+    \n\n#line 2 \"src/utility/traits.hpp\"\n\n/**\n * @file traits.hpp\n * @brief\
+    \ \u578B\u7279\u6027\n */\n\n#line 9 \"src/utility/traits.hpp\"\n#include <functional>\n\
+    #line 11 \"src/utility/traits.hpp\"\n#include <set>\n#line 14 \"src/utility/traits.hpp\"\
+    \n\n#if __cplusplus >= 202002L\n#include <concepts>\n#include <ranges>\n#endif\n\
+    \nnamespace internal_traits {\nusing std::begin, std::end;\n\n#if __cplusplus\
+    \ >= 202002L\ntemplate <class T>\n    struct is_range_impl : std::bool_constant\
+    \ < requires(T& t) {\n    begin(t);\n    end(t);\n}>{};\n#else\ntemplate <class\
+    \ T, class = void>\nstruct is_range_impl : std::false_type {};\ntemplate <class\
+    \ T>\nstruct is_range_impl<T, std::void_t<decltype(begin(std::declval<T&>()),\
     \ end(std::declval<T&>()))>> : std::true_type {};\n#endif\n\n// \u30B5\u30A4\u30BA\
     \u4ED8\u304D\u7BC4\u56F2\u304B\u3089\u8981\u7D20\u3092\u76F4\u63A5\u69CB\u7BC9\
     \u3059\u308B\u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\u3067\u5171\u6709\u3059\
@@ -1018,165 +647,277 @@ data:
     \ rhs.right >> rhs.top) {\n            assert(rhs.left <= rhs.right && rhs.bottom\
     \ <= rhs.top);\n        }\n        return is;\n    }\n};\n\ntemplate <typename\
     \ A, typename B, typename C, typename D>\nRectangle(A, B, C, D) -> Rectangle<std::common_type_t<A,\
-    \ B, C, D>>;\n#line 16 \"src/data_structures/dual-segtree-2d.hpp\"\n\n/**\n *\
-    \ @brief 2\u6B21\u5143\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728 (\u53D6\
-    \u5F97\u3059\u308B\u70B9\u3092\u5148\u8AAD\u307F\u3059\u308B)\n *\n * x \u5EA7\
-    \u6A19\u306E\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\u306E\u5404\u30CE\u30FC\u30C9\
-    \u306B\u3001\u305D\u306E\u90E8\u5206\u6728\u306B\u3042\u308B\u70B9\u306E y \u5EA7\
-    \u6A19\u306E\u5217\u3068\u3001\u305D\u306E\u4E0A\u306E\u53CC\u5BFE\u30BB\u30B0\
-    \u30E1\u30F3\u30C8\u6728\u3092\u6301\u305F\u305B\u308B\u3002\n * \u4F5C\u7528\u7D20\
-    \u3092\u4E0B\u3078\u4F1D\u3048\u306A\u3044\u306E\u3067\u3001\u4F5C\u7528\u7D20\
-    \u306E\u5408\u6210\u306F\u53EF\u63DB\u3067\u306A\u3051\u308C\u3070\u306A\u3089\
-    \u306A\u3044\n *\n * @tparam A \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\
-    \u30C9 (algebra/acted-monoid.hpp)\u3002composition \u306F\u53EF\u63DB\n */\ntemplate\
-    \ <typename A>\nclass DualSegTree2D {\n   public:\n    using S = typename A::S;\n\
-    \    using F = typename A::F;\n\n   private:\n    A a;\n    F composition(const\
-    \ F& f, const F& g) const { return a.composition(f, g); }\n    F id() const {\
-    \ return a.id(); }\n\n    int n;                                  // x \u5EA7\u6A19\
-    \u306E\u7A2E\u985E\u6570\n    S init;                                 // \u5404\
-    \u70B9\u306E\u521D\u671F\u5024\n    std::vector<long long> xs, ys;          //\
-    \ \u5727\u7E2E\u3057\u305F\u5EA7\u6A19\n    std::vector<std::vector<int>> node_ys;\
-    \  // \u5404\u30CE\u30FC\u30C9\u306B\u3042\u308B\u70B9\u306E y \u306E\u756A\u53F7\
-    \ (\u6607\u9806)\n    std::vector<std::vector<F>> lazy;       // \u5404\u30CE\u30FC\
-    \u30C9\u306E y \u306E\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728 (\u5927\u304D\
-    \u3055\u306F 2 * node_ys[k].size())\n\n    int lower(int k, int yi) const { return\
-    \ static_cast<int>(std::lower_bound(node_ys[k].begin(), node_ys[k].end(), yi)\
-    \ - node_ys[k].begin()); }\n\n    void construct(const std::vector<std::pair<long\
-    \ long, long long>>& points) {\n        for (auto [x, y] : points) {\n       \
+    \ B, C, D>>;\n#line 16 \"src/data_structures/fold-point-set-2d.hpp\"\n\n/**\n\
+    \ * @brief 2\u6B21\u5143\u30BB\u30B0\u30E1\u30F3\u30C8\u6728 (\u66F4\u65B0\u3059\
+    \u308B\u70B9\u3092\u5148\u8AAD\u307F\u3059\u308B\u9818\u57DF\u6728)\n *\n * x\
+    \ \u5EA7\u6A19\u306E\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\u306E\u5404\u30CE\u30FC\
+    \u30C9\u306B\u3001\u305D\u306E\u90E8\u5206\u6728\u306B\u3042\u308B\u70B9\u306E\
+    \ y \u5EA7\u6A19\u306E\u5217\u3068\u3001\u305D\u306E\u4E0A\u306E\u30BB\u30B0\u30E1\
+    \u30F3\u30C8\u6728\u3092\u6301\u305F\u305B\u308B\u3002\n *\n * @tparam M \u53EF\
+    \u63DB\u30E2\u30CE\u30A4\u30C9 (algebra/monoid.hpp)\n */\ntemplate <typename M>\n\
+    class FoldPointSet2D {\n   public:\n    using S = typename M::S;\n\n   private:\n\
+    \    M m;\n    S op(const S& a, const S& b) const { return m.op(a, b); }\n   \
+    \ S e() const { return m.e(); }\n\n    int n;                                \
+    \  // x \u5EA7\u6A19\u306E\u7A2E\u985E\u6570\n    std::vector<long long> xs, ys;\
+    \          // \u5727\u7E2E\u3057\u305F\u5EA7\u6A19\n    std::vector<std::vector<int>>\
+    \ node_ys;  // \u5404\u30CE\u30FC\u30C9\u306B\u3042\u308B\u70B9\u306E y \u306E\
+    \u756A\u53F7 (\u6607\u9806)\n    std::vector<std::vector<S>> data;       // \u5404\
+    \u30CE\u30FC\u30C9\u306E y \u306E\u30BB\u30B0\u30E1\u30F3\u30C8\u6728 (\u5927\u304D\
+    \u3055\u306F 2 * node_ys[k].size())\n\n    // \u30CE\u30FC\u30C9 k \u306E y \u306E\
+    \u756A\u53F7 yi \u306E\u4F4D\u7F6E\u3002\u306A\u3051\u308C\u3070 -1\n    int find_y(int\
+    \ k, int yi) const {\n        auto it = std::lower_bound(node_ys[k].begin(), node_ys[k].end(),\
+    \ yi);\n        if (it == node_ys[k].end() || *it != yi) return -1;\n        return\
+    \ static_cast<int>(it - node_ys[k].begin());\n    }\n    S get_node(int k, int\
+    \ yi) const {\n        int p = find_y(k, yi);\n        if (p == -1) return e();\n\
+    \        return data[k][node_ys[k].size() + p];\n    }\n    int x_index(long long\
+    \ x) const {\n        auto it = std::lower_bound(xs.begin(), xs.end(), x);\n \
+    \       assert(it != xs.end() && *it == x);\n        return static_cast<int>(it\
+    \ - xs.begin());\n    }\n    int y_index(long long y) const {\n        auto it\
+    \ = std::lower_bound(ys.begin(), ys.end(), y);\n        assert(it != ys.end()\
+    \ && *it == y);\n        return static_cast<int>(it - ys.begin());\n    }\n  \
+    \  S fold_node(int k, int ly, int ry) const {\n        const auto& v = node_ys[k];\n\
+    \        int len = static_cast<int>(v.size());\n        int l = static_cast<int>(std::lower_bound(v.begin(),\
+    \ v.end(), ly) - v.begin()) + len;\n        int r = static_cast<int>(std::lower_bound(v.begin(),\
+    \ v.end(), ry) - v.begin()) + len;\n        S sml = e(), smr = e();\n        while\
+    \ (l < r) {\n            if (l & 1) sml = op(sml, data[k][l++]);\n           \
+    \ if (r & 1) smr = op(data[k][--r], smr);\n            l >>= 1;\n            r\
+    \ >>= 1;\n        }\n        return op(sml, smr);\n    }\n\n   public:\n    FoldPointSet2D()\
+    \ : FoldPointSet2D(std::vector<std::pair<long long, long long>>()) {}\n    /**\n\
+    \     * @brief \u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\n     *\n     * @param\
+    \ points set/act \u3059\u308B\u70B9 (x, y) \u306E\u5217 (\u91CD\u8907\u3057\u3066\
+    \u3088\u3044)\n     * @param m \u30E2\u30CE\u30A4\u30C9\n     */\n    explicit\
+    \ FoldPointSet2D(const std::vector<std::pair<long long, long long>>& points, M\
+    \ m = M()) : m(std::move(m)) {\n        for (auto [x, y] : points) {\n       \
     \     xs.push_back(x);\n            ys.push_back(y);\n        }\n        std::sort(xs.begin(),\
     \ xs.end());\n        xs.erase(std::unique(xs.begin(), xs.end()), xs.end());\n\
     \        std::sort(ys.begin(), ys.end());\n        ys.erase(std::unique(ys.begin(),\
     \ ys.end()), ys.end());\n        n = static_cast<int>(xs.size());\n        node_ys.resize(2\
-    \ * n);\n        for (auto [x, y] : points) {\n            int xi = static_cast<int>(std::lower_bound(xs.begin(),\
-    \ xs.end(), x) - xs.begin());\n            node_ys[n + xi].push_back(static_cast<int>(std::lower_bound(ys.begin(),\
-    \ ys.end(), y) - ys.begin()));\n        }\n        for (int k = n; k < 2 * n;\
-    \ k++) {\n            std::sort(node_ys[k].begin(), node_ys[k].end());\n     \
-    \       node_ys[k].erase(std::unique(node_ys[k].begin(), node_ys[k].end()), node_ys[k].end());\n\
-    \        }\n        for (int k = n - 1; k >= 1; k--) {\n            const auto\
-    \ &l = node_ys[2 * k], &r = node_ys[2 * k + 1];\n            std::set_union(l.begin(),\
-    \ l.end(), r.begin(), r.end(), std::back_inserter(node_ys[k]));\n        }\n \
-    \       lazy.resize(2 * n);\n        for (int k = 1; k < 2 * n; k++) lazy[k].assign(2\
-    \ * node_ys[k].size(), id());\n    }\n\n   public:\n    /**\n     * @param points\
-    \ get \u3059\u308B\u70B9 (x, y) \u306E\u5217 (\u91CD\u8907\u3057\u3066\u3088\u3044\
-    )\u3002\u5404\u70B9\u306F S() \u3067\u521D\u671F\u5316\u3059\u308B\n     * @param\
-    \ a \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\n     */\n    explicit\
-    \ DualSegTree2D(const std::vector<std::pair<long long, long long>>& points = {},\
-    \ A a = A()) : DualSegTree2D(points, S(), std::move(a)) {}\n    /**\n     * @param\
-    \ points get \u3059\u308B\u70B9 (x, y) \u306E\u5217 (\u91CD\u8907\u3057\u3066\u3088\
-    \u3044)\n     * @param value \u5404\u70B9\u306E\u521D\u671F\u5024\n     * @param\
-    \ a \u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30CE\u30A4\u30C9\n     */\n    DualSegTree2D(const\
-    \ std::vector<std::pair<long long, long long>>& points, const S& value, A a =\
-    \ A()) : a(std::move(a)), init(value) { construct(points); }\n\n    /**\n    \
-    \ * @brief [lx, rx) x [ly, ry) \u306B\u3042\u308B\u70B9\u306E\u5024\u306B f \u3092\
-    \u4F5C\u7528\u3055\u305B\u308B O(log^2 P)\n     */\n    void apply(const Rectangle<long\
-    \ long>& rect, const F& f) {\n        const auto& [lx, ly, rx, ry] = rect;\n \
-    \       assert(lx <= rx && ly <= ry);\n        int l = static_cast<int>(std::lower_bound(xs.begin(),\
-    \ xs.end(), lx) - xs.begin()) + n;\n        int r = static_cast<int>(std::lower_bound(xs.begin(),\
+    \ * n);\n        for (auto [x, y] : points) node_ys[n + x_index(x)].push_back(y_index(y));\n\
+    \        for (int k = n; k < 2 * n; k++) {\n            std::sort(node_ys[k].begin(),\
+    \ node_ys[k].end());\n            node_ys[k].erase(std::unique(node_ys[k].begin(),\
+    \ node_ys[k].end()), node_ys[k].end());\n        }\n        for (int k = n - 1;\
+    \ k >= 1; k--) {\n            const auto &a = node_ys[2 * k], &b = node_ys[2 *\
+    \ k + 1];\n            std::set_union(a.begin(), a.end(), b.begin(), b.end(),\
+    \ std::back_inserter(node_ys[k]));\n        }\n        data.resize(2 * n);\n \
+    \       for (int k = 1; k < 2 * n; k++) data[k].assign(2 * node_ys[k].size(),\
+    \ e());\n    }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\u70B9\u306E\
+    \u5024\u3092\u8FD4\u3059 (\u6E21\u3057\u3066\u3044\u306A\u3044\u70B9\u306A\u3089\
+    \u5358\u4F4D\u5143)\n     */\n    S get(long long x, long long y) const {\n  \
+    \      auto ix = std::lower_bound(xs.begin(), xs.end(), x);\n        auto iy =\
+    \ std::lower_bound(ys.begin(), ys.end(), y);\n        if (ix == xs.end() || *ix\
+    \ != x || iy == ys.end() || *iy != y) return e();\n        return get_node(n +\
+    \ static_cast<int>(ix - xs.begin()), static_cast<int>(iy - ys.begin()));\n   \
+    \ }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\u70B9\u306E\u5024\
+    \u3092 v \u306B\u66F4\u65B0\u3059\u308B (\u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\
+    \u3067\u6E21\u3057\u305F\u70B9\u306E\u307F\u3002\u9055\u3048\u3070 assert \u3067\
+    \u843D\u3061\u308B)\n     */\n    void set(long long x, long long y, const S&\
+    \ v) {\n        int yi = y_index(y);\n        int leaf = n + x_index(x);\n   \
+    \     assert(find_y(leaf, yi) != -1);  // \u6E21\u3057\u305F\u70B9\u304B (\u8449\
+    \u306B\u3042\u308C\u3070\u7956\u5148\u306B\u3082\u3042\u308B)\n        for (int\
+    \ k = leaf; k >= 1; k >>= 1) {\n            int len = static_cast<int>(node_ys[k].size());\n\
+    \            int p = find_y(k, yi) + len;\n            data[k][p] = k >= n ? v\
+    \ : op(get_node(2 * k, yi), get_node(2 * k + 1, yi));\n            for (p >>=\
+    \ 1; p >= 1; p >>= 1) data[k][p] = op(data[k][2 * p], data[k][2 * p + 1]);\n \
+    \       }\n    }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\u70B9\
+    \u306E\u5024\u306B v \u3092\u4F5C\u7528\u3055\u305B\u308B (\u30B3\u30F3\u30B9\u30C8\
+    \u30E9\u30AF\u30BF\u3067\u6E21\u3057\u305F\u70B9\u306E\u307F\u3002\u9055\u3048\
+    \u3070 assert \u3067\u843D\u3061\u308B)\n     */\n    void act(long long x, long\
+    \ long y, const S& v) {\n        int yi = y_index(y);\n        // \u53EF\u63DB\
+    \u306A\u306E\u3067\u3001\u7956\u5148\u306E\u5024\u306B\u305D\u306E\u307E\u307E\
+    \ v \u3092\u639B\u3051\u308C\u3070\u3088\u3044\n        int leaf = n + x_index(x);\n\
+    \        assert(find_y(leaf, yi) != -1);  // \u6E21\u3057\u305F\u70B9\u304B (\u8449\
+    \u306B\u3042\u308C\u3070\u7956\u5148\u306B\u3082\u3042\u308B)\n        for (int\
+    \ k = leaf; k >= 1; k >>= 1) {\n            for (int p = find_y(k, yi) + static_cast<int>(node_ys[k].size());\
+    \ p >= 1; p >>= 1) data[k][p] = op(data[k][p], v);\n        }\n    }\n\n    //\
+    \ \u5168\u70B9\u306E\u7A4D\u306F x \u306E\u6839\u306B\u3042\u308B y \u306E\u6728\
+    \u306E\u6839\u306B\u683C\u7D0D\u3055\u308C\u3066\u3044\u308B\u3002\n    S fold()\
+    \ const { return n == 0 ? e() : data[1][1]; }\n\n    /**\n     * @brief [lx, rx)\
+    \ x [ly, ry) \u306B\u3042\u308B\u70B9\u306E\u5024\u306E\u7DCF\u7A4D\u3092\u8FD4\
+    \u3059\n     */\n    S fold(const Rectangle<long long>& rect) const {\n      \
+    \  const auto& [lx, ly, rx, ry] = rect;\n        assert(lx <= rx && ly <= ry);\n\
+    \        int l = static_cast<int>(std::lower_bound(xs.begin(), xs.end(), lx) -\
+    \ xs.begin()) + n;\n        int r = static_cast<int>(std::lower_bound(xs.begin(),\
     \ xs.end(), rx) - xs.begin()) + n;\n        int lyi = static_cast<int>(std::lower_bound(ys.begin(),\
     \ ys.end(), ly) - ys.begin());\n        int ryi = static_cast<int>(std::lower_bound(ys.begin(),\
-    \ ys.end(), ry) - ys.begin());\n        auto apply_node = [&](int k) {\n     \
-    \       int len = static_cast<int>(node_ys[k].size());\n            for (int i\
-    \ = lower(k, lyi) + len, j = lower(k, ryi) + len; i < j; i >>= 1, j >>= 1) {\n\
-    \                if (i & 1) lazy[k][i] = composition(f, lazy[k][i]), i++;\n  \
-    \              if (j & 1) --j, lazy[k][j] = composition(f, lazy[k][j]);\n    \
-    \        }\n        };\n        for (; l < r; l >>= 1, r >>= 1) {\n          \
-    \  if (l & 1) apply_node(l++);\n            if (r & 1) apply_node(--r);\n    \
-    \    }\n    }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\u70B9\u306E\
-    \u5024\u3092\u8FD4\u3059 (\u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\u3067\u6E21\
-    \u3057\u305F\u70B9\u306E\u307F) O(log^2 P)\n     */\n    S get(long long x, long\
-    \ long y) const {\n        auto ix = std::lower_bound(xs.begin(), xs.end(), x);\n\
-    \        auto iy = std::lower_bound(ys.begin(), ys.end(), y);\n        assert(ix\
-    \ != xs.end() && *ix == x && iy != ys.end() && *iy == y);\n        int yi = static_cast<int>(iy\
-    \ - ys.begin());\n        F f = id();\n        for (int k = n + static_cast<int>(ix\
-    \ - xs.begin()); k >= 1; k >>= 1) {\n            int p = lower(k, yi);\n     \
-    \       assert(p < static_cast<int>(node_ys[k].size()) && node_ys[k][p] == yi);\
-    \  // \u6E21\u3057\u305F\u70B9\u304B\n            for (p += static_cast<int>(node_ys[k].size());\
-    \ p >= 1; p >>= 1) f = composition(lazy[k][p], f);\n        }\n        return\
-    \ acted_monoid::apply_mapping(a, f, init, 0, 1);\n    }\n};\n\ntemplate <typename\
-    \ A>\nDualSegTree2D(std::vector<std::pair<long long, long long>>, A) -> DualSegTree2D<A>;\n\
-    template <typename A>\nDualSegTree2D(std::vector<std::pair<long long, long long>>,\
-    \ typename A::S, A) -> DualSegTree2D<A>;\n\n// \u5225\u540D (\u4F5C\u7528\u7D20\
-    \u306E\u5408\u6210\u304C\u53EF\u63DB\u306A\u3082\u306E\u3060\u3051\u3002DualSegTree\
-    \ \u306E\u5225\u540D\u3068\u540C\u3058\u304F Min \u7CFB\u3092\u5B9F\u4F53\u306B\
-    \u3059\u308B)\n\n/**\n * @brief \u9577\u65B9\u5F62\u52A0\u7B97\u30011\u70B9\u53D6\
-    \u5F97\n *\n * @tparam S \u578B\n */\ntemplate <typename S>\nusing RAddQ2D = DualSegTree2D<acted_monoid::AddMin<S>>;\n\
-    /**\n * @brief \u9577\u65B9\u5F62 chmin\u30011\u70B9\u53D6\u5F97\n *\n * @tparam\
-    \ S \u578B\n */\ntemplate <typename S>\nusing RChminQ2D = DualSegTree2D<acted_monoid::ChminMin<S>>;\n\
-    /**\n * @brief \u9577\u65B9\u5F62 chmax\u30011\u70B9\u53D6\u5F97\n *\n * @tparam\
-    \ S \u578B\n */\ntemplate <typename S>\nusing RChmaxQ2D = DualSegTree2D<acted_monoid::ChmaxMax<S>>;\n\
-    #line 7 \"test/unittest/data_structures/dual-segtree-2d.test.cpp\"\n\n#line 9\
-    \ \"test/unittest/data_structures/dual-segtree-2d.test.cpp\"\n#include <iostream>\n\
-    #include <map>\n#include <random>\n#line 14 \"test/unittest/data_structures/dual-segtree-2d.test.cpp\"\
-    \n\nint main() {\n    std::mt19937 rng(314);\n    bool ok = true;\n    for (int\
-    \ rep = 0; rep < 500 && ok; rep++) {\n        int c = rng() % 12 + 1;\n      \
-    \  std::vector<std::pair<long long, long long>> points;\n        for (int i =\
-    \ 0; i < c; i++) points.emplace_back(static_cast<long long>(rng() % 9) - 4, static_cast<long\
-    \ long>(rng() % 9) - 4);\n        RAddQ2D<long long> add(points, 3);\n       \
-    \ RChminQ2D<long long> mn(points, 100);\n        std::map<std::pair<long long,\
-    \ long long>, long long> va, vm;\n        for (auto p : points) va[p] = 3, vm[p]\
-    \ = 100;\n        for (int t = 0; t < 50; t++) {\n            if (rng() % 2) {\n\
-    \                long long lx = static_cast<long long>(rng() % 13) - 6, rx = static_cast<long\
-    \ long>(rng() % 13) - 6;\n                long long ly = static_cast<long long>(rng()\
-    \ % 13) - 6, ry = static_cast<long long>(rng() % 13) - 6;\n                if\
-    \ (lx > rx) std::swap(lx, rx);\n                if (ly > ry) std::swap(ly, ry);\n\
-    \                long long v = static_cast<long long>(rng() % 41) - 20;\n    \
-    \            add.apply(Rectangle(lx, ly, rx, ry), v);\n                mn.apply(Rectangle(lx,\
-    \ ly, rx, ry), v);\n                for (auto& [p, x] : va)\n                \
-    \    if (lx <= p.first && p.first < rx && ly <= p.second && p.second < ry) x +=\
-    \ v;\n                for (auto& [p, x] : vm)\n                    if (lx <= p.first\
-    \ && p.first < rx && ly <= p.second && p.second < ry) x = std::min(x, v);\n  \
-    \          } else {\n                auto p = points[rng() % c];\n           \
-    \     if (add.get(p.first, p.second) != va[p] || mn.get(p.first, p.second) !=\
-    \ vm[p]) ok = false;\n            }\n        }\n    }\n    if (ok) std::cout <<\
-    \ \"Hello World\" << std::endl;\n}\n"
-  code: "#define PROBLEM \"https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A\"\
-    \n\n// DualSegTree2D \u306E apply\u30FBget \u3092\u3001\u8CA0\u306E\u5EA7\u6A19\
-    \u30FB\u91CD\u8907\u3057\u305F\u70B9\u30FB\u52A0\u7B97\u3068 chmin \u3068\u521D\
-    \u671F\u5024\u3067\u611A\u76F4\u306A\u5B9F\u88C5\u3068\u6BD4\u8F03\u3059\u308B\
-    \n// \u554F\u984C\u306E\u5165\u529B\u306F\u4F7F\u308F\u305A\u3001\u3059\u3079\u3066\
-    \u4E00\u81F4\u3057\u305F\u3089 Hello World \u3092\u51FA\u529B\u3059\u308B\n\n\
-    #include \"../../../src/data_structures/dual-segtree-2d.hpp\"\n\n#include <algorithm>\n\
-    #include <iostream>\n#include <map>\n#include <random>\n#include <utility>\n#include\
-    \ <vector>\n\nint main() {\n    std::mt19937 rng(314);\n    bool ok = true;\n\
-    \    for (int rep = 0; rep < 500 && ok; rep++) {\n        int c = rng() % 12 +\
-    \ 1;\n        std::vector<std::pair<long long, long long>> points;\n        for\
-    \ (int i = 0; i < c; i++) points.emplace_back(static_cast<long long>(rng() % 9)\
-    \ - 4, static_cast<long long>(rng() % 9) - 4);\n        RAddQ2D<long long> add(points,\
-    \ 3);\n        RChminQ2D<long long> mn(points, 100);\n        std::map<std::pair<long\
-    \ long, long long>, long long> va, vm;\n        for (auto p : points) va[p] =\
-    \ 3, vm[p] = 100;\n        for (int t = 0; t < 50; t++) {\n            if (rng()\
-    \ % 2) {\n                long long lx = static_cast<long long>(rng() % 13) -\
-    \ 6, rx = static_cast<long long>(rng() % 13) - 6;\n                long long ly\
-    \ = static_cast<long long>(rng() % 13) - 6, ry = static_cast<long long>(rng()\
-    \ % 13) - 6;\n                if (lx > rx) std::swap(lx, rx);\n              \
-    \  if (ly > ry) std::swap(ly, ry);\n                long long v = static_cast<long\
-    \ long>(rng() % 41) - 20;\n                add.apply(Rectangle(lx, ly, rx, ry),\
-    \ v);\n                mn.apply(Rectangle(lx, ly, rx, ry), v);\n             \
-    \   for (auto& [p, x] : va)\n                    if (lx <= p.first && p.first\
-    \ < rx && ly <= p.second && p.second < ry) x += v;\n                for (auto&\
-    \ [p, x] : vm)\n                    if (lx <= p.first && p.first < rx && ly <=\
-    \ p.second && p.second < ry) x = std::min(x, v);\n            } else {\n     \
-    \           auto p = points[rng() % c];\n                if (add.get(p.first,\
-    \ p.second) != va[p] || mn.get(p.first, p.second) != vm[p]) ok = false;\n    \
-    \        }\n        }\n    }\n    if (ok) std::cout << \"Hello World\" << std::endl;\n\
-    }\n"
+    \ ys.end(), ry) - ys.begin());\n        S res = e();\n        while (l < r) {\n\
+    \            if (l & 1) res = op(res, fold_node(l++, lyi, ryi));\n           \
+    \ if (r & 1) res = op(res, fold_node(--r, lyi, ryi));\n            l >>= 1;\n\
+    \            r >>= 1;\n        }\n        return res;\n    }\n};\n\ntemplate <typename\
+    \ M>\nFoldPointSet2D(std::vector<std::pair<long long, long long>>, M) -> FoldPointSet2D<M>;\n\
+    \n/**\n * @brief RangeMaxQuery\n *\n * @tparam S \u578B\n */\ntemplate <typename\
+    \ S>\nusing RMaxQ2D = FoldPointSet2D<monoid::Max<S>>;\n/**\n * @brief RangeMinQuery\n\
+    \ *\n * @tparam S \u578B\n */\ntemplate <typename S>\nusing RMinQ2D = FoldPointSet2D<monoid::Min<S>>;\n\
+    /**\n * @brief RangeSumQuery\n *\n * @tparam S \u578B\n */\ntemplate <typename\
+    \ S>\nusing RSumQ2D = FoldPointSet2D<monoid::Sum<S>>;\n"
+  code: "#pragma once\n\n/**\n * @file fold-point-set-2d.hpp\n * @brief 2\u6B21\u5143\
+    \u30BB\u30B0\u30E1\u30F3\u30C8\u6728\n */\n\n#include <algorithm>\n#include <cassert>\n\
+    #include <iterator>\n#include <utility>\n#include <vector>\n\n#include \"../algebra/monoid.hpp\"\
+    \n#include \"../geometry/rectangle.hpp\"\n\n/**\n * @brief 2\u6B21\u5143\u30BB\
+    \u30B0\u30E1\u30F3\u30C8\u6728 (\u66F4\u65B0\u3059\u308B\u70B9\u3092\u5148\u8AAD\
+    \u307F\u3059\u308B\u9818\u57DF\u6728)\n *\n * x \u5EA7\u6A19\u306E\u30BB\u30B0\
+    \u30E1\u30F3\u30C8\u6728\u306E\u5404\u30CE\u30FC\u30C9\u306B\u3001\u305D\u306E\
+    \u90E8\u5206\u6728\u306B\u3042\u308B\u70B9\u306E y \u5EA7\u6A19\u306E\u5217\u3068\
+    \u3001\u305D\u306E\u4E0A\u306E\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\u3092\u6301\
+    \u305F\u305B\u308B\u3002\n *\n * @tparam M \u53EF\u63DB\u30E2\u30CE\u30A4\u30C9\
+    \ (algebra/monoid.hpp)\n */\ntemplate <typename M>\nclass FoldPointSet2D {\n \
+    \  public:\n    using S = typename M::S;\n\n   private:\n    M m;\n    S op(const\
+    \ S& a, const S& b) const { return m.op(a, b); }\n    S e() const { return m.e();\
+    \ }\n\n    int n;                                  // x \u5EA7\u6A19\u306E\u7A2E\
+    \u985E\u6570\n    std::vector<long long> xs, ys;          // \u5727\u7E2E\u3057\
+    \u305F\u5EA7\u6A19\n    std::vector<std::vector<int>> node_ys;  // \u5404\u30CE\
+    \u30FC\u30C9\u306B\u3042\u308B\u70B9\u306E y \u306E\u756A\u53F7 (\u6607\u9806\
+    )\n    std::vector<std::vector<S>> data;       // \u5404\u30CE\u30FC\u30C9\u306E\
+    \ y \u306E\u30BB\u30B0\u30E1\u30F3\u30C8\u6728 (\u5927\u304D\u3055\u306F 2 * node_ys[k].size())\n\
+    \n    // \u30CE\u30FC\u30C9 k \u306E y \u306E\u756A\u53F7 yi \u306E\u4F4D\u7F6E\
+    \u3002\u306A\u3051\u308C\u3070 -1\n    int find_y(int k, int yi) const {\n   \
+    \     auto it = std::lower_bound(node_ys[k].begin(), node_ys[k].end(), yi);\n\
+    \        if (it == node_ys[k].end() || *it != yi) return -1;\n        return static_cast<int>(it\
+    \ - node_ys[k].begin());\n    }\n    S get_node(int k, int yi) const {\n     \
+    \   int p = find_y(k, yi);\n        if (p == -1) return e();\n        return data[k][node_ys[k].size()\
+    \ + p];\n    }\n    int x_index(long long x) const {\n        auto it = std::lower_bound(xs.begin(),\
+    \ xs.end(), x);\n        assert(it != xs.end() && *it == x);\n        return static_cast<int>(it\
+    \ - xs.begin());\n    }\n    int y_index(long long y) const {\n        auto it\
+    \ = std::lower_bound(ys.begin(), ys.end(), y);\n        assert(it != ys.end()\
+    \ && *it == y);\n        return static_cast<int>(it - ys.begin());\n    }\n  \
+    \  S fold_node(int k, int ly, int ry) const {\n        const auto& v = node_ys[k];\n\
+    \        int len = static_cast<int>(v.size());\n        int l = static_cast<int>(std::lower_bound(v.begin(),\
+    \ v.end(), ly) - v.begin()) + len;\n        int r = static_cast<int>(std::lower_bound(v.begin(),\
+    \ v.end(), ry) - v.begin()) + len;\n        S sml = e(), smr = e();\n        while\
+    \ (l < r) {\n            if (l & 1) sml = op(sml, data[k][l++]);\n           \
+    \ if (r & 1) smr = op(data[k][--r], smr);\n            l >>= 1;\n            r\
+    \ >>= 1;\n        }\n        return op(sml, smr);\n    }\n\n   public:\n    FoldPointSet2D()\
+    \ : FoldPointSet2D(std::vector<std::pair<long long, long long>>()) {}\n    /**\n\
+    \     * @brief \u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\n     *\n     * @param\
+    \ points set/act \u3059\u308B\u70B9 (x, y) \u306E\u5217 (\u91CD\u8907\u3057\u3066\
+    \u3088\u3044)\n     * @param m \u30E2\u30CE\u30A4\u30C9\n     */\n    explicit\
+    \ FoldPointSet2D(const std::vector<std::pair<long long, long long>>& points, M\
+    \ m = M()) : m(std::move(m)) {\n        for (auto [x, y] : points) {\n       \
+    \     xs.push_back(x);\n            ys.push_back(y);\n        }\n        std::sort(xs.begin(),\
+    \ xs.end());\n        xs.erase(std::unique(xs.begin(), xs.end()), xs.end());\n\
+    \        std::sort(ys.begin(), ys.end());\n        ys.erase(std::unique(ys.begin(),\
+    \ ys.end()), ys.end());\n        n = static_cast<int>(xs.size());\n        node_ys.resize(2\
+    \ * n);\n        for (auto [x, y] : points) node_ys[n + x_index(x)].push_back(y_index(y));\n\
+    \        for (int k = n; k < 2 * n; k++) {\n            std::sort(node_ys[k].begin(),\
+    \ node_ys[k].end());\n            node_ys[k].erase(std::unique(node_ys[k].begin(),\
+    \ node_ys[k].end()), node_ys[k].end());\n        }\n        for (int k = n - 1;\
+    \ k >= 1; k--) {\n            const auto &a = node_ys[2 * k], &b = node_ys[2 *\
+    \ k + 1];\n            std::set_union(a.begin(), a.end(), b.begin(), b.end(),\
+    \ std::back_inserter(node_ys[k]));\n        }\n        data.resize(2 * n);\n \
+    \       for (int k = 1; k < 2 * n; k++) data[k].assign(2 * node_ys[k].size(),\
+    \ e());\n    }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\u70B9\u306E\
+    \u5024\u3092\u8FD4\u3059 (\u6E21\u3057\u3066\u3044\u306A\u3044\u70B9\u306A\u3089\
+    \u5358\u4F4D\u5143)\n     */\n    S get(long long x, long long y) const {\n  \
+    \      auto ix = std::lower_bound(xs.begin(), xs.end(), x);\n        auto iy =\
+    \ std::lower_bound(ys.begin(), ys.end(), y);\n        if (ix == xs.end() || *ix\
+    \ != x || iy == ys.end() || *iy != y) return e();\n        return get_node(n +\
+    \ static_cast<int>(ix - xs.begin()), static_cast<int>(iy - ys.begin()));\n   \
+    \ }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\u70B9\u306E\u5024\
+    \u3092 v \u306B\u66F4\u65B0\u3059\u308B (\u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\
+    \u3067\u6E21\u3057\u305F\u70B9\u306E\u307F\u3002\u9055\u3048\u3070 assert \u3067\
+    \u843D\u3061\u308B)\n     */\n    void set(long long x, long long y, const S&\
+    \ v) {\n        int yi = y_index(y);\n        int leaf = n + x_index(x);\n   \
+    \     assert(find_y(leaf, yi) != -1);  // \u6E21\u3057\u305F\u70B9\u304B (\u8449\
+    \u306B\u3042\u308C\u3070\u7956\u5148\u306B\u3082\u3042\u308B)\n        for (int\
+    \ k = leaf; k >= 1; k >>= 1) {\n            int len = static_cast<int>(node_ys[k].size());\n\
+    \            int p = find_y(k, yi) + len;\n            data[k][p] = k >= n ? v\
+    \ : op(get_node(2 * k, yi), get_node(2 * k + 1, yi));\n            for (p >>=\
+    \ 1; p >= 1; p >>= 1) data[k][p] = op(data[k][2 * p], data[k][2 * p + 1]);\n \
+    \       }\n    }\n\n    /**\n     * @brief \u6307\u5B9A\u3055\u308C\u305F\u70B9\
+    \u306E\u5024\u306B v \u3092\u4F5C\u7528\u3055\u305B\u308B (\u30B3\u30F3\u30B9\u30C8\
+    \u30E9\u30AF\u30BF\u3067\u6E21\u3057\u305F\u70B9\u306E\u307F\u3002\u9055\u3048\
+    \u3070 assert \u3067\u843D\u3061\u308B)\n     */\n    void act(long long x, long\
+    \ long y, const S& v) {\n        int yi = y_index(y);\n        // \u53EF\u63DB\
+    \u306A\u306E\u3067\u3001\u7956\u5148\u306E\u5024\u306B\u305D\u306E\u307E\u307E\
+    \ v \u3092\u639B\u3051\u308C\u3070\u3088\u3044\n        int leaf = n + x_index(x);\n\
+    \        assert(find_y(leaf, yi) != -1);  // \u6E21\u3057\u305F\u70B9\u304B (\u8449\
+    \u306B\u3042\u308C\u3070\u7956\u5148\u306B\u3082\u3042\u308B)\n        for (int\
+    \ k = leaf; k >= 1; k >>= 1) {\n            for (int p = find_y(k, yi) + static_cast<int>(node_ys[k].size());\
+    \ p >= 1; p >>= 1) data[k][p] = op(data[k][p], v);\n        }\n    }\n\n    //\
+    \ \u5168\u70B9\u306E\u7A4D\u306F x \u306E\u6839\u306B\u3042\u308B y \u306E\u6728\
+    \u306E\u6839\u306B\u683C\u7D0D\u3055\u308C\u3066\u3044\u308B\u3002\n    S fold()\
+    \ const { return n == 0 ? e() : data[1][1]; }\n\n    /**\n     * @brief [lx, rx)\
+    \ x [ly, ry) \u306B\u3042\u308B\u70B9\u306E\u5024\u306E\u7DCF\u7A4D\u3092\u8FD4\
+    \u3059\n     */\n    S fold(const Rectangle<long long>& rect) const {\n      \
+    \  const auto& [lx, ly, rx, ry] = rect;\n        assert(lx <= rx && ly <= ry);\n\
+    \        int l = static_cast<int>(std::lower_bound(xs.begin(), xs.end(), lx) -\
+    \ xs.begin()) + n;\n        int r = static_cast<int>(std::lower_bound(xs.begin(),\
+    \ xs.end(), rx) - xs.begin()) + n;\n        int lyi = static_cast<int>(std::lower_bound(ys.begin(),\
+    \ ys.end(), ly) - ys.begin());\n        int ryi = static_cast<int>(std::lower_bound(ys.begin(),\
+    \ ys.end(), ry) - ys.begin());\n        S res = e();\n        while (l < r) {\n\
+    \            if (l & 1) res = op(res, fold_node(l++, lyi, ryi));\n           \
+    \ if (r & 1) res = op(res, fold_node(--r, lyi, ryi));\n            l >>= 1;\n\
+    \            r >>= 1;\n        }\n        return res;\n    }\n};\n\ntemplate <typename\
+    \ M>\nFoldPointSet2D(std::vector<std::pair<long long, long long>>, M) -> FoldPointSet2D<M>;\n\
+    \n/**\n * @brief RangeMaxQuery\n *\n * @tparam S \u578B\n */\ntemplate <typename\
+    \ S>\nusing RMaxQ2D = FoldPointSet2D<monoid::Max<S>>;\n/**\n * @brief RangeMinQuery\n\
+    \ *\n * @tparam S \u578B\n */\ntemplate <typename S>\nusing RMinQ2D = FoldPointSet2D<monoid::Min<S>>;\n\
+    /**\n * @brief RangeSumQuery\n *\n * @tparam S \u578B\n */\ntemplate <typename\
+    \ S>\nusing RSumQ2D = FoldPointSet2D<monoid::Sum<S>>;\n"
   dependsOn:
-  - src/data_structures/dual-segtree-2d.hpp
-  - src/algebra/acted-monoid.hpp
   - src/algebra/monoid.hpp
   - src/geometry/rectangle.hpp
   - src/geometry/vector.hpp
   - src/utility/traits.hpp
-  isVerificationFile: true
-  path: test/unittest/data_structures/dual-segtree-2d.test.cpp
+  isVerificationFile: false
+  path: src/data_structures/fold-point-set-2d.hpp
   requiredBy: []
-  timestamp: '2026-12-22 13:49:10+09:00'
-  verificationStatus: TEST_ACCEPTED
-  verifiedWith: []
-documentation_of: test/unittest/data_structures/dual-segtree-2d.test.cpp
+  timestamp: '2027-01-01 02:05:31+09:00'
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - test/unittest/data_structures/fold-point-set-2d.test.cpp
+  - test/yosupo/data_structure/point-add-rectangle-sum.test.cpp
+  - test/yosupo/data_structure/rectangle-add-point-get.1.test.cpp
+documentation_of: src/data_structures/fold-point-set-2d.hpp
 layout: document
-redirect_from:
-- /verify/test/unittest/data_structures/dual-segtree-2d.test.cpp
-- /verify/test/unittest/data_structures/dual-segtree-2d.test.cpp.html
-title: test/unittest/data_structures/dual-segtree-2d.test.cpp
+title: "2\u6B21\u5143\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
 ---
+
+可換モノイド ([algebra/monoid.hpp](../algebra/monoid.hpp)) を乗せる2次元セグメント木です。更新する点を先読みし、点の値の更新と長方形の範囲の積を $O(\log^2 P)$ で行います。
+
+```cpp
+std::vector<std::pair<long long, long long>> points = { {0, 1}, {2, 3}, {-1000000000000, 5} };  // set/act する点 (x, y)
+RSumQ2D<long long> seg(points);
+seg.act(0, 1, 5);
+seg.act(2, 3, 7);
+seg.fold(Rectangle<>(0, 0, 3, 4));  // [0, 3) x [0, 4) の和: 12
+seg.get(2, 3);         // 7
+```
+
+座標は中で圧縮するので、大きな座標や負の座標もそのまま渡せます。`fold` の範囲は先読みせず、どんな範囲でも求められます。
+
+## 注意
+
+- `set`・`act` は、コンストラクタで渡した点にしか使えません (違えば assert で落ちます)。`get` は渡していない点なら単位元を返します。
+- 内部ノードの値を子の値から作るので、モノイドは可換である必要があります。逆元は使わないので、Max・Min も乗ります。
+- 長方形への加算と点の取得は、長方形の 4 隅を点として渡し、差分を `act` して $(x, y)$ 以下の範囲の和を `fold` で求めると解けます。ただし [2次元双対セグメント木](act-point-set-2d.hpp) で取得する点を先読みするほうが速く、メモリも少なくて済みます。
+
+## 別名
+
+| 別名 | 実体 | 用途 |
+|---|---|---|
+| `RMaxQ2D<S>` | `FoldPointSet2D<monoid::Max<S>>` | 長方形の最大値 |
+| `RMinQ2D<S>` | `FoldPointSet2D<monoid::Min<S>>` | 長方形の最小値 |
+| `RSumQ2D<S>` | `FoldPointSet2D<monoid::Sum<S>>` | 長方形の和 |
+
+領域 `rect` は [Rectangle](../geometry/rectangle.hpp) で渡します。座標の順序は `(left, bottom, right, top)` です。
+
+## メンバ関数
+
+$P$ を渡した点の数とします。
+
+| 関数 | 説明 | 計算量 |
+|---|---|---|
+| `FoldPointSet2D(points, m = M())` | 点の列 `points` を先読みする。すべて単位元で初期化 | $O(P \log P)$ |
+| `get(x, y)` | $(x, y)$ の値 | $O(\log P)$ |
+| `set(x, y, v)` | $(x, y)$ を `v` に更新 | $O(\log^2 P)$ |
+| `act(x, y, v)` | $(x, y)$ を `op(get(x, y), v)` に更新 | $O(\log^2 P)$ |
+| `fold()` | 登録した全点の値を集約。同じ座標は 1 回だけ数え、空なら単位元 | $O(1)$ |
+| `fold(rect)` | $[l_x, r_x) \times [l_y, r_y)$ にある点の値の積 | $O(\log^2 P)$ |
+
+メモリは $O(P \log P)$ です。
+
+## 関連
+
+- 1次元なら [セグメント木](fold-array.hpp)
+- 長方形作用・1点取得なら [2次元双対セグメント木](act-point-set-2d.hpp)
+- 更新がなく、点の重みの長方形の和なら [マージソートツリー](merge-sort-tree.hpp) でも求められる

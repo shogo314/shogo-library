@@ -13,52 +13,52 @@ data:
     path: src/algebra/group.hpp
     title: "\u7FA4\u306E\u5B9A\u7FA9"
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/disjoint-sparse-table.hpp
-    title: Disjoint Sparse Table
+    path: src/data_structures/act-array.hpp
+    title: "\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728 (\u533A\u9593\u4F5C\u7528\
+      \u30011\u70B9\u53D6\u5F97)"
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/dual-segtree-2d.hpp
+    path: src/data_structures/act-fold-array.hpp
+    title: "\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
+  - icon: ':heavy_check_mark:'
+    path: src/data_structures/act-point-set-2d.hpp
     title: "2\u6B21\u5143\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728 (\u9577\u65B9\
       \u5F62\u4F5C\u7528\u30011\u70B9\u53D6\u5F97)"
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/dual-segtree.hpp
-    title: "\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728 (\u533A\u9593\u4F5C\u7528\
-      \u30011\u70B9\u53D6\u5F97)"
+    path: src/data_structures/disjoint-sparse-table.hpp
+    title: Disjoint Sparse Table
   - icon: ':heavy_check_mark:'
     path: src/data_structures/fenwick-tree.hpp
     title: Fenwick Tree (Binary Indexed Tree)
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/foldable-array.hpp
+    path: src/data_structures/fold-array.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/foldable-dynamic-sequence.hpp
+    path: src/data_structures/fold-dynamic-sequence.hpp
     title: "\u533A\u9593\u96C6\u7D04\u4ED8\u304D\u52D5\u7684\u5217"
+  - icon: ':heavy_check_mark:'
+    path: src/data_structures/fold-point-set-2d.hpp
+    title: "2\u6B21\u5143\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
+  - icon: ':heavy_check_mark:'
+    path: src/data_structures/fold-unionfind.hpp
+    title: "\u53EF\u63DB\u30E2\u30CE\u30A4\u30C9\u3092\u4E57\u305B\u308BUnionFind"
   - icon: ':heavy_check_mark:'
     path: src/data_structures/imos.hpp
     title: "imos\u6CD5\u3067\u533A\u9593\u4F5C\u7528\u30011\u70B9\u53D6\u5F97"
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/lazy-foldable-array.hpp
-    title: "\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
-  - icon: ':heavy_check_mark:'
     path: src/data_structures/merge-sort-tree.hpp
     title: "\u30DE\u30FC\u30B8\u30BD\u30FC\u30C8\u30C4\u30EA\u30FC"
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/monoid-unionfind.hpp
-    title: "\u53EF\u63DB\u30E2\u30CE\u30A4\u30C9\u3092\u4E57\u305B\u308BUnionFind"
+    path: src/data_structures/persistent-act-fold-array.hpp
+    title: "\u6C38\u7D9A\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/persistent-foldable-array.hpp
+    path: src/data_structures/persistent-fold-array.hpp
     title: "\u6C38\u7D9A\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/persistent-foldable-dynamic-sequence.hpp
+    path: src/data_structures/persistent-fold-dynamic-sequence.hpp
     title: "\u533A\u9593\u96C6\u7D04\u4ED8\u304D\u6C38\u7D9A\u52D5\u7684\u5217"
-  - icon: ':heavy_check_mark:'
-    path: src/data_structures/persistent-lazy-foldable-array.hpp
-    title: "\u6C38\u7D9A\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
   - icon: ':heavy_check_mark:'
     path: src/data_structures/potentialized-unionfind.hpp
     title: "\u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\u4ED8\u304DUnionFind"
-  - icon: ':heavy_check_mark:'
-    path: src/data_structures/segtree-2d.hpp
-    title: "2\u6B21\u5143\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
   - icon: ':heavy_check_mark:'
     path: src/data_structures/segtree-beats.hpp
     title: Segment Tree Beats
@@ -67,15 +67,15 @@ data:
     title: "Sliding Window Aggregation (\u30AD\u30E5\u30FC\u3068\u4E21\u7AEF\u30AD\
       \u30E5\u30FC) \u3068\u30B9\u30E9\u30A4\u30C9\u6700\u5C0F\u5024"
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/sortable-segtree.hpp
+    path: src/data_structures/sortable-fold-array.hpp
     title: "\u533A\u9593\u30BD\u30FC\u30C8\u306E\u3067\u304D\u308B\u30BB\u30B0\u30E1\
       \u30F3\u30C8\u6728"
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/sparse-foldable-array.hpp
-    title: "\u52D5\u7684\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
-  - icon: ':heavy_check_mark:'
-    path: src/data_structures/sparse-lazy-foldable-array.hpp
+    path: src/data_structures/sparse-act-fold-array.hpp
     title: "\u52D5\u7684\u9045\u5EF6\u4F1D\u642C\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
+  - icon: ':heavy_check_mark:'
+    path: src/data_structures/sparse-fold-array.hpp
+    title: "\u52D5\u7684\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
   - icon: ':heavy_check_mark:'
     path: src/data_structures/sparse-table.hpp
     title: Sparse Table
@@ -173,20 +173,26 @@ data:
     path: test/unittest/algebra/monoid.test.cpp
     title: test/unittest/algebra/monoid.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/unittest/data_structures/act-array.test.cpp
+    title: test/unittest/data_structures/act-array.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/unittest/data_structures/act-point-set-2d.test.cpp
+    title: test/unittest/data_structures/act-point-set-2d.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/disjoint-sparse-table.test.cpp
     title: test/unittest/data_structures/disjoint-sparse-table.test.cpp
-  - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/dual-segtree-2d.test.cpp
-    title: test/unittest/data_structures/dual-segtree-2d.test.cpp
-  - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/dual-segtree.test.cpp
-    title: test/unittest/data_structures/dual-segtree.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/fenwick-tree.test.cpp
     title: test/unittest/data_structures/fenwick-tree.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/foldable-dynamic-sequence.test.cpp
-    title: test/unittest/data_structures/foldable-dynamic-sequence.test.cpp
+    path: test/unittest/data_structures/fold-dynamic-sequence.test.cpp
+    title: test/unittest/data_structures/fold-dynamic-sequence.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/unittest/data_structures/fold-point-set-2d.test.cpp
+    title: test/unittest/data_structures/fold-point-set-2d.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/unittest/data_structures/fold-unionfind.test.cpp
+    title: test/unittest/data_structures/fold-unionfind.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/imos.test.cpp
     title: test/unittest/data_structures/imos.test.cpp
@@ -194,23 +200,17 @@ data:
     path: test/unittest/data_structures/link-cut-tree.test.cpp
     title: test/unittest/data_structures/link-cut-tree.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/monoid-unionfind.test.cpp
-    title: test/unittest/data_structures/monoid-unionfind.test.cpp
+    path: test/unittest/data_structures/persistent-act-fold-array.test.cpp
+    title: test/unittest/data_structures/persistent-act-fold-array.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/persistent-foldable-array.test.cpp
-    title: test/unittest/data_structures/persistent-foldable-array.test.cpp
+    path: test/unittest/data_structures/persistent-fold-array.test.cpp
+    title: test/unittest/data_structures/persistent-fold-array.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/persistent-foldable-dynamic-sequence.test.cpp
-    title: test/unittest/data_structures/persistent-foldable-dynamic-sequence.test.cpp
-  - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/persistent-lazy-foldable-array.test.cpp
-    title: test/unittest/data_structures/persistent-lazy-foldable-array.test.cpp
+    path: test/unittest/data_structures/persistent-fold-dynamic-sequence.test.cpp
+    title: test/unittest/data_structures/persistent-fold-dynamic-sequence.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/potentialized-unionfind.test.cpp
     title: test/unittest/data_structures/potentialized-unionfind.test.cpp
-  - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/segtree-2d.test.cpp
-    title: test/unittest/data_structures/segtree-2d.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/segtree-beats.test.cpp
     title: test/unittest/data_structures/segtree-beats.test.cpp
@@ -218,14 +218,14 @@ data:
     path: test/unittest/data_structures/sliding-window-aggregation.test.cpp
     title: test/unittest/data_structures/sliding-window-aggregation.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/sortable-segtree.test.cpp
-    title: test/unittest/data_structures/sortable-segtree.test.cpp
+    path: test/unittest/data_structures/sortable-fold-array.test.cpp
+    title: test/unittest/data_structures/sortable-fold-array.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/sparse-foldable-array.test.cpp
-    title: test/unittest/data_structures/sparse-foldable-array.test.cpp
+    path: test/unittest/data_structures/sparse-act-fold-array.test.cpp
+    title: test/unittest/data_structures/sparse-act-fold-array.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/sparse-lazy-foldable-array.test.cpp
-    title: test/unittest/data_structures/sparse-lazy-foldable-array.test.cpp
+    path: test/unittest/data_structures/sparse-fold-array.test.cpp
+    title: test/unittest/data_structures/sparse-fold-array.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/sparse-table.test.cpp
     title: test/unittest/data_structures/sparse-table.test.cpp
@@ -536,8 +536,8 @@ data:
     \u9069\u7528\u3059\u308B)\u3002\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_l(...f_{r-1}(x))\
     \ \u3092\u8868\u3059\n * \u5DE6\u304B\u3089\u9806\u306B\u9069\u7528\u3057\u305F\
     \u3044\u5834\u5408\u306F monoid::Reverse<monoid::Mapping<N>> \u3092\u4F7F\u3046\
-    \n * \u4F8B: FoldableArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n\
-    \ * swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
+    \n * \u4F8B: FoldArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n *\
+    \ swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
     \u3092\u4F5C\u308C\u308B\n *\n * @tparam N \u5199\u50CF\u306E\u5B9A\u7FA9\u57DF\
     \u30FB\u5024\u57DF\u306E\u5927\u304D\u3055\n */\ntemplate <std::size_t N>\nstruct\
     \ Mapping {\n    using S = std::array<int, N>;\n    static constexpr S op(const\
@@ -725,7 +725,7 @@ data:
     \ + b.sum),\n                 std::max({a.best, b.best, a.suffix + b.prefix}));\n\
     \    }\n    static constexpr S e() { return S(); }\n};\n\n/**\n * @brief \u7A4D\
     \u306E\u9806\u5E8F\u3092\u9006\u306B\u3057\u305F\u30E2\u30CE\u30A4\u30C9 op(a,\
-    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldableArray<monoid::Reverse<monoid::Composite<mint>>>\
+    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldArray<monoid::Reverse<monoid::Composite<mint>>>\
     \ seg(v); \u306E\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_{r-1}(...f_l(x))\n *\n\
     \ * @tparam M \u3082\u3068\u306E\u30E2\u30CE\u30A4\u30C9\n */\ntemplate <typename\
     \ M>\nstruct Reverse {\n    using S = typename M::S;\n    M m;\n    constexpr\
@@ -734,15 +734,15 @@ data:
     \ constexpr S e() const { return m.e(); }\n};\n\n}  // namespace monoid\n\n/**\n\
     \ * @brief \u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u3068\u5358\u4F4D\u5143\
     \u304B\u3089\u5B9F\u884C\u6642\u306B\u4F5C\u308B\u30E2\u30CE\u30A4\u30C9\n * \u30E9\
-    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldableArray seg(v,\
-    \ Monoid([](int a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T\
-    \ \u8981\u7D20\u306E\u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\
-    \u30B8\u30A7\u30AF\u30C8\u306E\u578B\n */\ntemplate <typename T, typename Op>\n\
-    struct Monoid {\n    using S = T;\n    Op op_object;\n    S identity;\n    Monoid()\
-    \ = default;\n    constexpr Monoid(Op op, const S& e) : op_object(std::move(op)),\
-    \ identity(e) {}\n    constexpr S op(const S& a, const S& b) const { return op_object(a,\
-    \ b); }\n    constexpr S e() const { return identity; }\n};\ntemplate <typename\
-    \ Op, typename T>\nMonoid(Op, T) -> Monoid<T, Op>;\n"
+    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldArray seg(v, Monoid([](int\
+    \ a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T \u8981\u7D20\u306E\
+    \u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\
+    \u306E\u578B\n */\ntemplate <typename T, typename Op>\nstruct Monoid {\n    using\
+    \ S = T;\n    Op op_object;\n    S identity;\n    Monoid() = default;\n    constexpr\
+    \ Monoid(Op op, const S& e) : op_object(std::move(op)), identity(e) {}\n    constexpr\
+    \ S op(const S& a, const S& b) const { return op_object(a, b); }\n    constexpr\
+    \ S e() const { return identity; }\n};\ntemplate <typename Op, typename T>\nMonoid(Op,\
+    \ T) -> Monoid<T, Op>;\n"
   code: "#pragma once\n\n/**\n * @file monoid.hpp\n * @brief \u30E2\u30CE\u30A4\u30C9\
     \u306E\u5B9A\u7FA9\n *\n * \u30E2\u30CE\u30A4\u30C9\u306F\u6B21\u306E\u30E1\u30F3\
     \u30D0\u3092\u6301\u3064\u578B\u3068\u3057\u3066\u8868\u3059\n * - using S: \u8981\
@@ -878,8 +878,8 @@ data:
     \u9069\u7528\u3059\u308B)\u3002\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_l(...f_{r-1}(x))\
     \ \u3092\u8868\u3059\n * \u5DE6\u304B\u3089\u9806\u306B\u9069\u7528\u3057\u305F\
     \u3044\u5834\u5408\u306F monoid::Reverse<monoid::Mapping<N>> \u3092\u4F7F\u3046\
-    \n * \u4F8B: FoldableArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n\
-    \ * swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
+    \n * \u4F8B: FoldArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n *\
+    \ swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
     \u3092\u4F5C\u308C\u308B\n *\n * @tparam N \u5199\u50CF\u306E\u5B9A\u7FA9\u57DF\
     \u30FB\u5024\u57DF\u306E\u5927\u304D\u3055\n */\ntemplate <std::size_t N>\nstruct\
     \ Mapping {\n    using S = std::array<int, N>;\n    static constexpr S op(const\
@@ -1067,7 +1067,7 @@ data:
     \ + b.sum),\n                 std::max({a.best, b.best, a.suffix + b.prefix}));\n\
     \    }\n    static constexpr S e() { return S(); }\n};\n\n/**\n * @brief \u7A4D\
     \u306E\u9806\u5E8F\u3092\u9006\u306B\u3057\u305F\u30E2\u30CE\u30A4\u30C9 op(a,\
-    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldableArray<monoid::Reverse<monoid::Composite<mint>>>\
+    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldArray<monoid::Reverse<monoid::Composite<mint>>>\
     \ seg(v); \u306E\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_{r-1}(...f_l(x))\n *\n\
     \ * @tparam M \u3082\u3068\u306E\u30E2\u30CE\u30A4\u30C9\n */\ntemplate <typename\
     \ M>\nstruct Reverse {\n    using S = typename M::S;\n    M m;\n    constexpr\
@@ -1076,46 +1076,46 @@ data:
     \ constexpr S e() const { return m.e(); }\n};\n\n}  // namespace monoid\n\n/**\n\
     \ * @brief \u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u3068\u5358\u4F4D\u5143\
     \u304B\u3089\u5B9F\u884C\u6642\u306B\u4F5C\u308B\u30E2\u30CE\u30A4\u30C9\n * \u30E9\
-    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldableArray seg(v,\
-    \ Monoid([](int a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T\
-    \ \u8981\u7D20\u306E\u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\
-    \u30B8\u30A7\u30AF\u30C8\u306E\u578B\n */\ntemplate <typename T, typename Op>\n\
-    struct Monoid {\n    using S = T;\n    Op op_object;\n    S identity;\n    Monoid()\
-    \ = default;\n    constexpr Monoid(Op op, const S& e) : op_object(std::move(op)),\
-    \ identity(e) {}\n    constexpr S op(const S& a, const S& b) const { return op_object(a,\
-    \ b); }\n    constexpr S e() const { return identity; }\n};\ntemplate <typename\
-    \ Op, typename T>\nMonoid(Op, T) -> Monoid<T, Op>;\n"
+    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldArray seg(v, Monoid([](int\
+    \ a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T \u8981\u7D20\u306E\
+    \u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\
+    \u306E\u578B\n */\ntemplate <typename T, typename Op>\nstruct Monoid {\n    using\
+    \ S = T;\n    Op op_object;\n    S identity;\n    Monoid() = default;\n    constexpr\
+    \ Monoid(Op op, const S& e) : op_object(std::move(op)), identity(e) {}\n    constexpr\
+    \ S op(const S& a, const S& b) const { return op_object(a, b); }\n    constexpr\
+    \ S e() const { return identity; }\n};\ntemplate <typename Op, typename T>\nMonoid(Op,\
+    \ T) -> Monoid<T, Op>;\n"
   dependsOn: []
   isVerificationFile: false
   path: src/algebra/monoid.hpp
   requiredBy:
-  - src/data_structures/persistent-foldable-dynamic-sequence.hpp
+  - src/data_structures/fold-unionfind.hpp
+  - src/data_structures/fold-dynamic-sequence.hpp
   - src/data_structures/sparse-table.hpp
   - src/data_structures/merge-sort-tree.hpp
-  - src/data_structures/dual-segtree-2d.hpp
-  - src/data_structures/foldable-array.hpp
-  - src/data_structures/dual-segtree.hpp
-  - src/data_structures/foldable-dynamic-sequence.hpp
-  - src/data_structures/segtree-2d.hpp
-  - src/data_structures/sortable-segtree.hpp
-  - src/data_structures/persistent-foldable-array.hpp
+  - src/data_structures/sortable-fold-array.hpp
+  - src/data_structures/persistent-fold-dynamic-sequence.hpp
+  - src/data_structures/fold-point-set-2d.hpp
   - src/data_structures/segtree-beats.hpp
-  - src/data_structures/sparse-lazy-foldable-array.hpp
   - src/data_structures/fenwick-tree.hpp
-  - src/data_structures/monoid-unionfind.hpp
-  - src/data_structures/sparse-foldable-array.hpp
-  - src/data_structures/lazy-foldable-array.hpp
-  - src/data_structures/persistent-lazy-foldable-array.hpp
+  - src/data_structures/persistent-fold-array.hpp
+  - src/data_structures/fold-array.hpp
+  - src/data_structures/sparse-act-fold-array.hpp
   - src/data_structures/potentialized-unionfind.hpp
+  - src/data_structures/act-fold-array.hpp
+  - src/data_structures/persistent-act-fold-array.hpp
   - src/data_structures/imos.hpp
   - src/data_structures/disjoint-sparse-table.hpp
   - src/data_structures/sliding-window-aggregation.hpp
+  - src/data_structures/sparse-fold-array.hpp
+  - src/data_structures/act-array.hpp
+  - src/data_structures/act-point-set-2d.hpp
   - src/offline/static-rectangle-add-rectangle-sum.hpp
   - src/geometry/axis-parallel-segments.hpp
   - src/algebra/group.hpp
   - src/algebra/beats-acted-monoid.hpp
   - src/algebra/acted-monoid.hpp
-  timestamp: '2026-12-22 13:49:10+09:00'
+  timestamp: '2027-01-01 02:05:31+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/aoj/itp2/itp2-3-b.1.test.cpp
@@ -1139,25 +1139,25 @@ data:
   - test/aoj/ntl/ntl-1-c.test.cpp
   - test/aoj/cgl/cgl-6-a.test.cpp
   - test/aoj/volume29/2971.test.cpp
-  - test/unittest/data_structures/persistent-foldable-array.test.cpp
-  - test/unittest/data_structures/foldable-dynamic-sequence.test.cpp
-  - test/unittest/data_structures/sparse-lazy-foldable-array.test.cpp
   - test/unittest/data_structures/disjoint-sparse-table.test.cpp
-  - test/unittest/data_structures/sparse-foldable-array.test.cpp
   - test/unittest/data_structures/imos.test.cpp
   - test/unittest/data_structures/fenwick-tree.test.cpp
-  - test/unittest/data_structures/dual-segtree.test.cpp
+  - test/unittest/data_structures/sparse-fold-array.test.cpp
+  - test/unittest/data_structures/persistent-fold-array.test.cpp
   - test/unittest/data_structures/link-cut-tree.test.cpp
-  - test/unittest/data_structures/dual-segtree-2d.test.cpp
-  - test/unittest/data_structures/persistent-lazy-foldable-array.test.cpp
   - test/unittest/data_structures/sparse-table.test.cpp
-  - test/unittest/data_structures/monoid-unionfind.test.cpp
+  - test/unittest/data_structures/persistent-act-fold-array.test.cpp
+  - test/unittest/data_structures/fold-unionfind.test.cpp
   - test/unittest/data_structures/potentialized-unionfind.test.cpp
-  - test/unittest/data_structures/segtree-2d.test.cpp
+  - test/unittest/data_structures/fold-point-set-2d.test.cpp
   - test/unittest/data_structures/sliding-window-aggregation.test.cpp
-  - test/unittest/data_structures/sortable-segtree.test.cpp
-  - test/unittest/data_structures/persistent-foldable-dynamic-sequence.test.cpp
+  - test/unittest/data_structures/sortable-fold-array.test.cpp
+  - test/unittest/data_structures/act-point-set-2d.test.cpp
+  - test/unittest/data_structures/act-array.test.cpp
+  - test/unittest/data_structures/fold-dynamic-sequence.test.cpp
   - test/unittest/data_structures/segtree-beats.test.cpp
+  - test/unittest/data_structures/persistent-fold-dynamic-sequence.test.cpp
+  - test/unittest/data_structures/sparse-act-fold-array.test.cpp
   - test/unittest/offline/static-rectangle-add-rectangle-sum.test.cpp
   - test/unittest/geometry/axis-parallel-segments.test.cpp
   - test/unittest/algebra/acted-monoid-linear-add-sum.test.cpp
@@ -1225,7 +1225,7 @@ layout: document
 title: "\u30E2\u30CE\u30A4\u30C9\u306E\u5B9A\u7FA9"
 ---
 
-[セグメント木](../data_structures/foldable-array.hpp) などに渡すモノイドです。
+[セグメント木](../data_structures/fold-array.hpp) などに渡すモノイドです。
 
 モノイドは次のメンバを持つ型として表します。`op`、`e` は static でも非 static でもかまいません。
 
@@ -1234,8 +1234,8 @@ title: "\u30E2\u30CE\u30A4\u30C9\u306E\u5B9A\u7FA9"
 - `S e()`: 単位元
 
 ```cpp
-FoldableArray<monoid::Max<int>> seg(n);                                // 区間最大値
-FoldableArray seg2(v, Monoid([](int a, int b) { return a + b; }, 0));  // ラムダ式から作る
+FoldArray<monoid::Max<int>> seg(n);                                // 区間最大値
+FoldArray seg2(v, Monoid([](int a, int b) { return a + b; }, 0));  // ラムダ式から作る
 ```
 
 ## 一覧 (`namespace monoid`)
@@ -1281,19 +1281,19 @@ FoldableArray seg2(v, Monoid([](int a, int b) { return a + b; }, 0));  // ラム
 
 ```cpp
 using M = monoid::PrefixSumMax<long long>;
-FoldableArray<M> seg(a);
-long long m = seg.prod(l, r).max;  // max(0, a[l], a[l] + a[l+1], ..., a[l] + ... + a[r-1])
+FoldArray<M> seg(a);
+long long m = seg.fold(l, r).max;  // max(0, a[l], a[l] + a[l+1], ..., a[l] + ... + a[r-1])
 // l から足していって和が初めて正になる位置 (なければ n)
 long long j = seg.max_right(l, [](const M::S& s) { return s.max <= 0; });
 
 using PM = monoid::PrefixSumMinMax<>;
-FoldableArray<PM> both(a);
-auto [sum, mn, mx] = both.prod(l, r);  // 区間の和、累積和の最小値・最大値
+FoldArray<PM> both(a);
+auto [sum, mn, mx] = both.fold(l, r);  // 区間の和、累積和の最小値・最大値
 both.set(i, x);
 
-FoldableArray<monoid::MaxSubarraySum<long long>> seg2(n);
+FoldArray<monoid::MaxSubarraySum<long long>> seg2(n);
 seg2.set(i, x);
-long long best = seg2.prod(l, r).best;  // [l, r) の部分配列の和の最大値 (空なら 0)
+long long best = seg2.fold(l, r).best;  // [l, r) の部分配列の和の最大値 (空なら 0)
 ```
 
 空の部分配列を許さない最大値が欲しい場合は、区間の最大値 (`Max<T>`) が負かどうかで場合分けします。
@@ -1303,9 +1303,9 @@ long long best = seg2.prod(l, r).best;  // [l, r) の部分配列の和の最大
 `S(x)` で 1 要素、`S(min, max)` で最小値と最大値を指定して構築します。`S()` は空区間の単位元です。結果は `.min`・`.max` で参照でき、構造化束縛も使えます。
 
 ```cpp
-FoldableArray<monoid::MinMax<>> seg(std::vector<long long>{3, 1, 4});
-auto s = seg.prod(0, 3);  // s.min = 1, s.max = 4
-auto [mn, mx] = seg.prod(0, 3);
+FoldArray<monoid::MinMax<>> seg(std::vector<long long>{3, 1, 4});
+auto s = seg.fold(0, 3);  // s.min = 1, s.max = 4
+auto [mn, mx] = seg.fold(0, 3);
 ```
 
 ## 1次関数 `Affine<T>`
@@ -1335,7 +1335,7 @@ std::cout << f;         // "a b" を出力
 
 ## clamp する関数 `Clamp<T>`
 
-`ClampComposite` の要素や、[作用素付きモノイド](acted-monoid.hpp) の `ClampMin`・`ClampMax`・`ClampMinMax` の作用素に使う、$f(x) = \min(\max(x, \mathit{lb}), \mathit{ub})$ の型です。$\mathit{lb} \le \mathit{ub}$ でなければなりません。`lb`・`ub` に `{}` (`std::nullopt`) を渡すと、下限・上限なし (型の最小値・最大値) になります。chmax だけなら `{x, {}}`、chmin だけなら `{ {}, x}`、代入なら `{x, x}` と書けます。1 つの値からは作れません (`seg.apply(l, r, x)` のような書き間違いが黙って通らないようにするため)。
+`ClampComposite` の要素や、[作用素付きモノイド](acted-monoid.hpp) の `ClampMin`・`ClampMax`・`ClampMinMax` の作用素に使う、$f(x) = \min(\max(x, \mathit{lb}), \mathit{ub})$ の型です。$\mathit{lb} \le \mathit{ub}$ でなければなりません。`lb`・`ub` に `{}` (`std::nullopt`) を渡すと、下限・上限なし (型の最小値・最大値) になります。chmax だけなら `{x, {}}`、chmin だけなら `{ {}, x}`、代入なら `{x, x}` と書けます。1 つの値からは作れません (`seg.act(l, r, x)` のような書き間違いが黙って通らないようにするため)。
 
 clamp の合成はまた clamp になります ($\mathrm{clamp}(\mathrm{clamp}(x, a, b), c, d) = \mathrm{clamp}(x, \mathrm{clamp}(a, c, d), \mathrm{clamp}(b, c, d))$)。
 
@@ -1345,9 +1345,9 @@ long long y = f(x);         // x を [0, 10] に収めた値
 std::cin >> f;              // "lb ub" を読む
 std::cout << f;             // "lb ub" を出力
 
-FoldableArray<monoid::ClampComposite<long long>> seg(n);  // 各要素は恒等写像
+FoldArray<monoid::ClampComposite<long long>> seg(n);  // 各要素は恒等写像
 seg.set(i, {lb, ub});
-long long z = seg.prod(l, r)(x);                    // x に区間 [l, r) の clamp を右から順に適用した値
+long long z = seg.fold(l, r)(x);                    // x に区間 [l, r) の clamp を右から順に適用した値
 ```
 
 ### メンバ関数
@@ -1404,9 +1404,9 @@ std::cout << f;                   // "lb ub add" を出力
 要素 `f` は、`f[x]` が `x` の行き先を表す `std::array<int, N>` です。置換に限らず、どんな写像でもかまいません (変換モノイド)。`op(f, g)` は $f \circ g$、つまり `g` を適用してから `f` を適用した写像で、区間 $[l, r)$ の積は $f_l \circ \dots \circ f_{r-1}$、つまり区間の写像を右から順に適用した結果になります。左から順に適用したい場合は `monoid::Reverse<monoid::Mapping<N>>` を使います。
 
 ```cpp
-FoldableArray<monoid::Mapping<3>> seg(n);  // 各要素は恒等写像 (0, 1, 2)
+FoldArray<monoid::Mapping<3>> seg(n);  // 各要素は恒等写像 (0, 1, 2)
 seg.set(i, {0, 2, 1});               // 1 と 2 を入れ替える
-int y = seg.prod(l, r)[x];           // x に区間 [l, r) の写像を右から順に適用した行き先
+int y = seg.fold(l, r)[x];           // x に区間 [l, r) の写像を右から順に適用した行き先
 ```
 
 `Mapping<N>::swap(i, j)` は、`i` と `j` を入れ替えてほかは動かさない写像 (互換) を返します。上の `{0, 2, 1}` は `monoid::Mapping<3>::swap(1, 2)` と書けます。`group::Permutation<N>::swap(i, j)` でも使えます。
@@ -1420,8 +1420,8 @@ int y = seg.prod(l, r)[x];           // x に区間 [l, r) の写像を右から
 $f_{r-1}(\dots f_l(x))$ のように左から順に適用したい場合は、積の順序を逆にした `Reverse<M>` を使います。
 
 ```cpp
-FoldableArray<monoid::Reverse<monoid::Composite<mint>>> seg(v);
-mint y = seg.prod(l, r)(x);  // f_{r-1}(...f_l(x))
+FoldArray<monoid::Reverse<monoid::Composite<mint>>> seg(v);
+mint y = seg.fold(l, r)(x);  // f_{r-1}(...f_l(x))
 ```
 
 ## ラムダ式から作る
@@ -1429,7 +1429,7 @@ mint y = seg.prod(l, r)(x);  // f_{r-1}(...f_l(x))
 `Monoid(op, e)` で、関数オブジェクトと単位元からモノイドを作れます。
 
 ```cpp
-FoldableArray seg(v, Monoid([](int a, int b) { return std::max(a, b); }, -1));
+FoldArray seg(v, Monoid([](int a, int b) { return std::max(a, b); }, -1));
 ```
 
 ## 関連

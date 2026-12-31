@@ -177,8 +177,8 @@ data:
     \u9069\u7528\u3059\u308B)\u3002\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_l(...f_{r-1}(x))\
     \ \u3092\u8868\u3059\n * \u5DE6\u304B\u3089\u9806\u306B\u9069\u7528\u3057\u305F\
     \u3044\u5834\u5408\u306F monoid::Reverse<monoid::Mapping<N>> \u3092\u4F7F\u3046\
-    \n * \u4F8B: FoldableArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n\
-    \ * swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
+    \n * \u4F8B: FoldArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n *\
+    \ swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
     \u3092\u4F5C\u308C\u308B\n *\n * @tparam N \u5199\u50CF\u306E\u5B9A\u7FA9\u57DF\
     \u30FB\u5024\u57DF\u306E\u5927\u304D\u3055\n */\ntemplate <std::size_t N>\nstruct\
     \ Mapping {\n    using S = std::array<int, N>;\n    static constexpr S op(const\
@@ -366,7 +366,7 @@ data:
     \ + b.sum),\n                 std::max({a.best, b.best, a.suffix + b.prefix}));\n\
     \    }\n    static constexpr S e() { return S(); }\n};\n\n/**\n * @brief \u7A4D\
     \u306E\u9806\u5E8F\u3092\u9006\u306B\u3057\u305F\u30E2\u30CE\u30A4\u30C9 op(a,\
-    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldableArray<monoid::Reverse<monoid::Composite<mint>>>\
+    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldArray<monoid::Reverse<monoid::Composite<mint>>>\
     \ seg(v); \u306E\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_{r-1}(...f_l(x))\n *\n\
     \ * @tparam M \u3082\u3068\u306E\u30E2\u30CE\u30A4\u30C9\n */\ntemplate <typename\
     \ M>\nstruct Reverse {\n    using S = typename M::S;\n    M m;\n    constexpr\
@@ -375,47 +375,46 @@ data:
     \ constexpr S e() const { return m.e(); }\n};\n\n}  // namespace monoid\n\n/**\n\
     \ * @brief \u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u3068\u5358\u4F4D\u5143\
     \u304B\u3089\u5B9F\u884C\u6642\u306B\u4F5C\u308B\u30E2\u30CE\u30A4\u30C9\n * \u30E9\
-    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldableArray seg(v,\
-    \ Monoid([](int a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T\
-    \ \u8981\u7D20\u306E\u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\
-    \u30B8\u30A7\u30AF\u30C8\u306E\u578B\n */\ntemplate <typename T, typename Op>\n\
-    struct Monoid {\n    using S = T;\n    Op op_object;\n    S identity;\n    Monoid()\
-    \ = default;\n    constexpr Monoid(Op op, const S& e) : op_object(std::move(op)),\
-    \ identity(e) {}\n    constexpr S op(const S& a, const S& b) const { return op_object(a,\
-    \ b); }\n    constexpr S e() const { return identity; }\n};\ntemplate <typename\
-    \ Op, typename T>\nMonoid(Op, T) -> Monoid<T, Op>;\n#line 16 \"src/algebra/group.hpp\"\
-    \n\nnamespace group {\n\n/**\n * @brief \u52A0\u6CD5\u7FA4\n */\ntemplate <typename\
-    \ T>\nstruct Sum : monoid::Sum<T> {\n    using S = T;\n    static constexpr S\
-    \ inv(const S& a) { return -a; }\n};\n\n/**\n * @brief \u4E57\u6CD5\u7FA4 (0\u3092\
-    \u542B\u307E\u306A\u3044\u4F53\u306E\u5143\u306A\u3069)\n */\ntemplate <typename\
-    \ T>\nstruct Prod : monoid::Prod<T> {\n    using S = T;\n    static constexpr\
-    \ S inv(const S& a) { return S(1) / a; }\n};\n\n/**\n * @brief \u6392\u4ED6\u7684\
-    \u8AD6\u7406\u548C\n */\ntemplate <typename T>\nstruct Xor : monoid::Xor<T> {\n\
-    \    using S = T;\n    static constexpr S inv(const S& a) { return a; }\n};\n\n\
-    /**\n * @brief {0, 1, ..., N-1} \u306E\u7F6E\u63DB (\u5168\u5358\u5C04) \u306E\
-    \u5408\u6210\n *\n * monoid::Mapping<N> \u306B\u9006\u7F6E\u63DB\u3092\u52A0\u3048\
-    \u305F\u3082\u306E\u3002\u8981\u7D20\u306F\u7F6E\u63DB\u3067\u3042\u308B\u3053\
-    \u3068\n * op(f, g) = f\u2218g (g \u3092\u5148\u306B\u9069\u7528\u3059\u308B)\n\
-    \ *\n * @tparam N \u7F6E\u63DB\u3059\u308B\u8981\u7D20\u306E\u500B\u6570\n */\n\
-    template <std::size_t N>\nstruct Permutation : monoid::Mapping<N> {\n    using\
-    \ S = std::array<int, N>;\n    static constexpr S inv(const S& f) {\n        S\
-    \ h{};\n        for (std::size_t x = 0; x < N; x++) h[f[x]] = static_cast<int>(x);\n\
-    \        return h;\n    }\n};\n\n}  // namespace group\n\n/**\n * @brief \u95A2\
-    \u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u3068\u5358\u4F4D\u5143\u304B\u3089\
-    \u5B9F\u884C\u6642\u306B\u4F5C\u308B\u7FA4\n * \u30E9\u30E0\u30C0\u5F0F\u3092\u4F7F\
-    \u3048\u308B\n *\n * @tparam T \u8981\u7D20\u306E\u578B\n * @tparam Op \u7A4D\u306E\
-    \u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u306E\u578B\n * @tparam Inv \u9006\
-    \u5143\u306E\u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u306E\u578B\n */\n\
-    template <typename T, typename Op, typename Inv>\nstruct Group {\n    using S\
-    \ = T;\n    Op op_object;\n    S identity;\n    Inv inv_object;\n    Group() =\
-    \ default;\n    constexpr Group(Op op, const S& e, Inv inv) : op_object(std::move(op)),\
-    \ identity(e), inv_object(std::move(inv)) {}\n    constexpr S op(const S& a, const\
-    \ S& b) const { return op_object(a, b); }\n    constexpr S e() const { return\
-    \ identity; }\n    constexpr S inv(const S& a) const { return inv_object(a); }\n\
-    };\ntemplate <typename Op, typename T, typename Inv>\nGroup(Op, T, Inv) -> Group<T,\
-    \ Op, Inv>;\n#line 2 \"src/data_structures/fenwick-tree.hpp\"\n\n/**\n * @file\
-    \ fenwick-tree.hpp\n * @brief Fenwick Tree (Binary Indexed Tree)\n */\n\n#include\
-    \ <cassert>\n#include <initializer_list>\n#line 13 \"src/data_structures/fenwick-tree.hpp\"\
+    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldArray seg(v, Monoid([](int\
+    \ a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T \u8981\u7D20\u306E\
+    \u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\
+    \u306E\u578B\n */\ntemplate <typename T, typename Op>\nstruct Monoid {\n    using\
+    \ S = T;\n    Op op_object;\n    S identity;\n    Monoid() = default;\n    constexpr\
+    \ Monoid(Op op, const S& e) : op_object(std::move(op)), identity(e) {}\n    constexpr\
+    \ S op(const S& a, const S& b) const { return op_object(a, b); }\n    constexpr\
+    \ S e() const { return identity; }\n};\ntemplate <typename Op, typename T>\nMonoid(Op,\
+    \ T) -> Monoid<T, Op>;\n#line 16 \"src/algebra/group.hpp\"\n\nnamespace group\
+    \ {\n\n/**\n * @brief \u52A0\u6CD5\u7FA4\n */\ntemplate <typename T>\nstruct Sum\
+    \ : monoid::Sum<T> {\n    using S = T;\n    static constexpr S inv(const S& a)\
+    \ { return -a; }\n};\n\n/**\n * @brief \u4E57\u6CD5\u7FA4 (0\u3092\u542B\u307E\
+    \u306A\u3044\u4F53\u306E\u5143\u306A\u3069)\n */\ntemplate <typename T>\nstruct\
+    \ Prod : monoid::Prod<T> {\n    using S = T;\n    static constexpr S inv(const\
+    \ S& a) { return S(1) / a; }\n};\n\n/**\n * @brief \u6392\u4ED6\u7684\u8AD6\u7406\
+    \u548C\n */\ntemplate <typename T>\nstruct Xor : monoid::Xor<T> {\n    using S\
+    \ = T;\n    static constexpr S inv(const S& a) { return a; }\n};\n\n/**\n * @brief\
+    \ {0, 1, ..., N-1} \u306E\u7F6E\u63DB (\u5168\u5358\u5C04) \u306E\u5408\u6210\n\
+    \ *\n * monoid::Mapping<N> \u306B\u9006\u7F6E\u63DB\u3092\u52A0\u3048\u305F\u3082\
+    \u306E\u3002\u8981\u7D20\u306F\u7F6E\u63DB\u3067\u3042\u308B\u3053\u3068\n * op(f,\
+    \ g) = f\u2218g (g \u3092\u5148\u306B\u9069\u7528\u3059\u308B)\n *\n * @tparam\
+    \ N \u7F6E\u63DB\u3059\u308B\u8981\u7D20\u306E\u500B\u6570\n */\ntemplate <std::size_t\
+    \ N>\nstruct Permutation : monoid::Mapping<N> {\n    using S = std::array<int,\
+    \ N>;\n    static constexpr S inv(const S& f) {\n        S h{};\n        for (std::size_t\
+    \ x = 0; x < N; x++) h[f[x]] = static_cast<int>(x);\n        return h;\n    }\n\
+    };\n\n}  // namespace group\n\n/**\n * @brief \u95A2\u6570\u30AA\u30D6\u30B8\u30A7\
+    \u30AF\u30C8\u3068\u5358\u4F4D\u5143\u304B\u3089\u5B9F\u884C\u6642\u306B\u4F5C\
+    \u308B\u7FA4\n * \u30E9\u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * @tparam\
+    \ T \u8981\u7D20\u306E\u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\
+    \u30B8\u30A7\u30AF\u30C8\u306E\u578B\n * @tparam Inv \u9006\u5143\u306E\u95A2\u6570\
+    \u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u306E\u578B\n */\ntemplate <typename T, typename\
+    \ Op, typename Inv>\nstruct Group {\n    using S = T;\n    Op op_object;\n   \
+    \ S identity;\n    Inv inv_object;\n    Group() = default;\n    constexpr Group(Op\
+    \ op, const S& e, Inv inv) : op_object(std::move(op)), identity(e), inv_object(std::move(inv))\
+    \ {}\n    constexpr S op(const S& a, const S& b) const { return op_object(a, b);\
+    \ }\n    constexpr S e() const { return identity; }\n    constexpr S inv(const\
+    \ S& a) const { return inv_object(a); }\n};\ntemplate <typename Op, typename T,\
+    \ typename Inv>\nGroup(Op, T, Inv) -> Group<T, Op, Inv>;\n#line 2 \"src/data_structures/fenwick-tree.hpp\"\
+    \n\n/**\n * @file fenwick-tree.hpp\n * @brief Fenwick Tree (Binary Indexed Tree)\n\
+    \ */\n\n#include <cassert>\n#include <initializer_list>\n#line 13 \"src/data_structures/fenwick-tree.hpp\"\
     \n\n#line 2 \"src/utility/traits.hpp\"\n\n/**\n * @file traits.hpp\n * @brief\
     \ \u578B\u7279\u6027\n */\n\n#line 9 \"src/utility/traits.hpp\"\n#include <functional>\n\
     #include <iterator>\n#include <set>\n#line 14 \"src/utility/traits.hpp\"\n\n#if\
@@ -518,9 +517,9 @@ data:
     #line 16 \"src/data_structures/fenwick-tree.hpp\"\n\n/**\n * @brief Fenwick Tree\
     \ (Binary Indexed Tree)\n *\n * 1 \u70B9\u3078\u306E\u4F5C\u7528\u3068\u533A\u9593\
     \u7A4D\u3092 O(log n) \u3067\u884C\u3046\n * \u4F8B:\n * FenwickTree<group::Sum<long\
-    \ long>> ft(n);\n * ft.apply(i, x);  // a[i] += x\n * ft.prod(l, r);   // a[l]\
-    \ + ... + a[r-1]\n *\n * @tparam G \u53EF\u63DB\u306A\u7FA4 (algebra/group.hpp)\u3002\
-    prefix_prod \u3068 max_right \u3060\u3051\u306A\u3089\u53EF\u63DB\u30E2\u30CE\u30A4\
+    \ long>> ft(n);\n * ft.act(i, x);  // a[i] += x\n * ft.fold(l, r);   // a[l] +\
+    \ ... + a[r-1]\n *\n * @tparam G \u53EF\u63DB\u306A\u7FA4 (algebra/group.hpp)\u3002\
+    prefix_fold \u3068 max_right \u3060\u3051\u306A\u3089\u53EF\u63DB\u30E2\u30CE\u30A4\
     \u30C9\u3067\u3082\u3088\u3044\n */\ntemplate <typename G>\nclass FenwickTree\
     \ {\n   public:\n    using S = typename G::S;\n\n   private:\n    G g;\n    long\
     \ long n;\n    // data[i] \u306F a[i - (i & -i)] \u304B\u3089 a[i-1] \u307E\u3067\
@@ -540,37 +539,37 @@ data:
     \            ++it;\n            long long j = i + (i & -i);\n            if (j\
     \ <= n) data[j] = op(data[j], data[i]);\n        }\n    }\n\n    long long size()\
     \ const { return n; }\n\n    /**\n     * @brief a[k] \u3092 op(a[k], x) \u306B\
-    \u3059\u308B O(log n)\n     */\n    void apply(long long k, const S& x) {\n  \
-    \      assert(0 <= k && k < n);\n        for (k++; k <= n; k += k & -k) data[k]\
+    \u3059\u308B O(log n)\n     */\n    void act(long long k, const S& x) {\n    \
+    \    assert(0 <= k && k < n);\n        for (k++; k <= n; k += k & -k) data[k]\
     \ = op(data[k], x);\n    }\n    /**\n     * @brief a[0] \u304B\u3089 a[r-1] \u307E\
-    \u3067\u306E\u7A4D O(log n)\n     */\n    S prefix_prod(long long r) const {\n\
+    \u3067\u306E\u7A4D O(log n)\n     */\n    S prefix_fold(long long r) const {\n\
     \        assert(0 <= r && r <= n);\n        S res = e();\n        for (; r > 0;\
     \ r -= r & -r) res = op(data[r], res);\n        return res;\n    }\n    /**\n\
     \     * @brief a[l] \u304B\u3089 a[r-1] \u307E\u3067\u306E\u7A4D O(log n)\u3002\
-    \u9006\u5143\u3092\u4F7F\u3046\n     */\n    S prod(long long l, long long r)\
-    \ const {\n        assert(0 <= l && l <= r && r <= n);\n        return op(inv(prefix_prod(l)),\
-    \ prefix_prod(r));\n    }\n    S all_prod() const { return prefix_prod(n); }\n\
-    \    /**\n     * @brief a[k] O(log n)\u3002\u9006\u5143\u3092\u4F7F\u3046\n  \
-    \   */\n    S get(long long k) const {\n        assert(0 <= k && k < n);\n   \
-    \     return prod(k, k + 1);\n    }\n    /**\n     * @brief a[k] \u3092 x \u306B\
-    \u3059\u308B O(log n)\u3002\u9006\u5143\u3092\u4F7F\u3046\n     */\n    void set(long\
-    \ long k, const S& x) { apply(k, op(inv(get(k)), x)); }\n\n    /**\n     * @brief\
-    \ f(prefix_prod(r)) = true \u3068\u306A\u308B\u6700\u5927\u306E r \u3092\u8FD4\
-    \u3059 O(log n)\n     * f \u306F\u5358\u8ABF (\u3042\u308B r \u307E\u3067\u306F\
-    \ true \u3067\u305D\u308C\u4EE5\u964D\u306F false) \u3067\u3042\u308B\u3053\u3068\
-    \u3002f(e()) = true\n     */\n    template <typename F>\n    long long max_right(F\
-    \ f) const {\n        assert(f(e()));\n        long long r = 0;\n        S sum\
-    \ = e();\n        long long step = 1;\n        while (step * 2 <= n) step *= 2;\n\
-    \        for (; step > 0; step /= 2) {\n            if (r + step <= n && f(op(sum,\
-    \ data[r + step]))) {\n                r += step;\n                sum = op(sum,\
-    \ data[r]);\n            }\n        }\n        return r;\n    }\n};\n\ntemplate\
-    \ <typename G>\nFenwickTree(long long, G) -> FenwickTree<G>;\ntemplate <class\
-    \ R, typename G>\nFenwickTree(R&&, G) -> FenwickTree<G>;\ntemplate <typename G>\n\
-    FenwickTree(std::initializer_list<typename G::S>, G) -> FenwickTree<G>;\n#line\
-    \ 2 \"src/graph/heavy-light-decomposition.hpp\"\n\n/**\n * @file heavy-light-decomposition.hpp\n\
-    \ * @brief HL \u5206\u89E3 (Heavy-Light Decomposition)\n */\n\n#line 16 \"src/graph/heavy-light-decomposition.hpp\"\
-    \n\n#line 2 \"src/graph/tree.hpp\"\n\n/**\n * @file tree.hpp\n * @brief \u6728\
-    \u306E\u6C4E\u7528\u30C6\u30F3\u30D7\u30EC\u30FC\u30C8\n */\n\n#line 10 \"src/graph/tree.hpp\"\
+    \u9006\u5143\u3092\u4F7F\u3046\n     */\n    S fold(long long l, long long r)\
+    \ const {\n        assert(0 <= l && l <= r && r <= n);\n        return op(inv(prefix_fold(l)),\
+    \ prefix_fold(r));\n    }\n    S fold() const { return prefix_fold(n); }\n   \
+    \ /**\n     * @brief a[k] O(log n)\u3002\u9006\u5143\u3092\u4F7F\u3046\n     */\n\
+    \    S get(long long k) const {\n        assert(0 <= k && k < n);\n        return\
+    \ fold(k, k + 1);\n    }\n    /**\n     * @brief a[k] \u3092 x \u306B\u3059\u308B\
+    \ O(log n)\u3002\u9006\u5143\u3092\u4F7F\u3046\n     */\n    void set(long long\
+    \ k, const S& x) { act(k, op(inv(get(k)), x)); }\n\n    /**\n     * @brief f(prefix_fold(r))\
+    \ = true \u3068\u306A\u308B\u6700\u5927\u306E r \u3092\u8FD4\u3059 O(log n)\n\
+    \     * f \u306F\u5358\u8ABF (\u3042\u308B r \u307E\u3067\u306F true \u3067\u305D\
+    \u308C\u4EE5\u964D\u306F false) \u3067\u3042\u308B\u3053\u3068\u3002f(e()) = true\n\
+    \     */\n    template <typename F>\n    long long max_right(F f) const {\n  \
+    \      assert(f(e()));\n        long long r = 0;\n        S sum = e();\n     \
+    \   long long step = 1;\n        while (step * 2 <= n) step *= 2;\n        for\
+    \ (; step > 0; step /= 2) {\n            if (r + step <= n && f(op(sum, data[r\
+    \ + step]))) {\n                r += step;\n                sum = op(sum, data[r]);\n\
+    \            }\n        }\n        return r;\n    }\n};\n\ntemplate <typename\
+    \ G>\nFenwickTree(long long, G) -> FenwickTree<G>;\ntemplate <class R, typename\
+    \ G>\nFenwickTree(R&&, G) -> FenwickTree<G>;\ntemplate <typename G>\nFenwickTree(std::initializer_list<typename\
+    \ G::S>, G) -> FenwickTree<G>;\n#line 2 \"src/graph/heavy-light-decomposition.hpp\"\
+    \n\n/**\n * @file heavy-light-decomposition.hpp\n * @brief HL \u5206\u89E3 (Heavy-Light\
+    \ Decomposition)\n */\n\n#line 16 \"src/graph/heavy-light-decomposition.hpp\"\n\
+    \n#line 2 \"src/graph/tree.hpp\"\n\n/**\n * @file tree.hpp\n * @brief \u6728\u306E\
+    \u6C4E\u7528\u30C6\u30F3\u30D7\u30EC\u30FC\u30C8\n */\n\n#line 10 \"src/graph/tree.hpp\"\
     \n#include <stack>\n#line 14 \"src/graph/tree.hpp\"\n\n#line 2 \"src/graph/graph.hpp\"\
     \n\n/**\n * @file graph.hpp\n * @brief \u30B0\u30E9\u30D5\n */\n\n#line 12 \"\
     src/graph/graph.hpp\"\n\n/**\n * @brief \u30B0\u30E9\u30D5\u306E\u6C4E\u7528\u30AF\
@@ -694,23 +693,23 @@ data:
     \    /**\n     * @brief \u6839\u4ED8\u304D\u6728\u306B\u3059\u308B\n     *\n \
     \    * @param root \u6839\n     * @return RootedTree<Cost> \u6839\u4ED8\u304D\u6728\
     \u306E\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\n     */\n    [[nodiscard]]\n    RootedTree<Cost>\
-    \ set_root(long long root) const& {\n        return RootedTree<Cost>(*this, root);\n\
+    \ rooted(long long root) const& {\n        return RootedTree<Cost>(*this, root);\n\
     \    }\n    /**\n     * @brief \u6839\u4ED8\u304D\u6728\u306B\u3057\u3066\u8FD4\
     \u3059\n     *\n     * @param root \u6839\n     * @return RootedTree<Cost> \u6839\
     \u4ED8\u304D\u6728\u306E\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\n     */\n    [[nodiscard]]\n\
-    \    RootedTree<Cost> set_root(long long root) && {\n        return RootedTree<Cost>(std::move(*this),\
+    \    RootedTree<Cost> rooted(long long root) && {\n        return RootedTree<Cost>(std::move(*this),\
     \ root);\n    }\n\n    /**\n     * @brief \u30C0\u30D6\u30EA\u30F3\u30B0LCA\u304C\
     \u4F7F\u3048\u308B\u6839\u4ED8\u304D\u6728\u3092\u8FD4\u3059\n     *\n     * @param\
     \ root \u6839\n     * @return DoublingClimbTree<Cost> \u30C0\u30D6\u30EA\u30F3\
     \u30B0\u6E08\u307F\u6839\u4ED8\u304D\u6728\u306E\u30AA\u30D6\u30B8\u30A7\u30AF\
-    \u30C8\n     */\n    [[nodiscard]]\n    DoublingClimbTree<Cost> build_lca(long\
+    \u30C8\n     */\n    [[nodiscard]]\n    DoublingClimbTree<Cost> binary_lifting(long\
     \ long root) const& {\n        RootedTree rooted_tree(*this, root);\n        return\
     \ DoublingClimbTree<Cost>(std::move(rooted_tree));\n    }\n    /**\n     * @brief\
     \ \u30C0\u30D6\u30EA\u30F3\u30B0LCA\u304C\u4F7F\u3048\u308B\u6839\u4ED8\u304D\u6728\
     \u3092\u8FD4\u3059\n     *\n     * @param root \u6839\n     * @return DoublingClimbTree<Cost>\
     \ \u30C0\u30D6\u30EA\u30F3\u30B0\u6E08\u307F\u6839\u4ED8\u304D\u6728\u306E\u30AA\
     \u30D6\u30B8\u30A7\u30AF\u30C8\n     */\n    [[nodiscard]]\n    DoublingClimbTree<Cost>\
-    \ build_lca(long long root) && {\n        RootedTree rooted_tree(std::move(*this),\
+    \ binary_lifting(long long root) && {\n        RootedTree rooted_tree(std::move(*this),\
     \ root);\n        return DoublingClimbTree<Cost>(std::move(rooted_tree));\n  \
     \  }\n};\n\n/**\n * @brief \u6839\u4ED8\u304D\u6728\n *\n * @tparam Cost = long\
     \ long \u8FBA\u306E\u30B3\u30B9\u30C8\n */\ntemplate <typename Cost = long long>\n\
@@ -788,13 +787,13 @@ data:
     \u30EA\u30F3\u30B0LCA\u304C\u4F7F\u3048\u308B\u6839\u4ED8\u304D\u6728\u3092\u5F97\
     \u308B\n     *\n     * @return DoublingClimbTree<Cost> \u30C0\u30D6\u30EA\u30F3\
     \u30B0\u6E08\u307F\u6839\u4ED8\u304D\u6728\u306E\u30AA\u30D6\u30B8\u30A7\u30AF\
-    \u30C8\n     */\n    [[nodiscard]]\n    DoublingClimbTree<Cost> build_lca() const&\
-    \ {\n        return DoublingClimbTree<Cost>(*this);\n    }\n\n    /**\n     *\
-    \ @brief \u30C0\u30D6\u30EA\u30F3\u30B0LCA\u304C\u4F7F\u3048\u308B\u6839\u4ED8\
-    \u304D\u6728\u3092\u5F97\u308B\n     *\n     * @return DoublingClimbTree<Cost>\
+    \u30C8\n     */\n    [[nodiscard]]\n    DoublingClimbTree<Cost> binary_lifting()\
+    \ const& {\n        return DoublingClimbTree<Cost>(*this);\n    }\n\n    /**\n\
+    \     * @brief \u30C0\u30D6\u30EA\u30F3\u30B0LCA\u304C\u4F7F\u3048\u308B\u6839\
+    \u4ED8\u304D\u6728\u3092\u5F97\u308B\n     *\n     * @return DoublingClimbTree<Cost>\
     \ \u30C0\u30D6\u30EA\u30F3\u30B0\u6E08\u307F\u6839\u4ED8\u304D\u6728\u306E\u30AA\
     \u30D6\u30B8\u30A7\u30AF\u30C8\n     */\n    [[nodiscard]]\n    DoublingClimbTree<Cost>\
-    \ build_lca() && {\n        return DoublingClimbTree<Cost>(std::move(*this));\n\
+    \ binary_lifting() && {\n        return DoublingClimbTree<Cost>(std::move(*this));\n\
     \    }\n\n   private:\n    void build() {\n        long long n = this->size();\n\
     \        assert(n > 0);\n        assert(0 <= _root && _root < n);\n        _par.resize(n);\n\
     \        _par[_root] = {_root, -1, 0, -1};\n        _child.resize(n);\n      \
@@ -906,7 +905,7 @@ data:
     \u3078\u306E\u30AF\u30A8\u30EA\u3092\u884C\u3046\n * \u524D\u8A08\u7B97 O(n)\u3002\
     DFS \u306F\u518D\u5E30\u3092\u4F7F\u308F\u306A\u3044\n * \u4F8B:\n * HeavyLightDecomposition\
     \ hld(tree, root);  // tree \u306F Tree<Cost>\n * for (auto [l, r, reverse] :\
-    \ hld.path(u, v)) sum += seg.prod(l, r);\n * auto [l, r] = hld.subtree(v);  //\
+    \ hld.path(u, v)) sum += seg.fold(l, r);\n * auto [l, r] = hld.subtree(v);  //\
     \ \u90E8\u5206\u6728\u306F\u533A\u9593 [l, r)\n */\nclass HeavyLightDecomposition\
     \ {\n    long long n, root;\n    // \u5185\u90E8\u306E\u914D\u5217\u306F int \u3067\
     \u6301\u3061\u3001\u516C\u958B\u3059\u308B\u95A2\u6570\u3067 long long \u306B\u3059\
@@ -1071,10 +1070,10 @@ data:
     \ long> init(n);\n    for (int v = 0; v < n; v++) init[hld.index(v)] = a[v];\n\
     \    FenwickTree<group::Sum<long long>> ft(init);\n    while (q--) {\n       \
     \ int t;\n        std::cin >> t;\n        if (t == 0) {\n            int p;\n\
-    \            long long x;\n            std::cin >> p >> x;\n            ft.apply(hld.index(p),\
+    \            long long x;\n            std::cin >> p >> x;\n            ft.act(hld.index(p),\
     \ x);\n        } else {\n            int u, v;\n            std::cin >> u >> v;\n\
     \            long long sum = 0;\n            for (auto [l, r, reverse] : hld.path(u,\
-    \ v)) sum += ft.prod(l, r);\n            std::cout << sum << '\\n';\n        }\n\
+    \ v)) sum += ft.fold(l, r);\n            std::cout << sum << '\\n';\n        }\n\
     \    }\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/vertex_add_path_sum\"\n\
     \n// HL \u5206\u89E3\u3068 Fenwick Tree \u3067\u3001\u70B9\u52A0\u7B97\u3068\u30D1\
@@ -1088,10 +1087,10 @@ data:
     \ long> init(n);\n    for (int v = 0; v < n; v++) init[hld.index(v)] = a[v];\n\
     \    FenwickTree<group::Sum<long long>> ft(init);\n    while (q--) {\n       \
     \ int t;\n        std::cin >> t;\n        if (t == 0) {\n            int p;\n\
-    \            long long x;\n            std::cin >> p >> x;\n            ft.apply(hld.index(p),\
+    \            long long x;\n            std::cin >> p >> x;\n            ft.act(hld.index(p),\
     \ x);\n        } else {\n            int u, v;\n            std::cin >> u >> v;\n\
     \            long long sum = 0;\n            for (auto [l, r, reverse] : hld.path(u,\
-    \ v)) sum += ft.prod(l, r);\n            std::cout << sum << '\\n';\n        }\n\
+    \ v)) sum += ft.fold(l, r);\n            std::cout << sum << '\\n';\n        }\n\
     \    }\n}\n"
   dependsOn:
   - src/algebra/group.hpp
@@ -1104,7 +1103,7 @@ data:
   isVerificationFile: true
   path: test/yosupo/tree/vertex-add-path-sum.test.cpp
   requiredBy: []
-  timestamp: '2026-12-22 13:49:10+09:00'
+  timestamp: '2027-01-01 02:05:31+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/yosupo/tree/vertex-add-path-sum.test.cpp

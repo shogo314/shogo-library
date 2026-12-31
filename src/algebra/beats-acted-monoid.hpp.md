@@ -19,8 +19,8 @@ data:
     path: test/unittest/algebra/monoid.test.cpp
     title: test/unittest/algebra/monoid.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/unittest/data_structures/dual-segtree.test.cpp
-    title: test/unittest/data_structures/dual-segtree.test.cpp
+    path: test/unittest/data_structures/act-array.test.cpp
+    title: test/unittest/data_structures/act-array.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/unittest/data_structures/segtree-beats.test.cpp
     title: test/unittest/data_structures/segtree-beats.test.cpp
@@ -187,8 +187,8 @@ data:
     \u9069\u7528\u3059\u308B)\u3002\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_l(...f_{r-1}(x))\
     \ \u3092\u8868\u3059\n * \u5DE6\u304B\u3089\u9806\u306B\u9069\u7528\u3057\u305F\
     \u3044\u5834\u5408\u306F monoid::Reverse<monoid::Mapping<N>> \u3092\u4F7F\u3046\
-    \n * \u4F8B: FoldableArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n\
-    \ * swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
+    \n * \u4F8B: FoldArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n *\
+    \ swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
     \u3092\u4F5C\u308C\u308B\n *\n * @tparam N \u5199\u50CF\u306E\u5B9A\u7FA9\u57DF\
     \u30FB\u5024\u57DF\u306E\u5927\u304D\u3055\n */\ntemplate <std::size_t N>\nstruct\
     \ Mapping {\n    using S = std::array<int, N>;\n    static constexpr S op(const\
@@ -376,7 +376,7 @@ data:
     \ + b.sum),\n                 std::max({a.best, b.best, a.suffix + b.prefix}));\n\
     \    }\n    static constexpr S e() { return S(); }\n};\n\n/**\n * @brief \u7A4D\
     \u306E\u9806\u5E8F\u3092\u9006\u306B\u3057\u305F\u30E2\u30CE\u30A4\u30C9 op(a,\
-    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldableArray<monoid::Reverse<monoid::Composite<mint>>>\
+    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldArray<monoid::Reverse<monoid::Composite<mint>>>\
     \ seg(v); \u306E\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_{r-1}(...f_l(x))\n *\n\
     \ * @tparam M \u3082\u3068\u306E\u30E2\u30CE\u30A4\u30C9\n */\ntemplate <typename\
     \ M>\nstruct Reverse {\n    using S = typename M::S;\n    M m;\n    constexpr\
@@ -385,47 +385,46 @@ data:
     \ constexpr S e() const { return m.e(); }\n};\n\n}  // namespace monoid\n\n/**\n\
     \ * @brief \u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u3068\u5358\u4F4D\u5143\
     \u304B\u3089\u5B9F\u884C\u6642\u306B\u4F5C\u308B\u30E2\u30CE\u30A4\u30C9\n * \u30E9\
-    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldableArray seg(v,\
-    \ Monoid([](int a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T\
-    \ \u8981\u7D20\u306E\u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\
-    \u30B8\u30A7\u30AF\u30C8\u306E\u578B\n */\ntemplate <typename T, typename Op>\n\
-    struct Monoid {\n    using S = T;\n    Op op_object;\n    S identity;\n    Monoid()\
-    \ = default;\n    constexpr Monoid(Op op, const S& e) : op_object(std::move(op)),\
-    \ identity(e) {}\n    constexpr S op(const S& a, const S& b) const { return op_object(a,\
-    \ b); }\n    constexpr S e() const { return identity; }\n};\ntemplate <typename\
-    \ Op, typename T>\nMonoid(Op, T) -> Monoid<T, Op>;\n#line 22 \"src/algebra/beats-acted-monoid.hpp\"\
-    \n\nnamespace beats_acted_monoid {\n\n/**\n * @brief \u533A\u9593 chmin\u3001\u533A\
-    \u9593\u548C\u30FB\u6700\u5927\u5024\n *\n * \u4F5C\u7528\u7D20\u306F chmin \u3059\
-    \u308B\u5024 (x <- min(x, f))\n * S(x) \u3067\u5024 x \u306E1\u8981\u7D20\u304B\
-    \u3089\u4F5C\u308A\u3001sum, max1 \u3067\u533A\u9593\u548C\u30FB\u6700\u5927\u5024\
-    \u3092\u53D6\u5F97\u3059\u308B\n * \u7A7A\u306E\u533A\u9593\u3067\u306F max1 =\
-    \ numeric_limits<T>::lowest()\n * ChminChmaxAddSum \u3088\u308A\u8EFD\u3044\n\
-    \ *\n * @tparam T \u5024\u306E\u578B\n */\ntemplate <typename T>\nstruct ChminSum\
-    \ {\n    static constexpr T lowest = std::numeric_limits<T>::lowest();\n\n   \
-    \ struct S {\n        T sum;\n        T max1, max2;       // \u6700\u5927\u5024\
-    \u30012\u756A\u76EE\u306E\u6700\u5927\u5024 (\u306A\u3051\u308C\u3070 lowest)\n\
-    \        long long max_cnt;  // \u6700\u5927\u5024\u306E\u500B\u6570\n       \
-    \ constexpr S() : sum(0), max1(lowest), max2(lowest), max_cnt(0) {}\n        constexpr\
-    \ S(const T& x) : sum(x), max1(x), max2(lowest), max_cnt(1) {}\n    };\n    using\
-    \ F = T;\n\n    static constexpr S op(const S& a, const S& b) {\n        S res;\n\
-    \        res.sum = a.sum + b.sum;\n        if (a.max1 == b.max1) {\n         \
-    \   res.max1 = a.max1;\n            res.max_cnt = a.max_cnt + b.max_cnt;\n   \
-    \         res.max2 = std::max(a.max2, b.max2);\n        } else if (a.max1 > b.max1)\
-    \ {\n            res.max1 = a.max1;\n            res.max_cnt = a.max_cnt;\n  \
-    \          res.max2 = std::max(a.max2, b.max1);\n        } else {\n          \
-    \  res.max1 = b.max1;\n            res.max_cnt = b.max_cnt;\n            res.max2\
-    \ = std::max(a.max1, b.max2);\n        }\n        return res;\n    }\n    static\
-    \ constexpr S e() { return S(); }\n    static constexpr std::pair<bool, S> mapping(const\
-    \ F& f, const S& x) {\n        if (x.max1 <= f) return {false, x};\n        //\
-    \ \u6700\u5927\u5024\u3060\u3051\u304C\u5909\u308F\u308B (\u5024\u304C 1 \u7A2E\
-    \u985E\u306A\u3089 f = lowest \u3067\u3082\u6210\u529F\u3055\u305B\u308B)\n  \
-    \      if (x.max2 < f || x.max2 == lowest) {\n            S res = x;\n       \
-    \     res.sum -= (x.max1 - f) * T(x.max_cnt);\n            res.max1 = f;\n   \
-    \         return {false, res};\n        }\n        return {true, x};\n    }\n\
-    \    static constexpr F composition(const F& f, const F& g) { return std::min(f,\
-    \ g); }\n    static constexpr F id() { return std::numeric_limits<T>::max(); }\n\
-    };\n\n/**\n * @brief \u533A\u9593 chmax\u3001\u533A\u9593\u548C\u30FB\u6700\u5C0F\
-    \u5024\n *\n * \u4F5C\u7528\u7D20\u306F chmax \u3059\u308B\u5024 (x <- max(x,\
+    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldArray seg(v, Monoid([](int\
+    \ a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T \u8981\u7D20\u306E\
+    \u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\
+    \u306E\u578B\n */\ntemplate <typename T, typename Op>\nstruct Monoid {\n    using\
+    \ S = T;\n    Op op_object;\n    S identity;\n    Monoid() = default;\n    constexpr\
+    \ Monoid(Op op, const S& e) : op_object(std::move(op)), identity(e) {}\n    constexpr\
+    \ S op(const S& a, const S& b) const { return op_object(a, b); }\n    constexpr\
+    \ S e() const { return identity; }\n};\ntemplate <typename Op, typename T>\nMonoid(Op,\
+    \ T) -> Monoid<T, Op>;\n#line 22 \"src/algebra/beats-acted-monoid.hpp\"\n\nnamespace\
+    \ beats_acted_monoid {\n\n/**\n * @brief \u533A\u9593 chmin\u3001\u533A\u9593\u548C\
+    \u30FB\u6700\u5927\u5024\n *\n * \u4F5C\u7528\u7D20\u306F chmin \u3059\u308B\u5024\
+    \ (x <- min(x, f))\n * S(x) \u3067\u5024 x \u306E1\u8981\u7D20\u304B\u3089\u4F5C\
+    \u308A\u3001sum, max1 \u3067\u533A\u9593\u548C\u30FB\u6700\u5927\u5024\u3092\u53D6\
+    \u5F97\u3059\u308B\n * \u7A7A\u306E\u533A\u9593\u3067\u306F max1 = numeric_limits<T>::lowest()\n\
+    \ * ChminChmaxAddSum \u3088\u308A\u8EFD\u3044\n *\n * @tparam T \u5024\u306E\u578B\
+    \n */\ntemplate <typename T>\nstruct ChminSum {\n    static constexpr T lowest\
+    \ = std::numeric_limits<T>::lowest();\n\n    struct S {\n        T sum;\n    \
+    \    T max1, max2;       // \u6700\u5927\u5024\u30012\u756A\u76EE\u306E\u6700\u5927\
+    \u5024 (\u306A\u3051\u308C\u3070 lowest)\n        long long max_cnt;  // \u6700\
+    \u5927\u5024\u306E\u500B\u6570\n        constexpr S() : sum(0), max1(lowest),\
+    \ max2(lowest), max_cnt(0) {}\n        constexpr S(const T& x) : sum(x), max1(x),\
+    \ max2(lowest), max_cnt(1) {}\n    };\n    using F = T;\n\n    static constexpr\
+    \ S op(const S& a, const S& b) {\n        S res;\n        res.sum = a.sum + b.sum;\n\
+    \        if (a.max1 == b.max1) {\n            res.max1 = a.max1;\n           \
+    \ res.max_cnt = a.max_cnt + b.max_cnt;\n            res.max2 = std::max(a.max2,\
+    \ b.max2);\n        } else if (a.max1 > b.max1) {\n            res.max1 = a.max1;\n\
+    \            res.max_cnt = a.max_cnt;\n            res.max2 = std::max(a.max2,\
+    \ b.max1);\n        } else {\n            res.max1 = b.max1;\n            res.max_cnt\
+    \ = b.max_cnt;\n            res.max2 = std::max(a.max1, b.max2);\n        }\n\
+    \        return res;\n    }\n    static constexpr S e() { return S(); }\n    static\
+    \ constexpr std::pair<bool, S> mapping(const F& f, const S& x) {\n        if (x.max1\
+    \ <= f) return {false, x};\n        // \u6700\u5927\u5024\u3060\u3051\u304C\u5909\
+    \u308F\u308B (\u5024\u304C 1 \u7A2E\u985E\u306A\u3089 f = lowest \u3067\u3082\u6210\
+    \u529F\u3055\u305B\u308B)\n        if (x.max2 < f || x.max2 == lowest) {\n   \
+    \         S res = x;\n            res.sum -= (x.max1 - f) * T(x.max_cnt);\n  \
+    \          res.max1 = f;\n            return {false, res};\n        }\n      \
+    \  return {true, x};\n    }\n    static constexpr F composition(const F& f, const\
+    \ F& g) { return std::min(f, g); }\n    static constexpr F id() { return std::numeric_limits<T>::max();\
+    \ }\n};\n\n/**\n * @brief \u533A\u9593 chmax\u3001\u533A\u9593\u548C\u30FB\u6700\
+    \u5C0F\u5024\n *\n * \u4F5C\u7528\u7D20\u306F chmax \u3059\u308B\u5024 (x <- max(x,\
     \ f))\n * S(x) \u3067\u5024 x \u306E1\u8981\u7D20\u304B\u3089\u4F5C\u308A\u3001\
     sum, min1 \u3067\u533A\u9593\u548C\u30FB\u6700\u5C0F\u5024\u3092\u53D6\u5F97\u3059\
     \u308B\n * \u7A7A\u306E\u533A\u9593\u3067\u306F min1 = numeric_limits<T>::max()\n\
@@ -943,10 +942,10 @@ data:
   path: src/algebra/beats-acted-monoid.hpp
   requiredBy:
   - src/data_structures/segtree-beats.hpp
-  timestamp: '2026-12-22 13:49:10+09:00'
+  timestamp: '2027-01-01 02:05:31+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unittest/data_structures/dual-segtree.test.cpp
+  - test/unittest/data_structures/act-array.test.cpp
   - test/unittest/data_structures/segtree-beats.test.cpp
   - test/unittest/algebra/beats-acted-monoid-extended.test.cpp
   - test/unittest/algebra/beats-acted-monoid.test.cpp
@@ -966,9 +965,9 @@ title: "Segment Tree Beats \u7528\u306E\u4F5C\u7528\u7D20\u4ED8\u304D\u30E2\u30C
 ```cpp
 using A = beats_acted_monoid::ChminChmaxAddSum<long long>;
 SegTreeBeats<A> seg(a);  // a は std::vector<long long>
-seg.apply(l, r, A::chmin(x));   // [l, r) を min(a[i], x) に
-seg.apply(l, r, A::add(x));     // [l, r) に x を足す
-A::S s = seg.prod(l, r);
+seg.act(l, r, A::chmin(x));   // [l, r) を min(a[i], x) に
+seg.act(l, r, A::add(x));     // [l, r) に x を足す
+A::S s = seg.fold(l, r);
 s.sum; s.max1; s.min1;          // [l, r) の和、最大値、最小値
 ```
 
@@ -988,7 +987,7 @@ s.sum; s.max1; s.min1;          // [l, r) の和、最大値、最小値
 
 ## 区間 chmin `ChminSum<T>`・区間 chmax `ChmaxSum<T>`
 
-作用素は chmin (chmax) する値そのものです。`seg.apply(l, r, x)` で $[l, r)$ の各値を $\min(a_i, x)$ ($\max(a_i, x)$) にします。
+作用素は chmin (chmax) する値そのものです。`seg.act(l, r, x)` で $[l, r)$ の各値を $\min(a_i, x)$ ($\max(a_i, x)$) にします。
 
 要素 `S` は `S(x)` で値 `x` の 1 要素から作ります。`ChminSum` のメンバ `sum`、`max1` が区間和・最大値です。ほかに 2 番目の最大値 `max2`、最大値の個数 `max_cnt` を持ちます。`ChmaxSum` は同様に `sum`、`min1`、`min2`、`min_cnt` を持ちます。空の区間では `max1` が `numeric_limits<T>::lowest()`、`min1` が `numeric_limits<T>::max()` です。
 
@@ -1015,9 +1014,9 @@ s.sum; s.max1; s.min1;          // [l, r) の和、最大値、最小値
 ```cpp
 using A = beats_acted_monoid::ChminChmaxAddPowerSum<long long, 2, modint998244353>;
 SegTreeBeats<A> seg(a);  // a は std::vector<long long>
-seg.apply(l, r, A::chmin(10));
-seg.apply(l, r, A::add(3));
-auto s = seg.prod(l, r);
+seg.act(l, r, A::chmin(10));
+seg.act(l, r, A::add(3));
+auto s = seg.fold(l, r);
 auto count = s[0];  // 要素数を U で表した値
 auto sum = s[1];
 auto square_sum = s[2];
@@ -1042,9 +1041,9 @@ auto square_sum = s[2];
 ```cpp
 using A = beats_acted_monoid::BitwiseAndOrMinMax<>;
 SegTreeBeats<A> seg(a);
-seg.apply(l, r, A::bit_and(7));
-seg.apply(l, r, A::bit_or(8));
-auto s = seg.prod(l, r);
+seg.act(l, r, A::bit_and(7));
+seg.act(l, r, A::bit_or(8));
+auto s = seg.fold(l, r);
 // s.min, s.max, s.bit_and, s.bit_or, s.size
 ```
 
@@ -1064,9 +1063,9 @@ auto s = seg.prod(l, r);
 ```cpp
 using A = beats_acted_monoid::DivUpdateSum<>;
 SegTreeBeats<A> seg(a);
-seg.apply(l, r, A::div(3));     // a[i] <- floor(a[i] / 3)
-seg.apply(l, r, A::update(5));
-auto s = seg.prod(l, r);       // s.sum, s.min, s.max, s.size
+seg.act(l, r, A::div(3));     // a[i] <- floor(a[i] / 3)
+seg.act(l, r, A::update(5));
+auto s = seg.fold(l, r);       // s.sum, s.min, s.max, s.size
 ```
 
 `T` は bool 以外の整数型で、値は非負、除数は 1 以上です。区間の最小値と最大値の商が同じなら区間全体を一様な値にし、異なる場合は子に降ります。除数の合成で積が型の最大値を超える場合は 0 の代入にします。
@@ -1087,9 +1086,9 @@ auto s = seg.prod(l, r);       // s.sum, s.min, s.max, s.size
 ```cpp
 using A = beats_acted_monoid::GcdUpdateSum<>;
 SegTreeBeats<A> seg(a);
-seg.apply(l, r, A::gcd(12));    // a[i] <- gcd(a[i], 12)
-seg.apply(l, r, A::update(5));
-auto s = seg.prod(l, r);       // s.sum, s.min, s.max, s.size
+seg.act(l, r, A::gcd(12));    // a[i] <- gcd(a[i], 12)
+seg.act(l, r, A::update(5));
+auto s = seg.fold(l, r);       // s.sum, s.min, s.max, s.size
 ```
 
 `T` は bool 以外の整数型で、値・gcd の引数は非負です。`gcd(0)` は恒等作用です。集計の型 `U`、空区間の値、計算途中の値に関する条件は `DivUpdateSum` と同じです。

@@ -5,35 +5,32 @@ data:
     path: src/algebra/monoid.hpp
     title: "\u30E2\u30CE\u30A4\u30C9\u306E\u5B9A\u7FA9"
   - icon: ':heavy_check_mark:'
-    path: src/data_structures/monoid-unionfind.hpp
-    title: "\u53EF\u63DB\u30E2\u30CE\u30A4\u30C9\u3092\u4E57\u305B\u308BUnionFind"
-  - icon: ':heavy_check_mark:'
     path: src/data_structures/unionfind.hpp
     title: UnionFind
   - icon: ':heavy_check_mark:'
     path: src/utility/traits.hpp
     title: "\u578B\u7279\u6027"
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/unittest/algebra/monoid.test.cpp
+    title: test/unittest/algebra/monoid.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/unittest/data_structures/fold-unionfind.test.cpp
+    title: test/unittest/data_structures/fold-unionfind.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/yukicoder/674.1.test.cpp
+    title: test/yukicoder/674.1.test.cpp
   _isVerificationFailed: false
-  _pathExtension: cpp
+  _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
-    '*NOT_SPECIAL_COMMENTS*': ''
-    PROBLEM: https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A
-    links:
-    - https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A
-  bundledCode: "#line 1 \"test/unittest/data_structures/monoid-unionfind.test.cpp\"\
-    \n#define PROBLEM \"https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A\"\
-    \n\n// MonoidUnionFind \u3092\u611A\u76F4\u306A\u5B9F\u88C5\u3068\u30E9\u30F3\u30C0\
-    \u30E0\u306B\u6BD4\u8F03\u3059\u308B\n// \u8981\u7D20\u6570\u3060\u3051\u3092\u6E21\
-    \u3059\u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF (\u5404\u8981\u7D20\u306F\u5358\
-    \u4F4D\u5143) \u3068\u3001\u521D\u671F\u5024\u3092\u6E21\u3059\u30B3\u30F3\u30B9\
-    \u30C8\u30E9\u30AF\u30BF\u306E\u4E21\u65B9\u3092\u4F7F\u3046\n// \u554F\u984C\u306E\
-    \u5165\u529B\u306F\u4F7F\u308F\u305A\u3001\u3059\u3079\u3066\u4E00\u81F4\u3057\
-    \u305F\u3089 Hello World \u3092\u51FA\u529B\u3059\u308B\n\n#line 2 \"src/data_structures/monoid-unionfind.hpp\"\
-    \n\n/**\n * @file monoid-unionfind.hpp\n * @brief \u53EF\u63DB\u30E2\u30CE\u30A4\
-    \u30C9\u3092\u4E57\u305B\u308BUnionFind\n */\n\n#include <cassert>\n#include <initializer_list>\n\
+    document_title: "\u53EF\u63DB\u30E2\u30CE\u30A4\u30C9\u3092\u4E57\u305B\u308B\
+      UnionFind"
+    links: []
+  bundledCode: "#line 2 \"src/data_structures/fold-unionfind.hpp\"\n\n/**\n * @file\
+    \ fold-unionfind.hpp\n * @brief \u53EF\u63DB\u30E2\u30CE\u30A4\u30C9\u3092\u4E57\
+    \u305B\u308BUnionFind\n */\n\n#include <cassert>\n#include <initializer_list>\n\
     #include <type_traits>\n#include <utility>\n#include <vector>\n\n#line 2 \"src/algebra/monoid.hpp\"\
     \n\n/**\n * @file monoid.hpp\n * @brief \u30E2\u30CE\u30A4\u30C9\u306E\u5B9A\u7FA9\
     \n *\n * \u30E2\u30CE\u30A4\u30C9\u306F\u6B21\u306E\u30E1\u30F3\u30D0\u3092\u6301\
@@ -170,8 +167,8 @@ data:
     \u9069\u7528\u3059\u308B)\u3002\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_l(...f_{r-1}(x))\
     \ \u3092\u8868\u3059\n * \u5DE6\u304B\u3089\u9806\u306B\u9069\u7528\u3057\u305F\
     \u3044\u5834\u5408\u306F monoid::Reverse<monoid::Mapping<N>> \u3092\u4F7F\u3046\
-    \n * \u4F8B: FoldableArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n\
-    \ * swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
+    \n * \u4F8B: FoldArray<monoid::Mapping<3>> seg(n); seg.set(i, {0, 2, 1});\n *\
+    \ swap(i, j) \u3067 i \u3068 j \u3092\u5165\u308C\u66FF\u3048\u308B\u5199\u50CF\
     \u3092\u4F5C\u308C\u308B\n *\n * @tparam N \u5199\u50CF\u306E\u5B9A\u7FA9\u57DF\
     \u30FB\u5024\u57DF\u306E\u5927\u304D\u3055\n */\ntemplate <std::size_t N>\nstruct\
     \ Mapping {\n    using S = std::array<int, N>;\n    static constexpr S op(const\
@@ -359,7 +356,7 @@ data:
     \ + b.sum),\n                 std::max({a.best, b.best, a.suffix + b.prefix}));\n\
     \    }\n    static constexpr S e() { return S(); }\n};\n\n/**\n * @brief \u7A4D\
     \u306E\u9806\u5E8F\u3092\u9006\u306B\u3057\u305F\u30E2\u30CE\u30A4\u30C9 op(a,\
-    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldableArray<monoid::Reverse<monoid::Composite<mint>>>\
+    \ b) = M::op(b, a)\n *\n * \u4F8B: FoldArray<monoid::Reverse<monoid::Composite<mint>>>\
     \ seg(v); \u306E\u533A\u9593 [l, r) \u306E\u7A4D\u306F f_{r-1}(...f_l(x))\n *\n\
     \ * @tparam M \u3082\u3068\u306E\u30E2\u30CE\u30A4\u30C9\n */\ntemplate <typename\
     \ M>\nstruct Reverse {\n    using S = typename M::S;\n    M m;\n    constexpr\
@@ -368,23 +365,23 @@ data:
     \ constexpr S e() const { return m.e(); }\n};\n\n}  // namespace monoid\n\n/**\n\
     \ * @brief \u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\u3068\u5358\u4F4D\u5143\
     \u304B\u3089\u5B9F\u884C\u6642\u306B\u4F5C\u308B\u30E2\u30CE\u30A4\u30C9\n * \u30E9\
-    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldableArray seg(v,\
-    \ Monoid([](int a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T\
-    \ \u8981\u7D20\u306E\u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\
-    \u30B8\u30A7\u30AF\u30C8\u306E\u578B\n */\ntemplate <typename T, typename Op>\n\
-    struct Monoid {\n    using S = T;\n    Op op_object;\n    S identity;\n    Monoid()\
-    \ = default;\n    constexpr Monoid(Op op, const S& e) : op_object(std::move(op)),\
-    \ identity(e) {}\n    constexpr S op(const S& a, const S& b) const { return op_object(a,\
-    \ b); }\n    constexpr S e() const { return identity; }\n};\ntemplate <typename\
-    \ Op, typename T>\nMonoid(Op, T) -> Monoid<T, Op>;\n#line 2 \"src/utility/traits.hpp\"\
-    \n\n/**\n * @file traits.hpp\n * @brief \u578B\u7279\u6027\n */\n\n#line 9 \"\
-    src/utility/traits.hpp\"\n#include <functional>\n#include <iterator>\n#include\
-    \ <set>\n#line 14 \"src/utility/traits.hpp\"\n\n#if __cplusplus >= 202002L\n#include\
-    \ <concepts>\n#include <ranges>\n#endif\n\nnamespace internal_traits {\nusing\
-    \ std::begin, std::end;\n\n#if __cplusplus >= 202002L\ntemplate <class T>\n  \
-    \  struct is_range_impl : std::bool_constant < requires(T& t) {\n    begin(t);\n\
-    \    end(t);\n}>{};\n#else\ntemplate <class T, class = void>\nstruct is_range_impl\
-    \ : std::false_type {};\ntemplate <class T>\nstruct is_range_impl<T, std::void_t<decltype(begin(std::declval<T&>()),\
+    \u30E0\u30C0\u5F0F\u3092\u4F7F\u3048\u308B\n *\n * \u4F8B: FoldArray seg(v, Monoid([](int\
+    \ a, int b) { return std::max(a, b); }, -1));\n *\n * @tparam T \u8981\u7D20\u306E\
+    \u578B\n * @tparam Op \u7A4D\u306E\u95A2\u6570\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8\
+    \u306E\u578B\n */\ntemplate <typename T, typename Op>\nstruct Monoid {\n    using\
+    \ S = T;\n    Op op_object;\n    S identity;\n    Monoid() = default;\n    constexpr\
+    \ Monoid(Op op, const S& e) : op_object(std::move(op)), identity(e) {}\n    constexpr\
+    \ S op(const S& a, const S& b) const { return op_object(a, b); }\n    constexpr\
+    \ S e() const { return identity; }\n};\ntemplate <typename Op, typename T>\nMonoid(Op,\
+    \ T) -> Monoid<T, Op>;\n#line 2 \"src/utility/traits.hpp\"\n\n/**\n * @file traits.hpp\n\
+    \ * @brief \u578B\u7279\u6027\n */\n\n#line 9 \"src/utility/traits.hpp\"\n#include\
+    \ <functional>\n#include <iterator>\n#include <set>\n#line 14 \"src/utility/traits.hpp\"\
+    \n\n#if __cplusplus >= 202002L\n#include <concepts>\n#include <ranges>\n#endif\n\
+    \nnamespace internal_traits {\nusing std::begin, std::end;\n\n#if __cplusplus\
+    \ >= 202002L\ntemplate <class T>\n    struct is_range_impl : std::bool_constant\
+    \ < requires(T& t) {\n    begin(t);\n    end(t);\n}>{};\n#else\ntemplate <class\
+    \ T, class = void>\nstruct is_range_impl : std::false_type {};\ntemplate <class\
+    \ T>\nstruct is_range_impl<T, std::void_t<decltype(begin(std::declval<T&>()),\
     \ end(std::declval<T&>()))>> : std::true_type {};\n#endif\n\n// \u30B5\u30A4\u30BA\
     \u4ED8\u304D\u7BC4\u56F2\u304B\u3089\u8981\u7D20\u3092\u76F4\u63A5\u69CB\u7BC9\
     \u3059\u308B\u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\u3067\u5171\u6709\u3059\
@@ -530,25 +527,25 @@ data:
     \u306E\u9023\u7D50\u6210\u5206\u306E\u9802\u70B9\u756A\u53F7\u306E\u30EA\u30B9\
     \u30C8\u300D\u306E\u30EA\u30B9\u30C8\n     */\n    std::vector<std::vector<long\
     \ long>> groups() {\n        return internal_unionfind::groups(_n, [&](long long\
-    \ a) { return leader(a); });\n    }\n};\n#line 17 \"src/data_structures/monoid-unionfind.hpp\"\
+    \ a) { return leader(a); });\n    }\n};\n#line 17 \"src/data_structures/fold-unionfind.hpp\"\
     \n\n/**\n * @brief \u53EF\u63DB\u30E2\u30CE\u30A4\u30C9\u3092\u4E57\u305B\u308B\
     UnionFind\n *\n * @tparam M \u53EF\u63DB\u30E2\u30CE\u30A4\u30C9 (algebra/monoid.hpp)\n\
-    \ */\ntemplate <typename M>\nclass MonoidUnionFind : private UnionFind {\n   public:\n\
+    \ */\ntemplate <typename M>\nclass FoldUnionFind : private UnionFind {\n   public:\n\
     \    using S = typename M::S;\n\n   private:\n    M m;\n    std::vector<S> val;\n\
     \    using UnionFind::_n;\n    using UnionFind::parent_or_size;\n\n   public:\n\
     \    /**\n     * @param n \u8981\u7D20\u6570 \u5404\u8981\u7D20\u306E\u5024\u306F\
     \u5358\u4F4D\u5143\u3067\u521D\u671F\u5316\u3059\u308B\n     * @param m \u53EF\
-    \u63DB\u30E2\u30CE\u30A4\u30C9\n     */\n    explicit MonoidUnionFind(long long\
+    \u63DB\u30E2\u30CE\u30A4\u30C9\n     */\n    explicit FoldUnionFind(long long\
     \ n = 0, M m = M()) : UnionFind(n), m(std::move(m)), val(n, this->m.e()) {}\n\
     \    /**\n     * @param v \u5404\u8981\u7D20\u306E\u521D\u671F\u5024\n     * @param\
-    \ m \u53EF\u63DB\u30E2\u30CE\u30A4\u30C9\n     */\n    explicit MonoidUnionFind(std::vector<S>\
+    \ m \u53EF\u63DB\u30E2\u30CE\u30A4\u30C9\n     */\n    explicit FoldUnionFind(std::vector<S>\
     \ v, M m = M()) : UnionFind(v.size()), m(std::move(m)), val(std::move(v)) {}\n\
     \n    /**\n     * @brief \u5404\u8981\u7D20\u3092 S(x) \u3067\u69CB\u7BC9\u3057\
     \u3066\u521D\u671F\u5316\u3059\u308B\n     */\n#if __cplusplus >= 202002L\n  \
     \  template <class R = std::initializer_list<S>>\n        requires internal_traits::sized_constructible_range<R,\
     \ S>\n#else\n    template <class R = std::initializer_list<S>, ENABLE_IF_T(internal_traits::is_sized_constructible_range<R,\
-    \ S>::value)>\n#endif\n    explicit MonoidUnionFind(R&& v, M m = M())\n      \
-    \  : UnionFind(internal_traits::range_size(v)), m(std::move(m)) {\n        val.reserve(internal_traits::range_size(v));\n\
+    \ S>::value)>\n#endif\n    explicit FoldUnionFind(R&& v, M m = M())\n        :\
+    \ UnionFind(internal_traits::range_size(v)), m(std::move(m)) {\n        val.reserve(internal_traits::range_size(v));\n\
     \        for (auto&& x : v) val.emplace_back(std::forward<decltype(x)>(x));\n\
     \    }\n\n    using MergeResult = UnionFind::MergeResult;\n    using UnionFind::groups;\n\
     \    using UnionFind::leader;\n    using UnionFind::same;\n    using UnionFind::size;\n\
@@ -562,85 +559,95 @@ data:
     \        parent_or_size[y] = static_cast<int>(x);\n        val[x] = m.op(val[x],\
     \ val[y]);\n        return {x, true};\n    }\n    /**\n     * @brief \u8981\u7D20\
     a\u306E\u5C5E\u3059\u308B\u9023\u7D50\u6210\u5206\u306E\u5024\u306E\u7DCF\u7A4D\
-    \n     */\n    const S& prod(long long a) {\n        return val[leader(a)];\n\
-    \    }\n};\n\ntemplate <typename M>\nMonoidUnionFind(long long, M) -> MonoidUnionFind<M>;\n\
-    template <class R, typename M>\nMonoidUnionFind(R&&, M) -> MonoidUnionFind<M>;\n\
-    template <typename M>\nMonoidUnionFind(std::initializer_list<typename M::S>, M)\
-    \ -> MonoidUnionFind<M>;\n#line 8 \"test/unittest/data_structures/monoid-unionfind.test.cpp\"\
-    \n\n#line 10 \"test/unittest/data_structures/monoid-unionfind.test.cpp\"\n#include\
-    \ <iostream>\n#include <random>\n#line 13 \"test/unittest/data_structures/monoid-unionfind.test.cpp\"\
-    \n\nint main() {\n    std::mt19937 rng(314);\n    bool ok = true;\n    for (int\
-    \ rep = 0; rep < 3000 && ok; rep++) {\n        int n = rng() % 10 + 1;\n     \
-    \   bool by_size = rep % 2 == 0;\n        std::vector<long long> v(n, 0);\n  \
-    \      if (!by_size) {\n            for (auto& x : v) x = rng() % 100;\n     \
-    \   }\n        // MonoidUnionFind(n) \u306F\u5404\u8981\u7D20\u3092\u5358\u4F4D\
-    \u5143 (\u548C\u306A\u3089 0) \u3067\u521D\u671F\u5316\u3059\u308B\n        MonoidUnionFind<monoid::Sum<long\
-    \ long>> uf = by_size ? MonoidUnionFind<monoid::Sum<long long>>(n) : MonoidUnionFind<monoid::Sum<long\
-    \ long>>(v);\n        // \u30E9\u30E0\u30C0\u5F0F\u306E\u30E2\u30CE\u30A4\u30C9\
-    \u3068\u8981\u7D20\u6570\u3067\u4F5C\u308B (\u5404\u8981\u7D20\u306F\u5358\u4F4D\
-    \u5143 -1)\n        MonoidUnionFind muf(n, Monoid([](long long a, long long b)\
-    \ { return std::max(a, b); }, -1LL));\n        std::vector<int> comp(n);\n   \
-    \     for (int i = 0; i < n; i++) comp[i] = i;\n        for (int t = 0; t < 15;\
-    \ t++) {\n            int a = rng() % n, b = rng() % n;\n            bool expect_merged\
-    \ = comp[a] != comp[b];\n            if (uf.merge(a, b).merged != expect_merged)\
-    \ ok = false;\n            if (muf.merge(a, b).merged != expect_merged) ok = false;\n\
-    \            int ca = comp[a], cb = comp[b];\n            for (int& c : comp)\
-    \ {\n                if (c == cb) c = ca;\n            }\n            for (int\
-    \ x = 0; x < n; x++) {\n                long long sum = 0;\n                for\
-    \ (int y = 0; y < n; y++) {\n                    if (comp[y] == comp[x]) sum +=\
-    \ v[y];\n                }\n                if (uf.prod(x) != sum) ok = false;\n\
-    \                if (muf.prod(x) != -1) ok = false;\n                if (uf.size(x)\
-    \ != static_cast<int>(std::count(comp.begin(), comp.end(), comp[x]))) ok = false;\n\
-    \            }\n        }\n    }\n    if (ok)\n        std::cout << \"Hello World\"\
-    \ << std::endl;\n    else\n        std::cerr << \"failed\" << std::endl;\n}\n"
-  code: "#define PROBLEM \"https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A\"\
-    \n\n// MonoidUnionFind \u3092\u611A\u76F4\u306A\u5B9F\u88C5\u3068\u30E9\u30F3\u30C0\
-    \u30E0\u306B\u6BD4\u8F03\u3059\u308B\n// \u8981\u7D20\u6570\u3060\u3051\u3092\u6E21\
-    \u3059\u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF (\u5404\u8981\u7D20\u306F\u5358\
-    \u4F4D\u5143) \u3068\u3001\u521D\u671F\u5024\u3092\u6E21\u3059\u30B3\u30F3\u30B9\
-    \u30C8\u30E9\u30AF\u30BF\u306E\u4E21\u65B9\u3092\u4F7F\u3046\n// \u554F\u984C\u306E\
-    \u5165\u529B\u306F\u4F7F\u308F\u305A\u3001\u3059\u3079\u3066\u4E00\u81F4\u3057\
-    \u305F\u3089 Hello World \u3092\u51FA\u529B\u3059\u308B\n\n#include \"../../../src/data_structures/monoid-unionfind.hpp\"\
-    \n\n#include <algorithm>\n#include <iostream>\n#include <random>\n#include <vector>\n\
-    \nint main() {\n    std::mt19937 rng(314);\n    bool ok = true;\n    for (int\
-    \ rep = 0; rep < 3000 && ok; rep++) {\n        int n = rng() % 10 + 1;\n     \
-    \   bool by_size = rep % 2 == 0;\n        std::vector<long long> v(n, 0);\n  \
-    \      if (!by_size) {\n            for (auto& x : v) x = rng() % 100;\n     \
-    \   }\n        // MonoidUnionFind(n) \u306F\u5404\u8981\u7D20\u3092\u5358\u4F4D\
-    \u5143 (\u548C\u306A\u3089 0) \u3067\u521D\u671F\u5316\u3059\u308B\n        MonoidUnionFind<monoid::Sum<long\
-    \ long>> uf = by_size ? MonoidUnionFind<monoid::Sum<long long>>(n) : MonoidUnionFind<monoid::Sum<long\
-    \ long>>(v);\n        // \u30E9\u30E0\u30C0\u5F0F\u306E\u30E2\u30CE\u30A4\u30C9\
-    \u3068\u8981\u7D20\u6570\u3067\u4F5C\u308B (\u5404\u8981\u7D20\u306F\u5358\u4F4D\
-    \u5143 -1)\n        MonoidUnionFind muf(n, Monoid([](long long a, long long b)\
-    \ { return std::max(a, b); }, -1LL));\n        std::vector<int> comp(n);\n   \
-    \     for (int i = 0; i < n; i++) comp[i] = i;\n        for (int t = 0; t < 15;\
-    \ t++) {\n            int a = rng() % n, b = rng() % n;\n            bool expect_merged\
-    \ = comp[a] != comp[b];\n            if (uf.merge(a, b).merged != expect_merged)\
-    \ ok = false;\n            if (muf.merge(a, b).merged != expect_merged) ok = false;\n\
-    \            int ca = comp[a], cb = comp[b];\n            for (int& c : comp)\
-    \ {\n                if (c == cb) c = ca;\n            }\n            for (int\
-    \ x = 0; x < n; x++) {\n                long long sum = 0;\n                for\
-    \ (int y = 0; y < n; y++) {\n                    if (comp[y] == comp[x]) sum +=\
-    \ v[y];\n                }\n                if (uf.prod(x) != sum) ok = false;\n\
-    \                if (muf.prod(x) != -1) ok = false;\n                if (uf.size(x)\
-    \ != static_cast<int>(std::count(comp.begin(), comp.end(), comp[x]))) ok = false;\n\
-    \            }\n        }\n    }\n    if (ok)\n        std::cout << \"Hello World\"\
-    \ << std::endl;\n    else\n        std::cerr << \"failed\" << std::endl;\n}\n"
+    \n     */\n    const S& fold(long long a) {\n        return val[leader(a)];\n\
+    \    }\n};\n\ntemplate <typename M>\nFoldUnionFind(long long, M) -> FoldUnionFind<M>;\n\
+    template <class R, typename M>\nFoldUnionFind(R&&, M) -> FoldUnionFind<M>;\ntemplate\
+    \ <typename M>\nFoldUnionFind(std::initializer_list<typename M::S>, M) -> FoldUnionFind<M>;\n"
+  code: "#pragma once\n\n/**\n * @file fold-unionfind.hpp\n * @brief \u53EF\u63DB\u30E2\
+    \u30CE\u30A4\u30C9\u3092\u4E57\u305B\u308BUnionFind\n */\n\n#include <cassert>\n\
+    #include <initializer_list>\n#include <type_traits>\n#include <utility>\n#include\
+    \ <vector>\n\n#include \"../algebra/monoid.hpp\"\n#include \"../utility/traits.hpp\"\
+    \n#include \"unionfind.hpp\"\n\n/**\n * @brief \u53EF\u63DB\u30E2\u30CE\u30A4\u30C9\
+    \u3092\u4E57\u305B\u308BUnionFind\n *\n * @tparam M \u53EF\u63DB\u30E2\u30CE\u30A4\
+    \u30C9 (algebra/monoid.hpp)\n */\ntemplate <typename M>\nclass FoldUnionFind :\
+    \ private UnionFind {\n   public:\n    using S = typename M::S;\n\n   private:\n\
+    \    M m;\n    std::vector<S> val;\n    using UnionFind::_n;\n    using UnionFind::parent_or_size;\n\
+    \n   public:\n    /**\n     * @param n \u8981\u7D20\u6570 \u5404\u8981\u7D20\u306E\
+    \u5024\u306F\u5358\u4F4D\u5143\u3067\u521D\u671F\u5316\u3059\u308B\n     * @param\
+    \ m \u53EF\u63DB\u30E2\u30CE\u30A4\u30C9\n     */\n    explicit FoldUnionFind(long\
+    \ long n = 0, M m = M()) : UnionFind(n), m(std::move(m)), val(n, this->m.e())\
+    \ {}\n    /**\n     * @param v \u5404\u8981\u7D20\u306E\u521D\u671F\u5024\n  \
+    \   * @param m \u53EF\u63DB\u30E2\u30CE\u30A4\u30C9\n     */\n    explicit FoldUnionFind(std::vector<S>\
+    \ v, M m = M()) : UnionFind(v.size()), m(std::move(m)), val(std::move(v)) {}\n\
+    \n    /**\n     * @brief \u5404\u8981\u7D20\u3092 S(x) \u3067\u69CB\u7BC9\u3057\
+    \u3066\u521D\u671F\u5316\u3059\u308B\n     */\n#if __cplusplus >= 202002L\n  \
+    \  template <class R = std::initializer_list<S>>\n        requires internal_traits::sized_constructible_range<R,\
+    \ S>\n#else\n    template <class R = std::initializer_list<S>, ENABLE_IF_T(internal_traits::is_sized_constructible_range<R,\
+    \ S>::value)>\n#endif\n    explicit FoldUnionFind(R&& v, M m = M())\n        :\
+    \ UnionFind(internal_traits::range_size(v)), m(std::move(m)) {\n        val.reserve(internal_traits::range_size(v));\n\
+    \        for (auto&& x : v) val.emplace_back(std::forward<decltype(x)>(x));\n\
+    \    }\n\n    using MergeResult = UnionFind::MergeResult;\n    using UnionFind::groups;\n\
+    \    using UnionFind::leader;\n    using UnionFind::same;\n    using UnionFind::size;\n\
+    \    /**\n     * @brief a \u3068 b \u306E\u9023\u7D50\u6210\u5206\u3092\u7D71\u5408\
+    \u3057\u3001\u5024\u306E\u7A4D\u3092\u53D6\u308B\n     * @return \u7D71\u5408\u5F8C\
+    \u306E\u4EE3\u8868\u5143\u3068\u3001\u65B0\u3057\u304F\u7D71\u5408\u3057\u305F\
+    \u304B\n     */\n    MergeResult merge(long long a, long long b) {\n        assert(0\
+    \ <= a && a < _n);\n        assert(0 <= b && b < _n);\n        long long x = leader(a),\
+    \ y = leader(b);\n        if (x == y) return {x, false};\n        if (-parent_or_size[x]\
+    \ < -parent_or_size[y]) std::swap(x, y);\n        parent_or_size[x] += parent_or_size[y];\n\
+    \        parent_or_size[y] = static_cast<int>(x);\n        val[x] = m.op(val[x],\
+    \ val[y]);\n        return {x, true};\n    }\n    /**\n     * @brief \u8981\u7D20\
+    a\u306E\u5C5E\u3059\u308B\u9023\u7D50\u6210\u5206\u306E\u5024\u306E\u7DCF\u7A4D\
+    \n     */\n    const S& fold(long long a) {\n        return val[leader(a)];\n\
+    \    }\n};\n\ntemplate <typename M>\nFoldUnionFind(long long, M) -> FoldUnionFind<M>;\n\
+    template <class R, typename M>\nFoldUnionFind(R&&, M) -> FoldUnionFind<M>;\ntemplate\
+    \ <typename M>\nFoldUnionFind(std::initializer_list<typename M::S>, M) -> FoldUnionFind<M>;\n"
   dependsOn:
-  - src/data_structures/monoid-unionfind.hpp
   - src/algebra/monoid.hpp
   - src/utility/traits.hpp
   - src/data_structures/unionfind.hpp
-  isVerificationFile: true
-  path: test/unittest/data_structures/monoid-unionfind.test.cpp
+  isVerificationFile: false
+  path: src/data_structures/fold-unionfind.hpp
   requiredBy: []
-  timestamp: '2026-12-22 13:49:10+09:00'
-  verificationStatus: TEST_ACCEPTED
-  verifiedWith: []
-documentation_of: test/unittest/data_structures/monoid-unionfind.test.cpp
+  timestamp: '2027-01-01 02:05:31+09:00'
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - test/unittest/data_structures/fold-unionfind.test.cpp
+  - test/unittest/algebra/monoid.test.cpp
+  - test/yukicoder/674.1.test.cpp
+documentation_of: src/data_structures/fold-unionfind.hpp
 layout: document
-redirect_from:
-- /verify/test/unittest/data_structures/monoid-unionfind.test.cpp
-- /verify/test/unittest/data_structures/monoid-unionfind.test.cpp.html
-title: test/unittest/data_structures/monoid-unionfind.test.cpp
+title: "\u53EF\u63DB\u30E2\u30CE\u30A4\u30C9\u3092\u4E57\u305B\u308BUnionFind"
 ---
+
+各頂点に値を持たせ、連結成分ごとの値の総積を管理する [UnionFind](unionfind.hpp) です。可換モノイド ([algebra/monoid.hpp](../algebra/monoid.hpp)) を渡して使います。
+
+```cpp
+std::vector<long long> w = {1, 2, 3, 4, 5};
+FoldUnionFind<monoid::Sum<long long>> uf(w);
+uf.merge(0, 1);
+uf.merge(3, 4);
+long long s = uf.fold(1);   // 1 + 2 = 3
+
+// ラムダ式から作ったモノイドも渡せる
+FoldUnionFind uf2(v, Monoid([](int a, int b) { return std::min(a, b); }, INF));
+```
+
+サイズを取得でき、各要素から `S` を構築できる範囲を直接渡せます。`std::vector`・`std::array`・`std::list`・組み込み配列などに対応します。C++20 ではサイズ付きの入力範囲 (`input_range` かつ `sized_range`) のビューも使えます。各要素を内部へ直接構築するので、`explicit` なコンストラクタにも対応します。初期化リストも使えます。
+
+## メンバ関数
+
+| 関数 | 説明 | 計算量 |
+|---|---|---|
+| `FoldUnionFind(n, m = M())` | 頂点数 `n`、各頂点の値は単位元 | $O(n)$ |
+| `FoldUnionFind(v, m = M())` | 各頂点の値を `v` で初期化 | $O(n)$ |
+| `merge(a, b)` | 辺 $(a, b)$ を追加する。2つの連結成分の値の積が新しい値になる。[UnionFind](unionfind.hpp) と同じ `MergeResult` (代表元と、新しく統合したか) を返す | $O(\alpha(n))$ |
+| `fold(a)` | `a` の属する連結成分の値の総積 | $O(\alpha(n))$ |
+| `same(a, b)`、`leader(a)`、`size(a)`、`groups()` | [UnionFind](unionfind.hpp) と同じ | $O(\alpha(n))$ (`groups()` は $O(n)$) |
+
+連結後の値は、どちらの成分が親になるかで積の順序が変わります。そのため、モノイドは可換である必要があります。
+
+## 関連
+
+- 値を持たない [UnionFind](unionfind.hpp)
+- 頂点間のポテンシャルの差を管理するなら [ポテンシャル付きUnionFind](potentialized-unionfind.hpp)
